@@ -1,7 +1,4 @@
 <?php
-echo '<div class="color:red">Hello Aqib</div>';
-
-
-//
-//
+echo "Hello Aqib";
+echo "Abid Wali"
 ?>
