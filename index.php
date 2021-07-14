@@ -1,5 +1,5 @@
 <?php
-echo "Hello Aqib";
+echo '<div class="color:red">Hello Aqib</div>';
 
 
 //
