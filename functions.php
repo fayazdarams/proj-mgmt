@@ -4,12 +4,11 @@
 /// 
 //
 
-$con=mysqli_connect("127.0.0.1","root","");
+include "user.php";
 
-  if($con)
-    echo  "Connection successful<br>";
-    else
-      echo "Failed to connect<br>";
+
+ $u=new User();
+ $u->initConnection();
 
 
 if(isset($_REQUEST["action"])){
