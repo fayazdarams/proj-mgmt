@@ -1,4 +1,3 @@
 <?php
-
-echo "abc";
+echo "Hello Aqib";
 ?>
