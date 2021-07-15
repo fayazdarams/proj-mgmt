@@ -29,7 +29,7 @@ public $con;
              return '{
                   "verified" : true
                   ,"message" : "Login successful!"
-                  ,"redirect" : ""
+                  ,"redirect" : "pages/main.php"
              }';
             
             }
@@ -40,6 +40,15 @@ public $con;
               ,"redirect" : ""
             }';  
          
+   }
+
+   function authWithCookies(){
+     $u=$_COOKIE["usr_i"];
+     $p=$_COOKIE["usr_p"];
+     mysqli_select_db($this->con,"test");
+     $res= mysqli_query($this->con,"SELECT * from auth WHERE id='".$u."' AND password='". $p ."';");
+     $count=mysqli_num_rows($res);
+      return  $count>0;
    }
 
    function userNameExists($u){
