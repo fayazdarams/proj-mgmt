@@ -109,13 +109,12 @@ var xhttp = new XMLHttpRequest();
     if (this.readyState == 4 && this.status == 200) {
       var obj=JSON.parse(this.responseText);
        if(obj.verified){
-
+          window.location=obj.redirect;
        }
        else{
          message.style.visibility="visible";
          message.innerHTML=obj.message;
        }
-    // document.getElementById("demo").innerHTML = this.responseText;
     }
   };
   xhttp.open("GET", "functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value, true);
