@@ -1,10 +1,5 @@
-<?php require('session.php');?>
-<?php if(logged_in()){ ?>
-          <script type="text/javascript">
-            window.location = "index.php";
-          </script>
-    <?php
-    } ?>
+
+<?php  ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,14 +11,14 @@
   <meta name="description" content="">
   <meta name="author" content="">
 
-  <title>Sales And Inventory</title>
+  <title></title>
 
   <!-- Custom fonts for this template-->
-  <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="../busy/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
   <!-- Custom styles for this template-->
-  <link href="../css/sb-admin-2.min.css" rel="stylesheet">
+  <link href="../busy/css/sb-admin-2.min.css" rel="stylesheet">
 
 </head>
 
@@ -34,24 +29,26 @@
     <!-- Outer Row -->
     <div class="row justify-content-center">
 
-      <div class="col-xl-10 col-lg-12 col-md-9">
+      <div class="col-xl-6 col-lg-6 col-md-8">
 
         <div class="card o-hidden border-0 shadow-lg my-5">
           <div class="card-body p-0">
             <!-- Nested Row within Card Body -->
             <div class="row shadow">
-              <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
-              <div class="col-lg-6">
+             
+              <div class="">
                 <div class="p-5">
                   <div class="text-center">
-                    <h1 class="h4 text-gray-900 mb-4">Welcome to Sales and Inventory!</h1>
+                  
+                    <h1 class="h4 text-gray-900 mb-4" style="width:350px; display:block;"></h1>
+                    
                   </div>
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
-                        <input class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
+                        <input id="uname" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
                     </div>
                     <div class="form-group">
-                        <input class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
+                        <input  disabled="true" id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
                     </div>
                     <div class="form-group">
                       <div class="custom-control custom-checkbox small">
@@ -59,11 +56,11 @@
                         <label class="custom-control-label" for="customCheck">Remember Me</label>
                       </div>
                     </div>
-                    <button class="btn btn-primary btn-user btn-block" type="submit" name="btnlogin">Login</button>
+                    <button disabled="true" id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
                     <hr>
-                  <!-- <div class="text-center">
-                    <a class="small" href="register.php">Create an Account!</a>
-                  </div> -->
+                   <div class="text-center">
+                    <div id="message" style="visibility:hidden;color:red;" class="medium"></div>
+                  </div> 
                 </form>
                 </div>
               </div>
@@ -77,15 +74,91 @@
 
   </div>
 
+<script>
+
+(function(){
+
+var  uname=document.getElementById("uname");
+var pswd=document.getElementById("pswd");
+var loginBtn=document.getElementById("loginBtn");
+var message=document.getElementById("message");
+uname.onkeyup=function(){
+  message.style.visibility="hidden";
+      if(uname.value.length>4)
+            pswd.removeAttribute("disabled");
+        else
+          pswd.setAttribute("disabled","true");
+}
+pswd.onkeyup=function(){
+  message.style.visibility="hidden";
+      if(pswd.value.length>4)
+            loginBtn.removeAttribute("disabled");
+        else
+          loginBtn.setAttribute("disabled","true");
+}
+
+})();
+
+
+function login(){
+var uname=document.getElementById("uname");
+var pswd=document.getElementById("pswd");
+var message=document.getElementById("message");
+var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      var obj=JSON.parse(this.responseText);
+       if(obj.verified){
+
+       }
+       else{
+         message.style.visibility="visible";
+         message.innerHTML=obj.message;
+       }
+    // document.getElementById("demo").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value, true);
+  xhttp.send();
+
+}
+
+/*
+function verifyUsername(){
+var uname=document.getElementById("uname");
+var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+     
+      var obj=JSON.parse(this.responseText);
+      console.log(obj);
+      var pswd=document.getElementById("pswd");
+        if(obj.exists){
+            pswd.removeAttribute("disabled");
+        }
+        else{
+          pswd.setAttribute("disabled","true");
+        }
+    // document.getElementById("demo").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "functions.php?action=verifyusername&uname="+uname.value, true);
+  xhttp.send();
+
+}
+*/
+
+
+</script>
   <!-- Bootstrap core JavaScript-->
-  <script src="../vendor/jquery/jquery.min.js"></script>
-  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Core plugin JavaScript-->
-  <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
 
   <!-- Custom scripts for all pages-->
-  <script src="../js/sb-admin-2.min.js"></script>
+  <script src="../busy/js/sb-admin-2.min.js"></script>
 
 </body>
 

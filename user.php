@@ -27,7 +27,7 @@ public $con;
           setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
           setcookie("usr_i", $row["id"], time() + (43200), "/");
              return '{
-                  "verified" : "true"
+                  "verified" : true
                   ,"message" : "Login successful!"
                   ,"redirect" : ""
              }';
@@ -35,7 +35,7 @@ public $con;
             }
          else
          return '{
-              "verified" : "false"
+              "verified" : false
               ,"message" : "Invalid credentials!"
               ,"redirect" : ""
             }';  
@@ -47,9 +47,9 @@ public $con;
     $res= mysqli_query($this->con,"SELECT 1 from auth WHERE username='".$u."';");
     $count=mysqli_num_rows($res);
      if($count)
-       return '{"exists" : "true"}';
+       return '{"exists" : true}';
        else
-       return '{"exists" : "false"}';
+       return '{"exists" : false}';
    }
 
 

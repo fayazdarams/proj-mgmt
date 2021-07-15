@@ -13,7 +13,7 @@ if(isset($_REQUEST["action"])){
         $u->closeConnection();
         echo $msg;
        break;
-    case "unameexists":
+    case "verifyusername":
         $uname=$_REQUEST["uname"];
         $u=new User();
         $u->initConnection();  
@@ -22,7 +22,7 @@ if(isset($_REQUEST["action"])){
         echo $msg;
        break;
 
-       
+
     }
 
    
