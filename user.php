@@ -17,17 +17,48 @@ public $con;
    //   echo "Failed to connect<br>";
 
   }
-   function login($u,$p){
-     // echo "$u $p";
+   function loginWithUsernamePassword($u,$p){
+       $hash = hash("sha256",$p);
        mysqli_select_db($this->con,"test");
-       $res= mysqli_query($this->con,"SELECT * from auth WHERE username='".$u."' AND password='". hash("sha256",$p) ."';");
+       $res= mysqli_query($this->con,"SELECT * from auth WHERE username='".$u."' AND password='". $hash ."';");
         $count=mysqli_num_rows($res);
-         if($count>0)
-             echo "Exists";
+         if($count>0){
+          $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
+          setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+          setcookie("usr_i", $row["id"], time() + (43200), "/");
+             return '{
+                  "verified" : "true"
+                  ,"message" : "Login successful!"
+                  ,"redirect" : ""
+             }';
+            
+            }
          else
-            echo "Invalid cred...";    
+         return '{
+              "verified" : "false"
+              ,"message" : "Invalid credentials!"
+              ,"redirect" : ""
+            }';  
          
    }
+
+   function userNameExists($u){
+    mysqli_select_db($this->con,"test");
+    $res= mysqli_query($this->con,"SELECT 1 from auth WHERE username='".$u."';");
+    $count=mysqli_num_rows($res);
+     if($count)
+       return '{"exists" : "true"}';
+       else
+       return '{"exists" : "false"}';
+   }
+
+
+
+   function closeConnection(){
+    mysqli_close($this->con);
+ 
+  }
+
 
 }
 
