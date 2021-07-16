@@ -1,7 +1,26 @@
 <?php
-include'../includes/connection.php';
-include'../includes/sidebar.php';
-?><?php 
+
+
+
+include "../user.php";
+  $u=new User();
+   $u->initConnection();  
+   if(! $u->authWithCookies()){
+    $u->closeConnection();
+    header("Location: ../index.php");
+    exit();
+    }
+    $u->closeConnection();
+     
+      
+
+
+//include'../includes/connection.php';
+//include'../includes/sidebar.php';
+?>
+
+<?php 
+/*
 
                 $query = 'SELECT ID, t.TYPE
                           FROM users u
@@ -12,226 +31,343 @@ include'../includes/sidebar.php';
                           $Aa = $row['TYPE'];
                    
 if ($Aa=='User'){
-           
-             ?>    <script type="text/javascript">
+           */
+
+             ?>  
+             
+             
+             
+               <script type="text/javascript">
                       //then it will be redirected
-                      alert("Restricted Page! You will be redirected to POS");
-                      window.location = "pos.php";
+                     // alert("Restricted Page! You will be redirected to POS");
+                     // window.location = "pos.php";
                   </script>
-             <?php   }
-                         
-           
-}   
-            ?>
-          <div class="row show-grid">
-            <!-- Customer ROW -->
-            <div class="col-md-3">
-            <!-- Customer record -->
-            <div class="col-md-12 mb-3">
-              <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                  <div class="row no-gutters align-items-center">
-                    <div class="col mr-0">
-                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Customers</div>
-                      <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        <?php 
-                        $query = "SELECT COUNT(*) FROM customer";
-                        $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                        while ($row = mysqli_fetch_array($result)) {
-                            echo "$row[0]";
-                          }
-                        ?> Record(s)
-                      </div>
-                    </div>
-                      <div class="col-auto">
-                        <i class="fas fa-users fa-2x text-gray-300"></i>
-                      </div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            <!-- Supplier record -->
-            <div class="col-md-12 mb-3">
-              <div class="card border-left-warning shadow h-100 py-2">
-                <div class="card-body">
-                  <div class="row no-gutters align-items-center">
-                    <div class="col mr-0">
-                      <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Supplier</div>
-                      <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        <?php 
-                        $query = "SELECT COUNT(*) FROM supplier";
-                        $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                        while ($row = mysqli_fetch_array($result)) {
-                            echo "$row[0]";
-                          }
-                        ?> Record(s)
-                      </div>
-                    </div>
-                    <div class="col-auto">
-                      <i class="fas fa-users fa-2x text-gray-300"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-          </div>
-            <!-- Employee ROW -->
-          <div class="col-md-3">
-            <!-- Employee record -->
-            <div class="col-md-12 mb-3">
-              <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                  <div class="row no-gutters align-items-center">
-                    <div class="col mr-0">
-                      <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Employees</div>
-                      <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        <?php 
-                        $query = "SELECT COUNT(*) FROM employee";
-                        $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                        while ($row = mysqli_fetch_array($result)) {
-                            echo "$row[0]";
-                          }
-                        ?> Record(s)
-                      </div>
-                    </div>
-                    <div class="col-auto">
-                      <i class="fas fa-users fa-2x text-gray-300"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- User record -->
-            <div class="col-md-12 mb-3">
-              <div class="card border-left-danger shadow h-100 py-2">
-                <div class="card-body">
-                  <div class="row no-gutters align-items-center">
-                    <div class="col mr-0">
-                      <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Registered Account</div>
-                      <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        <?php 
-                        $query = "SELECT COUNT(*) FROM users WHERE TYPE_ID=2";
-                        $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                        while ($row = mysqli_fetch_array($result)) {
-                            echo "$row[0]";
-                          }
-                        ?> Record(s)
-                      </div>
-                    </div>
-                    <div class="col-auto">
-                      <i class="fas fa-user fa-2x text-gray-300"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-          </div>
-          <!-- PRODUCTS ROW -->
-          <div class="col-md-3">
-            <!-- Product record -->
-            <div class="col-md-12 mb-3">
-              <div class="card border-left-info shadow h-100 py-2">
-                <div class="card-body">
-                  <div class="row no-gutters align-items-center">
 
-                    <div class="col mr-0">
-                      <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Product</div>
-                      <div class="row no-gutters align-items-center">
-                        <div class="col-auto">
-                          <div class="h6 mb-0 mr-3 font-weight-bold text-gray-800">
-                          <?php 
-                          $query = "SELECT COUNT(*) FROM product";
-                          $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                          while ($row = mysqli_fetch_array($result)) {
-                              echo "$row[0]";
-                            }
-                          ?> Record(s)
-                          </div>
-                        </div>
-                      </div>
-                    </div>
 
-                    <div class="col-auto">
-                      <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
-                    </div>
 
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            </div>
-            
-          <!-- RECENT PRODUCTS -->
-                <div class="col-lg-3">
-                    <div class="card shadow h-100">
-                      <div class="card-body">
-                        <div class="row no-gutters align-items-center">
 
-                          <div class="col-auto">
-                            <i class="fa fa-th-list fa-fw"></i> 
-                          </div>
 
-                        <div class="panel-heading"> Recent Products
-                        </div>
-                        <div class="row no-gutters align-items-center mt-1">
-                        <div class="col-auto">
-                          <div class="h6 mb-0 mr-0 text-gray-800">
-                        <!-- /.panel-heading -->
-                        
-                        <div class="panel-body">
-                            <div class="list-group">
-                              <?php 
-                                $query = "SELECT NAME, PRODUCT_CODE FROM product order by PRODUCT_ID DESC LIMIT 10";
-                                $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                                while ($row = mysqli_fetch_array($result)) {
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-                                    echo "<a href='#' class='list-group-item text-gray-800'>
-                                          <i class='fa fa-tasks fa-fw'></i> $row[0]
-                                          </a>";
-                                  }
-                              ?>
-                            </div>
-                            <!-- /.list-group -->
-                            <a href="product.php" class="btn btn-default btn-block">View All Products</a>
-                        </div>
-                        <!-- /.panel-body -->
-                    </div></div></div></div></div></div>
-          <!-- 
-          <div class="col-md-3">
-           <div class="col-md-12 mb-2">
-              <div class="card border-left-danger shadow h-100 py-2">
-                <div class="card-body">
-                  <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-danger text-uppercase mb-1"><i class="fas fa-list text-danger">&nbsp;&nbsp;&nbsp;</i>Recent Products</div>
-                      <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        <?php 
-                          $query = "SELECT NAME FROM product order by PRODUCT_ID DESC LIMIT 10";
-                          $result = mysqli_query($db, $query) or die(mysqli_error($db));
-                          while ($row = mysqli_fetch_array($result)) {
-                              echo "<ul style='list-style-position: outside'>";
-                              echo "<li>$row[0]</li>";
-                              echo "</ul>";
-                            }
-                          ?>
-                      </div>
-                    </div>
-                    <div class="col-auto">
-                      
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div> -->
-            
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Hello, world!</title>
+  </head>
+  <body class="bg-ligh" style="background-color:#d0d0ff">
 
-          </div>
+ 
+  <!-- Navbar content -->
+  
 
-<?php
-include'../includes/footer.php';
-?>
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+
+  <!-- Example single danger button -->
+<!-- Example single danger button -->
+
+<nav class="navba navbar-light p-3" style="background-image: linear-gradient(#a0a0ff, #8080ff);">
+
+<div class="btn-group ">
+  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    Administration
+  </button>
+  <div class="dropdown-menu">
+    <span onclick="$('#it2').toggle(200),event.stopPropagation()" class="dropdown-item" >
+       Account
+    </span>
+
+  <div id="it2" style="display:none;">
+
+    <div class="card card-body">
+    <a class="dropdown-item" href="#">Add</a>
+    <a class="dropdown-item" href="#">Modify</a>
+    <a class="dropdown-item" href="#">List</a>  
+      </div>
+ </div>
+
+
+ <span onclick="$('#item2').toggle(200),event.stopPropagation()" class="dropdown-item" >
+       Item
+    </span>
+
+  <div id="item2" style="display:none;">
+    <div class="card card-body">
+    <a class="dropdown-item" href="#">Add</a>
+    <a class="dropdown-item" href="#">Modify</a>
+    <a class="dropdown-item" href="#">List</a>  
+      </div>
+ </div>
+
+  </div>
+</div>
+
+
+<!-- Example single danger button -->
+<div class="btn-group">
+  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    Transactions
+  </button>
+  <div class="dropdown-menu">
+
+  <span onclick="$('#item_sales').toggle(200),event.stopPropagation()" class="dropdown-item" >
+       Sales
+    </span>
+  <div id="item_sales" style="display:none;">
+    <div class="card card-body">
+    <a class="dropdown-item" href="#">Add</a>
+    <a class="dropdown-item" href="#">Modify</a>
+    <a class="dropdown-item" href="#">List</a>  
+      </div>
+ </div>
+
+ <span onclick="$('#item_purchase').toggle(200),event.stopPropagation()" class="dropdown-item" >
+       Purchase
+    </span>
+  <div id="item_purchase" style="display:none;">
+    <div class="card card-body">
+    <a class="dropdown-item" href="#">Add</a>
+    <a class="dropdown-item" href="#">Modify</a>
+    <a class="dropdown-item" href="#">List</a>  
+      </div>
+ </div>
+
+ <div class="dropdown-divider"></div>
+ <span onclick="$('#item_sales_return').toggle(200),event.stopPropagation()" class="dropdown-item" >
+       Sales Return
+    </span>
+  <div id="item_sales_return" style="display:none;">
+    <div class="card card-body">
+    <a class="dropdown-item" href="#">Add</a>
+    <a class="dropdown-item" href="#">Modify</a>
+    <a class="dropdown-item" href="#">List</a>  
+      </div>
+ </div>
+
+ <span onclick="$('#item_purchase_return').toggle(200),event.stopPropagation()" class="dropdown-item" >
+       Purchase return
+    </span>
+  <div id="item_purchase_return" style="display:none;">
+    <div class="card card-body">
+    <a class="dropdown-item" href="#">Add</a>
+    <a class="dropdown-item" href="#">Modify</a>
+    <a class="dropdown-item" href="#">List</a>  
+      </div>
+ </div>
+
+
+
+    <a class="dropdown-item" href="#">Action</a>
+    <a class="dropdown-item" href="#">Another action</a>
+    <a class="dropdown-item" href="#">Something else here</a>
+    <div class="dropdown-divider"></div>
+    <a class="dropdown-item" href="#">Separated link</a>
+  </div>
+</div>
+</nav>
+
+
+
+
+
+<div class="container shadow card px-4 pb-4 pt-1 my-4">
+<div class="row p-0">
+<div class="col-12 text-center  text-primary" style=""> <b>ADD NEW ITEM </b></div>
+ </div>
+
+  <div class="row">
+    <div class="col-6">
+
+   <!-- ITEM DETAILS --> 
+    <fieldset class="card px-2 pb-2" style="">
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
+   
+    <div class="input-group input-group-sm mb-1">
+    <div class="input-group-prepend">
+    <span class="input-group-text">Name</span>
+    </div>
+    <input type="text" class="form-control" placeholder="Product Name">
+  </div>
+
+  <div class="input-group input-group-sm mb-1">
+    <div class="input-group-prepend">
+    <span class="input-group-text">Alias</span>
+    </div>
+    <input type="text" class="form-control" placeholder="">
+  </div>
+
+  <div class="input-group input-group-sm mb-2">
+    <div class="input-group-prepend">
+    <span class="input-group-text">Print Name</span>
+    </div>
+    <input type="text" class="form-control" placeholder="Print Name">
+  </div>
+
+  <fieldset class="card px-0 pb-2" style="">
+    <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
+    <textarea style="border-width:0px;" rows=4></textarea>
+
+   </fieldset>
+
+  </fieldset>
+<!-- ITEM DETAILS END -->
+<style type="text/css">
+ textarea {
+     padding: 4px 6px;;
+    border: none;
+    outline: none;
+ }
+</style>
+
+
+<!-- UNIT DETAILS -->
+   <fieldset class="card px-2" style="">
+    <legend class="ml-2 px-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Main Unit Details</legend>
+    
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text"> Unit </span>
+      </div>
+      <select style="max-width:150px;" class="form-control" >
+          <option> asas</option>
+       </select>
+    </div>
+
+    <div class="input-group input-group-sm mb-1">
+    <div class="input-group-prepend">
+    <span class="input-group-text">Opening stock Quantity</span>
+    </div>
+    <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div> 
+
+    <div class="input-group input-group-sm mb-1">
+    <div class="input-group-prepend">
+    <span class="input-group-text">Opening stock(Value)</span>
+    </div>
+    <input style="max-width:80px;" type="number" value="0.0" class="form-control" placeholder="">
+    </div>  
+     
+   </fieldset>
+<!-- UNIT DETAILS END -->
+
+
+
+
+
+
+    </div>
+    <div class="col-6">
+
+
+
+<!-- ITEM PRICE INFO  -->
+<fieldset class="card px-2" style="">
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
+    
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text"> Sales Price(Dozen) </span>
+      </div>
+      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text"> Purchase Price(Dozen) </span>
+      </div>
+      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text"> MRP.(Dozen) </span>
+      </div>
+      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text">Min Sales Price(Doz) </span>
+      </div>
+      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text"> Self Value Price(Dozen) </span>
+      </div>
+      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+   </fieldset>
+<!--  ITEM PRICE INFO  END -->
+
+<!-- THRESHOLD  -->
+<fieldset class="card px-2" style="">
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input onclick="toggleThreashold(this.checked)" type="checkbox" /> </legend>
+    
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text">Minimum Stock Level(Qty) </span>
+      </div>
+      <input id="min_stock_level" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+    <div class="input-group input-group-sm mb-1">
+      <div class="input-group-prepend">
+        <span class="input-group-text"> Reorder Stock Level(Qty) </span>
+      </div>
+      <input id="min_reorder_level" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    </div>
+
+   </fieldset>
+<!--  THRESHOLD  END -->
+
+    <div class="text-center pt-4 pr-4">
+      <button type="button" class="btn btn-success">Save</button>
+      <button type="button" class="btn btn-danger">Delete</button>
+      <button type="button" class="btn btn-warning">Cancel</button>
+     </div>
+
+
+    </div>
+    
+  </div>
+</div>
+
+<script>
+
+function toggleThreashold(ch){
+  var min_stock_level=document.getElementById("min_stock_level");
+  var min_reorder_level=document.getElementById("min_reorder_level");
+   if(ch){
+    min_stock_level.removeAttribute("disabled");
+    min_reorder_level.removeAttribute("disabled");
+
+   }
+   else{
+    min_stock_level.setAttribute("disabled","true");
+    min_reorder_level.setAttribute("disabled","true");
+   }
+}
+
+</script>
+
+  </body>
+</html>

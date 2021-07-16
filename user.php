@@ -43,8 +43,11 @@ public $con;
    }
 
    function authWithCookies(){
+      if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_h"])))
+         return false;
+
      $u=$_COOKIE["usr_i"];
-     $p=$_COOKIE["usr_p"];
+     $p=$_COOKIE["usr_h"];
      mysqli_select_db($this->con,"test");
      $res= mysqli_query($this->con,"SELECT * from auth WHERE id='".$u."' AND password='". $p ."';");
      $count=mysqli_num_rows($res);
@@ -61,7 +64,11 @@ public $con;
        return '{"exists" : false}';
    }
 
+   function clearCookies(){
+    setcookie("usr_h", "", time() - (43200), "/"); // 86400 = 1 day
+    setcookie("usr_i", "", time() - (43200), "/");
 
+   }
 
    function closeConnection(){
     mysqli_close($this->con);

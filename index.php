@@ -1,5 +1,19 @@
+<?php 
+include "user.php";
+  $u=new User();
+   $u->initConnection();  
+   $u->clearCookies();
+   /*
+   if( $u->authWithCookies()){
+    $u->closeConnection();
+    header("Location: pages/main.php");
+    }
+    $u->closeConnection();
 
-<?php  ?>
+    */
+    
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -34,7 +48,7 @@
         <div class="card o-hidden border-0 shadow-lg my-5">
           <div class="card-body p-0">
             <!-- Nested Row within Card Body -->
-            <div class="row shadow">
+            <div class=" shadow">
              
               <div class="">
                 <div class="p-5">
@@ -45,7 +59,7 @@
                   </div>
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
-                        <input id="uname" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
+                        <input id="uname" autocomplete="off" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
                     </div>
                     <div class="form-group">
                         <input  disabled="true" id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
@@ -78,27 +92,45 @@
 
 (function(){
 
-var  uname=document.getElementById("uname");
-var pswd=document.getElementById("pswd");
-var loginBtn=document.getElementById("loginBtn");
-var message=document.getElementById("message");
+   
+  adjustPassword();
+  adjustLogin();
+
 uname.onkeyup=function(){
-  message.style.visibility="hidden";
+  adjustPassword();
+}
+pswd.onkeyup=function(){
+ adjustLogin();
+}
+
+
+
+
+})();
+
+function adjustPassword(){
+var pswd=document.getElementById("pswd");
+var message=document.getElementById("message");
+message.style.visibility="hidden";
       if(uname.value.length>4)
             pswd.removeAttribute("disabled");
         else
           pswd.setAttribute("disabled","true");
+
 }
-pswd.onkeyup=function(){
-  message.style.visibility="hidden";
+
+function adjustLogin(){
+  var  uname=document.getElementById("uname");
+var pswd=document.getElementById("pswd");
+var loginBtn=document.getElementById("loginBtn");
+var message=document.getElementById("message");
+message.style.visibility="hidden";
       if(pswd.value.length>4)
             loginBtn.removeAttribute("disabled");
         else
           loginBtn.setAttribute("disabled","true");
+
 }
-
-})();
-
 
 function login(){
 var uname=document.getElementById("uname");
@@ -109,6 +141,8 @@ var xhttp = new XMLHttpRequest();
     if (this.readyState == 4 && this.status == 200) {
       var obj=JSON.parse(this.responseText);
        if(obj.verified){
+          uname.value="";
+          pswd.value="";
           window.location=obj.redirect;
        }
        else{
@@ -153,12 +187,13 @@ var xhttp = new XMLHttpRequest();
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Core plugin JavaScript-->
+  <!-- Core plugin JavaScript
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-
-  <!-- Custom scripts for all pages-->
+   -->
+  <!-- Custom scripts for all pages
+  
   <script src="../busy/js/sb-admin-2.min.js"></script>
-
+  -->
 </body>
 
 </html>
