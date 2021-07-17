@@ -58,9 +58,37 @@ if ($Aa=='User'){
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!--
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/tabulator_site.min.css"/>
+    -->
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/semantic-ui/tabulator_semantic-ui.min.css"/>
+    
+   
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <title>Hello, world!</title>
+
+  <style type="text/css">
+.tabulator {
+  border: 1px solid rgba(34,36,78,0.6);
+  box-shadow: 0px 0px 1px black;
+}  
+.tabulator .tabulator-header {
+  background:#d0d0f0; 
+}
+.tabulator .tabulator-header .tabulator-col{
+  background:#d0d0f0;
+}
+.tabulator .tabulator-footer {
+      background:#d0d0f0;  
+     }
+    .tabulator-footer .tabulator-paginator .tabulator-page {
+      background-color:#a0a0f0!;
+    }
+  </style>
+
+    <title></title>
   </head>
   <body class="bg-ligh" style="background-color:#d0d0ff">
 
@@ -109,9 +137,9 @@ if ($Aa=='User'){
 
   <div id="item2" style="display:none;">
     <div class="card card-body">
-    <a class="dropdown-item" href="#">Add</a>
-    <a class="dropdown-item" href="#">Modify</a>
-    <a class="dropdown-item" href="#">List</a>  
+    <span class="dropdown-item" onclick="showItem()">Add</span>
+    <span class="dropdown-item" onclick="showAllItems()">List</span>
+    
       </div>
  </div>
 
@@ -119,7 +147,7 @@ if ($Aa=='User'){
 </div>
 
 
-<!-- Example single danger button -->
+
 <div class="btn-group">
   <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
     Transactions
@@ -184,178 +212,177 @@ if ($Aa=='User'){
 
 
 
+<!--Menu-->
+
+<!--MENU END-->
 
 
-<div class="container shadow card px-4 pb-4 pt-1 my-4">
-<div class="row p-0">
-<div class="col-12 text-center  text-primary" style=""> <b>ADD NEW ITEM </b></div>
- </div>
+<script>
+  // $(document).ready(function() {
+  //$('.treeview-colorful').mdbTreeview();
+//});
+</script>
 
-  <div class="row">
-    <div class="col-6">
-
-   <!-- ITEM DETAILS --> 
-    <fieldset class="card px-2 pb-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
-   
-    <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Name</span>
-    </div>
-    <input type="text" class="form-control" placeholder="Product Name">
-  </div>
-
-  <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Alias</span>
-    </div>
-    <input type="text" class="form-control" placeholder="">
-  </div>
-
-  <div class="input-group input-group-sm mb-2">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Print Name</span>
-    </div>
-    <input type="text" class="form-control" placeholder="Print Name">
-  </div>
-
-  <fieldset class="card px-0 pb-2" style="">
-    <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
-    <textarea style="border-width:0px;" rows=4></textarea>
-
-   </fieldset>
-
-  </fieldset>
-<!-- ITEM DETAILS END -->
-<style type="text/css">
- textarea {
-     padding: 4px 6px;;
-    border: none;
-    outline: none;
- }
-</style>
-
-
-<!-- UNIT DETAILS -->
-   <fieldset class="card px-2" style="">
-    <legend class="ml-2 px-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Main Unit Details</legend>
-    
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Unit </span>
-      </div>
-      <select style="max-width:150px;" class="form-control" >
-          <option> asas</option>
-       </select>
-    </div>
-
-    <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Opening stock Quantity</span>
-    </div>
-    <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div> 
-
-    <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Opening stock(Value)</span>
-    </div>
-    <input style="max-width:80px;" type="number" value="0.0" class="form-control" placeholder="">
-    </div>  
-     
-   </fieldset>
-<!-- UNIT DETAILS END -->
+<div id="mainContainer">
 
 
 
+</div>
 
+<!--END OF MAIN CONTAINER-->
 
-
-    </div>
-    <div class="col-6">
-
-
-
-<!-- ITEM PRICE INFO  -->
-<fieldset class="card px-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
-    
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Sales Price(Dozen) </span>
-      </div>
-      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Purchase Price(Dozen) </span>
-      </div>
-      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> MRP.(Dozen) </span>
-      </div>
-      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text">Min Sales Price(Doz) </span>
-      </div>
-      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Self Value Price(Dozen) </span>
-      </div>
-      <input style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-   </fieldset>
-<!--  ITEM PRICE INFO  END -->
-
-<!-- THRESHOLD  -->
-<fieldset class="card px-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input onclick="toggleThreashold(this.checked)" type="checkbox" /> </legend>
-    
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text">Minimum Stock Level(Qty) </span>
-      </div>
-      <input id="min_stock_level" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Reorder Stock Level(Qty) </span>
-      </div>
-      <input id="min_reorder_level" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
-
-   </fieldset>
-<!--  THRESHOLD  END -->
-
-    <div class="text-center pt-4 pr-4">
-      <button type="button" class="btn btn-success">Save</button>
-      <button type="button" class="btn btn-danger">Delete</button>
-      <button type="button" class="btn btn-warning">Cancel</button>
-     </div>
-
-
-    </div>
-    
-  </div>
+<div id="hiddenContainer" style="display:none;">
+<?php 
+include "itemdetails.php";
+include "allitems.php";
+?>
 </div>
 
 <script>
 
-function toggleThreashold(ch){
-  var min_stock_level=document.getElementById("min_stock_level");
-  var min_reorder_level=document.getElementById("min_reorder_level");
+
+
+var hiddenContainer= document.getElementById("hiddenContainer");
+
+var mainContainer=document.getElementById("mainContainer");
+
+var itemDetails= document.getElementById("itemDetails");
+var allItems=document.getElementById("allItems");
+
+function getData(id,url,callback){
+    
+    var xhttp = new XMLHttpRequest();
+    xhttp.id=id;
+    xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+  
+           var r= JSON.parse(this.responseText);
+            console.log(Object.values(r)[0]);
+
+
+            var tabledata=Object.values(r)[0];
+      var table = new Tabulator("#allItemsTableContainer", {
+            height:120, // set height of table to enable virtual DOM
+            data:tabledata, //load initial data into table
+            layout:"fitData", //fit columns to width of table (optional)
+                //layout:"fitColumns",      //fit columns to width of table
+            //responsiveLayout:"hide",  //hide columns that dont fit on the table
+            tooltips:true,            //show tool tips on cells
+            addRowPos:"top",          //when adding a new row, add it to the top of the table
+            history:true,             //allow undo and redo actions on the table
+            pagination:"local",       //paginate the data
+            paginationSize:7,         //allow 7 rows per page of data
+            movableColumns:true,      //allow column order to be changed
+          // resizableRows:true,     
+          columns:[ //Define Table Columns
+              {title:"Product Name", field:"name", sorter:"string",editor:"input",  width:150},
+              {title:"Alias", field:"alias", sorter:"string", hozAlign:"left"},
+              {title:"Opening Stock Quantity", field:"openingStockQuantity", sorter:"string" },
+              {title:"Unit", field:"unitId", sorter:"string", formatter:function(cell, formatterParams, onRendered){
+                   // console.log(cell._cell.row.data.id);
+                   var unit=cell._cell.row.data.unitId ;
+                      if(unit==1)
+                        unit="PCs";
+                     else if(unit==2)
+                       unit="KGs";
+                       else if(unit==3)
+                       unit="Strips";
+                       else if(unit==4)
+                       unit="Dozens";
+                       else if(unit==5)
+                       unit="Ltr";   
+                    return '<span>' + unit + '</span>';
+              } },
+              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+                   // console.log(cell._cell.row.data.id);
+                    return '<button onclick="showItem('+ cell._cell.row.data.id + ')" class="btn btn-success py-0">Edit</button>';
+              } }
+              
+            ],
+              rowClick:function(e, row){ //trigger an alert message when the row is clicked
+                //alert("Row " + row.getIndex() + " Clicked!!!!");
+               // console.log(row._row.data);
+              },
+	        });
+          document.getElementById("allItemsTableContainer").style.height="";
+           /*
+            var size=Object.values(r)[0].length;
+               if(size>0){
+             var sz="<table>";
+              var keys=Object.keys(Object.values(r)[0][0]);
+                 sz+="<tr>";
+                 keys.forEach(function(v){
+                      sz+="<th>" + v + "</th>";
+                 });
+             sz+="</tr>";
+
+             Object.values(r)[0].forEach(function(el){
+                 var keys=Object.keys(el);
+                 var values=Object.values(el);
+                 var count=keys.length;
+                 sz+="<tr>";
+                 if(callback){
+                  for(var i=0;i<count;i++){
+                    sz+="<td>" + callback(keys[i],values[i]) + "</td>";
+                  }
+                 }
+                 else {
+                  for(var i=0;i<count;i++){
+                    sz+="<td>" + values[i] + "</td>";
+                  }
+                 }
+                  
+                
+                 sz+="</tr>";
+
+             });
+             sz+="</table>";
+             document.getElementById(this.id).innerHTML=sz;
+             }
+             else{
+              document.getElementById(this.id).innerHTML="<h4>No Data</h4>";
+             }
+             */
+
+             
+       }
+      };
+      xhttp.open("GET", url, true);
+      xhttp.send();
+
+}
+
+//getData("mainContainer","../functions.php?action=getallitems",null);
+
+
+function showItem(item){
+  clearMainContainer();
+    if(item==null || item==undefined){
+      mainContainer.appendChild(itemDetails);
+    }
+    else{
+
+    }
+
+}
+function showAllItems(){
+  clearMainContainer();
+  mainContainer.appendChild(allItems);
+  allItems.fetchData();
+}
+
+function clearMainContainer(){
+  while(mainContainer.hasChildNodes()){
+    hiddenContainer.appendChild(mainContainer.firstChild);
+   
+  }
+  
+}
+
+
+function toggleThreshold(ch){
+  var min_stock_level=document.getElementById("itemDetails_minStockLevel");
+  var min_reorder_level=document.getElementById("itemDetails_minReorderLevel");
    if(ch){
     min_stock_level.removeAttribute("disabled");
     min_reorder_level.removeAttribute("disabled");
@@ -366,6 +393,59 @@ function toggleThreashold(ch){
     min_reorder_level.setAttribute("disabled","true");
    }
 }
+
+function saveItem(){
+var     itemDetails_itemName=document.getElementById("itemDetails_itemName");
+var    itemDetails_alias=document.getElementById("itemDetails_alias");
+var    itemDetails_printName=document.getElementById("itemDetails_printName");
+var    itemDetails_description=document.getElementById("itemDetails_description");
+var    itemDetails_unit=document.getElementById("itemDetails_unit");
+var     itemDetails_openingStockQuantity=document.getElementById("itemDetails_openingStockQuantity");
+var     itemDetails_openingStockValue=document.getElementById("itemDetails_openingStockValue");
+var     itemDetails_salesPrice=document.getElementById("itemDetails_salesPrice");
+var     itemDetails_purchasePrice=document.getElementById("itemDetails_purchasePrice");
+var     itemDetails_mrp=document.getElementById("itemDetails_mrp");
+var     itemDetails_minimumSalesPrice=document.getElementById("itemDetails_minimumSalesPrice");
+var     itemDetails_selfValuePrice=document.getElementById("itemDetails_selfValuePrice");
+var     itemDetails_minStockLevel=document.getElementById("itemDetails_minStockLevel");
+var     itemDetails_minReorderLevel=document.getElementById("itemDetails_minReorderLevel");
+
+  var item ={
+    "itemDetails_itemName": itemDetails_itemName.value,
+    "itemDetails_alias":itemDetails_alias.value,
+    "itemDetails_printName":itemDetails_printName.value,
+    "itemDetails_description":itemDetails_description.value,
+    "itemDetails_unit":itemDetails_unit.value,
+    "itemDetails_openingStockQuantity":itemDetails_openingStockQuantity.value,
+    "itemDetails_openingStockValue":itemDetails_openingStockValue.value,
+    "itemDetails_salesPrice":itemDetails_salesPrice.value,
+    "itemDetails_purchasePrice":itemDetails_purchasePrice.value,
+    "itemDetails_mrp":itemDetails_mrp.value,
+    "itemDetails_minimumSalesPrice":itemDetails_minimumSalesPrice.value,
+    "itemDetails_selfValuePrice":itemDetails_selfValuePrice.value,
+    "itemDetails_minStockLevel":itemDetails_minStockLevel.value,
+    "itemDetails_minReorderLevel":itemDetails_minReorderLevel.value,
+    
+  };
+  var link="";
+for(var k in item){
+  link+=k+"="+encodeURIComponent(item[k])+"&";
+}
+
+
+var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+    //  var obj=JSON.parse(this.responseText);
+       alert(this.responseText);
+  };
+  }
+  xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
+  xhttp.send();
+
+//console.log(link);
+}
+
 
 </script>
 

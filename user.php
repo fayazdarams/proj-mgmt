@@ -70,6 +70,33 @@ public $con;
 
    }
 
+
+   function getAllItems(){
+    $q="SELECT * FROM items ORDER BY id DESC;";
+     $res=$this->query($q);
+     return '{"items":' . $res . "}";  
+
+ }
+
+   function query($q){
+    $res;
+    if($result = mysqli_query($this->con,$q)){
+        $sz= mysqli_num_rows($result);
+      for($i=0;$i<$sz;$i++){
+           $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
+           if($i==0)
+            $res =json_encode($row);
+            else 
+            $res =$res .  "," . json_encode($row);
+         }
+     }
+   return  '[' . $res . "]";  
+ }
+
+   function getConnection(){
+     return $this->con;
+   }
+
    function closeConnection(){
     mysqli_close($this->con);
  

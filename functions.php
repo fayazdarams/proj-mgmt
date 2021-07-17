@@ -22,10 +22,65 @@ if(isset($_REQUEST["action"])){
         echo $msg;
        break;
 
+    case "getallitems":
+      $u=new User();
+      $u->initConnection();
+      $con=$u->getConnection();
+      mysqli_select_db($con,"test");
+      echo $u->getAllItems();
+      $u->closeConnection();
+      break;
+
+    case "saveitem":
+        $u=new User();
+        $u->initConnection();
+        $con=$u->getConnection();
+        mysqli_select_db($con,"test");
+        $itemName = $_REQUEST["itemDetails_itemName"]; 
+        $alias = $_REQUEST["itemDetails_alias"];
+        $printName = $_REQUEST["itemDetails_printName"];
+        $description = $_REQUEST["itemDetails_description"];
+        $unit = $_REQUEST["itemDetails_unit"];
+        $openingStockQuantity = $_REQUEST["itemDetails_openingStockQuantity"];
+        $openingStockValue = $_REQUEST["itemDetails_openingStockValue"];
+        $salesPrice = $_REQUEST["itemDetails_salesPrice"];
+        $purchasePrice = $_REQUEST["itemDetails_purchasePrice"];
+        $mrp = $_REQUEST["itemDetails_mrp"];
+        $minimumSalesPrice = $_REQUEST["itemDetails_minimumSalesPrice"];
+        $selfValuePrice = $_REQUEST["itemDetails_selfValuePrice"];
+        $minStockLevel = $_REQUEST["itemDetails_minStockLevel"];
+        $minReorderLevel = $_REQUEST["itemDetails_minReorderLevel"];
+
+       $q="INSERT INTO items values( 
+          ''
+          ,'$itemName'
+          ,'$alias'
+          ,'$printName'
+          ,'$description'
+          ,'$unit'
+          ,'$openingStockQuantity'
+          ,'$openingStockValue'
+          ,'$salesPrice'
+          ,'$purchasePrice'
+          ,'$mrp'
+          ,'$minimumSalesPrice'
+          ,'$selfValuePrice'
+          ,'$minStockLevel'
+          ,'$minReorderLevel'
+             ) ";
+       
+        $rs=mysqli_query($con,"$q");
+        if(!$rs)
+          echo mysqli_error($con);
+
+         $u->closeConnection();
+            
+        echo "yoyo";
+       break;
 
     }
 
-   
 }
+   
   
 ?>
