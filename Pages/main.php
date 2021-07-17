@@ -436,57 +436,6 @@ function toggleThreshold(ch){
    }
 }
 
-function saveItem(){
-var     itemDetails_itemName=document.getElementById("itemDetails_itemName");
-var    itemDetails_alias=document.getElementById("itemDetails_alias");
-var    itemDetails_printName=document.getElementById("itemDetails_printName");
-var    itemDetails_description=document.getElementById("itemDetails_description");
-var    itemDetails_unit=document.getElementById("itemDetails_unit");
-var     itemDetails_openingStockQuantity=document.getElementById("itemDetails_openingStockQuantity");
-var     itemDetails_openingStockValue=document.getElementById("itemDetails_openingStockValue");
-var     itemDetails_salesPrice=document.getElementById("itemDetails_salesPrice");
-var     itemDetails_purchasePrice=document.getElementById("itemDetails_purchasePrice");
-var     itemDetails_mrp=document.getElementById("itemDetails_mrp");
-var     itemDetails_minimumSalesPrice=document.getElementById("itemDetails_minimumSalesPrice");
-var     itemDetails_selfValuePrice=document.getElementById("itemDetails_selfValuePrice");
-var     itemDetails_minStockLevel=document.getElementById("itemDetails_minStockLevel");
-var     itemDetails_minReorderLevel=document.getElementById("itemDetails_minReorderLevel");
-
-  var item ={
-    "itemDetails_itemName": itemDetails_itemName.value,
-    "itemDetails_alias":itemDetails_alias.value,
-    "itemDetails_printName":itemDetails_printName.value,
-    "itemDetails_description":itemDetails_description.value,
-    "itemDetails_unit":itemDetails_unit.value,
-    "itemDetails_openingStockQuantity":itemDetails_openingStockQuantity.value,
-    "itemDetails_openingStockValue":itemDetails_openingStockValue.value,
-    "itemDetails_salesPrice":itemDetails_salesPrice.value,
-    "itemDetails_purchasePrice":itemDetails_purchasePrice.value,
-    "itemDetails_mrp":itemDetails_mrp.value,
-    "itemDetails_minimumSalesPrice":itemDetails_minimumSalesPrice.value,
-    "itemDetails_selfValuePrice":itemDetails_selfValuePrice.value,
-    "itemDetails_minStockLevel":itemDetails_minStockLevel.value,
-    "itemDetails_minReorderLevel":itemDetails_minReorderLevel.value,
-    
-  };
-  var link="";
-for(var k in item){
-  link+=k+"="+encodeURIComponent(item[k])+"&";
-}
-
-
-var xhttp = new XMLHttpRequest();
-  xhttp.onreadystatechange = function() {
-    if (this.readyState == 4 && this.status == 200) {
-    //  var obj=JSON.parse(this.responseText);
-       alert(this.responseText);
-  };
-  }
-  xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
-  xhttp.send();
-
-//console.log(link);
-}
 
 
 </script>
