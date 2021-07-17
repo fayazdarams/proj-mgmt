@@ -19,22 +19,7 @@ include "../user.php";
 //include'../includes/sidebar.php';
 ?>
 
-<?php 
-/*
 
-                $query = 'SELECT ID, t.TYPE
-                          FROM users u
-                          JOIN type t ON t.TYPE_ID=u.TYPE_ID WHERE ID = '.$_SESSION['MEMBER_ID'].'';
-                $result = mysqli_query($db, $query) or die (mysqli_error($db));
-      
-                while ($row = mysqli_fetch_assoc($result)) {
-                          $Aa = $row['TYPE'];
-                   
-if ($Aa=='User'){
-           */
-
-             ?>  
-             
              
              
                <script type="text/javascript">
@@ -93,18 +78,11 @@ if ($Aa=='User'){
   <body class="bg-ligh" style="background-color:#d0d0ff">
 
  
-  <!-- Navbar content -->
-  
-
-    <!-- Optional JavaScript; choose one of the two! -->
-
-    
-    <!-- Option 2: Separate Popper and Bootstrap JS -->
     
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
+  <link rel="stylesheet" href="style.css">
 
 
   <!-- Example single danger button -->
