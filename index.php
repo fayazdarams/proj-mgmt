@@ -64,12 +64,7 @@ include "user.php";
                     <div class="form-group">
                         <input  disabled="true" id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
                     </div>
-                    <div class="form-group">
-                      <div class="custom-control custom-checkbox small">
-                        <input type="checkbox" class="custom-control-input" id="customCheck">
-                        <label class="custom-control-label" for="customCheck">Remember Me</label>
-                      </div>
-                    </div>
+                    
                     <button disabled="true" id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
                     <hr>
                    <div class="text-center">
