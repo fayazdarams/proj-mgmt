@@ -70,12 +70,16 @@ if(isset($_REQUEST["action"])){
              ) ";
        
         $rs=mysqli_query($con,"$q");
-        if(!$rs)
-          echo mysqli_error($con);
 
+        if($rs)
+        echo '{"success":true,"message":"Data entered successfuly!"}';
+        else
+        echo '{"success":false,"message":"Unknown Error!"}';   //mysqli_error($con)
+      
+        
          $u->closeConnection();
             
-        echo "yoyo";
+       
        break;
 
     }

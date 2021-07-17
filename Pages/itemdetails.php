@@ -1,5 +1,9 @@
 
 <div id="itemDetails" class="container shadow card px-4 pb-4 pt-1 my-4">
+
+
+
+
 <div class="row p-0">
 <div class="col-12 text-center  text-primary" style=""> <b>ADD NEW ITEM </b></div>
  </div>
@@ -164,28 +168,99 @@
 <!--  THRESHOLD  END -->
 
     <div class="text-center pt-4 pr-4">
-      <button onclick="saveItem()" type="button" class="btn btn-success">Save</button>
-      <button type="button" class="btn btn-danger">Delete</button>
+      <button onclick="itemDetails.saveItem()" type="button" class="btn btn-success">Save</button>
       <button type="button" class="btn btn-warning">Cancel</button>
      </div>
-
+     <div style="visibility:hidden;" id="messageBox" class="alert alert-success mt-2 p-2">
+       Indicates a successful action
+    </div>        
 
     </div>
     
   </div>
 </div>
 
+
+
+
+
 <script>
 
 (
  function(){
     var itemDetails= document.getElementById("itemDetails");
+
        itemDetails.init = function(){
 
        }
        itemDetails.edit=function(obj){
 
        }
+       itemDetails.getFieldsAsObject=function(){
+        var     itemDetails_itemName=document.getElementById("itemDetails_itemName");
+        var    itemDetails_alias=document.getElementById("itemDetails_alias");
+        var    itemDetails_printName=document.getElementById("itemDetails_printName");
+        var    itemDetails_description=document.getElementById("itemDetails_description");
+        var    itemDetails_unit=document.getElementById("itemDetails_unit");
+        var     itemDetails_openingStockQuantity=document.getElementById("itemDetails_openingStockQuantity");
+        var     itemDetails_openingStockValue=document.getElementById("itemDetails_openingStockValue");
+        var     itemDetails_salesPrice=document.getElementById("itemDetails_salesPrice");
+        var     itemDetails_purchasePrice=document.getElementById("itemDetails_purchasePrice");
+        var     itemDetails_mrp=document.getElementById("itemDetails_mrp");
+        var     itemDetails_minimumSalesPrice=document.getElementById("itemDetails_minimumSalesPrice");
+        var     itemDetails_selfValuePrice=document.getElementById("itemDetails_selfValuePrice");
+        var     itemDetails_minStockLevel=document.getElementById("itemDetails_minStockLevel");
+        var     itemDetails_minReorderLevel=document.getElementById("itemDetails_minReorderLevel");
+
+          var item ={
+            "itemDetails_itemName": itemDetails_itemName.value,
+            "itemDetails_alias":itemDetails_alias.value,
+            "itemDetails_printName":itemDetails_printName.value,
+            "itemDetails_description":itemDetails_description.value,
+            "itemDetails_unit":itemDetails_unit.value,
+            "itemDetails_openingStockQuantity":itemDetails_openingStockQuantity.value,
+            "itemDetails_openingStockValue":itemDetails_openingStockValue.value,
+            "itemDetails_salesPrice":itemDetails_salesPrice.value,
+            "itemDetails_purchasePrice":itemDetails_purchasePrice.value,
+            "itemDetails_mrp":itemDetails_mrp.value,
+            "itemDetails_minimumSalesPrice":itemDetails_minimumSalesPrice.value,
+            "itemDetails_selfValuePrice":itemDetails_selfValuePrice.value,
+            "itemDetails_minStockLevel":itemDetails_minStockLevel.value,
+            "itemDetails_minReorderLevel":itemDetails_minReorderLevel.value,
+            
+          };
+          return item;
+       }
+       itemDetails.saveItem= function(){
+       
+     var item =this.getFieldsAsObject();
+        var link="";
+      for(var k in item){
+        link+=k+"="+encodeURIComponent(item[k])+"&";
+      }
+
+
+        var xhttp = new XMLHttpRequest();
+          xhttp.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+             var obj=JSON.parse(this.responseText);
+             // alert(this.responseText);
+             var mb=document.getElementById("messageBox");
+              if(obj.success){
+                  mb.setAttribute("class","alert alert-success mt-2 p-2");
+              }
+              else
+              mb.setAttribute("class","alert alert-danger mt-2 p-2"); 
+             mb.innerHTML=obj.message;
+             mb.style.visibility="visible";
+
+          };
+          }
+          xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
+          xhttp.send();
+
+
+}
    
  } 
 
