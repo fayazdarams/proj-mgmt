@@ -53,6 +53,12 @@ include "../user.php";
    
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style.css">
 
   <style type="text/css">
 .tabulator {
@@ -71,6 +77,11 @@ include "../user.php";
     .tabulator-footer .tabulator-paginator .tabulator-page {
       background-color:#a0a0f0!;
     }
+
+    #sidebar ul li a {
+      font-size: 1em;
+    }
+
   </style>
 
     <title></title>
@@ -78,11 +89,6 @@ include "../user.php";
   <body class="bg-ligh" style="background-color:#d0d0ff">
 
  
-    
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <link rel="stylesheet" href="style.css">
 
 
   <!-- Example single danger button -->
@@ -189,61 +195,106 @@ include "../user.php";
 </nav>
 
 
-
+<div class="wrapper">
 <!--Menu-->
 <nav id="sidebar">
-            <div class="sidebar-header">
-                <h3>Bootstrap Sidebar</h3>
-            </div>
-
+          
             <ul class="list-unstyled components">
-                <p>Dummy Heading</p>
-                <li class="active">
-                    <a href="#homeSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">Home</a>
+                <li>
+                    <a onclick="showDashboard()"><i class="fa fa-home fa-fw"></i> Dashboard</a>
+                </li>
+                <li>   <!--class="active"-->
+                    <a href="#homeSubmenuSupplier" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-retweet fa-fw"></i> Supplier</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuSupplier">
+                        <li>
+                            <a href="#">Add</a>
+                        </li>
+                        <li>
+                            <a href="#">List</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>   <!--class="active"-->
+                    <a href="#homeSubmenucustomer" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-users fa-fw"></i> Customer</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenucustomer">
+                        <li>
+                            <a href="#">Add</a>
+                        </li>
+                        <li>
+                            <a href="#">List</a>
+                        </li>
+                    </ul>
+                </li>
+
+                </li>
+                <li>
+                    <a href="#homeSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-table fa-fw"></i> Item</a>
                     <ul class="collapse list-unstyled" id="homeSubmenu">
                         <li>
-                            <a href="#">Home 1</a>
+                            <a onclick="showItem()">Add</a>
                         </li>
                         <li>
-                            <a href="#">Home 2</a>
+                            <a onclick="showAllItems()">List</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#homeSubmenuPurchase" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-shopping-cart fa-fw"></i> Purchase</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuPurchase">
+                        <li>
+                            <a onclick="showItem()">Add</a>
                         </li>
                         <li>
-                            <a href="#">Home 3</a>
+                            <a onclick="showAllItems()">List</a>
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#">About</a>
-                </li>
-                <li>
-                    <a href="#pageSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">Pages</a>
-                    <ul class="collapse list-unstyled" id="pageSubmenu">
+                    <a href="#homeSubmenuPayment" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-rupee-sign fa-fw"></i> Payment</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuPayment">
                         <li>
-                            <a href="#">Page 1</a>
+                            <a onclick="showItem()">Add</a>
                         </li>
                         <li>
-                            <a href="#">Page 2</a>
-                        </li>
-                        <li>
-                            <a href="#">Page 3</a>
+                            <a onclick="showAllItems()">List</a>
                         </li>
                     </ul>
                 </li>
+
                 <li>
-                    <a href="#">Portfolio</a>
+                    <a href="#homeSubmenuSales" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-box fa-fw"></i> Sales</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuSales">
+                        <li>
+                            <a onclick="showItem()">Add</a>
+                        </li>
+                        <li>
+                            <a onclick="showAllItems()">List</a>
+                        </li>
+                    </ul>
                 </li>
+
                 <li>
-                    <a href="#">Contact</a>
+                    <a href="#homeSubmenuReceipt" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Receipt</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuReceipt">
+                        <li>
+                            <a onclick="showItem()">Add</a>
+                        </li>
+                        <li>
+                            <a onclick="showAllItems()">List</a>
+                        </li>
+                    </ul>
                 </li>
+
+               
+                
+                
+                
             </ul>
 
             <ul class="list-unstyled CTAs">
-                <li>
-                    <a href="https://bootstrapious.com/tutorial/files/sidebar.zip" class="download">Download source</a>
-                </li>
-                <li>
-                    <a href="https://bootstrapious.com/p/bootstrap-sidebar" class="article">Back to article</a>
-                </li>
+               
             </ul>
         </nav>
 <!--MENU END-->
@@ -255,12 +306,9 @@ include "../user.php";
 //});
 </script>
 
-<div id="mainContainer">
-
-
-
+<div id="mainContainer" style="width:100%" class="px-3">
 </div>
-
+</div>
 <!--END OF MAIN CONTAINER-->
 
 <div id="hiddenContainer" style="display:none;">
@@ -280,6 +328,7 @@ var mainContainer=document.getElementById("mainContainer");
 
 var itemDetails= document.getElementById("itemDetails");
 var allItems=document.getElementById("allItems");
+var table;
 
 function getData(id,url,callback){
     
@@ -293,7 +342,7 @@ function getData(id,url,callback){
 
 
             var tabledata=Object.values(r)[0];
-      var table = new Tabulator("#allItemsTableContainer", {
+      table = new Tabulator("#allItemsTableContainer", {
             height:120, // set height of table to enable virtual DOM
             data:tabledata, //load initial data into table
             layout:"fitData", //fit columns to width of table (optional)
@@ -303,11 +352,11 @@ function getData(id,url,callback){
             addRowPos:"top",          //when adding a new row, add it to the top of the table
             history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
-            paginationSize:7,         //allow 7 rows per page of data
+            paginationSize:12,         //allow 7 rows per page of data
             movableColumns:true,      //allow column order to be changed
           // resizableRows:true,     
           columns:[ //Define Table Columns
-              {title:"Product Name", field:"name", sorter:"string",editor:"input",  width:150},
+              {title:"Product Name", field:"name", sorter:"string",editor:"input"},   //width:890
               {title:"Alias", field:"alias", sorter:"string", hozAlign:"left"},
               {title:"Opening Stock Quantity", field:"openingStockQuantity", sorter:"string" },
               {title:"Unit", field:"unitId", sorter:"string", formatter:function(cell, formatterParams, onRendered){
@@ -337,45 +386,6 @@ function getData(id,url,callback){
               },
 	        });
           document.getElementById("allItemsTableContainer").style.height="";
-           /*
-            var size=Object.values(r)[0].length;
-               if(size>0){
-             var sz="<table>";
-              var keys=Object.keys(Object.values(r)[0][0]);
-                 sz+="<tr>";
-                 keys.forEach(function(v){
-                      sz+="<th>" + v + "</th>";
-                 });
-             sz+="</tr>";
-
-             Object.values(r)[0].forEach(function(el){
-                 var keys=Object.keys(el);
-                 var values=Object.values(el);
-                 var count=keys.length;
-                 sz+="<tr>";
-                 if(callback){
-                  for(var i=0;i<count;i++){
-                    sz+="<td>" + callback(keys[i],values[i]) + "</td>";
-                  }
-                 }
-                 else {
-                  for(var i=0;i<count;i++){
-                    sz+="<td>" + values[i] + "</td>";
-                  }
-                 }
-                  
-                
-                 sz+="</tr>";
-
-             });
-             sz+="</table>";
-             document.getElementById(this.id).innerHTML=sz;
-             }
-             else{
-              document.getElementById(this.id).innerHTML="<h4>No Data</h4>";
-             }
-             */
-
              
        }
       };
