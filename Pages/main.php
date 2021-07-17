@@ -306,7 +306,9 @@ include "../user.php";
 //});
 </script>
 
-<div id="mainContainer" style="width:100%" class="px-3">
+<div id="mainContainer" style="width:100%" class="px-3"><?php 
+include "dash.php";
+?>
 </div>
 </div>
 <!--END OF MAIN CONTAINER-->
@@ -328,6 +330,7 @@ var mainContainer=document.getElementById("mainContainer");
 
 var itemDetails= document.getElementById("itemDetails");
 var allItems=document.getElementById("allItems");
+var dashboard=document.getElementById("dashboard");
 var table;
 
 function getData(id,url,callback){
@@ -398,15 +401,41 @@ function getData(id,url,callback){
 
 
 function showItem(item){
+  var title= document.getElementById("itemDetailsTitle");
+  var cancelBtn=document.getElementById("itemDetailsCancel");
   clearMainContainer();
     if(item==null || item==undefined){
+      title.innerHTML="Add New Item";
+      itemDetails.clear();
+      cancelBtn.setAttribute("onclick","showDashboard()");
       mainContainer.appendChild(itemDetails);
+
     }
     else{
+      cancelBtn.setAttribute("onclick","showAllItems()"); 
+      title.innerHTML="Update Item";
+      var allItems= document.getElementById("allItems");
+       var td=allItems.tableData;
+        for(var row in td){
+            if(td[row].id==item){
+              // alert("found");
+
+              itemDetails.populateWith(td[row]);
+               mainContainer.appendChild(itemDetails);
+               }
+             //  console.log(td[row]);
+        }
+       
 
     }
 
 }
+
+function showDashboard(){
+  clearMainContainer();
+  mainContainer.appendChild(dashboard);
+}
+
 function showAllItems(){
   clearMainContainer();
   mainContainer.appendChild(allItems);

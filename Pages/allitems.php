@@ -85,7 +85,11 @@ function filterItems(){
 
 }
 
+var _tableData;
+
 (
+
+  
  function(){
     var allItems= document.getElementById("allItems");
    // var allItems= document.getElementById("allItems");
@@ -101,6 +105,7 @@ function filterItems(){
            // console.log(Object.values(r)[0]);
 
      var tabledata=Object.values(r)[0];
+     allItems.tableData=tabledata;
       allItems.table = new Tabulator("#allItemsTableContainer", {
             height:120, // set height of table to enable virtual DOM
             data:tabledata, //load initial data into table
