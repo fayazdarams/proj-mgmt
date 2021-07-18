@@ -74,8 +74,8 @@ public $con;
    function getAllItems(){
     $q="SELECT * FROM items ORDER BY id DESC;";
      $res=$this->query($q);
-     return '{"items":' . $res . "}";  
-
+    // return '{"items":' . $res . "}";  
+      return $res;
  }
 
    function query($q){

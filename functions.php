@@ -30,26 +30,39 @@ if(isset($_REQUEST["action"])){
       echo $u->getAllItems();
       $u->closeConnection();
       break;
+    case "deleteitem":
+      $u=new User();
+      $u->initConnection();
+      $con=$u->getConnection();
+      mysqli_select_db($con,"test");
+      $rs= mysqli_query($con,"DELETE FROM items WHERE id = ". $_REQUEST["id"] .";");
+      if($rs)
+         echo '{"success":true,"message":"Item deleted successfuly!"}';
+      else
+         echo '{"success":false,"message":"Error!"}';
+      
+       $u->closeConnection();
 
+      break;
     case "saveitem":
         $u=new User();
         $u->initConnection();
         $con=$u->getConnection();
         mysqli_select_db($con,"test");
-        $itemName = $_REQUEST["itemDetails_itemName"]; 
-        $alias = $_REQUEST["itemDetails_alias"];
-        $printName = $_REQUEST["itemDetails_printName"];
-        $description = $_REQUEST["itemDetails_description"];
-        $unit = $_REQUEST["itemDetails_unit"];
-        $openingStockQuantity = $_REQUEST["itemDetails_openingStockQuantity"];
-        $openingStockValue = $_REQUEST["itemDetails_openingStockValue"];
-        $salesPrice = $_REQUEST["itemDetails_salesPrice"];
-        $purchasePrice = $_REQUEST["itemDetails_purchasePrice"];
-        $mrp = $_REQUEST["itemDetails_mrp"];
-        $minimumSalesPrice = $_REQUEST["itemDetails_minimumSalesPrice"];
-        $selfValuePrice = $_REQUEST["itemDetails_selfValuePrice"];
-        $minStockLevel = $_REQUEST["itemDetails_minStockLevel"];
-        $minReorderLevel = $_REQUEST["itemDetails_minReorderLevel"];
+        $itemName = $_REQUEST["name"]; 
+        $alias = $_REQUEST["alias"];
+        $printName = $_REQUEST["printName"];
+        $description = $_REQUEST["description"];
+        $unit = $_REQUEST["unit"];
+        $openingStockQuantity = $_REQUEST["openingStockQuantity"];
+        $openingStockValue = $_REQUEST["openingStockValue"];
+        $salesPrice = $_REQUEST["salesPrice"];
+        $purchasePrice = $_REQUEST["purchasePrice"];
+        $mrp = $_REQUEST["mrp"];
+        $minSalesPrice = $_REQUEST["minSalesPrice"];
+        $selfValuePrice = $_REQUEST["selfValuePrice"];
+        $minStockLevel = $_REQUEST["minStockLevel"];
+        $minReorderLevel = $_REQUEST["minReorderLevel"];
 
        $q="INSERT INTO items values( 
           ''
@@ -63,7 +76,7 @@ if(isset($_REQUEST["action"])){
           ,'$salesPrice'
           ,'$purchasePrice'
           ,'$mrp'
-          ,'$minimumSalesPrice'
+          ,'$minSalesPrice'
           ,'$selfValuePrice'
           ,'$minStockLevel'
           ,'$minReorderLevel'
@@ -71,16 +84,65 @@ if(isset($_REQUEST["action"])){
        
         $rs=mysqli_query($con,"$q");
 
-        if($rs)
+          //mysqli_error($con)
+       if($rs)
         echo '{"success":true,"message":"Data entered successfuly!"}';
         else
-        echo '{"success":false,"message":"Unknown Error!"}';   //mysqli_error($con)
-      
+        echo '{"success":false,"message":"Unknown Error!"}';
         
          $u->closeConnection();
             
-       
        break;
+       case "updateitem":
+
+         $id = $_REQUEST["id"];     
+         $itemName = $_REQUEST["name"]; 
+         $alias = $_REQUEST["alias"];
+         $printName = $_REQUEST["printName"];
+         $description = $_REQUEST["description"];
+         $unit = $_REQUEST["unit"];
+         $openingStockQuantity = $_REQUEST["openingStockQuantity"];
+         $openingStockValue = $_REQUEST["openingStockValue"];
+         $salesPrice = $_REQUEST["salesPrice"];
+         $purchasePrice = $_REQUEST["purchasePrice"];
+         $mrp = $_REQUEST["mrp"];
+         $minSalesPrice = $_REQUEST["minSalesPrice"];
+         $selfValuePrice = $_REQUEST["selfValuePrice"];
+         $minStockLevel = $_REQUEST["minStockLevel"];
+         $minReorderLevel = $_REQUEST["minReorderLevel"];
+
+         $q="UPDATE items SET 
+            name= '$itemName' 
+            , alias= '$alias' 
+            , printName= '$printName' 
+            , description= '$description'
+            , unitId = '$unit' 
+            , openingStockQuantity= '$openingStockQuantity' 
+            , openingStockValue= '$openingStockValue'
+            , salesPrice= '$salesPrice'
+            , purchasePrice= '$purchasePrice'
+            , mrp = '$mrp' 
+            , minSalesPrice= '$minSalesPrice'
+            , selfValuePrice= '$selfValuePrice'
+            , minStockLevel= '$minStockLevel'
+            , minReorderLevel = '$minReorderLevel'
+                 WHERE id =  $id";
+            $u=new User();
+            $u->initConnection();
+            $con=$u->getConnection();
+            mysqli_select_db($con,"test");  
+            $rs=mysqli_query($con,"$q");
+            //mysqli_error($con)
+            if($rs)
+              echo '{"success":true,"message":"Item updated successfuly!"}';
+            else {
+               $err=mysqli_error($con);
+              echo "{'success':false,'message':'$err'}";
+            }
+          
+           $u->closeConnection();  
+
+       break; 
 
     }
 
