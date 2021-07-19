@@ -17,7 +17,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text">Name</span>
     </div>
-    <input autocomplete="nope" id="name" type="text" class="form-control" placeholder="Product Name">
+    <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" id="name" type="text" class="form-control" placeholder="Product Name">
   </div>
 
   <div class="input-group input-group-sm mb-1">
@@ -144,7 +144,7 @@
 
 <!-- THRESHOLD  -->
 <fieldset class="card px-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input onclick="toggleThreshold(this.checked)" type="checkbox" /> </legend>
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input id="enableCriticalLevel" type="checkbox" /> </legend>
     
     <div class="input-group input-group-sm mb-1">
       <div class="input-group-prepend">
@@ -165,7 +165,7 @@
 
     <div class="text-center pt-4 pr-4">
       <button id="save" type="button" class="btn btn-success">Save</button>
-      <button id="itemDetailsCancel" type="button" class="btn btn-warning">Cancel</button>
+      <button id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
      <div style="visibility:hidden;" id="messageBox" class="alert alert-success mt-2 p-2">
        Indicates a successful action
@@ -207,14 +207,31 @@ function traceChildren(root,parent,child){
  function(){
    
 
-       ItemForm.init = function(){
-        this.name.onkeyup=function(e){ ItemForm.printName.value=ItemForm.name.value; console.log(e);};
-       }
+   ItemForm.init = function(){
+        this.name.onkeyup=function(e){
+           ItemForm.printName.value=ItemForm.name.value; console.log(e);
+       //    $(ItemForm.name).tooltip("hide");
+            };
+       // $('#name').tooltip({trigger:"manual",placement:"top"});
+         this.enableCriticalLevel.onclick=function(){
+                if(this.checked){
+                  ItemForm.minStockLevel.removeAttribute("disabled");
+                  ItemForm.minReorderLevel.removeAttribute("disabled");
+                }
+                else{
+                  ItemForm.minStockLevel.setAttribute("disabled","true");
+                  ItemForm.minReorderLevel.setAttribute("disabled","true");
+                  } 
+           };
+
+     
+     }
        ItemForm.newItem= function(){
         this.save.onclick=function(){ItemForm.saveItem();};
         this.clear(); 
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save"; 
+        this.cancel.onclick=showDashboard;
        }
        ItemForm.editItem=function(obj){
             ItemForm.item=obj;
@@ -225,7 +242,8 @@ function traceChildren(root,parent,child){
                       
                       };
             this.save.innerHTML="Update";          
-            this.setTitle("Update Item");           
+            this.setTitle("Update Item");  
+            this.cancel.onclick= showAllItems;         
        }
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
@@ -247,6 +265,21 @@ function traceChildren(root,parent,child){
         this.messageBox.style.visibility="hidden";
 
        }; 
+       ItemForm.validate=function(){
+         var rval=true;
+         if(this.name.value.length==0){
+            rval=false;
+            alert("Empty Item Name");
+            this.name.focus();
+         }
+         else if(this.alias.value.length==0){
+          rval=false;
+            alert("Empty Alias Name");
+            this.alias.focus(); 
+         }
+           return rval;
+          
+       }
        ItemForm.populateWith=function(obj){
         this.name.value=obj.name;
         this.alias.value=obj.alias;
@@ -297,6 +330,8 @@ function traceChildren(root,parent,child){
           return item;
        }
  ItemForm.updateItem= function(){
+       if(!this.validate())
+          return;
         var item =this.getFieldsAsObject();
         item.id=this.item.id;
         var link="";
@@ -307,7 +342,7 @@ function traceChildren(root,parent,child){
         var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
-              console.log(this.responseText);
+             // console.log(this.responseText);
             var obj=JSON.parse(this.responseText);
 
            //  var mb=document.getElementById("messageBox");
@@ -336,7 +371,8 @@ function traceChildren(root,parent,child){
 
 
    ItemForm.saveItem= function(){
-       
+    if(!this.validate())
+          return;
      var item =this.getFieldsAsObject();
         var link="";
       for(var k in item){
@@ -358,7 +394,20 @@ function traceChildren(root,parent,child){
           }
           xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
           xhttp.send();
+}
 
+        ItemForm.toggleThreshold=function(ch){
+          var min_stock_level=document.getElementById("itemDetails_minStockLevel");
+          var min_reorder_level=document.getElementById("itemDetails_minReorderLevel");
+          if(ch){
+            min_stock_level.removeAttribute("disabled");
+            min_reorder_level.removeAttribute("disabled");
+
+          }
+          else{
+            min_stock_level.setAttribute("disabled","true");
+            min_reorder_level.setAttribute("disabled","true");
+          }
 
 }
    
