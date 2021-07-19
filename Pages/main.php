@@ -337,6 +337,7 @@ ItemForm.init();
 ItemsTable.init();
 Dashboard.init();
 
+Dashboard.refresh();
 
 //getData("mainContainer","../functions.php?action=getallitems",null);
 
