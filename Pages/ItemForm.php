@@ -12,7 +12,15 @@
    <!-- ITEM DETAILS --> 
     <fieldset class="card px-2 pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
-   
+    <div class="row">
+            <div class="col">
+            <span class="">Name</span>
+              </div>
+              <div class="col">
+              <input  autocomplete="nope" id="namea" type="text" class="form-control" placeholder="Product Name">
+
+              </div>  
+    </div>
     <div class="input-group input-group-sm mb-1">
     <div class="input-group-prepend">
     <span class="input-group-text">Name</span>

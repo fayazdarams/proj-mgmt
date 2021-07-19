@@ -10,7 +10,7 @@ public $con;
   
   function initConnection(){
     //  echo hash("sha256","admin");
-    $this->con=mysqli_connect("127.0.0.1","root","");
+    $this->con=mysqli_connect("localhost","root","");
   //  if($this->con)
   //  echo  "Connection successful<br>";
   //  else
