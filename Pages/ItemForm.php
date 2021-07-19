@@ -34,13 +34,7 @@
                </div>  
     </div>
 
-    <div class="row m-1">
-            <div class="col">  </div>
-              <div class="col-8">
-               </div>  
-    </div>
-
- 
+  
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
     <textarea id="description" style="border-width:0px;" rows=4></textarea>
@@ -59,12 +53,12 @@
 
 
 <!-- UNIT DETAILS -->
-   <fieldset class="card px-2" style="">
+   <fieldset class="card px-2 pb-2" style="">
     <legend class="ml-2 px-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Main Unit Details</legend>
     
     <div class="row m-1">
-            <div class="col">  Unit </div>
-              <div class="col-8">
+            <div class="col-7">  Unit </div>
+              <div class="col">
               <select id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
@@ -85,24 +79,20 @@
     </div>
 
     <div class="row m-1">
-            <div class="col" style="font-size:0.9em">Opening stock Quantity</div>
+            <div class="col-8">Opening stock Quantity</div>
               <div class="col">
               <input id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
-    <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Opening stock Quantity</span>
+    <div class="row m-1">
+            <div class="col-8" >Opening stock(Value)</div>
+              <div class="col">
+              <input id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
+           </div>  
     </div>
-    </div> 
 
-    <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Opening stock(Value)</span>
-    </div>
-    <input id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control" placeholder="">
-    </div>  
+     
      
    </fieldset>
 <!-- UNIT DETAILS END -->
@@ -113,64 +103,71 @@
     <div class="col-6">
 
 <!-- ITEM PRICE INFO  -->
-<fieldset class="card px-2" style="">
+<fieldset class="card px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
     
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Sales Price(Dozen) </span>
-      </div>
-      <input id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    <div class="row m-1">
+            <div class="col-8"> Sales Price(Dozen)</div>
+              <div class="col">
+              <input id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+               </div>  
     </div>
 
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Purchase Price(Dozen) </span>
-      </div>
-      <input id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    <div class="row m-1">
+            <div class="col-8">  Purchase Price(Dozen) </div>
+              <div class="col">
+              <input id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+     </div>  
+    </div>
+    
+    <div class="row m-1">
+         <div class="col-8">MRP.(Dozen)  </div>
+              <div class="col">
+              <input id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+          </div>  
     </div>
 
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> MRP.(Dozen) </span>
-      </div>
-      <input id="mrp" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+
+
+    <div class="row m-1">
+         <div class="col-8">Min Sales Price(Doz)  </div>
+              <div class="col">
+              <input id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+     </div>  
     </div>
 
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text">Min Sales Price(Doz) </span>
-      </div>
-      <input id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    <div class="row m-1">
+         <div class="col-8"> Self Value Price(Dozen)</div>
+              <div class="col">
+              <input id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+       </div>  
     </div>
 
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Self Value Price(Dozen) </span>
-      </div>
-      <input id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
-    </div>
+    
 
    </fieldset>
 <!--  ITEM PRICE INFO  END -->
 
 <!-- THRESHOLD  -->
-<fieldset class="card px-2" style="">
+<fieldset class="card px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input id="enableCriticalLevel" type="checkbox" /> </legend>
     
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text">Minimum Stock Level(Qty) </span>
-      </div>
-      <input id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    <div class="row m-1">
+         <div class="col-8">Minimum Stock Level(Qty)</div>
+              <div class="col">
+              <input id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+    </div>  
     </div>
 
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Reorder Stock Level(Qty) </span>
-      </div>
-      <input id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
+    <div class="row m-1">
+         <div class="col-8">Reorder Stock Level(Qty)</div>
+              <div class="col">
+              <input id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+     </div>  
     </div>
+
+
+
 
    </fieldset>
 <!--  THRESHOLD  END -->

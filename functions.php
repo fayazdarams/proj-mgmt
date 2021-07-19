@@ -3,7 +3,7 @@ include "user.php";
 
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
-
+sleep(1);
  switch($action){
 
     case "login":

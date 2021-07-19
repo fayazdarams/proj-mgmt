@@ -29,7 +29,7 @@
                     <div class="col mr-0">
                       <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Products</div>
                       <div id="productsCount" class="h6 mb-0 font-weight-bold text-gray-800">
-                        .....
+                        <i class="fa fa-spinner fa-pulse"></i>
                       </div>
                     </div>
                     <div class="col-auto">
@@ -107,7 +107,7 @@
             Dashboard.refresh=function(){
              // alert("refers");
                 // productsCount
-
+                this.productsCount.innerHTML='<i class="fa fa-spinner fa-pulse"></i>';
                 var xhttp = new XMLHttpRequest();
                   xhttp.onreadystatechange = function() {
                     if (this.readyState == 4 && this.status == 200) {
