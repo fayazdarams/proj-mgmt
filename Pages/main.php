@@ -15,8 +15,6 @@ include "../user.php";
       
 
 
-//include'../includes/connection.php';
-//include'../includes/sidebar.php';
 ?>
 
 
@@ -61,6 +59,10 @@ include "../user.php";
   <link rel="stylesheet" href="style.css">
 
   <style type="text/css">
+  #sidebar {
+
+    background:#3d40a9;
+  }
 .tabulator {
   border: 1px solid rgba(34,36,78,0.6);
   box-shadow: 0px 0px 1px black;
@@ -94,7 +96,7 @@ include "../user.php";
   <!-- Example single danger button -->
 <!-- Example single danger button -->
 
-<nav class="navba navbar-light p-3" style="background-image: linear-gradient(#a0a0ff, #8080ff);">
+<nav class="navba navbar-light p-3" style="display:none; background-image: linear-gradient(#a0a0ff, #8080ff);">
 
 <div class="btn-group ">
   <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -306,15 +308,17 @@ include "../user.php";
 //});
 </script>
 
-<div id="mainContainer" style="width:100%" class="px-3">
+<div id="mainContainer" style="width:100%" class="px-3"><?php 
+include "dash.php";
+?>
 </div>
 </div>
 <!--END OF MAIN CONTAINER-->
 
 <div id="hiddenContainer" style="display:none;">
 <?php 
-include "itemdetails.php";
-include "allitems.php";
+include "ItemsTable.php";
+include "ItemForm.php";
 ?>
 </div>
 
@@ -326,91 +330,42 @@ var hiddenContainer= document.getElementById("hiddenContainer");
 
 var mainContainer=document.getElementById("mainContainer");
 
-var itemDetails= document.getElementById("itemDetails");
-var allItems=document.getElementById("allItems");
-var table;
+//var itemDetails= document.getElementById("itemDetails");
+//var allItems=document.getElementById("allItems");
+var dashboard=document.getElementById("dashboard");
+//var table;
 
-function getData(id,url,callback){
-    
-    var xhttp = new XMLHttpRequest();
-    xhttp.id=id;
-    xhttp.onreadystatechange = function() {
-    if (this.readyState == 4 && this.status == 200) {
-  
-           var r= JSON.parse(this.responseText);
-            console.log(Object.values(r)[0]);
+ItemForm.init();
+ItemsTable.init();
 
 
-            var tabledata=Object.values(r)[0];
-      table = new Tabulator("#allItemsTableContainer", {
-            height:120, // set height of table to enable virtual DOM
-            data:tabledata, //load initial data into table
-            layout:"fitData", //fit columns to width of table (optional)
-                //layout:"fitColumns",      //fit columns to width of table
-            //responsiveLayout:"hide",  //hide columns that dont fit on the table
-            tooltips:true,            //show tool tips on cells
-            addRowPos:"top",          //when adding a new row, add it to the top of the table
-            history:true,             //allow undo and redo actions on the table
-            pagination:"local",       //paginate the data
-            paginationSize:12,         //allow 7 rows per page of data
-            movableColumns:true,      //allow column order to be changed
-          // resizableRows:true,     
-          columns:[ //Define Table Columns
-              {title:"Product Name", field:"name", sorter:"string",editor:"input"},   //width:890
-              {title:"Alias", field:"alias", sorter:"string", hozAlign:"left"},
-              {title:"Opening Stock Quantity", field:"openingStockQuantity", sorter:"string" },
-              {title:"Unit", field:"unitId", sorter:"string", formatter:function(cell, formatterParams, onRendered){
-                   // console.log(cell._cell.row.data.id);
-                   var unit=cell._cell.row.data.unitId ;
-                      if(unit==1)
-                        unit="PCs";
-                     else if(unit==2)
-                       unit="KGs";
-                       else if(unit==3)
-                       unit="Strips";
-                       else if(unit==4)
-                       unit="Dozens";
-                       else if(unit==5)
-                       unit="Ltr";   
-                    return '<span>' + unit + '</span>';
-              } },
-              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
-                   // console.log(cell._cell.row.data.id);
-                    return '<button onclick="showItem('+ cell._cell.row.data.id + ')" class="btn btn-success py-0">Edit</button>';
-              } }
-              
-            ],
-              rowClick:function(e, row){ //trigger an alert message when the row is clicked
-                //alert("Row " + row.getIndex() + " Clicked!!!!");
-               // console.log(row._row.data);
-              },
-	        });
-          document.getElementById("allItemsTableContainer").style.height="";
-             
-       }
-      };
-      xhttp.open("GET", url, true);
-      xhttp.send();
-
-}
 
 //getData("mainContainer","../functions.php?action=getallitems",null);
 
 
 function showItem(item){
+  var cancelBtn=document.getElementById("itemDetailsCancel");
   clearMainContainer();
     if(item==null || item==undefined){
-      mainContainer.appendChild(itemDetails);
+       ItemForm.newItem();
     }
     else{
-
+      cancelBtn.setAttribute("onclick","showAllItems()"); 
+      ItemForm.editItem(item);
     }
+    mainContainer.appendChild( ItemForm);
 
 }
+
+function showDashboard(){
+  clearMainContainer();
+  mainContainer.appendChild(dashboard);
+}
+
 function showAllItems(){
   clearMainContainer();
-  mainContainer.appendChild(allItems);
-  allItems.fetchData();
+  mainContainer.appendChild(ItemsTable);
+  ItemsTable.refresh();
 }
 
 function clearMainContainer(){

@@ -1,51 +1,130 @@
-<div id="content">
 
-            <nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <div class="container-fluid">
-
-                    <button type="button" id="sidebarCollapse" class="btn btn-info">
-                        <i class="fas fa-align-left"></i>
-                        <span>Toggle Sidebar</span>
-                    </button>
-                    <button class="btn btn-dark d-inline-block d-lg-none ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <i class="fas fa-align-justify"></i>
-                    </button>
-
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="nav navbar-nav ml-auto">
-                            <li class="nav-item active">
-                                <a class="nav-link" href="#">Page</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Page</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Page</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Page</a>
-                            </li>
-                        </ul>
+<div id="dashboard" class="row show-grid py-3">
+            <!-- Customer ROW -->
+            <div class="col-md-6">
+            <!-- Customer record -->
+            <div class="col-md-12 mb-3">
+              <div class="card border-left-primary shadow h-50 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-0">
+                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Supplier</div>
+                      <div class="h6 mb-0 font-weight-bold text-gray-800">
+                        2
+                      </div>
                     </div>
+                      <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                      </div>
+                  </div>
                 </div>
-            </nav>
+              </div>
+            </div>
 
-            <h2>Collapsible Sidebar Using Bootstrap 4</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <!-- Supplier record -->
+            <div class="col-md-12 mb-3">
+              <div class="card border-left-warning shadow h-50 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-0">
+                      <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Products</div>
+                      <div class="h6 mb-0 font-weight-bold text-gray-800">
+                        7
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                    <i class="fas fa-fw fa-retweet fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <div class="line"></div>
+          </div>
+            <!-- Employee ROW -->
+          <div class="col-md-6">
+           
+            <!-- User record -->
+            <div class="col-md-12 mb-3">
+              <div class="card border-left-danger shadow h-50 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-0">
+                      <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Customer</div>
+                      <div class="h6 mb-0 font-weight-bold text-gray-800">
+                        5
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-user fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <h2>Lorem Ipsum Dolor</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <div class="col-md-12 mb-3">
+              <div class="card border-left-info shadow h-50 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
 
-            <div class="line"></div>
+                    <div class="col mr-0">
+                      <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Sales</div>
+                      <div class="row no-gutters align-items-center">
+                        <div class="col-auto">
+                          <div class="h6 mb-0 mr-3 font-weight-bold text-gray-800">
+                          0
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
-            <h2>Lorem Ipsum Dolor</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <div class="col-auto">
+                      <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
+                    </div>
 
-            <div class="line"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <h3>Lorem Ipsum Dolor</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        </div>
+
+          </div>
+          <!-- PRODUCTS ROW -->
+          
+                      
+                        <!-- /.panel-body -->
+                    </div></div></div></div></div></div>
+          <!-- 
+          <div class="col-md-3">
+           <div class="col-md-12 mb-2">
+              <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div class="text-xs font-weight-bold text-danger text-uppercase mb-1"><i class="fas fa-list text-danger">&nbsp;&nbsp;&nbsp;</i>Recent Products</div>
+                      <div class="h6 mb-0 font-weight-bold text-gray-800">
+                       
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div> -->
+            
+
+          </div>
+          
+          <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+ 
+  <!-- Custom styles for this template-->
+
+  
+
+  <!-- Custom styles for this page -->
+  
+         
