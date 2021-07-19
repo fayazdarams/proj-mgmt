@@ -12,36 +12,35 @@
    <!-- ITEM DETAILS --> 
     <fieldset class="card px-2 pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
-    <div class="row">
+    <div class="row m-1">
             <div class="col">
-            <span class="">Name</span>
+                Name
               </div>
-              <div class="col">
-              <input  autocomplete="nope" id="namea" type="text" class="form-control" placeholder="Product Name">
-
+              <div class="col-8">
+              <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
     </div>
-    <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Name</span>
-    </div>
-    <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" id="name" type="text" class="form-control" placeholder="Product Name">
-  </div>
 
-  <div class="input-group input-group-sm mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Alias</span>
+    <div class="row m-1">
+            <div class="col">Alias  </div>
+              <div class="col-8">
+              <input autocomplete="off" id="alias" type="text" class="form-control form-control-sm" placeholder="">
+               </div>  
     </div>
-    <input autocomplete="off" id="alias" type="text" class="form-control" placeholder="">
-  </div>
-
-  <div class="input-group input-group-sm mb-2">
-    <div class="input-group-prepend">
-    <span class="input-group-text">Print Name</span>
+    <div class="row m-1">
+            <div class="col">Print Name</div>
+              <div class="col-8">
+              <input autocomplete="off" id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
+               </div>  
     </div>
-    <input autocomplete="off" id="printName" type="text" class="form-control" placeholder="Print Name">
-  </div>
 
+    <div class="row m-1">
+            <div class="col">  </div>
+              <div class="col-8">
+               </div>  
+    </div>
+
+ 
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
     <textarea id="description" style="border-width:0px;" rows=4></textarea>
@@ -63,13 +62,11 @@
    <fieldset class="card px-2" style="">
     <legend class="ml-2 px-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Main Unit Details</legend>
     
-    <div class="input-group input-group-sm mb-1">
-      <div class="input-group-prepend">
-        <span class="input-group-text"> Unit </span>
-      </div>
-      <select id="unit" style="max-width:150px;" class="form-control" >
-         
-          <?php
+    <div class="row m-1">
+            <div class="col">  Unit </div>
+              <div class="col-8">
+              <select id="unit" style="max-width:150px;" class="form-control form-control-sm" >
+              <?php
            // include "../user.php";
             unset($u);
             $u=new User();
@@ -83,14 +80,21 @@
              $u->closeConnection();
             
           ?>
-       </select>
+            </select>
+               </div>  
+    </div>
+
+    <div class="row m-1">
+            <div class="col" style="font-size:0.9em">Opening stock Quantity</div>
+              <div class="col">
+              <input id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+               </div>  
     </div>
 
     <div class="input-group input-group-sm mb-1">
     <div class="input-group-prepend">
     <span class="input-group-text">Opening stock Quantity</span>
     </div>
-    <input id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control" placeholder="">
     </div> 
 
     <div class="input-group input-group-sm mb-1">
@@ -190,23 +194,7 @@
 
 <script>
 
-function traceChildren(root,parent,child){
-    if(child.nodeType==1){
-        if(child.id && root!=child)
-              Object.defineProperty(root,child.id,{value:child,writable:false});
-         if(child.hasChildNodes())
-            return  traceChildren(root,child,child.firstChild);
-    }
-    if(child.nextSibling)
-        return traceChildren(root,parent,child.nextSibling);
-     else if(parent!=root){
-        if(parent.nextSibling)
-        traceChildren(root,parent.parentNode,parent.nextSibling);
-        else
-        traceChildren(root,parent.parentNode,parent);
-     }
-   //  console.log(child);
-   }
+
 
    var ItemForm=document.getElementById("ItemForm");
    traceChildren(ItemForm,ItemForm,ItemForm);

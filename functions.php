@@ -93,6 +93,24 @@ if(isset($_REQUEST["action"])){
          $u->closeConnection();
             
        break;
+         case "dashboardinfo":
+            $u=new User();
+            $u->initConnection();
+            $con=$u->getConnection();
+            mysqli_select_db($con,"test");
+            $rs=mysqli_query($con,"SELECT 1 from items");
+             if($rs){
+                $ct=mysqli_num_rows($rs);
+                  echo '{"products":"'.$ct.'"}';
+
+             }
+             else{
+                echo "{}";
+             }  
+
+             mysqli_close($con);
+            break;
+
        case "updateitem":
 
          $id = $_REQUEST["id"];     

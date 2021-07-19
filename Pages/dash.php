@@ -1,5 +1,5 @@
 
-<div id="dashboard" class="row show-grid py-3">
+<div id="Dashboard" class="row show-grid py-3">
             <!-- Customer ROW -->
             <div class="col-md-6">
             <!-- Customer record -->
@@ -28,8 +28,8 @@
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-0">
                       <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Products</div>
-                      <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        7
+                      <div id="productsCount" class="h6 mb-0 font-weight-bold text-gray-800">
+                        .....
                       </div>
                     </div>
                     <div class="col-auto">
@@ -93,10 +93,34 @@
           <!-- PRODUCTS ROW -->
           
                       
-                        <!-- /.panel-body -->
+                
                     </div></div></div></div></div></div>
          
-            
+            <script>
+             var Dashboard=document.getElementById("Dashboard");
+          traceChildren(Dashboard,Dashboard,Dashboard);
+
+            Dashboard.init=function(){
+                // alert();
+            };
+
+            Dashboard.refresh=function(){
+             // alert("refers");
+                // productsCount
+
+                var xhttp = new XMLHttpRequest();
+                  xhttp.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+                    // console.log(this.responseText);
+                    var obj=JSON.parse(this.responseText); 
+                      Dashboard.productsCount.innerHTML=obj.products;     
+                  };
+                  }
+          xhttp.open("GET", "../functions.php?action=dashboardinfo", true);
+          xhttp.send();
+
+              };
+            </script>
 
           </div>
           
