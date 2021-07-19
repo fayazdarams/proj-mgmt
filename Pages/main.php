@@ -192,7 +192,7 @@ include "../user.php";
                     <a href="#homeSubmenuSupplier" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-retweet fa-fw"></i> Supplier</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuSupplier">
                         <li>
-                            <a href="#">Add</a>
+                            <a onclick="showSupplier()">Add</a>
                         </li>
                         <li>
                             <a href="#">List</a>
@@ -319,6 +319,7 @@ include "dash.php";
 <?php 
 include "ItemsTable.php";
 include "ItemForm.php";
+include "SupplierForm.php";
 ?>
 </div>
 
@@ -336,14 +337,14 @@ var mainContainer=document.getElementById("mainContainer");
 ItemForm.init();
 ItemsTable.init();
 Dashboard.init();
-
+SupplierForm.init();
 Dashboard.refresh();
 
 //getData("mainContainer","../functions.php?action=getallitems",null);
 
 
 function showItem(item){
-  var cancelBtn=document.getElementById("itemDetailsCancel");
+ 
   clearMainContainer();
     if(item==null || item==undefined){
        ItemForm.newItem();
@@ -352,6 +353,18 @@ function showItem(item){
       ItemForm.editItem(item);
     }
     mainContainer.appendChild( ItemForm);
+
+}
+
+function showSupplier(item){
+  clearMainContainer();
+    if(item==null || item==undefined){
+       SupplierForm.newItem();
+    }
+    else{
+      SupplierForm.editItem(item);
+    }
+    mainContainer.appendChild(SupplierForm);
 
 }
 
