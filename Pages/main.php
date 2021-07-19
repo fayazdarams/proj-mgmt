@@ -286,9 +286,26 @@ include "../user.php";
 
 
 <script>
-  // $(document).ready(function() {
-  //$('.treeview-colorful').mdbTreeview();
-//});
+
+
+function traceChildren(root,parent,child){
+    if(child.nodeType==1){
+        if(child.id && root!=child)
+              Object.defineProperty(root,child.id,{value:child,writable:false});
+         if(child.hasChildNodes())
+            return  traceChildren(root,child,child.firstChild);
+    }
+    if(child.nextSibling)
+        return traceChildren(root,parent,child.nextSibling);
+     else if(parent!=root){
+        if(parent.nextSibling)
+        traceChildren(root,parent.parentNode,parent.nextSibling);
+        else
+        traceChildren(root,parent.parentNode,parent);
+     }
+   //  console.log(child);
+   }
+
 </script>
 
 <div id="mainContainer" style="width:100%" class="px-3"><?php 
@@ -307,21 +324,20 @@ include "ItemForm.php";
 
 <script>
 
-
-
 var hiddenContainer= document.getElementById("hiddenContainer");
-
 var mainContainer=document.getElementById("mainContainer");
 
 //var itemDetails= document.getElementById("itemDetails");
 //var allItems=document.getElementById("allItems");
-var dashboard=document.getElementById("dashboard");
+//var dashboard=document.getElementById("dashboard");
+
 //var table;
 
 ItemForm.init();
 ItemsTable.init();
+Dashboard.init();
 
-
+Dashboard.refresh();
 
 //getData("mainContainer","../functions.php?action=getallitems",null);
 
@@ -341,7 +357,8 @@ function showItem(item){
 
 function showDashboard(){
   clearMainContainer();
-  mainContainer.appendChild(dashboard);
+  Dashboard.refresh();
+  mainContainer.appendChild(Dashboard);
 }
 
 function showAllItems(){
