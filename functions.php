@@ -131,14 +131,19 @@ if(isset($_REQUEST["action"])){
             $u->initConnection();
             $con=$u->getConnection();
             mysqli_select_db($con,"test");  
-            $rs=mysqli_query($con,"$q");
-            //mysqli_error($con)
-            if($rs)
-              echo '{"success":true,"message":"Item updated successfuly!"}';
-            else {
-               $err=mysqli_error($con);
-              echo "{'success':false,'message':'$err'}";
+            $rs=mysqli_query($con,"SELECT 1 FROM items WHERE name LIKE '$itemName' AND id != $id;");
+            if(mysqli_num_rows($rs)>0){
+               echo '{"success":false,"message":"An item with the same name already exists!"}';
             }
+            else{
+               $rs=mysqli_query($con,"$q");
+               if($rs)
+                echo '{"success":true,"message":"Item updated successfuly!"}';
+               else {
+                  $err=mysqli_error($con);
+               echo "{'success':false,'message':'$err'}";
+                }
+         }
           
            $u->closeConnection();  
 
