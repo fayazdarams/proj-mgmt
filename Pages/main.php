@@ -18,22 +18,6 @@ include "../user.php";
 ?>
 
 
-             
-             
-               <script type="text/javascript">
-                      //then it will be redirected
-                     // alert("Restricted Page! You will be redirected to POS");
-                     // window.location = "pos.php";
-                  </script>
-
-
-
-
-
-
-
-
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -350,7 +334,6 @@ function showItem(item){
        ItemForm.newItem();
     }
     else{
-      cancelBtn.setAttribute("onclick","showAllItems()"); 
       ItemForm.editItem(item);
     }
     mainContainer.appendChild( ItemForm);
@@ -377,19 +360,7 @@ function clearMainContainer(){
 }
 
 
-function toggleThreshold(ch){
-  var min_stock_level=document.getElementById("itemDetails_minStockLevel");
-  var min_reorder_level=document.getElementById("itemDetails_minReorderLevel");
-   if(ch){
-    min_stock_level.removeAttribute("disabled");
-    min_reorder_level.removeAttribute("disabled");
 
-   }
-   else{
-    min_stock_level.setAttribute("disabled","true");
-    min_reorder_level.setAttribute("disabled","true");
-   }
-}
 
 
 
