@@ -2,7 +2,7 @@
 <div id="SupplierForm" class="container shadow card px-4 pb-4 pt-1 my-4">
 <div class="row p-0">
 <div class="col-12 text-center  text-primary" style="">
-   <b id="title">ADD NEW ITEM </b>
+   <b id="title">ADD NEW Account </b>
   </div>
  </div>
 
@@ -11,7 +11,7 @@
 
    <!-- ITEM DETAILS --> 
     <fieldset class="card px-2 pb-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Details </legend>
     <div class="row m-1">
             <div class="col">
                 Name
@@ -31,6 +31,46 @@
             <div class="col">Print Name</div>
               <div class="col-8">
               <input autocomplete="off" id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
+               </div>  
+    </div>
+  
+
+    <div class="row m-1">
+            <div class="col">  Group </div>
+              <div class="col-8">
+              <select id="group" style="max-width:150px;" class="form-control form-control-sm" >
+              <option>Bank Account</option>
+              <option>Bank O/P Acc</option>
+              <option>Capital ccount</option>
+              <option>Cash In Hand</option>
+            </select>
+               </div>  
+    </div>
+
+    <div class="row m-1">
+       <div class="col">Op Balance</div>
+       <div class="col"> <input autocomplete="off" id="openingBalance" type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col" >
+          <select class="form-control form-control-sm"> <option>Cr.</option>
+              <option>Dr.</option>
+          </select>
+        </div>
+    </div>
+
+    <div class="row m-1">
+       <div class="col">Prev Year Balance</div>
+       <div class="col"> <input autocomplete="off" id="preYearBalance" type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col" >
+          <select class="form-control form-control-sm"> <option>Cr.</option>
+              <option>Dr.</option>
+          </select>
+        </div>
+    </div>
+
+    <div class="row m-1">
+            <div class="col">Address</div>
+              <div class="col-8">
+              <input autocomplete="off" id="address" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -213,15 +253,14 @@
                   SupplierForm.minReorderLevel.setAttribute("disabled","true");
                   } 
            };
+       };
 
-     
-     }
-       SupplierForm.newItem= function(){
+       SupplierForm.newItem = function(){
         this.save.onclick=function(){SupplierForm.saveItem();};
         this.clear(); 
-        this.setTitle("Add New Item"); 
-        this.save.innerHTML="Save"; 
-        this.cancel.onclick=showDashboard;
+        this.setTitle("Add New Account"); 
+        //this.save.innerHTML="Save"; 
+       // this.cancel.onclick=showDashboard;
        }
        SupplierForm.editItem=function(obj){
             SupplierForm.item=obj;
@@ -348,6 +387,7 @@
           xhttp.send();
 
        };
+
  SupplierForm.showError=function(msg){
         this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
         this.messageBox.innerHTML=msg;

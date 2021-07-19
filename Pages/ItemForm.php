@@ -2,7 +2,7 @@
 <div id="ItemForm" class="container shadow card px-4 pb-4 pt-1 my-4">
 <div class="row p-0">
 <div class="col-12 text-center  text-primary" style="">
-   <b id="title">ADD NEW ITEM </b>
+   <b ref="title">ADD NEW ITEM </b>
   </div>
  </div>
 
