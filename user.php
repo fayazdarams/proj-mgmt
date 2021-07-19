@@ -17,41 +17,70 @@ public $con;
    //   echo "Failed to connect<br>";
 
   }
-   function loginWithUsernamePassword($u,$p){
+   function loginWithUsernamePassword($u,$p)
+   {
        $hash = hash("sha256",$p);
-       mysqli_select_db($this->con,"test");
-       $res= mysqli_query($this->con,"SELECT * from auth WHERE username='".$u."' AND password='". $hash ."';");
-        $count=mysqli_num_rows($res);
-         if($count>0){
-          $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
-          setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-          setcookie("usr_i", $row["id"], time() + (43200), "/");
-             return '{
-                  "verified" : true
-                  ,"message" : "Login successful!"
-                  ,"redirect" : "pages/main.php"
-             }';
+       if( (mysqli_select_db($this->con,"test")) ) 
+       {
+          if( $res= mysqli_query($this->con,"SELECT * from auth WHERE username='".$u."' AND password='". $hash ."';") )
+          {
+              if ( $count=mysqli_num_rows($res) )
+              {
+                 $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
+                 setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                 setcookie("usr_i", $row["id"], time() + (43200), "/");
+                 return 
+                 '{
+                     "verified" : true
+                     ,"message" : "Login successful!"
+                     ,"redirect" : "pages/main.php"
+                  }';
             
-            }
-         else
-         return '{
-              "verified" : false
-              ,"message" : "Invalid credentials!"
-              ,"redirect" : ""
+              }
+              else
+                  return 
+                 '{
+                      "verified" : false
+                      ,"message" : "Invalid credentials!"
+                      ,"redirect" : ""
+                  }';
+          }
+          else
+              return  
+              '{
+                  "verified" : false
+                  ,"message" : "Error Occured! 404!"
+                  ,"redirect" : ""
+              }';
+       }
+       else
+            return  
+            '{
+                 "verified" : false
+                ,"message" : "Error Occured! 405!"
+                ,"redirect" : ""
             }';  
-         
    }
 
-   function authWithCookies(){
+   function authWithCookies()
+   {
       if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_h"])))
          return false;
 
      $u=$_COOKIE["usr_i"];
      $p=$_COOKIE["usr_h"];
-     mysqli_select_db($this->con,"test");
-     $res= mysqli_query($this->con,"SELECT * from auth WHERE id='".$u."' AND password='". $p ."';");
-     $count=mysqli_num_rows($res);
-      return  $count>0;
+     if( mysqli_select_db($this->con,"test"))
+     {
+          if ( $res= mysqli_query($this->con,"SELECT 1 from auth WHERE id='".$u."' AND password='". $p ."';"))
+          {
+              $count=mysqli_num_rows($res);
+              return  $count>0;
+          }
+          else
+            return  FALSE;
+     }
+     else
+          return  FALSE;
    }
 
    function userNameExists($u){
