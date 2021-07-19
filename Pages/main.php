@@ -1,7 +1,7 @@
 <?php
 
 
-
+..
 include "../user.php";
   $u=new User();
    $u->initConnection();  
