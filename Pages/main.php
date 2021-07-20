@@ -350,6 +350,8 @@ include "dash.php";
 include "ItemsTable.php";
 include "ItemForm.php";
 include "AccountForm.php";
+include "ItemPromotion.php";
+include "ItemPromotion2.php";
 ?>
 </div>
 
@@ -370,7 +372,22 @@ Dashboard.init();
 AccountForm.init();
 Dashboard.refresh();
 
+ItemPromotion.init();
+ItemPromotion2.init();
 //getData("mainContainer","../functions.php?action=getallitems",null);
+
+
+function showItemPromotion(){
+ clearMainContainer();
+   mainContainer.appendChild( ItemPromotion);
+
+}
+
+function showItemPromotion2(){
+ clearMainContainer();
+   mainContainer.appendChild( ItemPromotion2);
+
+}
 
 
 function showItem(item){
