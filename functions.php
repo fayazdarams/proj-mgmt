@@ -5,7 +5,14 @@ if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 sleep(1);
  switch($action){
+    case "temp":
 
+      foreach($_REQUEST as $key => $val){
+          if($key!="action")
+         echo $key . " " . $val;
+
+      }
+      break;
     case "login":
         $u=new User();
         $u->initConnection();   // 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918

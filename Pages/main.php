@@ -67,6 +67,16 @@ include "../user.php";
       font-size: 1em;
     }
 
+ fieldset {
+   border: 1px solid #a0a0F0;
+   border-radius: 5px;
+   /*background-color: #f9f9FF;  */
+ }
+ fieldset input {
+   border: 1px solid #a0a0F0;
+   border-radius: 5px;
+   background-color: #f0f0FF;
+ }
   </style>
 
     <title></title>
@@ -192,7 +202,7 @@ include "../user.php";
                     <a href="#homeSubmenuSupplier" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-retweet fa-fw"></i> Supplier</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuSupplier">
                         <li>
-                            <a onclick="showSupplier()">Add</a>
+                            <a onclick="showAccount()">Add</a>
                         </li>
                         <li>
                             <a href="#">List</a>
@@ -290,8 +300,8 @@ include "../user.php";
 
 function traceChildren(root,parent,child){
     if(child.nodeType==1){
-        if(child.id && root!=child)
-              Object.defineProperty(root,child.id,{value:child,writable:false});
+        if(child.hasAttribute("data-id") && root!=child)
+              Object.defineProperty(root,child.getAttribute("data-id"),{value:child,writable:false});
          if(child.hasChildNodes())
             return  traceChildren(root,child,child.firstChild);
     }
@@ -306,6 +316,26 @@ function traceChildren(root,parent,child){
    //  console.log(child);
    }
 
+   function fetchFieldsFromForm(obj,root,parent,child){
+    if(child.nodeType==1){
+        if(child.hasAttribute("data-field") && root!=child)
+              Object.defineProperty(obj,child.getAttribute("data-field"),{value:child.value,writable:true});
+         if(child.hasChildNodes())
+            return  fetchFieldsFromForm(obj,root,child,child.firstChild);
+    }
+    if(child.nextSibling)
+        return fetchFieldsFromForm(obj,root,parent,child.nextSibling);
+     else if(parent!=root){
+        if(parent.nextSibling)
+        fetchFieldsFromForm(obj,root,parent.parentNode,parent.nextSibling);
+        else
+        fetchFieldsFromForm(obj,root,parent.parentNode,parent);
+     }
+   //  console.log(child);
+   }
+
+
+
 </script>
 
 <div id="mainContainer" style="width:100%" class="px-3"><?php 
@@ -319,7 +349,7 @@ include "dash.php";
 <?php 
 include "ItemsTable.php";
 include "ItemForm.php";
-include "SupplierForm.php";
+include "AccountForm.php";
 ?>
 </div>
 
@@ -337,7 +367,7 @@ var mainContainer=document.getElementById("mainContainer");
 ItemForm.init();
 ItemsTable.init();
 Dashboard.init();
-SupplierForm.init();
+AccountForm.init();
 Dashboard.refresh();
 
 //getData("mainContainer","../functions.php?action=getallitems",null);
@@ -356,15 +386,15 @@ function showItem(item){
 
 }
 
-function showSupplier(item){
+function showAccount(item){
   clearMainContainer();
     if(item==null || item==undefined){
-       SupplierForm.newItem();
+       AccountForm.newItem();
     }
     else{
-      SupplierForm.editItem(item);
+      AccountForm.editItem(item);
     }
-    mainContainer.appendChild(SupplierForm);
+    mainContainer.appendChild(AccountForm);
 
 }
 

@@ -28,7 +28,7 @@
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-0">
                       <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Products</div>
-                      <div id="productsCount" class="h6 mb-0 font-weight-bold text-gray-800">
+                      <div data-id="productsCount" class="h6 mb-0 font-weight-bold text-gray-800">
                         <i class="fa fa-spinner fa-pulse"></i>
                       </div>
                     </div>

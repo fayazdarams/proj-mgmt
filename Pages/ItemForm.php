@@ -2,7 +2,7 @@
 <div id="ItemForm" class="container shadow card px-4 pb-4 pt-1 my-4">
 <div class="row p-0">
 <div class="col-12 text-center  text-primary" style="">
-   <b ref="title">ADD NEW ITEM </b>
+   <b data-data-id="title">ADD NEW ITEM </b>
   </div>
  </div>
 
@@ -17,27 +17,27 @@
                 Name
               </div>
               <div class="col-8">
-              <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
+              <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input autocomplete="off" id="alias" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="alias" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Print Name</div>
               <div class="col-8">
-              <input autocomplete="off" id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
+              <input autocomplete="off" data-id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
                </div>  
     </div>
 
   
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
-    <textarea id="description" style="border-width:0px;" rows=4></textarea>
+    <textarea data-id="description" style="border-width:0px;" rows=4></textarea>
 
    </fieldset>
 
@@ -59,7 +59,7 @@
     <div class="row m-1">
             <div class="col-7">  Unit </div>
               <div class="col">
-              <select id="unit" style="max-width:150px;" class="form-control form-control-sm" >
+              <select data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
             unset($u);
@@ -81,14 +81,14 @@
     <div class="row m-1">
             <div class="col-8">Opening stock Quantity</div>
               <div class="col">
-              <input id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8" >Opening stock(Value)</div>
               <div class="col">
-              <input id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
+              <input data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
            </div>  
     </div>
 
@@ -109,21 +109,21 @@
     <div class="row m-1">
             <div class="col-8"> Sales Price(Dozen)</div>
               <div class="col">
-              <input id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8">  Purchase Price(Dozen) </div>
               <div class="col">
-              <input id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
     
     <div class="row m-1">
          <div class="col-8">MRP.(Dozen)  </div>
               <div class="col">
-              <input id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
           </div>  
     </div>
 
@@ -132,14 +132,14 @@
     <div class="row m-1">
          <div class="col-8">Min Sales Price(Doz)  </div>
               <div class="col">
-              <input id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -150,19 +150,19 @@
 
 <!-- THRESHOLD  -->
 <fieldset class="card px-2  pb-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input id="enableCriticalLevel" type="checkbox" /> </legend>
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input data-id="enableCriticalLevel" type="checkbox" /> </legend>
     
     <div class="row m-1">
          <div class="col-8">Minimum Stock Level(Qty)</div>
               <div class="col">
-              <input id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
     </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8">Reorder Stock Level(Qty)</div>
               <div class="col">
-              <input id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
@@ -173,10 +173,10 @@
 <!--  THRESHOLD  END -->
 
     <div class="text-center pt-4 pr-4">
-      <button id="save" type="button" class="btn btn-success">Save</button>
-      <button id="cancel" type="button" class="btn btn-warning">Cancel</button>
+      <button data-id="save" type="button" class="btn btn-success">Save</button>
+      <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
-     <div style="visibility:hidden;" id="messageBox" class="alert alert-success mt-2 p-2">
+     <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
        Indicates a successful action
     </div>        
 
