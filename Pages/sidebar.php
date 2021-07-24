@@ -84,15 +84,15 @@
                     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
                          <a href="#homeSubmenuAdd" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa  fa-fw"></i>Add</a>
                           <ul class="collapse list-unstyled" id="homeSubmenuAdd">
-                             <li><a onclick="showItem()">Item Promotion</a></li>
-                             <li><a onclick="showItem()">Group Promotion</a></li>
-                             <li><a onclick="showItem()">Receipt Promotion</a></li>
+                             <li><a onclick="showItemPromotion()">Item Promotion</a></li>
+                             <li><a onclick="showGroupPromotion()">Group Promotion</a></li>
+                             <li><a onclick="showReceiptPromotion()">Receipt Promotion</a></li>
                           </ul>
                           <a href="#homeSubmenuList" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-fw"></i>List</a>
                           <ul class="collapse list-unstyled" id="homeSubmenuList">
-                              <li><a onclick="showItem()"><i class="fa  fa-fw"></i>Item Promotion</a></li>
-                              <li><a onclick="showItem()"><i class="fa  fa-fw"></i>Group Promotion</a></li>
-                              <li><a onclick="showItem()"><i class="fa  fa-fw"></i>Receipt Promotion</a></li>
+                             <li><a onclick="showAllItemPromotion()">Item Promotion</a></li>
+                             <li><a onclick="showAllGroupPromotion()">Group Promotion</a></li>
+                             <li><a onclick="showAllReceiptPromotion()">Receipt Promotion</a></lili>
                           </ul>
                     </ul>
                 </li> 
