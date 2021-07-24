@@ -16,13 +16,13 @@
               <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Promotions Details </legend>
               <div class="row m-1">
                   <div  class="col" >Name</div>
-                  <div class="col-9 "> <input autofocus="true" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Promotion Name">required="required" data-error="Please enter your full name."> </div>  
+                  <div class="col-9 "> <input autofocus="true" required="required" data-error="Please enter your full name." data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Promotion Name"></div>  
               </div>
 
               <div 
                   class="row m-1">
                   <div  class="col">Item Name</div>
-                  <div class="col-9"> <input autocomplete="off" data-id="Itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
+                  <div class="col-9"> <input autocomplete="off" data-id="itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
               </div>
               
               <div class="row m-1">
@@ -32,12 +32,12 @@
 
               <div class="row m-1">
                   <div class="col">Fixed Discount</div>
-                  <div class="col-9"><input data-id="Fixed_discount" style="max-width:80px;" type="number" oninput="this.value = Math.abs(this.value)" class="form-control form-control-sm" placeholder=""></div>  
+                  <div class="col-9"><input data-id="Fixed_discount" style="max-width:80px;" type="number" oninput="this.value = Math.abs(this.value)" value = "0" class="form-control form-control-sm" placeholder=""></div>  
               </div>
           
               <div class="row m-1">
                   <div class="col">Percent Discount</div>
-                  <div class="col-9"><input data-id="Percent_discount" style="max-width:80px;" type="number" value="" oninput="this.value = Math.abs(this.value)" class="form-control form-control-sm" placeholder=""></div>  
+                  <div class="col-9"><input data-id="Percent_discount" style="max-width:80px;" type="number" oninput="this.value = Math.abs(this.value)" value="0" class="form-control form-control-sm" placeholder=""></div>  
               </div>
             
               <div class="row m-1">
@@ -52,7 +52,7 @@
 
               <div class="row m-1">
                   <div class="col">Valid from</div>
-                  <div class="col-9"><input data-id="valid_from" style="max-width:inherit;" type="date" class="form-control form-control-sm" placeholder="dd-mm-yyyy"></div>  
+                  <div class="col-9"><input data-id="valid_from" style="max-width:inherit;" type="date" class="form-control form-control-sm" value="dd/mm/yyyy"></div>  
               </div>
           
               <div class="row m-1">
@@ -80,18 +80,66 @@
    ItemPromotion.init=function()
    {
 
-    ItemPromotion.name.onfocusout = function(){
-         if(this.value.length<1){
-             this.focus();
-               // alert("Empty field!");
-         }
-           
+    this.name.onfocusout = function(e)
+        {
+             if(this.value.length<1)
+             {
+                     
+                    // alert("Promotion name can not be empty!");
+                     this.focus();
+                   
+             }
+             else{
+                e.preventDefault();
+                ItemPromotion.itemname.focus();
+             }
+            
+        }
 
-            //console.log(this.value.length)
+        this.itemname.onfocusout= function()
+        {
+             if(this.value.length<1)
+             {
+                     
+                    // alert("Promotion name can not be empty!");
+                     this.focus();
+                   
+             }
+        }
+
+       
+
+
+
+            
+        this.Thresh_quantity.onfocusout = function()
+        {
+             if(this.value < 1 )
+             {
+                     
+                    // alert("Promotion name can not be empty!");
+                     this.focus();
+             }
+         }
+         this.Fixed_discount.onfocusout = function(e){
+               if(this.value<1){
+             e.preventDefault();
+             ItemPromotion.Percent_discount.focus();
+             }
+             }
+         this.Percent_discount.onfocusout = function()
+         {
+             if(this.value < 1 && ItemPromotion.Fixed_discount.value < 1 )
+             {
+                     
+                    // alert("Promotion name can not be empty!");
+                     ItemPromotion.Fixed_discount.focus();
+                   
+             }
         }
 
 
-       this.Itemname.onkeyup=function()
+       this.itemname.onkeyup=function()
            {
              // autocomplete(ItemPromotion.Itemname,countries)
 
@@ -103,10 +151,10 @@
            //  var mb=document.getElementById("messageBox");
          //  console.log(this.responseText);   
                     
-              autocomplete(ItemPromotion.Itemname,obj.values);
+              autocomplete(ItemPromotion.itemname,obj.values);
               };
           }
-          xhttp.open("GET", "../functions.php?action=itemlistname&key="+ ItemPromotion.Itemname.value, true);
+          xhttp.open("GET", "../functions.php?action=itemlistname&key="+ ItemPromotion.itemname.value, true);
           xhttp.send();
            }
 
