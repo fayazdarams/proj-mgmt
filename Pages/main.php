@@ -278,23 +278,31 @@ include "../user.php";
                         </li>
                         <li>
                             <a onclick="showAllItems()">List</a>
-                        </li>
+                          </li>
                     </ul>
                 </li>
+          
+                <li>
+                    <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
+                         <a href="#homeSubmenuAdd" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa  fa-fw"></i>Add</a>
+                          <ul class="collapse list-unstyled" id="homeSubmenuAdd">
+                             <li><a onclick="showItem()">Item Promotion</a></li>
+                             <li><a onclick="showItem()">Group Promotion</a></li>
+                             <li><a onclick="showItem()">Receipt Promotion</a></li>
+                          </ul>
+                          <a href="#homeSubmenuList" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-fw"></i>List</a>
+                          <ul class="collapse list-unstyled" id="homeSubmenuList">
+                              <li><a onclick="showItem()"><i class="fa  fa-fw"></i>Item Promotion</a></li>
+                              <li><a onclick="showItem()"><i class="fa  fa-fw"></i>Group Promotion</a></li>
+                              <li><a onclick="showItem()"><i class="fa  fa-fw"></i>Receipt Promotion</a></li>
+                          </ul>
+                    </ul>
+                </li> 
+              </ul>
+</nav>
 
-               
-                
-                
-                
-            </ul>
-
-            <ul class="list-unstyled CTAs">
-               
-            </ul>
-        </nav>
 <!--MENU END-->
-
-
 <script>
 
 
