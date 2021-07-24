@@ -219,8 +219,15 @@ function traceChildren(root,parent,child){
 
    function fetchFieldsFromForm(obj,root,parent,child){
     if(child.nodeType==1){
-        if(child.hasAttribute("data-field") && root!=child)
-              Object.defineProperty(obj,child.getAttribute("data-field"),{value:child.value,writable:true});
+        if(child.hasAttribute("data-field") && root!=child){
+             // Object.defineProperty(obj,child.getAttribute("data-field"),{value:child.value,writable:true});
+             var key=child.getAttribute("data-field");
+             var value=child.value;
+              var keyVal={};
+                keyVal[key]=value;
+             Object.assign(obj,keyVal);
+             
+             }
          if(child.hasChildNodes())
             return  fetchFieldsFromForm(obj,root,child,child.firstChild);
     }

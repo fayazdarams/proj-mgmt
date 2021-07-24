@@ -1,6 +1,6 @@
 
 <div id="AccountForm" class="container shadow card px-4 pb-4 pt-1 my-4">
-<div class="row p-0">
+<div class="row p-2">
 <div class="col-12 text-center  text-primary" style="">
    <b data-id="title">ADD NEW Account </b>
   </div>
@@ -120,8 +120,8 @@ input[type=number] {
             <div class="col"> Group </div>
               <div class="col-8">
               <select data-id="group" data-field="_10" style="max-width:150px;" class="form-control form-control-sm" >
-              <option>SALE</option>
-              <option>PURCHASE</option>
+              <option value="1">SALE</option>
+              <option value="1">PURCHASE</option>
             </select>
                </div>  
     </div>
@@ -137,46 +137,37 @@ input[type=number] {
         </div>
     </div>
 
-    <div class="row m-1">
-       <div class="col">Prev Year Balance</div>
-       <div class="col"> <input autocomplete="off" data-id="preYearBalance" data-field="_12" type="number" class="form-control form-control-sm" placeholder=""></div>
-       <div class="col" >
-          <select class="form-control form-control-sm"> <option>Cr.</option>
-              <option>Dr.</option>
-          </select>
-        </div>
-    </div>
    
    
     <div class="row m-1">
             <div class="col">GSTIN/UIN</div>
             <div class="col-4"> 
-              <input data-id="gstin" data-field="_13" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="gstin" data-field="_12" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
               </div>
             <div class="col">TIN</div>
               <div class="col-4">
-              <input data-id="tin" data-field="_14" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="tin" data-field="_13" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">IT PAN</div>
             <div class="col-4"> 
-              <input data-id="pan" data-field="_15" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="pan" data-field="_14" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
               </div>
             <div class="col">Ward</div>
               <div class="col-4">
-              <input data-id="ward"  data-field="_16" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="ward"  data-field="_15" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">CST No</div>
             <div class="col-4"> 
-              <input data-id="cst" data-field="_17" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="cst" data-field="_16" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
               </div>
             <div class="col">lST No</div>
               <div class="col-4">
-              <input data-id="lst"  data-field="_18" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="lst"  data-field="_17" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -227,10 +218,8 @@ input[type=number] {
         
        };
 
-       AccountForm
-      .newItem = function(){
-        this.save.onclick=function(){AccountForm
-      .saveItem();};
+       AccountForm.newItem = function(){
+        this.save.onclick=function(){AccountForm.saveItem();};
        // this.clear(); 
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
@@ -387,16 +376,22 @@ input[type=number] {
        };     
 
 
-   AccountForm
-  .saveItem= function(){
-    if(!this.validate())
-          return;
-     var item =this.getFieldsAsObject();
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
+   AccountForm.saveItem= function(){
+    //if(!this.validate())
+     //     return;
 
+
+     var account ={};   /// new obj
+     fetchFieldsFromForm(account,this,this,this);
+        var link="";
+      for(var k in account){
+        link+=k+"="+encodeURIComponent(account[k])+"&";
+        //console.log(k);
+      }
+     
+      alert(link);
+
+      return ;
 
         var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
