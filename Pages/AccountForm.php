@@ -1,6 +1,6 @@
 
 <div id="AccountForm" class="container shadow card px-4 pb-4 pt-1 my-4">
-<div class="row p-0">
+<div class="row p-2">
 <div class="col-12 text-center  text-primary" style="">
    <b data-id="title">ADD NEW Account </b>
   </div>
@@ -112,7 +112,7 @@ input[type=number] {
     <div class="col">
 
 <!-- ITEM PRICE INFO  -->
-<fieldset class="card px-2  pb-2" style="">
+<fieldset class=" px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Other Details </legend>
     
 
@@ -120,8 +120,8 @@ input[type=number] {
             <div class="col"> Group </div>
               <div class="col-8">
               <select data-id="group" data-field="_10" style="max-width:150px;" class="form-control form-control-sm" >
-              <option>SALE</option>
-              <option>PURCHASE</option>
+              <option value="1">SALE</option>
+              <option value="1">PURCHASE</option>
             </select>
                </div>  
     </div>
@@ -129,23 +129,15 @@ input[type=number] {
 
     <div class="row m-1">
        <div class="col">Op Balance</div>
-       <div class="col"> <input autocomplete="off" data-id="openingBalance" data-field="_11" type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col"> <input autocomplete="off" data-id="openingBalance"  type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" >
-          <select class="form-control form-control-sm"> <option>Cr.</option>
-              <option>Dr.</option>
+          <select class="form-control form-control-sm" data-id="openingBalanceCrDr"> 
+              <option value="1">Cr.</option>
+              <option value="2">Dr.</option>
           </select>
         </div>
     </div>
 
-    <div class="row m-1">
-       <div class="col">Prev Year Balance</div>
-       <div class="col"> <input autocomplete="off" data-id="preYearBalance" data-field="_12" type="number" class="form-control form-control-sm" placeholder=""></div>
-       <div class="col" >
-          <select class="form-control form-control-sm"> <option>Cr.</option>
-              <option>Dr.</option>
-          </select>
-        </div>
-    </div>
    
    
     <div class="row m-1">
@@ -227,10 +219,8 @@ input[type=number] {
         
        };
 
-       AccountForm
-      .newItem = function(){
-        this.save.onclick=function(){AccountForm
-      .saveItem();};
+       AccountForm.newItem = function(){
+        this.save.onclick=function(){AccountForm.saveItem();};
        // this.clear(); 
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
@@ -387,32 +377,44 @@ input[type=number] {
        };     
 
 
-   AccountForm
-  .saveItem= function(){
-    if(!this.validate())
-          return;
-     var item =this.getFieldsAsObject();
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
+   AccountForm.saveItem= function(){
+    //if(!this.validate())
+     //     return;
 
+
+     var account ={};   /// new obj
+     fetchFieldsFromForm(account,this,this,this);
+
+     if(this.openingBalanceCrDr.value==1){
+        account["_11"]= this.openingBalance.value;
+        account["_12"]= 0;
+     }
+      else{
+        account["_11"]= 0;
+        account["_12"]= this.openingBalance.value;
+      }
+        var link="";
+      for(var k in account){
+        link+=k+"="+encodeURIComponent(account[k])+"&";
+      }
+        
+     // alert(link);
+     // return ;
 
         var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
+              console.log(this.responseText);
            var obj=JSON.parse(this.responseText);
            //  var mb=document.getElementById("messageBox");
               if(obj.success)
-                AccountForm
-              .showSuccess(obj.message);
+                AccountForm.showSuccess(obj.message);
               else
-              AccountForm
-            .showError(obj.message);   
+              AccountForm.showError(obj.message);   
 
-          };
+              };
           }
-          xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
+          xhttp.open("GET", "../functions.php?action=saveaccount&"+link, true);
           xhttp.send();
 }
 
