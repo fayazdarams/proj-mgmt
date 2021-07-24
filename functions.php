@@ -5,18 +5,26 @@ if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 //sleep(1);
  switch($action){
+    case "savepromo":
+      $str=getParams();
+      $u=new User();
+      $u->initConnection();
+      $con=$u->getConnection();
+      $rs=mysqli_query($con,"INSERT INTO item_promotion VALUES$str");
+       if($rs)
+       echo '{"success":true,"message":"Promotion added successfully!"}'; 
+        else
+      echo '{"success":false,"message":"' . mysqli_error($con) . '"}'; 
+      $u->closeConnection();
+      break;
     case "itemlistname":
          $key= $_REQUEST["key"];
          $u=new User();
          $u->initConnection();
-         mysqli_select_db($u->getConnection(),"test");
+        // mysqli_select_db($u->getConnection(),"test");
         $rs= $u->query("SELECT name,id from items where name LIKE '$key%';");
-         //$con=$u->getConnection();
-        // mysqli_select_db($con,"test");
-        // $rs=mysqli_query($con,"SELECT name,id from items where name LIKE '%$key%';");
-
-        // $ct=mysqli_num_rows($rs);
         echo '{"values":'. $rs .'}';
+        $u->closeConnection();
       break;
     case "login":
         $u=new User();
@@ -38,15 +46,21 @@ if(isset($_REQUEST["action"])){
       $u=new User();
       $u->initConnection();
       $con=$u->getConnection();
-      mysqli_select_db($con,"test");
       echo $u->getAllItems();
       $u->closeConnection();
       break;
+      case "getallpromotions":
+         $u=new User();
+         $u->initConnection();
+         echo $u->getAllPromotions();
+         $u->closeConnection();
+         break;
+
     case "deleteitem":
       $u=new User();
       $u->initConnection();
       $con=$u->getConnection();
-      mysqli_select_db($con,"test");
+     // mysqli_select_db($con,"test");
       $rs= mysqli_query($con,"DELETE FROM items WHERE id = ". $_REQUEST["id"] .";");
       if($rs)
          echo '{"success":true,"message":"Item deleted successfuly!"}';
@@ -180,27 +194,41 @@ if(isset($_REQUEST["action"])){
        break; 
 
        case "saveaccount":
-         $str="(";
-         $ct=0;
-         foreach($_REQUEST as $key => $val){
-            if($key!="action"){
-               if($ct==0)
-                  $str = $str . "'" . $val . "'";
-               else 
-                  $str = $str . ",'" . $val . "'";
-               $ct++;
-            }
-        }
-
-       $str =$str . ");";
-        //echo $str;
-         echo '{"success":true,"message":' . $str . '}'; 
+        
+       $str=getParams();
+      $u=new User();
+      $u->initConnection();
+      $con=$u->getConnection();
+      $rs=mysqli_query($con,"INSERT INTO accounts VALUES$str");
+       if($rs)
+       echo '{"success":true,"message":"Account added successfully!"}'; 
+        else
+      echo '{"success":false,"message":"' . mysqli_error($con) . '"}'; 
+      $u->closeConnection();
 
          break;
 
     }
 
+
 }
-   
+
+
+function getParams(){
+   $str="(";
+   $ct=0;
+   foreach($_REQUEST as $key => $val){
+      if($key!="action"){
+         if($ct==0)
+            $str = $str . "'" . $val . "'";
+         else 
+            $str = $str . ",'" . $val . "'";
+         $ct++;
+      }
+  }
+
+ $str =$str . ");";
+ return $str;
+ }
   
 ?>

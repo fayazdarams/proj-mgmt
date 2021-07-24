@@ -16,7 +16,7 @@
             <div class="col">
                 Name
               </div>
-              <div class="col-8">
+              <div class="col-8"> <input type="hidden" data-id="id" data-field="_0" /> 
               <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" data-field="_1" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
     </div>
@@ -120,8 +120,19 @@ input[type=number] {
             <div class="col"> Group </div>
               <div class="col-8">
               <select data-id="group" data-field="_10" style="max-width:150px;" class="form-control form-control-sm" >
-              <option value="1">SALE</option>
-              <option value="1">PURCHASE</option>
+              <?php
+           // include "../user.php";
+            unset($u);
+            $u=new User();
+            $u->initConnection();
+            $con=$u->getConnection();
+            $rs=mysqli_query($con,"SELECT * FROM account_types");
+             while($row = mysqli_fetch_row($rs)){
+               echo "<option value=$row[0]>" . $row[1] . "</option>"; 
+             }
+             $u->closeConnection();
+            
+          ?>
             </select>
                </div>  
     </div>

@@ -11,6 +11,7 @@ public $con;
   function initConnection(){
     //  echo hash("sha256","admin");
     $this->con=mysqli_connect("localhost","root","");
+    mysqli_select_db( $this->con,"test");
   //  if($this->con)
   //  echo  "Connection successful<br>";
   //  else
@@ -106,6 +107,11 @@ public $con;
     // return '{"items":' . $res . "}";  
       return $res;
  }
+ function getAllPromotions(){
+  $q="SELECT * FROM item_promotion;";
+   $res=$this->query($q); 
+    return $res;
+}
 
    function query($q){
     $res="";
