@@ -1,5 +1,5 @@
 
-<div id="Dashboard" class="row show-grid py-3">
+<div id="Dashboard" class="row show-grid py-3"> 
             <!-- Customer ROW -->
             <div class="col-md-6">
             <!-- Customer record -->
@@ -124,7 +124,7 @@
 
           </div>
           
-  <!-- Custom styles for this template-->
+  <!-- Custom styles for this template abbbbbb-->
 
   
 
