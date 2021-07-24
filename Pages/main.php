@@ -287,13 +287,25 @@ function traceChildren(root,parent,child){
 
 
 
-   function autocomplete(inp, arr) {
+   function autocomplete(inp, arrObj) {
+    var arr=[];
+
+    if(arrObj.length==0){
+      closeAllLists();
+      return;
+    }
+       
+    for (i = 0; i < arrObj.length; i++){
+       arr.push(arrObj[i]["name"]);
+    }
+    
   /*the autocomplete function takes two arguments,
   the text field element and an array of possible autocompleted values:*/
   var currentFocus;
   /*execute a function when someone writes in the text field:*/
-  inp.addEventListener("input", function(e) {
-      var a, b, i, val = this.value;
+  //inp.addEventListener("keyup", function(e) {
+   // alert("inv");
+      var a, b, i, val = inp.value;
       /*close any already open lists of autocompleted values*/
       closeAllLists();
       if (!val) { return false;}
@@ -303,7 +315,7 @@ function traceChildren(root,parent,child){
       a.setAttribute("id", this.id + "autocomplete-list");
       a.setAttribute("class", "autocomplete-items");
       /*append the DIV element as a child of the autocomplete container:*/
-      this.parentNode.appendChild(a);
+      inp.parentNode.appendChild(a);
       /*for each item in the array...*/
       for (i = 0; i < arr.length; i++) {
         /*check if the item starts with the same letters as the text field value:*/
@@ -327,7 +339,7 @@ function traceChildren(root,parent,child){
           a.appendChild(b);
         }
       }
-  });
+ // });
   /*execute a function presses a key on the keyboard:*/
   inp.addEventListener("keydown", function(e) {
       var x = document.getElementById(this.id + "autocomplete-list");

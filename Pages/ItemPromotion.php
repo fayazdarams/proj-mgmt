@@ -16,13 +16,13 @@
               <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Promotions Details </legend>
               <div class="row m-1">
                   <div  class="col" >Name</div>
-                  <div class="col-9 "> <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Promotion Name">required="required" data-error="Please enter your full name."> </div>  
+                  <div class="col-9 "> <input autofocus="true" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Promotion Name">required="required" data-error="Please enter your full name."> </div>  
               </div>
 
               <div 
                   class="row m-1">
                   <div  class="col">Item Name</div>
-                  <div class="col-9"> <input autocomplete="off" data-id="Itemname" type="text" class="form-control form-control-sm" placeholder=""></div>  
+                  <div class="col-9"> <input autocomplete="off" data-id="Itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
               </div>
               
               <div class="row m-1">
@@ -79,14 +79,48 @@
    traceChildren(ItemPromotion,ItemPromotion,ItemPromotion);
    ItemPromotion.init=function()
    {
-           this.Itemname.onkeyup=function()
+
+    ItemPromotion.name.onfocusout = function(){
+         if(this.value.length<1){
+             this.focus();
+               // alert("Empty field!");
+         }
+           
+
+            //console.log(this.value.length)
+        }
+
+
+       this.Itemname.onkeyup=function()
            {
-              console.log(ItemPromotion);
+             // autocomplete(ItemPromotion.Itemname,countries)
+
+         var xhttp = new XMLHttpRequest();
+          xhttp.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+            //  console.log(this.responseText);
+           var obj=JSON.parse(this.responseText);
+           //  var mb=document.getElementById("messageBox");
+         //  console.log(this.responseText);   
+                    
+              autocomplete(ItemPromotion.Itemname,obj.values);
+              };
+          }
+          xhttp.open("GET", "../functions.php?action=itemlistname&key="+ ItemPromotion.Itemname.value, true);
+          xhttp.send();
            }
+
+       this.save.onclick= function()
+                        { 
+                            alert("Save");
+                        } 
+
    }
 
    ItemPromotion.newItem= function()
    {
   
    }
+
+   
 </script>

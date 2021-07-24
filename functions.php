@@ -3,15 +3,20 @@ include "user.php";
 
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
-sleep(1);
+//sleep(1);
  switch($action){
-    case "temp":
+    case "itemlistname":
+         $key= $_REQUEST["key"];
+         $u=new User();
+         $u->initConnection();
+         mysqli_select_db($u->getConnection(),"test");
+        $rs= $u->query("SELECT name,id from items where name LIKE '$key%';");
+         //$con=$u->getConnection();
+        // mysqli_select_db($con,"test");
+        // $rs=mysqli_query($con,"SELECT name,id from items where name LIKE '%$key%';");
 
-      foreach($_REQUEST as $key => $val){
-          if($key!="action")
-         echo $key . " " . $val;
-
-      }
+        // $ct=mysqli_num_rows($rs);
+        echo '{"values":'. $rs .'}';
       break;
     case "login":
         $u=new User();
@@ -186,7 +191,7 @@ sleep(1);
                $ct++;
             }
         }
-        
+
        $str =$str . ");";
         //echo $str;
          echo '{"success":true,"message":' . $str . '}'; 

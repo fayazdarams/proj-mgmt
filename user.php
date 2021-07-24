@@ -108,7 +108,7 @@ public $con;
  }
 
    function query($q){
-    $res;
+    $res="";
     if($result = mysqli_query($this->con,$q)){
         $sz= mysqli_num_rows($result);
       for($i=0;$i<$sz;$i++){
