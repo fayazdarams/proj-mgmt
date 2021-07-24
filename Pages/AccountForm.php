@@ -112,7 +112,7 @@ input[type=number] {
     <div class="col">
 
 <!-- ITEM PRICE INFO  -->
-<fieldset class="card px-2  pb-2" style="">
+<fieldset class=" px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Other Details </legend>
     
 
@@ -129,10 +129,11 @@ input[type=number] {
 
     <div class="row m-1">
        <div class="col">Op Balance</div>
-       <div class="col"> <input autocomplete="off" data-id="openingBalance" data-field="_11" type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col"> <input autocomplete="off" data-id="openingBalance"  type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" >
-          <select class="form-control form-control-sm"> <option>Cr.</option>
-              <option>Dr.</option>
+          <select class="form-control form-control-sm" data-id="openingBalanceCrDr"> 
+              <option value="1">Cr.</option>
+              <option value="2">Dr.</option>
           </select>
         </div>
     </div>
@@ -142,32 +143,32 @@ input[type=number] {
     <div class="row m-1">
             <div class="col">GSTIN/UIN</div>
             <div class="col-4"> 
-              <input data-id="gstin" data-field="_12" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="gstin" data-field="_13" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
               </div>
             <div class="col">TIN</div>
               <div class="col-4">
-              <input data-id="tin" data-field="_13" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="tin" data-field="_14" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">IT PAN</div>
             <div class="col-4"> 
-              <input data-id="pan" data-field="_14" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="pan" data-field="_15" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
               </div>
             <div class="col">Ward</div>
               <div class="col-4">
-              <input data-id="ward"  data-field="_15" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="ward"  data-field="_16" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">CST No</div>
             <div class="col-4"> 
-              <input data-id="cst" data-field="_16" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="cst" data-field="_17" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
               </div>
             <div class="col">lST No</div>
               <div class="col-4">
-              <input data-id="lst"  data-field="_17" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-id="lst"  data-field="_18" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -383,31 +384,37 @@ input[type=number] {
 
      var account ={};   /// new obj
      fetchFieldsFromForm(account,this,this,this);
+
+     if(this.openingBalanceCrDr.value==1){
+        account["_11"]= this.openingBalance.value;
+        account["_12"]= 0;
+     }
+      else{
+        account["_11"]= 0;
+        account["_12"]= this.openingBalance.value;
+      }
         var link="";
       for(var k in account){
         link+=k+"="+encodeURIComponent(account[k])+"&";
-        //console.log(k);
       }
-     
-      alert(link);
-
-      return ;
+        
+     // alert(link);
+     // return ;
 
         var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
+              console.log(this.responseText);
            var obj=JSON.parse(this.responseText);
            //  var mb=document.getElementById("messageBox");
               if(obj.success)
-                AccountForm
-              .showSuccess(obj.message);
+                AccountForm.showSuccess(obj.message);
               else
-              AccountForm
-            .showError(obj.message);   
+              AccountForm.showError(obj.message);   
 
-          };
+              };
           }
-          xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
+          xhttp.open("GET", "../functions.php?action=saveaccount&"+link, true);
           xhttp.send();
 }
 

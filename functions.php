@@ -174,6 +174,25 @@ sleep(1);
 
        break; 
 
+       case "saveaccount":
+         $str="(";
+         $ct=0;
+         foreach($_REQUEST as $key => $val){
+            if($key!="action"){
+               if($ct==0)
+                  $str = $str . "'" . $val . "'";
+               else 
+                  $str = $str . ",'" . $val . "'";
+               $ct++;
+            }
+        }
+        
+       $str =$str . ");";
+        //echo $str;
+         echo '{"success":true,"message":' . $str . '}'; 
+
+         break;
+
     }
 
 }
