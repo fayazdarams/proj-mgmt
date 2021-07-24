@@ -286,7 +286,9 @@ function traceChildren(root,parent,child){
 
 
 
+  function populateAutocomplete(arrObj){
 
+  }
    function autocomplete(inp, arrObj) {
     var arr=[];
 
@@ -303,7 +305,7 @@ function traceChildren(root,parent,child){
   the text field element and an array of possible autocompleted values:*/
   var currentFocus;
   /*execute a function when someone writes in the text field:*/
-  //inp.addEventListener("keyup", function(e) {
+    function populateList (e) {
    // alert("inv");
       var a, b, i, val = inp.value;
       /*close any already open lists of autocompleted values*/
@@ -339,7 +341,8 @@ function traceChildren(root,parent,child){
           a.appendChild(b);
         }
       }
- // });
+  }
+  populateList();
   /*execute a function presses a key on the keyboard:*/
   inp.addEventListener("keydown", function(e) {
       var x = document.getElementById(this.id + "autocomplete-list");
