@@ -393,26 +393,28 @@ input[type=number] {
      //     return;
     
 
-     var account ={};   /// new obj
-     account["_1"]= '';
-     account["_2"]= '';
-     account["_3"]='';
-     account["_4"]= '';
-     account["_4"]= '';
-     account["_5"]= '';
-     account["_6"]= '';
-     account["_7"]= '';
-     account["_8"]= '';
-     account["_9"]= '';
-     account["_10"]='';
-     account["_11"]= 0;
-     account["_12"]= 0;
-     account["_13"]= 0;
-     account["_14"]= '';
-     account["_15"]= '';
-     account["_16"]= '';
-     account["_17"]= '';
-     account["_18"]= '';
+     var account={
+                    _1:'',
+                    _2:'',
+                    _3:'',
+                    _4:'',
+                    _5:'',
+                    _6:'',
+                    _7:'',
+                    _8:'',
+                    _9:'',
+                    _10:'',
+                    _11:0,
+                    _12:0,
+                    _13:0,
+                    _14:'',
+                    _15:'',
+                    _16:'',
+                    _17:'',
+                    _18:'',
+                   };   /// new obj
+     
+    
 
      fetchFieldsFromForm(account,this,this,this);
 
@@ -428,8 +430,7 @@ input[type=number] {
         link+=k+"="+encodeURIComponent(account[k])+"&";
       }
         
-      alert(link);
-     // return ;
+        // return ;
 
         var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
