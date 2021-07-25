@@ -13,31 +13,32 @@
     <fieldset class="cardb px-2 pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Details </legend>
     <div class="row m-1">
-            <div class="col">
-                Name
-              </div>
-              <div class="col-8"> <input type="hidden" data-id="id" data-field="_0" /> 
-              <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" data-field="_1" type="text" class="form-control form-control-sm" placeholder="Product Name">
+            <div class="col">name</div>
+              <div class="col-8"> 
+              <input autocomplete="off" data-id="name" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
-            <div class="col">Alias  </div>
-              <div class="col-8">
-              <input autocomplete="off" data-id="alias" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
-    <div class="row m-1">
             <div class="col">Print Name</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="Print Name">
+              <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
+  
+  
+    <div class="row m-1">
+            <div class="col">Alias  </div>
+              <div class="col-8">
+              <input autocomplete="off" data-id="alias" data-field="_4" type="text" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+    
   
     <div class="row m-1">
             <div class="col">Address</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="address" data-field="_4" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="address" data-field="_5" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -46,7 +47,7 @@
     <div class="row m-1">
             <div class="col-4">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-field="_5" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-field="_6" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div> 
                
     </div>
@@ -54,7 +55,7 @@
     <div class="row m-1">
     <div class="col-4">WhatsApp</div>
          <div class="col-8">
-          <input data-id="whatsapp" data-field="_6" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
+          <input data-id="whatsapp" data-field="_7" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
            </div> 
      </div>
 
@@ -62,20 +63,20 @@
      <div class="row m-1">
             <div class="col"> Email</div>
               <div class="col-8">
-              <input data-id="email" data-field="_7" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" data-field="_8" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
                </div>   
     </div>
     <div class="row m-1">
     <div class="col">Fax</div>
               <div class="col-8">
-              <input data-id="fax" data-field="_8" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
+              <input data-id="fax" data-field="_9" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>        
 
     <div class="row m-1">
             <div class="col"> Aadhaar No</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="aadhaar" data-field="_9" style="max-width:200px" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="aadhaar" data-field="_10" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
    
@@ -85,8 +86,6 @@
 
   </fieldset>
 <!-- ITEM DETAILS END -->
-
-
 
 
     <style>
@@ -117,9 +116,9 @@ input[type=number] {
     
 
     <div class="row m-1">
-            <div class="col"> Group </div>
-              <div class="col-8">
-              <select data-id="group" data-field="_10" style="max-width:150px;" class="form-control form-control-sm" >
+            <div class="col"> Type of Account </div>
+              <div class="col-7">
+              <select data-id="group" data-field="_11" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
             unset($u);
@@ -138,10 +137,10 @@ input[type=number] {
     </div>
 
 
-    <div class="row m-1">
-       <div class="col">Op Balance</div>
-       <div class="col"> <input autocomplete="off" data-id="openingBalance"  type="number" class="form-control form-control-sm" placeholder=""></div>
-       <div class="col" >
+    <div class="row m-2">
+       <div class="col-5" >Opening Balance</div>
+       <div class="col-4"> <input autocomplete="off" data-id="openingBalance"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col" style="max-width: 90px;" >
           <select class="form-control form-control-sm" data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
               <option value="2">Dr.</option>
@@ -152,41 +151,42 @@ input[type=number] {
    
    
     <div class="row m-1">
-            <div class="col">GSTIN/UIN</div>
-            <div class="col-4"> 
-              <input data-id="gstin" data-field="_13" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+            <div class="col">GSTIN/UIN Number</div>
+            <div class="col-7"> 
+              <input data-id="gstin" data-field="_14" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
               </div>
-            <div class="col">TIN</div>
-              <div class="col-4">
-              <input data-id="tin" data-field="_14" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+    </div>
+    <div class="row m-1">
+              <div class="col">TIN/CST/VAT Number</div>
+              <div class="col-7">
+              <input data-id="tin" data-field="_15" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
-            <div class="col">IT PAN</div>
-            <div class="col-4"> 
-              <input data-id="pan" data-field="_15" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
-              </div>
+              <div class="col">LST Number</div>
+              <div class="col-7">
+              <input data-id="lst" data-field="_16" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+
+    <div class="row m-1">
+              <div class="col">PAN Number</div>
+              <div class="col-7">
+              <input data-id="pan" data-field="_17" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+
+    <div class="row m-1">
             <div class="col">Ward</div>
-              <div class="col-4">
-              <input data-id="ward"  data-field="_16" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <div class="col-7">
+              <input data-id="ward"  data-field="_18" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
-    <div class="row m-1">
-            <div class="col">CST No</div>
-            <div class="col-4"> 
-              <input data-id="cst" data-field="_17" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
-              </div>
-            <div class="col">lST No</div>
-              <div class="col-4">
-              <input data-id="lst"  data-field="_18" style="" type="number" value="0" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
+      
 
 
-   
-
-
+    
     
 
    </fieldset>
@@ -221,7 +221,7 @@ input[type=number] {
 
    AccountForm
   .init = function(){
-        this.name.onkeyup=function(e){
+    this.name.onkeyup=function(e){
            AccountForm
           .printName.value=AccountForm
           .name.value; console.log(e);
@@ -391,25 +391,44 @@ input[type=number] {
    AccountForm.saveItem= function(){
     //if(!this.validate())
      //     return;
-
+    
 
      var account ={};   /// new obj
+     account["_1"]= '';
+     account["_2"]= '';
+     account["_3"]='';
+     account["_4"]= '';
+     account["_4"]= '';
+     account["_5"]= '';
+     account["_6"]= '';
+     account["_7"]= '';
+     account["_8"]= '';
+     account["_9"]= '';
+     account["_10"]='';
+     account["_11"]= 0;
+     account["_12"]= 0;
+     account["_13"]= 0;
+     account["_14"]= '';
+     account["_15"]= '';
+     account["_16"]= '';
+     account["_17"]= '';
+     account["_18"]= '';
+
      fetchFieldsFromForm(account,this,this,this);
 
      if(this.openingBalanceCrDr.value==1){
-        account["_11"]= this.openingBalance.value;
-        account["_12"]= 0;
+        account["_12"]= this.openingBalance.value;
+     
      }
       else{
-        account["_11"]= 0;
-        account["_12"]= this.openingBalance.value;
+        account["_13"]= this.openingBalance.value;
       }
         var link="";
       for(var k in account){
         link+=k+"="+encodeURIComponent(account[k])+"&";
       }
         
-     // alert(link);
+      alert(link);
      // return ;
 
         var xhttp = new XMLHttpRequest();
