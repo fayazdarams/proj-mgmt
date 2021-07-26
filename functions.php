@@ -58,12 +58,19 @@ if(isset($_REQUEST["action"])){
          $u->closeConnection();
       break;
 
-      case "getallpromotions":
+      case "getallitempromotions":
          $u=new User();
          $u->initConnection();
-         echo $u->getAllPromotions();
+         echo $u->getAllItemPromotions();
          $u->closeConnection();
          break;
+
+         case "getallreceiptpromotions":
+            $u=new User();
+            $u->initConnection();
+            echo $u->getAllReceiptPromotions();
+            $u->closeConnection();
+            break;
 
     case "deleteitem":
       $u=new User();

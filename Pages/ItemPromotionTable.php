@@ -109,7 +109,7 @@ ItemPromotionTable.getActionField=function(cell,formatterParams, onRendered){
 ItemPromotionTable.refresh=function(){
   var x= ItemPromotionTable.getElementsByClassName("tabulator-table")[0];
   x.style.height="";
-      this.table.setData("../functions.php?action=getallpromotions")
+      this.table.setData("../functions.php?action=getallitempromotions")
       .then(function(e){
         //alert("ld") 
          // var x=document.getElementById("ItemPromotionTableContainer");

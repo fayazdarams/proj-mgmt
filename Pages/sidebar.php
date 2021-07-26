@@ -83,8 +83,8 @@
                     <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
                              <li><a onclick="showItemPromotionTable()">Item Promotion</a></li>
-                             <li><a onclick="showAllGroupPromotion()">Group Promotion</a></li>
-                             <li><a onclick="showAllReceiptPromotion()">Receipt Promotion</a></li>
+                             <li><a onclick="showGroupPromotionTable()">Group Promotion</a></li>
+                             <li><a onclick="showReceiptPromotionTable()">Receipt Promotion</a></li>
                     </ul>
                 </li> 
               </ul>
