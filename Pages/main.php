@@ -441,6 +441,7 @@ Dashboard.refresh();
 ItemPromotion.init();
 ItemPromotionTable.init();
 //getData("mainContainer","../functions.php?action=getallitems",null);
+ReceiptPromotionTable.init();
 
 AccountsTable.init();
 SalesForm.init();
