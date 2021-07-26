@@ -417,6 +417,7 @@ include "ItemPromotion.php";
 include "ItemPromotionTable.php";
 include "ReceiptPromotionTable.php";
 include "AccountsTable.php"
+include "salesForm.php"
 ?>
 </div>
 
