@@ -1,4 +1,3 @@
-
 <div 
      id="ItemPromotion" class="container shadow card px-4 pb-4 pt-1 my-4">
      <div 
