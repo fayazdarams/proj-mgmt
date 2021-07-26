@@ -416,6 +416,7 @@ include "AccountForm.php";
 include "ItemPromotion.php";
 include "ItemPromotionTable.php";
 include "ReceiptPromotionTable.php";
+include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesForm.php";
 ?>
@@ -441,29 +442,32 @@ Dashboard.refresh();
 ItemPromotion.init();
 ItemPromotionTable.init();
 //getData("mainContainer","../functions.php?action=getallitems",null);
+ReceiptPromotion.init();
 ReceiptPromotionTable.init();
 
 AccountsTable.init();
 SalesForm.init();
 
 
-function showSalesForm(){
-   clearMainContainer();
-   mainContainer.appendChild( SalesForm);
-   
 
-}
-
+// PROMOS START
 function showItemPromotion(){
- clearMainContainer();
+ clearMainContainer(); 
    mainContainer.appendChild( ItemPromotion);
    ItemPromotion.newPromo();  
 
 }
 function showItemPromotionTable(){
  clearMainContainer();
-   mainContainer.appendChild( ItemPromotionTable);
+   mainContainer.appendChild(ItemPromotionTable);
    ItemPromotionTable.refresh();  
+
+}
+
+function showReceiptPromotion(){
+ clearMainContainer();
+   mainContainer.appendChild( ReceiptPromotion);
+  // ReceiptPromotionTable.refresh();  
 
 }
 
@@ -473,8 +477,15 @@ function showReceiptPromotionTable(){
    ReceiptPromotionTable.refresh();  
 
 }
+//PROMOS END
 
 
+function showSalesForm(){
+   clearMainContainer();
+   mainContainer.appendChild( SalesForm);
+   
+
+}
 
 function showItem(item){
  
