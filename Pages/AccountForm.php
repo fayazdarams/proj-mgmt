@@ -13,7 +13,7 @@
     <fieldset class="cardb px-2 pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Details </legend>
     <div class="row m-1">
-            <div class="col">name</div>
+            <div class="col">Name</div>
               <div class="col-8"> 
               <input type="hidden" data-id="id" data-field="_1"  >  
               <input autocomplete="off" data-id="name" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
