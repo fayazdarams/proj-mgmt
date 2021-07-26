@@ -114,8 +114,13 @@ public $con;
     return $res;
 }
 
- function getAllPromotions(){
+ function getAllItemPromotions(){
   $q="SELECT * FROM item_promotion;";
+   $res=$this->query($q); 
+    return $res;
+}
+function getAllReceiptPromotions(){
+  $q="SELECT * FROM receipt_promotion;";
    $res=$this->query($q); 
     return $res;
 }

@@ -415,6 +415,7 @@ include "ItemForm.php";
 include "AccountForm.php";
 include "ItemPromotion.php";
 include "ItemPromotionTable.php";
+include "ReceiptPromotionTable.php";
 include "AccountsTable.php"
 ?>
 </div>
@@ -455,6 +456,12 @@ function showItemPromotionTable(){
 
 }
 
+function showReceiptPromotionTable(){
+ clearMainContainer();
+   mainContainer.appendChild( ReceiptPromotionTable);
+   ReceiptPromotionTable.refresh();  
+
+}
 
 
 
