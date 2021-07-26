@@ -6,7 +6,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="filterItems()" id="filterName" type="text" class="form-control" placeholder="Search Here">
+    <input style="max-width:300px;" onkeyup="filterPromotion(this)" type="text" class="form-control" placeholder="Search Here">
     <button onclick="showReceiptPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Receipt Promotion</button>
   
   </div>
@@ -38,9 +38,11 @@
   </style>
 <script>
 var ReceiptPromotionTable= document.getElementById("ReceiptPromotionTable");
-function filterItems(){
- // var filtername=document.getElementById("filterName");
- // ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",filterName.value);
+
+function filterPromotion(el){
+  //  var filtername=document.getElementById("filterName");
+
+  ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",el.value);
 
 }
 //traceChildren(ReceiptPromotionTable,ReceiptPromotionTable,ReceiptPromotionTable);
