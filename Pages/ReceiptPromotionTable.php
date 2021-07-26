@@ -112,12 +112,12 @@ ReceiptPromotionTable.refresh=function(){
       .then(function(e){
         //alert("ld") 
          // var x=document.getElementById("ReceiptPromotionTableContainer");
-          var x= ReceiptPromotionTable.getElementsByClassName("tabulator-table")[0];
-          var pheight=x.getBoundingClientRect().height;
+        //  var x= ReceiptPromotionTable.getElementsByClassName("tabulator-table")[0];
+         // var pheight=x.getBoundingClientRect().height;
 
        // console.log(ReceiptPromotionTable)
       
-        x.style.height=pheight+"px";
+       // x.style.height=pheight+"px";
         
         })
   };
