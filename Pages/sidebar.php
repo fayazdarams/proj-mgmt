@@ -59,7 +59,7 @@
                     <a href="#homeSubmenuSales" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-box fa-fw"></i> Sales</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuSales">
                         <li>
-                            <a onclick="showItem()">Add</a>
+                            <a onclick="showSalesForm()">Add</a>
                         </li>
                         <li>
                             <a onclick="showAllItems()">List</a>

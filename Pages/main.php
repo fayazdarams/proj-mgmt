@@ -416,8 +416,8 @@ include "AccountForm.php";
 include "ItemPromotion.php";
 include "ItemPromotionTable.php";
 include "ReceiptPromotionTable.php";
-include "AccountsTable.php"
-include "salesForm.php"
+include "AccountsTable.php";
+include "salesForm.php";
 ?>
 </div>
 
@@ -443,6 +443,15 @@ ItemPromotionTable.init();
 //getData("mainContainer","../functions.php?action=getallitems",null);
 
 AccountsTable.init();
+SalesForm.init();
+
+
+function showSalesForm(){
+   clearMainContainer();
+   mainContainer.appendChild( SalesForm);
+   
+
+}
 
 function showItemPromotion(){
  clearMainContainer();

@@ -1,5 +1,5 @@
 
-<div id="AccountForm" class="container shadow card px-4 pb-4 pt-1 my-4">
+<div id="SalesForm" class="container shadow card px-4 pb-4 pt-1 my-4">
 <div class="row p-2">
 <div class="col-12 text-center  text-primary" style="">
    <b data-id="title">ADD Sales Account </b>
@@ -135,47 +135,46 @@ input[type=number] {
 
 
 
-   var AccountForm=document.getElementById("AccountForm"); 
-   traceChildren(AccountForm,AccountForm,AccountForm);
+   var SalesForm=document.getElementById("SalesForm"); 
+   traceChildren(SalesForm,SalesForm,SalesForm);
 
 
-   AccountForm
-  .init = function(){
+   SalesForm.init = function(){
     this.name.onkeyup=function(e){
-           AccountForm
-          .printName.value=AccountForm
+           SalesForm
+          .printName.value=SalesForm
           .name.value; console.log(e);
             };
        // $('#name').tooltip({trigger:"manual",placement:"top"});
         
        };
 
-       AccountForm.newAccount = function(){
-        this.save.onclick=function(){AccountForm.saveAccount();};
+       SalesForm.newAccount = function(){
+        this.save.onclick=function(){SalesForm.saveAccount();};
        // this.clear(); 
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
        // this.cancel.onclick=showDashboard;
        }
-       AccountForm.editAccount=function(obj){
-            AccountForm
+       SalesForm.editAccount=function(obj){
+            SalesForm
           .item=obj;
             this.populateWith(obj);
             this.save.onclick=function(){
-                      AccountForm
+                      SalesForm
                     .updateItem();
-                     // confirm(AccountForm.item + "Update ele");
+                     // confirm(SalesForm.item + "Update ele");
                       
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
             this.cancel.onclick= showAllItems;         
        }
- AccountForm
+ SalesForm
       .setTitle= function(t){
            this.title.innerHTML=t;
        };
-AccountForm
+SalesForm
       .clear=function(){
         this.name.value="";
         this.alias.value="";
@@ -193,7 +192,7 @@ AccountForm
         this.messageBox.style.visibility="hidden";
 
        }; 
- AccountForm
+ SalesForm
       .validate=function(){
          var rval=true;
          if(this.name.value.length==0){
@@ -209,7 +208,7 @@ AccountForm
            return rval;
           
        }
- AccountForm
+ SalesForm
       .populateWith=function(obj){
         this.name.value=obj.name;
         this.alias.value=obj.alias;
@@ -231,7 +230,7 @@ AccountForm
 
        }
       
- AccountForm
+ SalesForm
 .updateItem= function(){
        if(!this.validate())
           return;
@@ -250,10 +249,10 @@ AccountForm
 
            //  var mb=document.getElementById("messageBox");
               if(obj.success)
-                AccountForm
+                SalesForm
               .showSuccess(obj.message);
               else
-              AccountForm
+              SalesForm
             .showError(obj.message);              
               
 
@@ -264,13 +263,13 @@ AccountForm
 
        };
 
- AccountForm
+ SalesForm
 .showError=function(msg){
         this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
         this.messageBox.innerHTML=msg;
         this.messageBox.style.visibility="visible";
        };
- AccountForm
+ SalesForm
 .showSuccess=function(msg){
         this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
         this.messageBox.innerHTML=msg;
@@ -278,7 +277,7 @@ AccountForm
        };     
 
 
-   AccountForm.saveAccount= function(){
+   SalesForm.saveAccount= function(){
     //if(!this.validate())
      //     return;
     
@@ -309,9 +308,9 @@ AccountForm
            var obj=JSON.parse(this.responseText);
            //  var mb=document.getElementById("messageBox");
               if(obj.success)
-                AccountForm.showSuccess(obj.message);
+                SalesForm.showSuccess(obj.message);
               else
-              AccountForm.showError(obj.message);   
+              SalesForm.showError(obj.message);   
 
               };
           }
@@ -319,7 +318,7 @@ AccountForm
           xhttp.send();
 }
 
-        AccountForm
+        SalesForm
       .toggleThreshold=function(ch){
           var min_stock_level=document.getElementById("itemDetails_minStockLevel");
           var min_reorder_level=document.getElementById("itemDetails_minReorderLevel");
