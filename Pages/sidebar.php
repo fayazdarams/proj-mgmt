@@ -13,7 +13,7 @@
                             <a onclick="showAccount()">Add</a>
                         </li>
                         <li>
-                            <a href="#">List</a>
+                            <a onclick="showAccountsTable()" href="#">List</a>
                         </li>
                     </ul>
                 </li>

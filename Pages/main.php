@@ -484,9 +484,8 @@ function showAccount(item){
 }
 function showAccountsTable(){
   clearMainContainer();
-   
     mainContainer.appendChild(AccountsTable);
-
+    AccountsTable.refresh()
 }
 
 
