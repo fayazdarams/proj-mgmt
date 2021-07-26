@@ -104,7 +104,20 @@ ItemPromotionTable.getActionField=function(cell,formatterParams, onRendered){
        return div;
      };
 ItemPromotionTable.refresh=function(){
-      this.table.setData("../functions.php?action=getallpromotions");
+  var x= ItemPromotionTable.getElementsByClassName("tabulator-table")[0];
+  x.style.height="";
+      this.table.setData("../functions.php?action=getallpromotions")
+      .then(function(e){
+        //alert("ld") 
+         // var x=document.getElementById("ItemPromotionTableContainer");
+          var x= ItemPromotionTable.getElementsByClassName("tabulator-table")[0];
+          var pheight=x.getBoundingClientRect().height;
+
+       // console.log(ItemPromotionTable)
+      
+        x.style.height=pheight+"px";
+        
+        })
   };
 ItemPromotionTable.deleteItem=function(row){
    

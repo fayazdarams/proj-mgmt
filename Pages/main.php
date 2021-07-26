@@ -472,10 +472,10 @@ function showItem(item){
 function showAccount(item){
   clearMainContainer();
     if(item==null || item==undefined){
-       AccountForm.newItem();
+       AccountForm.newAccount();
     }
     else{
-      AccountForm.editItem(item);
+      AccountForm.editAccount(item);
     }
     mainContainer.appendChild(AccountForm);
 

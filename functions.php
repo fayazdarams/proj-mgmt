@@ -17,6 +17,7 @@ if(isset($_REQUEST["action"])){
       echo '{"success":false,"message":"' . mysqli_error($con) . '"}'; 
       $u->closeConnection();
       break;
+
     case "itemlistname":
          $key= $_REQUEST["key"];
          $u=new User();
@@ -219,10 +220,14 @@ function getParams(){
    $ct=0;
    foreach($_REQUEST as $key => $val){
       if($key!="action"){
+           if($val=='')
+             $val='NULL';
+             else
+             $val="'$val'"; 
          if($ct==0)
-            $str = $str . "'" . $val . "'";
+            $str = $str . "" . $val . "";
          else 
-            $str = $str . ",'" . $val . "'";
+            $str = $str . "," . $val . "";
          $ct++;
       }
   }

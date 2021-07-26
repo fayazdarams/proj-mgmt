@@ -15,6 +15,7 @@
     <div class="row m-1">
             <div class="col">name</div>
               <div class="col-8"> 
+              <input type="hidden" data-id="id" data-field="_1"  >  
               <input autocomplete="off" data-id="name" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
@@ -153,22 +154,26 @@ input[type=number] {
     <div class="row m-1">
             <div class="col">GSTIN/UIN Number</div>
             <div class="col-7"> 
+            <input type="hidden" data-field="_12" >  
+            <input type="hidden" data-field="_13" >  
               <input data-id="gstin" data-field="_14" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
               </div>
     </div>
     <div class="row m-1">
-              <div class="col">TIN/CST/VAT Number</div>
+              <div class="col">LST Number</div>
               <div class="col-7">
-              <input data-id="tin" data-field="_15" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+              <input data-id="lst" data-field="_15" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
-              <div class="col">LST Number</div>
+              <div class="col">TIN/CST/VAT Number</div>
               <div class="col-7">
-              <input data-id="lst" data-field="_16" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+              <input data-id="tin" data-field="_16" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
+
+    
 
     <div class="row m-1">
               <div class="col">PAN Number</div>
@@ -230,15 +235,14 @@ input[type=number] {
         
        };
 
-       AccountForm.newItem = function(){
-        this.save.onclick=function(){AccountForm.saveItem();};
+       AccountForm.newAccount = function(){
+        this.save.onclick=function(){AccountForm.saveAccount();};
        // this.clear(); 
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
        // this.cancel.onclick=showDashboard;
        }
-       AccountForm
-      .editItem=function(obj){
+       AccountForm.editAccount=function(obj){
             AccountForm
           .item=obj;
             this.populateWith(obj);
@@ -252,11 +256,11 @@ input[type=number] {
             this.setTitle("Update Item");  
             this.cancel.onclick= showAllItems;         
        }
-       AccountForm
+ AccountForm
       .setTitle= function(t){
            this.title.innerHTML=t;
        };
-       AccountForm
+AccountForm
       .clear=function(){
         this.name.value="";
         this.alias.value="";
@@ -274,7 +278,7 @@ input[type=number] {
         this.messageBox.style.visibility="hidden";
 
        }; 
-       AccountForm
+ AccountForm
       .validate=function(){
          var rval=true;
          if(this.name.value.length==0){
@@ -290,7 +294,7 @@ input[type=number] {
            return rval;
           
        }
-       AccountForm
+ AccountForm
       .populateWith=function(obj){
         this.name.value=obj.name;
         this.alias.value=obj.alias;
@@ -307,40 +311,11 @@ input[type=number] {
             child.removeAttribute("selected");  
         }
 
-      this.openingStockQuantity.value=obj.openingStockQuantity;
-      this.openingStockValue.value=obj.openingStockValue;
-      this.salesPrice.value=obj.salesPrice;
-      this.purchasePrice.value=obj.purchasePrice;
-      this.mrp.value=obj.mrp;
-      this.minSalesPrice.value=obj.minSalesprice;
-      this.selfValuePrice.value=obj.selfValuePrice;
-      this.minStockLevel.value=obj.minimumStockLevel;
-      this.minReorderLevel.value=obj.reorderStockLevel;
+     
       this.messageBox.style.visibility="hidden";
 
        }
-       AccountForm
-      .getFieldsAsObject=function(){
-       
-          var item ={
-            "name": this.name.value,
-            "alias": this.alias.value,
-            "printName":this.printName.value,
-            "description":this.description.value,
-            "unit":this.unit.value,
-            "openingStockQuantity": this.openingStockQuantity.value,
-            "openingStockValue":this.openingStockValue.value,
-            "salesPrice": this.salesPrice.value,
-            "purchasePrice": this.purchasePrice.value,
-            "mrp": this.mrp.value,
-            "minSalesPrice": this.minSalesPrice.value,
-            "selfValuePrice": this.selfValuePrice.value,
-            "minStockLevel": this.minStockLevel.value,
-            "minReorderLevel": this.minReorderLevel.value,
-            
-          };
-          return item;
-       }
+      
  AccountForm
 .updateItem= function(){
        if(!this.validate())
@@ -388,43 +363,23 @@ input[type=number] {
        };     
 
 
-   AccountForm.saveItem= function(){
+   AccountForm.saveAccount= function(){
     //if(!this.validate())
      //     return;
     
-
-     var account={
-                    _1:'',
-                    _2:'',
-                    _3:'',
-                    _4:'',
-                    _5:'',
-                    _6:'',
-                    _7:'',
-                    _8:'',
-                    _9:'',
-                    _10:'',
-                    _11:0,
-                    _12:0,
-                    _13:0,
-                    _14:'',
-                    _15:'',
-                    _16:'',
-                    _17:'',
-                    _18:''
-                   };   /// new obj
+     var account={  };   /// new obj
      
-    
-
      fetchFieldsFromForm(account,this,this,this);
-
-     if(this.openingBalanceCrDr.value==1){
+   console.log(account);
+   if(this.openingBalanceCrDr.value==1){
         account["_12"]= this.openingBalance.value;
-     
+        account["_13"]= 0;
      }
       else{
+        account["_12"]= 0;
         account["_13"]= this.openingBalance.value;
       }
+
         var link="";
       for(var k in account){
         link+=k+"="+encodeURIComponent(account[k])+"&";
