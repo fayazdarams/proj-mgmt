@@ -82,21 +82,9 @@
                 <li>
                     <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
-                        <li> <a href="#homeSubmenuAdd" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa  fa-fw"></i>Add</a>
-                          <ul class="collapse list-unstyled" id="homeSubmenuAdd">
-                             <li><a onclick="showItemPromotion()">Item Promotion</a></li>
-                             <li><a onclick="showGroupPromotion()">Group Promotion</a></li>
-                             <li><a onclick="showReceiptPromotion()">Receipt Promotion</a></li>
-                          </ul>
-                        </li> 
-                        <li>
-                          <a href="#homeSubmenuList" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-fw"></i>List</a>
-                          <ul class="collapse list-unstyled" id="homeSubmenuList">
                              <li><a onclick="showItemPromotionTable()">Item Promotion</a></li>
                              <li><a onclick="showAllGroupPromotion()">Group Promotion</a></li>
-                             <li><a onclick="showAllReceiptPromotion()">Receipt Promotion</a></lili>
-                          </ul>
-                        </li>
+                             <li><a onclick="showAllReceiptPromotion()">Receipt Promotion</a></li>
                     </ul>
                 </li> 
               </ul>
