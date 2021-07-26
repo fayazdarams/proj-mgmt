@@ -50,6 +50,14 @@ if(isset($_REQUEST["action"])){
       echo $u->getAllItems();
       $u->closeConnection();
       break;
+      case "getallaccounts":
+         $u=new User();
+         $u->initConnection();
+         $con=$u->getConnection();
+         echo $u->getAllAccounts();
+         $u->closeConnection();
+      break;
+
       case "getallpromotions":
          $u=new User();
          $u->initConnection();

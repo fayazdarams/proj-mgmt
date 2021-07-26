@@ -415,6 +415,7 @@ include "ItemForm.php";
 include "AccountForm.php";
 include "ItemPromotion.php";
 include "ItemPromotionTable.php";
+include "AccountsTable.php"
 ?>
 </div>
 
@@ -439,6 +440,7 @@ ItemPromotion.init();
 ItemPromotionTable.init();
 //getData("mainContainer","../functions.php?action=getallitems",null);
 
+AccountsTable.init();
 
 function showItemPromotion(){
  clearMainContainer();
@@ -480,6 +482,13 @@ function showAccount(item){
     mainContainer.appendChild(AccountForm);
 
 }
+function showAccountsTable(){
+  clearMainContainer();
+   
+    mainContainer.appendChild(AccountsTable);
+
+}
+
 
 function showDashboard(){
   clearMainContainer();

@@ -107,6 +107,13 @@ public $con;
     // return '{"items":' . $res . "}";  
       return $res;
  }
+ function getAllAccounts(){
+  $q="SELECT * FROM accounts ORDER BY `NAME` ASC;";
+   $res=$this->query($q);
+  // return '{"items":' . $res . "}";  
+    return $res;
+}
+
  function getAllPromotions(){
   $q="SELECT * FROM item_promotion;";
    $res=$this->query($q); 
