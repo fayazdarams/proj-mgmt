@@ -223,7 +223,7 @@ input[type=number] {
    var AccountForm=document.getElementById("AccountForm"); 
    traceChildren(AccountForm,AccountForm,AccountForm);
 
-
+//hjjkk
    AccountForm
   .init = function(){
     this.name.onkeyup=function(e){
@@ -234,6 +234,7 @@ input[type=number] {
        // $('#name').tooltip({trigger:"manual",placement:"top"});
         
        };
+       
 
        AccountForm.newAccount = function(){
         this.save.onclick=function(){AccountForm.saveAccount();};
