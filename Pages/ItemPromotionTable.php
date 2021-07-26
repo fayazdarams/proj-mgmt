@@ -7,7 +7,7 @@
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
     <input style="max-width:300px;" onkeyup="filterItems()" id="filterName" type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new record</button>
+    <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Item Promotion</button>
   
   </div>
 </div>

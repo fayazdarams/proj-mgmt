@@ -63,7 +63,7 @@
 
               <div class="text-center pt-4 pr-4">
                   <button data-id="save" type="button" class="btn btn-success">Save</button>
-                  <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+                  <button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
               </div>
               
               <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
@@ -186,7 +186,7 @@
    ItemPromotion.newPromo= function()
    {
     this.messageBox.style.visibility="hidden";
-    this.cancel.onclick=showDashboard;
+    this.cancel.onclick=showItemPromotionTable;
    }
 
 ItemPromotion
