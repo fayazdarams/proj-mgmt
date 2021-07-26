@@ -106,9 +106,9 @@ ReceiptPromotionTable.getActionField=function(cell,formatterParams, onRendered){
        return div;
      };
 ReceiptPromotionTable.refresh=function(){
-  var x= ReceiptPromotionTable.getElementsByClassName("tabulator-table")[0];
-  x.style.height="";
-      this.table.setData("../functions.php?action=getallReceiptpromotions")
+  //var x= ReceiptPromotionTable.getElementsByClassName("tabulator-table")[0];
+  //x.style.height="";
+      this.table.setData("../functions.php?action=getallreceiptpromotions")
       .then(function(e){
         //alert("ld") 
          // var x=document.getElementById("ReceiptPromotionTableContainer");
