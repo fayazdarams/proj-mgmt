@@ -64,8 +64,10 @@ ItemPromotionTable.table = new Tabulator("#ItemPromotionTableContainer",{
       columns:[ //Define Table Columns
               {title:"Promotion Name", field:"DESCRIPTION", sorter:"string"},   //width:890
               {title:"Item ID", field:"ITEM_ID", sorter:"string", hozAlign:"left"},
+              {title:"Fixed Discount", field:"FIXED_DISCOUNT", sorter:"string"},   //width:890
+              {title:"Percent Discount", field:"PERCENT_DISCOUNT", sorter:"string"},   //width:890
               {title:"VALID_FROM", field:"VALID_FROM", sorter:"string" },
-              {title:"VALID_TO", field:"VALID_TO", sorter:"string", formatter:function(cell, formatterParams, onRendered){
+              {title:"VALddID_TO", field:"VALID_TO", sorter:"string", formatter:function(cell, formatterParams, onRendered){
                    // console.log(cell._cell.row.data.id);
                   return  "";
               } },
