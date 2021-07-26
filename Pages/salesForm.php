@@ -7,7 +7,7 @@
  </div>
 
   <div class="row">
-    <div class="col-5">
+    <div class="col">
 
    <!-- ITEM DETAILS --> 
     <fieldset class="cardb px-2 pb-2" style="">
@@ -109,14 +109,11 @@ input[type=number] {
 
     </div>
     
-    <div class="col">
+   
+    
+  </div>
 
-<!-- ITEM PRICE INFO  -->
-
-<!--  ITEM PRICE INFO  END -->
-
-
-
+  <div class="row">
     <div class="text-center pt-4 pr-4">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
@@ -126,8 +123,6 @@ input[type=number] {
     </div>        
 
     </div>
-    
-  </div>
 </div>
 
 
@@ -149,190 +144,6 @@ input[type=number] {
         
        };
 
-       SalesForm.newAccount = function(){
-        this.save.onclick=function(){SalesForm.saveAccount();};
-       // this.clear(); 
-        this.setTitle("Add New Account"); 
-        //this.save.innerHTML="Save"; 
-       // this.cancel.onclick=showDashboard;
-       }
-       SalesForm.editAccount=function(obj){
-            SalesForm
-          .item=obj;
-            this.populateWith(obj);
-            this.save.onclick=function(){
-                      SalesForm
-                    .updateItem();
-                     // confirm(SalesForm.item + "Update ele");
-                      
-                      };
-            this.save.innerHTML="Update";          
-            this.setTitle("Update Item");  
-            this.cancel.onclick= showAllItems;         
-       }
- SalesForm
-      .setTitle= function(t){
-           this.title.innerHTML=t;
-       };
-SalesForm
-      .clear=function(){
-        this.name.value="";
-        this.alias.value="";
-        this.printName.value="";
-        this.description.value="";
-        this.openingStockQuantity.value="0";
-        this.openingStockValue.value="0";
-        this.salesPrice.value="0";
-        this.purchasePrice.value="0";
-        this.mrp.value="0";
-        this.minSalesPrice.value="0";
-        this.selfValuePrice.value="0";
-        this.minStockLevel.value="0";
-        this.minReorderLevel.value="0";
-        this.messageBox.style.visibility="hidden";
-
-       }; 
- SalesForm
-      .validate=function(){
-         var rval=true;
-         if(this.name.value.length==0){
-            rval=false;
-            alert("Empty Item Name");
-            this.name.focus();
-         }
-         else if(this.alias.value.length==0){
-          rval=false;
-            alert("Empty Alias Name");
-            this.alias.focus(); 
-         }
-           return rval;
-          
-       }
- SalesForm
-      .populateWith=function(obj){
-        this.name.value=obj.name;
-        this.alias.value=obj.alias;
-        this.printName.value=obj.printName;
-        this.description.value=obj.description;
-     var ct=this.unit.children.length;
-     var child;
-     
-        for(var i=0;i<ct;i++){
-          child=this.unit.children[i];
-           if(child.value==obj.unitId)
-              child.setAttribute("selected","true");
-            else
-            child.removeAttribute("selected");  
-        }
-
-     
-      this.messageBox.style.visibility="hidden";
-
-       }
-      
- SalesForm
-.updateItem= function(){
-       if(!this.validate())
-          return;
-        var item =this.getFieldsAsObject();
-        item.id=this.item.id;
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
-
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-             // console.log(this.responseText);
-            var obj=JSON.parse(this.responseText);
-
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                SalesForm
-              .showSuccess(obj.message);
-              else
-              SalesForm
-            .showError(obj.message);              
-              
-
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=updateitem&"+link, true);
-          xhttp.send();
-
-       };
-
- SalesForm
-.showError=function(msg){
-        this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };
- SalesForm
-.showSuccess=function(msg){
-        this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };     
-
-
-   SalesForm.saveAccount= function(){
-    //if(!this.validate())
-     //     return;
-    
-     var account={  };   /// new obj
-     
-     fetchFieldsFromForm(account,this,this,this);
-   console.log(account);
-   if(this.openingBalanceCrDr.value==1){
-        account["_12"]= this.openingBalance.value;
-        account["_13"]= 0;
-     }
-      else{
-        account["_12"]= 0;
-        account["_13"]= this.openingBalance.value;
-      }
-
-        var link="";
-      for(var k in account){
-        link+=k+"="+encodeURIComponent(account[k])+"&";
-      }
-        
-        // return ;
-
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-              console.log(this.responseText);
-           var obj=JSON.parse(this.responseText);
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                SalesForm.showSuccess(obj.message);
-              else
-              SalesForm.showError(obj.message);   
-
-              };
-          }
-          xhttp.open("GET", "../functions.php?action=saveaccount&"+link, true);
-          xhttp.send();
-}
-
-        SalesForm
-      .toggleThreshold=function(ch){
-          var min_stock_level=document.getElementById("itemDetails_minStockLevel");
-          var min_reorder_level=document.getElementById("itemDetails_minReorderLevel");
-          if(ch){
-            min_stock_level.removeAttribute("disabled");
-            min_reorder_level.removeAttribute("disabled");
-
-          }
-          else{
-            min_stock_level.setAttribute("disabled","true");
-            min_reorder_level.setAttribute("disabled","true");
-          }
-
-}
    
  
 
