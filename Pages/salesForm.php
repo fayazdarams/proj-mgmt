@@ -11,9 +11,9 @@
 
    <!-- ITEM DETAILS --> 
     <fieldset class="cardb px-2 pb-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Details </legend>
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
     <div class="row m-1">
-            <div class="col">Name</div>
+            <div class="col">Series</div>
               <div class="col-8"> 
               <input type="hidden" data-id="id" data-field="_1"  >  
               <input autocomplete="off" data-id="name" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
@@ -21,7 +21,7 @@
     </div>
 
     <div class="row m-1">
-            <div class="col">Print</div>
+            <div class="col">Date</div>
               <div class="col-8">
               <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
@@ -29,7 +29,7 @@
   
   
     <div class="row m-1">
-            <div class="col">Alias  </div>
+            <div class="col">Voucher No  </div>
               <div class="col-8">
               <input autocomplete="off" data-id="alias" data-field="_4" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
@@ -37,7 +37,7 @@
     
   
     <div class="row m-1">
-            <div class="col">Address</div>
+            <div class="col">Sales Type</div>
               <div class="col-8">
               <input autocomplete="off" data-id="address" data-field="_5" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
@@ -46,7 +46,7 @@
      
 
     <div class="row m-1">
-            <div class="col-4">Mobile</div>
+            <div class="col-4">Party</div>
               <div class="col-8">
               <input data-id="mobile" data-field="_6" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div> 
@@ -54,7 +54,7 @@
     </div>
 
     <div class="row m-1">
-    <div class="col-4">WhatsApp</div>
+    <div class="col-4">Mat Center</div>
          <div class="col-8">
           <input data-id="whatsapp" data-field="_7" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
            </div> 
@@ -62,24 +62,14 @@
 
 
      <div class="row m-1">
-            <div class="col"> Email</div>
+            <div class="col"> Narration</div>
               <div class="col-8">
               <input data-id="email" data-field="_8" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
                </div>   
     </div>
-    <div class="row m-1">
-    <div class="col">Fax</div>
-              <div class="col-8">
-              <input data-id="fax" data-field="_9" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>        
+            
 
-    <div class="row m-1">
-            <div class="col"> Aadhaar No</div>
-              <div class="col-8">
-              <input autocomplete="off" data-id="aadhaar" data-field="_10" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
+  
    
 
   
