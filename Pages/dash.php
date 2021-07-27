@@ -8,13 +8,18 @@
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-0">
-                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Supplier</div>
+                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Date & Time</div>
                       <div class="h6 mb-0 font-weight-bold text-gray-800">
-                        2
+                      <?php
+                      echo "Today is " . date("d/m/Y") . "<br>";
+                      echo "Today is " . date("l");
+                      ?>
                       </div>
                     </div>
                       <div class="col-auto">
-                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                        
+
                       </div>
                   </div>
                 </div>
