@@ -285,6 +285,11 @@ function traceChildren(root,parent,child){
 
 
 
+<?php
+include "DataForm.php"; //   JS
+?>
+
+
 
   
    function autocomplete(inp, arrObj) {
@@ -483,7 +488,7 @@ function showReceiptPromotionTable(){
 
 function showSalesForm(){
    clearMainContainer();
-   mainContainer.appendChild( SalesForm);
+   mainContainer.appendChild( SalesForm.getRoot());
    
 
 }
@@ -497,7 +502,7 @@ function showItem(item){
     else{
       ItemForm.editItem(item);
     }
-    mainContainer.appendChild( ItemForm);
+    mainContainer.appendChild( ItemForm.root);
 
 }
 

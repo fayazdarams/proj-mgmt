@@ -83,8 +83,8 @@ input[type=number] {
 
 
 
-   var SalesForm=document.getElementById("SalesForm"); 
-   traceChildren(SalesForm,SalesForm,SalesForm);
+   var SalesForm=new DataForm("SalesForm"); 
+  // traceChildren(SalesForm,SalesForm,SalesForm);
 
 
    SalesForm.init = function(){

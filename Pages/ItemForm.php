@@ -1,8 +1,7 @@
-
 <div id="ItemForm" class="container shadow card px-4 pb-4 pt-1 my-4">
 <div class="row p-0">
 <div class="col-12 text-center  text-primary" style="">
-   <b data-data-id="title">ADD NEW ITEM </b>
+   <b data-id="title">ADD NEW ITEM </b>
   </div>
  </div>
 
@@ -17,27 +16,28 @@
                 Name
               </div>
               <div class="col-8">
-              <input data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
+               <input data-field="_1" type="hidden"> 
+              <input data-field="_2" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input autocomplete="off" data-id="alias" type="text" class="form-control form-control-sm" placeholder="">
+              <input data-field="_3" autocomplete="off" data-id="alias" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Print Name</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
+              <input autocomplete="off" data-field="_4" data-id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
                </div>  
     </div>
 
   
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
-    <textarea data-id="description" style="border-width:0px;" rows=4></textarea>
+    <textarea data-field="_5" data-id="description" style="border-width:0px;" rows=4></textarea>
 
    </fieldset>
 
@@ -59,7 +59,7 @@
     <div class="row m-1">
             <div class="col-7">  Unit </div>
               <div class="col">
-              <select data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
+              <select data-field="_6" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
             unset($u);
@@ -81,14 +81,14 @@
     <div class="row m-1">
             <div class="col-8">Opening stock Quantity</div>
               <div class="col">
-              <input data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_7" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8" >Opening stock(Value)</div>
               <div class="col">
-              <input data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_8" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
            </div>  
     </div>
 
@@ -109,21 +109,21 @@
     <div class="row m-1">
             <div class="col-8"> Sales Price(Dozen)</div>
               <div class="col">
-              <input data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_9" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8">  Purchase Price(Dozen) </div>
               <div class="col">
-              <input data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_10" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
     
     <div class="row m-1">
          <div class="col-8">MRP.(Dozen)  </div>
               <div class="col">
-              <input data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_11" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
           </div>  
     </div>
 
@@ -132,14 +132,14 @@
     <div class="row m-1">
          <div class="col-8">Min Sales Price(Doz)  </div>
               <div class="col">
-              <input data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_12" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_13" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -155,14 +155,14 @@
     <div class="row m-1">
          <div class="col-8">Minimum Stock Level(Qty)</div>
               <div class="col">
-              <input data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_14" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
     </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8">Reorder Stock Level(Qty)</div>
               <div class="col">
-              <input data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="_15" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
@@ -193,8 +193,11 @@
 
 
 
-   var ItemForm=document.getElementById("ItemForm");
-   traceChildren(ItemForm,ItemForm,ItemForm);
+   //var ItemForm=document.getElementById("ItemForm");
+
+   var ItemForm=new DataForm("ItemForm");  
+
+   //traceChildren(ItemForm,ItemForm,ItemForm);
 
 (
  function(){
@@ -202,10 +205,10 @@
 
    ItemForm.init = function(){
         this.name.onkeyup=function(e){
-           ItemForm.printName.value=ItemForm.name.value; console.log(e);
-       //    $(ItemForm.name).tooltip("hide");
+           ItemForm.printName.value=ItemForm.name.value; 
+       
             };
-       // $('#name').tooltip({trigger:"manual",placement:"top"});
+
          this.enableCriticalLevel.onclick=function(){
                 if(this.checked){
                   ItemForm.minStockLevel.removeAttribute("disabled");
@@ -231,8 +234,6 @@
             this.populateWith(obj);
             this.save.onclick=function(){
                       ItemForm.updateItem();
-                     // confirm(ItemForm.item + "Update ele");
-                      
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
@@ -363,9 +364,28 @@
        };     
 
 
-   ItemForm.saveItem= function(){
+
+
+
+
+   ItemForm.saveItem= function(){  //ToDo Fix
     if(!this.validate())
           return;
+
+          this.sendData("../functions.php?action=saveitem")
+          .then(
+            function(response){
+              var obj=JSON.parse(response);
+              if(obj.success)
+                ItemForm.showSuccess(obj.message);
+              else
+                ItemForm.showError(obj.message);  
+            },
+            function(errCode){ItemForm.showError("Failed"); }
+          );
+/*
+      var fields={};
+      fetchFieldsFromForm(fields,this,this,this);    
      var item =this.getFieldsAsObject();
         var link="";
       for(var k in item){
@@ -387,6 +407,7 @@
           }
           xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
           xhttp.send();
+      */    
 }
 
         ItemForm.toggleThreshold=function(ch){
