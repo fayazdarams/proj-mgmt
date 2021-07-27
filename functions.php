@@ -102,7 +102,8 @@ if(isset($_REQUEST["action"])){
         $u=new User();
         $u->initConnection();
         $con=$u->getConnection();
-        mysqli_select_db($con,"test");
+       // mysqli_select_db($con,"test");
+       /*
         $itemName = $_REQUEST["name"]; 
         $alias = $_REQUEST["alias"];
         $printName = $_REQUEST["printName"];
@@ -135,9 +136,10 @@ if(isset($_REQUEST["action"])){
           ,'$minStockLevel'
           ,'$minReorderLevel'
              ) ";
-       
-        $rs=mysqli_query($con,"$q");
-
+       */
+        //$rs=mysqli_query($con,"$q");
+        $vals=getParams();
+        $rs=mysqli_query($con,"INSERT INTO items values $vals");
           //mysqli_error($con)
        if($rs)
         echo '{"success":true,"message":"Data entered successfuly!"}';

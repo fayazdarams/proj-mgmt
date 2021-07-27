@@ -4,7 +4,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="filterItems()" id="filterName" type="text" class="form-control" placeholder="Search Here">
+    <input style="max-width:300px;" onkeyup="filterItems(this)"  type="text" class="form-control" placeholder="Search Here">
   </div>
 
 		</div>
@@ -29,9 +29,8 @@
   </style>
 <script>
 var AccountsTable= document.getElementById("AccountsTable");
-function filterItems(){
- var filtername=document.getElementById("filterName");
- AccountsTable.table.setFilter("name","like",filterName.value);
+function filterItems(el){
+ AccountsTable.table.setFilter("name","like",el.value);
 
   }
 

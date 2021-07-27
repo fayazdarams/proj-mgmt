@@ -58,7 +58,7 @@
           
               <div class="row m-1">
                   <div class="col">Valid to</div>
-                  <div class="col-9"><input data-id="valid_to" data-field="_10" style="max-width:160px;" type="date" value=null min="<?php echo date('Y-m-d'); ?>" class="form-control form-control-sm" placeholder="dd/mm/yyyy"></div>  
+                  <div class="col-9"><input data-id="valid_to" data-field="_10" style="max-width:160px;" type="date" min="<?php echo date('Y-m-d'); ?>" class="form-control form-control-sm" placeholder="dd/mm/yyyy"></div>  
               </div>
 
               <div class="text-center pt-4 pr-4">
