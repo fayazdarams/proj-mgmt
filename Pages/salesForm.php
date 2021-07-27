@@ -105,11 +105,7 @@ input[type=number] {
 
 
    SalesForm.init = function(){
-    this.name.onkeyup=function(e){
-           SalesForm
-          .printName.value=SalesForm
-          .name.value; console.log(e);
-            };
+   
        // $('#name').tooltip({trigger:"manual",placement:"top"});
         
        };
