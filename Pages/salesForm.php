@@ -23,7 +23,7 @@
     <div class="row m-1">
             <div class="col">Account </div>
               <div class="col-8">
-              <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
@@ -31,7 +31,7 @@
     <div class="row m-1">
             <div class="col">Date & Time</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="alias" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="date-time" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
