@@ -7,7 +7,7 @@
  </div>
 
   <div class="row">
-    <div class="col">
+    
 
    <!-- ITEM DETAILS --> 
     <fieldset class="cardb px-2 py-2 pb-3" style="">
@@ -45,19 +45,17 @@
       </div>
      
    
-    
-
-    
   
-  
-    
-  
-
-
-
   </fieldset>
-<!-- ITEM DETAILS END -->
+  </div>
 
+  
+
+
+<!-- TABLE -->
+  <div data-id="tableContainer" class="">
+    
+  </div>  
 
     <style>
 /* Chrome, Safari, Edge, Opera */
@@ -77,11 +75,10 @@ input[type=number] {
    
 
 
-    </div>
+  
     
-   
-    
-  </div>
+  
+
 
   <div class="row">
     <div class="text-center pt-4 pr-4">
@@ -106,7 +103,43 @@ input[type=number] {
 
    SalesForm.init = function(){
    
-       // $('#name').tooltip({trigger:"manual",placement:"top"});
+    this.table = new Tabulator(this.tableContainer,{
+              layout:"fitColumns",      //fit columns to width of table
+           
+          //  addRowPos:"top",          //when adding a new row, add it to the top of the table
+           // history:true,             //allow undo and redo actions on the table
+            pagination:"local",       //paginate the data
+            paginationSize:10,         //allow 7 rows per page of data
+           // movableColumns:true,  
+      columns:[ //Define Table Columns
+              {title:"Product Name", field:"name", sorter:"string",editor:"input"},   //width:890
+              {title:"Qty.", field:"quantity", editor:"number", sorter:"string", hozAlign:"left"},
+              {title:"Unit", field:"openingStockQuantity",  editor:"number", sorter:"string" },
+              {title:"Price(Rs)", field:"price", editor:"number", sorter:"string" },
+              {title:"Amount(Rs)", field:"amount",  editor:"number",sorter:"string" },
+              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+                  //  console.log(cell);
+                   var p=document.createElement("hr");
+                   return ItemsTable.getActionField(cell, formatterParams, onRendered); 
+                   var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                    str+="</div>";
+                    return str;
+              } }
+              
+            ]
+
+     });
+       var rows=[
+          {name: "",
+          quantity: "",
+          unit: "",
+          price: "",
+          amount: "",
+          id: ""}
+       ];
+      this.table.setData(rows);
+
         
        };
 
