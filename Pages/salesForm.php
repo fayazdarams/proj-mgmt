@@ -36,7 +36,7 @@
              <div class="col-5">
                  <div class="row">
                       <div class="col">Date & Time</div>
-                      <div class="col-7">
+                      <div class="col-6">
                         <input autocomplete="off" data-id="date-time" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="">
                       </div>  
                   </div>
