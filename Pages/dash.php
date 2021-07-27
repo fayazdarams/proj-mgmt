@@ -11,7 +11,7 @@
                       <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Date & Time</div>
                       <div class="h6 mb-0 font-weight-bold text-gray-800">
                       <?php
-                      echo "Today is " . date("d/m/Y") . "<br>";
+                      echo "" . date("d/m/Y") . "<br>";
                       echo "Today is " . date("l");
                       ?>
                       </div>
