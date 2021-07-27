@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 26, 2021 at 08:00 AM
+-- Generation Time: Jul 27, 2021 at 09:30 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `sql6427650`
+-- Database: `test`
 --
 
 -- --------------------------------------------------------
@@ -42,8 +42,8 @@ CREATE TABLE `accounts` (
   `OPBALANCECR` double UNSIGNED NOT NULL DEFAULT 0,
   `OPBALANCEDR` double UNSIGNED NOT NULL DEFAULT 0,
   `GST` int(15) UNSIGNED DEFAULT NULL,
-  `TIN` int(11) UNSIGNED DEFAULT NULL,
   `LST` int(11) UNSIGNED DEFAULT NULL,
+  `TIN` int(11) UNSIGNED DEFAULT NULL,
   `PAN` varchar(12) DEFAULT NULL,
   `WARD` varchar(12) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -52,11 +52,14 @@ CREATE TABLE `accounts` (
 -- Dumping data for table `accounts`
 --
 
-INSERT INTO `accounts` (`ID`, `NAME`, `PRINTNAME`, `ALIAS`, `ADDRESS`, `MOBILE`, `WHATSAPP`, `EMAIL`, `FAX`, `AADHAR`, `TYPE`, `OPBALANCECR`, `OPBALANCEDR`, `GST`, `TIN`, `LST`, `PAN`, `WARD`) VALUES
+INSERT INTO `accounts` (`ID`, `NAME`, `PRINTNAME`, `ALIAS`, `ADDRESS`, `MOBILE`, `WHATSAPP`, `EMAIL`, `FAX`, `AADHAR`, `TYPE`, `OPBALANCECR`, `OPBALANCEDR`, `GST`, `LST`, `TIN`, `PAN`, `WARD`) VALUES
 (41, '', '', '', '', 0, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
 (44, 'Fayaz Dar', 'Fayaz Dar', '', 'anantnag Kashmir', 8899620585, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
 (45, 'aaaa', 'aaaa', '', '', 99999999, 99999999, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(46, 'Aqib', 'Aqib', 'aqq', 'S K Colony Lazibal', 0, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', '');
+(46, 'Aqib', 'Aqib', 'aqq', 'S K Colony Lazibal', 0, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
+(47, 'ssss', 'ssss', '', 'K.P Road Anantnag Kashmir', 8197624649, 8197624649, 'fayaz.dar.ams@gmail.com', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
+(49, 'rrr', 'rrr', '', 'K.P Road Anantnag Kashmir', 8197624649, 8197624649, 'fayaz.dar.ams@gmail.com', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
+(50, 'Aqqqq', 'Aqqqq', '', '', 0, 0, '', 0, 0, 6, 99999, 0, 0, 0, 0, '', '');
 
 -- --------------------------------------------------------
 
@@ -76,6 +79,23 @@ CREATE TABLE `account_types` (
 INSERT INTO `account_types` (`id`, `description`) VALUES
 (6, 'SALE'),
 (7, 'PURCHASE');
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `artakt`
+-- (See below for the actual view)
+--
+CREATE TABLE `artakt` (
+`PROMO_ID` int(11) unsigned
+,`DESCRIPTION` varchar(255)
+,`ITEMID` int(11) unsigned
+,`THRESH_QUANTITY` int(11) unsigned
+,`FIXED_DISCOUNT` int(11)
+,`PERCENT_DISCOUNT` int(11)
+,`BONUSCARD_REQ` tinyint(1)
+,`COUPONCODE` int(10) unsigned
+);
 
 -- --------------------------------------------------------
 
@@ -222,7 +242,16 @@ INSERT INTO `item_promotion` (`PROMO_ID`, `DESCRIPTION`, `ITEMID`, `THRESH_QUANT
 (44, 'bbbbb', 102, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
 (45, 'ccccc', 102, 1, 0, 0, 1, 0, '2021-07-25', '0000-00-00'),
 (51, 'z', 105, 1, 0, 0, 0, NULL, '0000-00-00', NULL),
-(54, 'er', 105, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00');
+(54, 'er', 105, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
+(58, 'Promo123444', 104, 1, 0, 0, 1, 0, '2021-07-26', '0000-00-00'),
+(59, 'promosas', 104, 1, 0, 0, 1, 0, '2021-07-26', '0000-00-00'),
+(60, '456', 102, 1, 0, 0, 1, NULL, '2021-07-26', NULL),
+(62, '789', 102, 1, 0, 0, 1, NULL, '2021-07-26', NULL),
+(67, 'zero', 105, 1, 3, 0, 0, NULL, '2021-07-26', NULL),
+(68, 'aa', 102, 1, 0, 0, 0, NULL, '2021-07-26', NULL),
+(70, 'mmmm', 105, 1, 0, 0, 0, NULL, '2021-07-26', '2021-07-29'),
+(74, 'zzz', 105, 1, 0, 1, 1, NULL, '2021-07-26', NULL),
+(76, 'farhan', 105, 1, 0, 15, 1, NULL, '2021-07-26', NULL);
 
 -- --------------------------------------------------------
 
@@ -231,16 +260,89 @@ INSERT INTO `item_promotion` (`PROMO_ID`, `DESCRIPTION`, `ITEMID`, `THRESH_QUANT
 --
 
 CREATE TABLE `receipt_promotion` (
-  `PROMO_ID` int(11) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'IDENTIFY PROMOTION UNIQUELY',
+  `PROMO_ID` int(11) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
   `DESCRIPTION` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
   `THRESH_AMOUNT` int(10) UNSIGNED NOT NULL DEFAULT 1,
   `FIXED_DISCOUNT` int(11) UNSIGNED NOT NULL DEFAULT 0,
   `PERCENT_DISCOUNT` int(11) UNSIGNED NOT NULL DEFAULT 0,
   `BONUSCARD_REQ` tinyint(1) NOT NULL DEFAULT 0,
-  `CLUB_CODE` varchar(2) DEFAULT NULL,
+  `COUPONCODE` int(10) UNSIGNED DEFAULT NULL,
   `VALID_FROM` date NOT NULL,
   `VALID_TO` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `receipt_promotion`
+--
+
+INSERT INTO `receipt_promotion` (`PROMO_ID`, `DESCRIPTION`, `THRESH_AMOUNT`, `FIXED_DISCOUNT`, `PERCENT_DISCOUNT`, `BONUSCARD_REQ`, `COUPONCODE`, `VALID_FROM`, `VALID_TO`) VALUES
+(15, 'AAA', 1, 0, 0, 0, NULL, '2021-07-26', NULL),
+(18, 'bbb', 100, 0, 0, 0, NULL, '2021-07-26', NULL),
+(20, 'ccc', 1, 0, 0, 0, NULL, '2021-07-26', NULL),
+(21, 'ZERO', 1, 0, 0, 0, NULL, '2021-07-26', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales`
+--
+
+CREATE TABLE `sales` (
+  `ID` double UNSIGNED NOT NULL,
+  `ACCOUNT_ID` int(11) UNSIGNED NOT NULL,
+  `MODE` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Training, 1=Normal',
+  `DATETIMESTAMP` timestamp NOT NULL DEFAULT current_timestamp(),
+  `STATUS` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `sales`
+--
+
+INSERT INTO `sales` (`ID`, `ACCOUNT_ID`, `MODE`, `DATETIMESTAMP`, `STATUS`) VALUES
+(202107287712346, 41, 1, '2021-07-27 06:44:49', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales_detail`
+--
+
+CREATE TABLE `sales_detail` (
+  `TRANSACTION_ID` double UNSIGNED NOT NULL,
+  `SERIAL_NUMBER` int(11) UNSIGNED NOT NULL,
+  `TRANSACTION_TYPE` int(11) UNSIGNED NOT NULL,
+  `ITEMID` int(11) DEFAULT NULL,
+  `PROMO_ID` int(11) DEFAULT NULL,
+  `QUANTITY` int(11) NOT NULL,
+  `AMOUNT_1` int(11) NOT NULL,
+  `AMOUNT_2` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tran_types`
+--
+
+CREATE TABLE `tran_types` (
+  `ID` int(11) UNSIGNED NOT NULL,
+  `DESCRIPTION` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `tran_types`
+--
+
+INSERT INTO `tran_types` (`ID`, `DESCRIPTION`) VALUES
+(1, 'SALE - ITEM ENTERED MANUALLY'),
+(2, 'SALE - ITEM SCANNED'),
+(3, 'DISCOUNT ON ITEM'),
+(4, 'DISCOUNT ON GROUP'),
+(5, 'DISCOUNT ON RECEIPT'),
+(6, 'GST'),
+(7, 'CASH'),
+(8, 'CASH BACK');
 
 -- --------------------------------------------------------
 
@@ -263,6 +365,15 @@ INSERT INTO `units` (`id`, `unit`) VALUES
 (5, 'Ltr'),
 (1, 'PCs'),
 (3, 'Strips');
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `artakt`
+--
+DROP TABLE IF EXISTS `artakt`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `artakt`  AS SELECT `item_promotion`.`PROMO_ID` AS `PROMO_ID`, `item_promotion`.`DESCRIPTION` AS `DESCRIPTION`, `item_promotion`.`ITEMID` AS `ITEMID`, `item_promotion`.`THRESH_QUANTITY` AS `THRESH_QUANTITY`, `item_promotion`.`FIXED_DISCOUNT` AS `FIXED_DISCOUNT`, `item_promotion`.`PERCENT_DISCOUNT` AS `PERCENT_DISCOUNT`, `item_promotion`.`BONUSCARD_REQ` AS `BONUSCARD_REQ`, `item_promotion`.`COUPONCODE` AS `COUPONCODE` FROM `item_promotion` WHERE curdate() between `item_promotion`.`VALID_FROM` and ifnull(`item_promotion`.`VALID_TO`,curdate() + 1) ;
 
 --
 -- Indexes for dumped tables
@@ -325,6 +436,33 @@ ALTER TABLE `item_promotion`
   ADD KEY `ITEM_ID` (`ITEMID`) USING BTREE;
 
 --
+-- Indexes for table `receipt_promotion`
+--
+ALTER TABLE `receipt_promotion`
+  ADD PRIMARY KEY (`PROMO_ID`),
+  ADD UNIQUE KEY `DESCRIPTION` (`DESCRIPTION`);
+
+--
+-- Indexes for table `sales`
+--
+ALTER TABLE `sales`
+  ADD PRIMARY KEY (`ID`),
+  ADD KEY `SALES_ACCOUNT_ACCOUNT_ID` (`ACCOUNT_ID`);
+
+--
+-- Indexes for table `sales_detail`
+--
+ALTER TABLE `sales_detail`
+  ADD KEY `SALES_TABLE_SALES_TRANSACTION_ID` (`TRANSACTION_ID`),
+  ADD KEY `item_promotion_item_itemid1` (`TRANSACTION_TYPE`);
+
+--
+-- Indexes for table `tran_types`
+--
+ALTER TABLE `tran_types`
+  ADD PRIMARY KEY (`ID`);
+
+--
 -- Indexes for table `units`
 --
 ALTER TABLE `units`
@@ -339,7 +477,7 @@ ALTER TABLE `units`
 -- AUTO_INCREMENT for table `accounts`
 --
 ALTER TABLE `accounts`
-  MODIFY `ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+  MODIFY `ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `account_types`
@@ -369,7 +507,13 @@ ALTER TABLE `items`
 -- AUTO_INCREMENT for table `item_promotion`
 --
 ALTER TABLE `item_promotion`
-  MODIFY `PROMO_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
+  MODIFY `PROMO_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
+
+--
+-- AUTO_INCREMENT for table `receipt_promotion`
+--
+ALTER TABLE `receipt_promotion`
+  MODIFY `PROMO_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY', AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `units`
@@ -398,6 +542,19 @@ ALTER TABLE `items`
 --
 ALTER TABLE `item_promotion`
   ADD CONSTRAINT `item_promotion_item_itemid` FOREIGN KEY (`ITEMID`) REFERENCES `items` (`id`);
+
+--
+-- Constraints for table `sales`
+--
+ALTER TABLE `sales`
+  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`ACCOUNT_ID`) REFERENCES `accounts` (`ID`);
+
+--
+-- Constraints for table `sales_detail`
+--
+ALTER TABLE `sales_detail`
+  ADD CONSTRAINT `SALES_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`TRANSACTION_ID`) REFERENCES `sales` (`ID`),
+  ADD CONSTRAINT `item_promotion_item_itemid1` FOREIGN KEY (`TRANSACTION_TYPE`) REFERENCES `tran_types` (`ID`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
