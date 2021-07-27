@@ -53,12 +53,12 @@
 
               <div class="row m-1">
                   <div class="col">Valid from</div>
-                  <div class="col-9"><input data-id="valid_from" data-field="_9" style="max-width:inherit;" type="date" class="form-control form-control-sm" value="<?php echo date("Y-m-d"); ?>"></div>  
+                  <div class="col-9"><input data-id="valid_from" data-field="_9" style="max-width:160px;" type="date" class="form-control form-control-sm" value="<?php echo date("Y-m-d"); ?>"></div>  
               </div>
           
               <div class="row m-1">
                   <div class="col">Valid to</div>
-                  <div class="col-9"><input data-id="valid_to" data-field="_10" style="max-width:inherit;" type="date" value=null min="<?php echo date('Y-m-d'); ?>" class="form-control form-control-sm" placeholder="dd/mm/yyyy"></div>  
+                  <div class="col-9"><input data-id="valid_to" data-field="_10" style="max-width:160px;" type="date" value=null min="<?php echo date('Y-m-d'); ?>" class="form-control form-control-sm" placeholder="dd/mm/yyyy"></div>  
               </div>
 
               <div class="text-center pt-4 pr-4">
@@ -108,7 +108,7 @@
                      this.focus();
              }
         }
-        this.Fixed_discount.onfocusout = function(e)
+        this.Fixed_discount.onfocusout = function(e) 
         {
              if(this.value<1)
              {
@@ -141,10 +141,10 @@
             xhttp.send();
            }
 
-    this.save.onclick= function(){ ItemPromotion.savePromo()};
+    this.save.onclick= function(){ ItemPromotion.saveItemPromo()};
 
    }
-   ItemPromotion.savePromo=function(){
+   ItemPromotion.saveItemPromo=function(){
          
          var promoData={};   /// new obj
      
@@ -178,7 +178,7 @@
 
               };
           }
-          xhttp.open("GET", "../functions.php?action=savepromo&"+link, true);
+          xhttp.open("GET", "../functions.php?action=saveitempromo&"+link, true);
           xhttp.send();
 
    }

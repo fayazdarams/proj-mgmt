@@ -6,8 +6,8 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="filterItems()" id="filterName" type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Item Promotion</button>
+    <input style="max-width:300px;" onkeyup="filterReceiptPromotion(this)" type="text" class="form-control" placeholder="Search Here">
+    <button onclick="showReceiptPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Receipt Promotion</button>
   
   </div>
 </div>
@@ -38,9 +38,11 @@
   </style>
 <script>
 var ReceiptPromotionTable= document.getElementById("ReceiptPromotionTable");
-function filterItems(){
- // var filtername=document.getElementById("filterName");
- // ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",filterName.value);
+
+function filterReceiptPromotion(el){
+  //  var filtername=document.getElementById("filterName");
+
+  ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",el.value);
 
 }
 //traceChildren(ReceiptPromotionTable,ReceiptPromotionTable,ReceiptPromotionTable);
@@ -62,7 +64,8 @@ ReceiptPromotionTable.table = new Tabulator("#ReceiptPromotionTableContainer",{
 
       columns:[ //Define Table Columns
               {title:"Promotion Name", field:"DESCRIPTION", sorter:"string"},   //width:890
-              {title:"Item ID", field:"ITEM_ID", sorter:"string", hozAlign:"left"},
+              {title:"Fixed Discount", field:"FIXED_DISCOUNT", sorter:"string"},   //width:890
+              {title:"Percent Discount", field:"PERCENT_DISCOUNT", sorter:"string"},   //width:890
               {title:"VALID_FROM", field:"VALID_FROM", sorter:"string" },
               {title:"VALID_TO", field:"VALID_TO", sorter:"string", formatter:function(cell, formatterParams, onRendered){
                    // console.log(cell._cell.row.data.id);

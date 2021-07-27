@@ -6,7 +6,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="filterPromotion(this)" type="text" class="form-control" placeholder="Search Here">
+    <input style="max-width:300px;" onkeyup="filterItemPromotion(this)" type="text" class="form-control" placeholder="Search Here">
     <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Item Promotion</button>
   
   </div>
@@ -38,7 +38,7 @@
   </style>
 <script>
 var ItemPromotionTable= document.getElementById("ItemPromotionTable");
-function filterPromotion(el){
+function filterItemPromotion(el){
   //  var filtername=document.getElementById("filterName");
 
   ItemPromotionTable.table.setFilter("DESCRIPTION","like",el.value);
@@ -64,8 +64,10 @@ ItemPromotionTable.table = new Tabulator("#ItemPromotionTableContainer",{
       columns:[ //Define Table Columns
               {title:"Promotion Name", field:"DESCRIPTION", sorter:"string"},   //width:890
               {title:"Item ID", field:"ITEM_ID", sorter:"string", hozAlign:"left"},
+              {title:"Fixed Discount", field:"FIXED_DISCOUNT", sorter:"string"},   //width:890
+              {title:"Percent Discount", field:"PERCENT_DISCOUNT", sorter:"string"},   //width:890
               {title:"VALID_FROM", field:"VALID_FROM", sorter:"string" },
-              {title:"VALID_TO", field:"VALID_TO", sorter:"string", formatter:function(cell, formatterParams, onRendered){
+              {title:"VALddID_TO", field:"VALID_TO", sorter:"string", formatter:function(cell, formatterParams, onRendered){
                    // console.log(cell._cell.row.data.id);
                   return  "";
               } },

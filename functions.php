@@ -5,7 +5,7 @@ if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 //sleep(1);
  switch($action){
-    case "savepromo":
+    case "saveitempromo":
       $str=getParams();
       $u=new User();
       $u->initConnection();
@@ -18,6 +18,18 @@ if(isset($_REQUEST["action"])){
       $u->closeConnection();
       break;
 
+      case "savereceiptpromo":
+         $str=getParams();
+         $u=new User();
+         $u->initConnection();
+         $con=$u->getConnection();
+         $rs=mysqli_query($con,"INSERT INTO receipt_promotion VALUES$str");
+          if($rs)
+          echo '{"success":true,"message":"Promotion added successfully!"}'; 
+           else
+         echo '{"success":false,"message":"' . mysqli_error($con) . '"}'; 
+         $u->closeConnection();
+         break;
     case "itemlistname":
          $key= $_REQUEST["key"];
          $u=new User();
