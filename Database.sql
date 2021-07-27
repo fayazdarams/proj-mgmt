@@ -25,7 +25,7 @@ SET time_zone = "+00:00";
 
 --
 -- Table structure for table `accounts`
---
+--Hello How r u
 
 CREATE TABLE `accounts` (
   `ID` int(11) UNSIGNED NOT NULL,
