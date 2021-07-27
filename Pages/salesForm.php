@@ -29,7 +29,7 @@
   
   
     <div class="row m-1">
-            <div class="col">Date</div>
+            <div class="col">Date & Time</div>
               <div class="col-8">
               <input autocomplete="off" data-id="alias" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="">
                </div>  
