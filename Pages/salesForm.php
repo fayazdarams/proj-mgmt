@@ -13,67 +13,30 @@
     <fieldset class="cardb px-2 pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
     <div class="row m-1">
-            <div class="col">Series</div>
+            <div class="col">Invoice No</div>
               <div class="col-8"> 
               <input type="hidden" data-id="id" data-field="_1"  >  
-              <input autocomplete="off" data-id="name" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
-            <div class="col">Date</div>
+            <div class="col">Account </div>
               <div class="col-8">
-              <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
   
     <div class="row m-1">
-            <div class="col">Voucher No  </div>
+            <div class="col">Date & Time</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="alias" data-field="_4" type="text" class="form-control form-control-sm" placeholder="">
+              <input autocomplete="off" data-id="date-time" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
-    
   
-    <div class="row m-1">
-            <div class="col">Sales Type</div>
-              <div class="col-8">
-              <input autocomplete="off" data-id="address" data-field="_5" type="text" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
-
-     
-
-    <div class="row m-1">
-            <div class="col-4">Party</div>
-              <div class="col-8">
-              <input data-id="mobile" data-field="_6" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
-               </div> 
-               
-    </div>
-
-    <div class="row m-1">
-    <div class="col-4">Mat Center</div>
-         <div class="col-8">
-          <input data-id="whatsapp" data-field="_7" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
-           </div> 
-     </div>
 
 
-     <div class="row m-1">
-            <div class="col"> Narration</div>
-              <div class="col-8">
-              <input data-id="email" data-field="_8" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
-               </div>   
-    </div>
-            
-
-  
-   
-
-  
- 
 
   </fieldset>
 <!-- ITEM DETAILS END -->
