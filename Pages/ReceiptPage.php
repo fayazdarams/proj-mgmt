@@ -106,7 +106,7 @@
                             </div>
                         </div>
                         <div class="invoice-footer mt25">
-                            <p class="text-center">Generated on Thursday, Jully 28th, 2021 <a href="#" class="btn btn-default ml15"><i class="fa fa-print mr5"></i> Print</a></p>
+                            <p class="text-center" onclick="myFunction()">Generated on Thursday, Jully 28th, 2021 <a href="#" class="btn btn-default ml15"><i class="fa fa-print mr5"></i> Print</a></p>
                         </div>
                     </div>
                     <!-- col-lg-12 end here -->
@@ -128,7 +128,9 @@ body{
 </style>
 
 <script type="text/javascript">
-
+    function myFunction() {
+    window.print();
+}
 </script>
 </body>
 </html>
