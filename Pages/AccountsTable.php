@@ -4,7 +4,8 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="filterItems(this)"  type="text" class="form-control" placeholder="Search Here">
+    <input style="max-width:300px;" onkeyup="AccountsTable.filterAccounts(this)"  id="x" type="text" class="form-control" placeholder="Search Here">
+    <<button onclick="showAccount()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Account</button>
   </div>
 
 		</div>
@@ -29,10 +30,14 @@
   </style>
 <script>
 var AccountsTable= document.getElementById("AccountsTable");
-function filterItems(el){
- AccountsTable.table.setFilter("name","like",el.value);
+AccountsTable.filterAccounts=function (el)
+{
+ // var filtername=document.getElementById("filterName");
+  //console.log(filtername)
+  AccountsTable.table.setFilter("NAME","like",el.value);
+}
 
-  }
+
 
 
 
