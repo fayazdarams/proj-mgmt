@@ -106,7 +106,7 @@
                             </div>
                         </div>
                         <div class="invoice-footer mt25">
-                            <p class="text-center" onclick="myFunction()">Generated on <span id='date-time'></span> <a href="#" class="btn btn-default ml15"> Print</a></p>
+                            <p class="text-center" onclick="myFunction()">Generated on <span id='date-time'></span> <a href="#" class="btn btn-default ml15"> Print Receipt</a></p>
                         </div>
                     </div>
                     <!-- col-lg-12 end here -->
