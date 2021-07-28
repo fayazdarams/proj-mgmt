@@ -2,6 +2,8 @@
 
 
 include "../user.php";
+date_default_timezone_set("Asia/Kolkata");
+
   $u=new User();
    $u->initConnection();  
    if(! $u->authWithCookies()){
