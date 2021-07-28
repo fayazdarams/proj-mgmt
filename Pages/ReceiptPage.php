@@ -62,14 +62,14 @@
                                 <table class="table table-bordered">
                                     <thead>
                                         <tr>
-                                            <th class="per70 text-center">Description</th>
+                                            <th class="per70 text-center">Item Description</th>
                                             <th class="per5 text-center">Qty</th>
                                             <th class="per25 text-center">Total</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>102 MANNN (12/04/2014 - 01/03/2015)</td>
+                                            <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
                                             <td class="text-center">1</td>
                                             <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
                                         </tr>
