@@ -106,7 +106,7 @@
                             </div>
                         </div>
                         <div class="invoice-footer mt25">
-                            <p class="text-center" onclick="myFunction()">Generated on Thursday, Jully 28th, 2021 <a href="#" class="btn btn-default ml15"><i class="fa fa-print mr5"></i> Print</a></p>
+                            <p class="text-center" onclick="myFunction()">Generated on <span id='date-time'></span> <a href="#" class="btn btn-default ml15"><i class="fa fa-print mr5"></i> Print</a></p>
                         </div>
                     </div>
                     <!-- col-lg-12 end here -->
@@ -131,6 +131,9 @@ body{
     function myFunction() {
     window.print();
 }
+
+var dt = new Date();
+document.getElementById('date-time').innerHTML=dt;
 </script>
 </body>
 </html>
