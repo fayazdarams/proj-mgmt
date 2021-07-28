@@ -241,13 +241,7 @@ input[type=number] {
        // this.clear(); 
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
-<<<<<<< HEAD
-       // this.cancel.onclick=showDashboard;
-       this.cancel.onclick= showAccountsTable;         
-       
-=======
            this.cancel.onclick=showAccountsTable;
->>>>>>> 5470352a2b0d2744d739f40e9bce245513c6ba49
        }
        AccountForm.editAccount=function(obj){
             AccountForm
