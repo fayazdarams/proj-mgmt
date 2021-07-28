@@ -10,9 +10,10 @@
                     <div class="col mr-0">
                       <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Date & Time</div>
                       <div class="h6 mb-0 font-weight-bold text-gray-800">
-                      <?php
-                      echo "" . date("d/m/Y") . "<br>";
-                      echo "Today is " . date("l");
+                      <?php 
+                      echo "Today is " . date("l"); 
+                      echo("    ");
+                      echo "" . date("d/m/Y");
                       ?>
                       </div>
                     </div>
