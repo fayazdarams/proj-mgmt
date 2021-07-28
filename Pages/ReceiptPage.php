@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <!--  This file has been downloaded from bootdey.com @bootdey on twitter -->
-    <!--  All snippets are MIT license http://bootdey.com/license -->
+    
     <title>Receipt page</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 	<script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
@@ -22,7 +21,7 @@
                     <!-- Start .row -->
                     <div class="col-lg-6">
                         <!-- col-lg-6 start here -->
-                        <div class="invoice-logo"><img width="100" src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="Invoice logo"></div>
+                        <div class="invoice-logo"><img width="100" src="Logo" alt="Invoice logo"></div>
                     </div>
                     <!-- col-lg-6 end here -->
                     <div class="col-lg-6">
@@ -75,7 +74,7 @@
                                             <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
                                         </tr>
                                         <tr>
-                                            <td>Logo design</td>
+                                            <td>item</td>
                                             <td class="text-center">1</td>
                                             <td class="text-center"><i class="fas fa-rupee-sign"></i>200.00</td>
                                         </tr>
@@ -91,7 +90,7 @@
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>237.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-right">20% VAT:</th>
+                                            <th colspan="2" class="text-right">18% GST:</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>47.40</th>
                                         </tr>
                                         <tr>
@@ -100,7 +99,7 @@
                                         </tr>
                                         <tr>
                                             <th colspan="2" class="text-right">Total:</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>284.4.40</th>
+                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>284.40</th>
                                         </tr>
                                     </tfoot>
                                 </table>
