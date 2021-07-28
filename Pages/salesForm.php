@@ -103,6 +103,39 @@ input[type=number] {
 
    SalesForm.init = function(){
    
+  var nameEditorParams={
+                showListOnEmpty:true, //show all values when the list is empty,
+                 freetext:false, //allow the user to set the value of the cell to a free text entry
+                  allowEmpty:true, //allow empty string values
+                  searchFunc:function(term, values){ //search for exact matches
+               var _this=this;     
+               SalesForm.queryServer("../functions.php?action=itemlistname&key="+ term)
+                  .then(function(response){
+                    var obj=JSON.parse(response);  
+                    _this.values=obj.values; 
+                   // SalesForm.table.redraw();   
+                     } 
+                      ).catch(function(errorCode){});
+
+              
+                     // console.log(this.values);
+                      var matches = [];
+                      values
+                         .forEach(function(o){
+                          if(o.name.toLowerCase().indexOf(term.toLowerCase())==0){
+                              matches.push(o.name);
+                          }
+                      });
+
+                      return matches;
+                  },
+                  searchingPlaceholder:"Filtering ...", //set the search placeholder
+                  emptyPlaceholder:"(Not found)", //set the empty list placeholder
+                 
+            values:[]
+      };
+   
+
     this.table = new Tabulator(this.tableContainer,{
               layout:"fitColumns",      //fit columns to width of table
            
@@ -112,12 +145,45 @@ input[type=number] {
             paginationSize:10,         //allow 7 rows per page of data
            // movableColumns:true,  
       columns:[ //Define Table Columns
-              {title:"Product Name", field:"name", sorter:"string",editor:"input"},   //width:890
-              {title:"Qty.", field:"quantity", editor:"number", sorter:"string", hozAlign:"left"},
-              {title:"Unit", field:"openingStockQuantity",  editor:"number", sorter:"string" },
+              {title:"Product Name", field:"name", sorter:"string", editor:"autocomplete",cellEdited:function(cell){
+                    //console.log("cell Edited"+cell.getValue());
+                    var val=cell.getValue();
+                    var rowData=cell.getRow().getData();
+                    var items=SalesForm.table.getColumnDefinitions()[0].editorParams.values;
+                        items.forEach(function(k){
+                           if(k.name==val){
+                              console.log(k);
+                            rowData.quantity=1;  
+                            rowData.unit=k.unitId;
+                            rowData.price=k.salesPrice;
+                           } 
+                        });
+                        SalesForm.table.updateData(SalesForm.table.getData());
+                      //SalesForm.table.getRow(0).getCells()[0].setValue("Naka")
+                    }, editorParams:nameEditorParams},   
+              {title:"Qty.", field:"quantity", editor:"number",cellEdited:function(cell){
+                    var  rowData=cell.getRow().getData();
+                    if(isNaN(parseInt(cell.getValue())) || cell.getValue()<1)
+                           rowData.quantity=1;
+                        //console.log(cell.getValue());
+                        if(isNaN(rowData.price*rowData.quantity))
+                           rowData.amount=0;
+                         else 
+                         rowData.amount=rowData.price*rowData.quantity;
+                        SalesForm.table.updateData(SalesForm.table.getData());   
+                  },editorParams:{min:1}},
+              {title:"Unit", field:"unit",  editor:"select", editorParams:{
+                    defaultValue:"1",
+                    values:{1:"KG"}},
+                      formatter(cell, formatterParams, onRendered){
+                        if(cell.getValue()==1)
+                           return "PC";
+                         else
+                          "UNknown";  
+                      }},
               {title:"Price(Rs)", field:"price", editor:"number", sorter:"string" },
               {title:"Amount(Rs)", field:"amount",  editor:"number",sorter:"string" },
-              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+              {title:"Action", field:"ac", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    var p=document.createElement("hr");
                    return ItemsTable.getActionField(cell, formatterParams, onRendered); 
@@ -125,17 +191,20 @@ input[type=number] {
                     str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
                     str+="</div>";
                     return str;
-              } }
+              } },
+             // {title:"Id", field:"id", visible:false}
               
             ]
 
      });
        var rows=[
-          {name: "",
+          {
+          name: "",
           quantity: "",
           unit: "",
           price: "",
           amount: "",
+          ac:"",
           id: ""}
        ];
       this.table.setData(rows);

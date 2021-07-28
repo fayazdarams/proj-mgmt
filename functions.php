@@ -3,7 +3,7 @@ include "user.php";
 
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
-//sleep(1);
+//sleep(2);
  switch($action){
     case "saveitempromo":
       $str=getParams();
@@ -35,7 +35,7 @@ if(isset($_REQUEST["action"])){
          $u=new User();
          $u->initConnection();
         // mysqli_select_db($u->getConnection(),"test");
-        $rs= $u->query("SELECT name,id from items where name LIKE '$key%';");
+        $rs= $u->query("SELECT * from items where name LIKE '$key%';");
         echo '{"values":'. $rs .'}';
         $u->closeConnection();
       break;
