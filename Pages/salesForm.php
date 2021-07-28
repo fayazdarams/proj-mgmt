@@ -6,13 +6,13 @@
   </div>
  </div>
 
-  <div class="row">
+  <div class="row-12">
     
 
    <!-- ITEM DETAILS --> 
     <fieldset class="cardb px-2 py-2 pb-3" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item Details </legend>
-      <div class="row-12">
+      <div class="row">
               <div class="col">
                 <div class="row ">
                         <div class="col">Invoice No</div>
