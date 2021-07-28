@@ -1,4 +1,4 @@
--- phpMyAdmin SQL Dump      CHANGESSSSSS
+-- phpMyAdmin SQL Dump      Fayaz Dar
 -- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
