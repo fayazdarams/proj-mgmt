@@ -29,7 +29,7 @@
                 </li>
 
                 <li>
-<a onclick="showAllItems()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
+<a onclick="showReceiptForm()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
           
                 <li>
