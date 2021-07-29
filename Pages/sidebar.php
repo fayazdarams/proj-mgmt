@@ -25,7 +25,7 @@
                 
 
                 <li>
-                   <a onclick="showAllItems()">Sales</a>
+                   <a onclick="showSalesForm()">Sales</a>
                 </li>
 
                 <li>
