@@ -10,18 +10,63 @@
           <fieldset class="card px-2 pb-2" style="">
              <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Settings </legend>
               <div class="row m-1">
+              <label class="form-check-label" style="width:180px">Gst</label> 
                    <div class="custom-control custom-switch">
-                   <label class="custom-control-label" for="Gst">Gst</label>   
                    <input type="checkbox" class="custom-control-input" id="Gst">
+                   <label class="custom-control-label" for="Gst"></label>   
                       
                     </div>
               </div>
               <div class="row m-1">
+                    <label class="form-check-label" style="width:180px">Discount</label> 
                    <div class="custom-control custom-switch">
                       <input type="checkbox" class="custom-control-input" id="Discount">
-                      <label class="custom-control-label" for="Discount">Discount</label>
+                      <label class="custom-control-label" for="Discount"></label>
                    </div>
               </div>
+              <div class="row m-1">
+                    <label class="form-check-label" style="width:180px">PriceOverride</label> 
+                    <div class="custom-control custom-switch">
+                      <input type="checkbox" class="custom-control-input" id="PriceOverride">
+                      <label class="custom-control-label" for="PriceOverride"></label>
+                   </div>
+              </div>
+              <div class="row m-1">
+                    <label class="form-check-label" style="width:180px">ShowCurrencyNotes</label> 
+                    <div class="custom-control custom-switch">
+                      <input type="checkbox" class="custom-control-input" id="ShowCurrencyNotes">
+                      <label class="custom-control-label" for="ShowCurrencyNotes"></label>
+                   </div>
+              </div>
+             
+              <div class="row m-1">
+                <label for="Fontsize" class="form-label" style="width:180px;">Font Size</label>
+                <input type="range" class="form-range" min="0" max="5" step="1" id="Fontsize">       
+              </div>
+              
+
+        <div class="row m-1">
+            
+            <label class="form-check-label" style="width:180px;">Reposition Menu at</label>
+            <div class="form-check form-check-inline" style="border:solid 1px;">
+                    <label class="form-check-label col px-md-3" >Left</label>     
+                    <input class="form-check-input" type="radio" name="Menuposition" id="Left" value="1">
+                    <label class="form-check-label" for="Left"></label>
+                    
+                    <label class="form-check-label col px-md-3" style="Margin:5;" >Right</label>     
+                    <input class="form-check-input" type="radio" name="Menuposition" id="Right" value="1">
+                    <label class="form-check-label" for="Right"></label>
+                    
+                    <label class="form-check-label col px-md-3" style="Margin:5;" >Top</label>     
+                    <input class="form-check-input" type="radio" name="Menuposition" id="Top" value="1">
+                    <label class="form-check-label" for="Top"></label>
+            </div>
+        </div>
+                
+                    
+                    
+                
+               
            </fieldset>
           <div class="text-center pt-4 pr-4">
             <button data-id="save" type="button" class="btn btn-success">Save</button>
