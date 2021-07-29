@@ -426,6 +426,7 @@ include "ReceiptPromotionTable.php";
 include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesForm.php";
+include "SettingsForm.php" ;
 ?>
 </div>
 
@@ -454,7 +455,7 @@ ReceiptPromotionTable.init();
 
 AccountsTable.init();
 SalesForm.init();
-
+SettingsForm.init();
 
 
 // PROMOS START
@@ -505,6 +506,15 @@ function showItem(item){
       ItemForm.editItem(item);
     }
     mainContainer.appendChild( ItemForm.root);
+
+}
+
+function showSettings(item){
+ 
+ clearMainContainer();
+    SettingsForm.editSettings();
+   
+   mainContainer.appendChild( SettingsForm.root);
 
 }
 

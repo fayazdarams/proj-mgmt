@@ -255,7 +255,7 @@ input[type=number] {
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
-            this.cancel.onclick= showAllItems;         
+            this.cancel.onclick= showAccountsTable;         
        }
  AccountForm
       .setTitle= function(t){
