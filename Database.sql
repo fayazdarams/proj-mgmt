@@ -1,9 +1,9 @@
--- phpMyAdmin SQL Dump   Nadeem
+-- phpMyAdmin SQL Dump
 -- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 27, 2021 at 09:30 AM
+-- Generation Time: Jul 29, 2021 at 12:18 PM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -25,7 +25,7 @@ SET time_zone = "+00:00";
 
 --
 -- Table structure for table `accounts`
---Hello How r u Aqib
+--
 
 CREATE TABLE `accounts` (
   `ID` int(11) UNSIGNED NOT NULL,
@@ -134,6 +134,54 @@ CREATE TABLE `club_registration` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `customers_seq`
+--
+
+CREATE TABLE `customers_seq` (
+  `next_not_cached_value` bigint(21) NOT NULL,
+  `minimum_value` bigint(21) NOT NULL,
+  `maximum_value` bigint(21) NOT NULL,
+  `start_value` bigint(21) NOT NULL COMMENT 'start value when sequences is created or value if RESTART is used',
+  `increment` bigint(21) NOT NULL COMMENT 'increment value',
+  `cache_size` bigint(21) UNSIGNED NOT NULL,
+  `cycle_option` tinyint(1) UNSIGNED NOT NULL COMMENT '0 if no cycles are allowed, 1 if the sequence should begin a new cycle when maximum_value is passed',
+  `cycle_count` bigint(21) NOT NULL COMMENT 'How many cycles have been done'
+) ENGINE=InnoDB;
+
+--
+-- Dumping data for table `customers_seq`
+--
+
+INSERT INTO `customers_seq` (`next_not_cached_value`, `minimum_value`, `maximum_value`, `start_value`, `increment`, `cache_size`, `cycle_option`, `cycle_count`) VALUES
+(1000, 1, 9223372036854775806, 1000, 1, 0, 0, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `dar`
+--
+
+CREATE TABLE `dar` (
+  `next_not_cached_value` bigint(21) NOT NULL,
+  `minimum_value` bigint(21) NOT NULL,
+  `maximum_value` bigint(21) NOT NULL,
+  `start_value` bigint(21) NOT NULL COMMENT 'start value when sequences is created or value if RESTART is used',
+  `increment` bigint(21) NOT NULL COMMENT 'increment value',
+  `cache_size` bigint(21) UNSIGNED NOT NULL,
+  `cycle_option` tinyint(1) UNSIGNED NOT NULL COMMENT '0 if no cycles are allowed, 1 if the sequence should begin a new cycle when maximum_value is passed',
+  `cycle_count` bigint(21) NOT NULL COMMENT 'How many cycles have been done'
+) ENGINE=InnoDB;
+
+--
+-- Dumping data for table `dar`
+--
+
+INSERT INTO `dar` (`next_not_cached_value`, `minimum_value`, `maximum_value`, `start_value`, `increment`, `cache_size`, `cycle_option`, `cycle_count`) VALUES
+(1, 1, 9223372036854775806, 1, 1, 1000, 0, 0);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `group_articles`
 --
 
@@ -193,7 +241,7 @@ CREATE TABLE `items` (
 
 INSERT INTO `items` (`id`, `name`, `printName`, `alias`, `description`, `unitId`, `purchasePrice`, `salesPrice`, `mrp`, `minSalesprice`, `selfValuePrice`, `openingStockQuantity`, `openingStockValue`, `minStockLevel`, `minReorderLevel`) VALUES
 (2, 'Oppo', '', 'Op', '', 1, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(3, 'Samsung20', '', 'S-20', '', 1, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
+(3, 'Samsung20', '', 'S-20', '', 1, '0.00', '6789.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
 (79, 'mosin', 'mosin', '', '', 1, '12.00', '11.00', '13.00', '14.00', '15.00', 9, '10.00', 0, 0),
 (84, 'Or', 'Or', 'cs', '', 2, '1.00', '1.00', '1.00', '1.00', '1.00', 0, '0.00', 0, 0),
 (100, 'HTC', 'HTC', 'dd', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
@@ -291,16 +339,21 @@ CREATE TABLE `sales` (
   `ID` double UNSIGNED NOT NULL,
   `ACCOUNT_ID` int(11) UNSIGNED NOT NULL,
   `MODE` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Training, 1=Normal',
-  `DATETIMESTAMP` timestamp NOT NULL DEFAULT current_timestamp(),
-  `STATUS` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal'
+  `STATUS` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal',
+  `DATETIMESTAMP` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `sales`
 --
 
-INSERT INTO `sales` (`ID`, `ACCOUNT_ID`, `MODE`, `DATETIMESTAMP`, `STATUS`) VALUES
-(202107287712346, 41, 1, '2021-07-27 06:44:49', 1);
+INSERT INTO `sales` (`ID`, `ACCOUNT_ID`, `MODE`, `STATUS`, `DATETIMESTAMP`) VALUES
+(3, 41, 1, 1, '2021-07-28 11:40:28'),
+(9, 45, 1, 1, '2021-07-28 11:41:34'),
+(2021052834, 46, 1, 1, '2021-07-28 11:46:08'),
+(2021072810, 46, 1, 1, '2021-07-28 11:42:33'),
+(2021072811, 50, 1, 1, '2021-07-28 11:43:25'),
+(202107287712346, 41, 1, 1, '2021-07-27 06:44:49');
 
 -- --------------------------------------------------------
 
@@ -312,12 +365,59 @@ CREATE TABLE `sales_detail` (
   `TRANSACTION_ID` double UNSIGNED NOT NULL,
   `SERIAL_NUMBER` int(11) UNSIGNED NOT NULL,
   `TRANSACTION_TYPE` int(11) UNSIGNED NOT NULL,
-  `ITEMID` int(11) DEFAULT NULL,
-  `PROMO_ID` int(11) DEFAULT NULL,
-  `QUANTITY` int(11) NOT NULL,
-  `AMOUNT_1` int(11) NOT NULL,
-  `AMOUNT_2` int(11) NOT NULL
+  `ITEMID` int(11) UNSIGNED DEFAULT NULL,
+  `PROMO_ID` int(11) UNSIGNED DEFAULT NULL,
+  `QUANTITY` int(11) UNSIGNED NOT NULL,
+  `ACTUAL_AMOUNT` int(11) UNSIGNED NOT NULL,
+  `ENTERED_AMOUNT` int(11) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales_sundry`
+--
+
+CREATE TABLE `sales_sundry` (
+  `TRANSACTION_ID` double UNSIGNED NOT NULL,
+  `SERIAL_NUMBER` int(11) UNSIGNED NOT NULL,
+  `TYPE` int(11) UNSIGNED NOT NULL,
+  `VALUE` int(11) UNSIGNED DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `settings`
+--
+
+CREATE TABLE `settings` (
+  `AUTO_APPLY_GST` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DONT APPLY AUTOMATICALLY\r\n1:APPLY AUTOMATICALLY',
+  `AUTO_APPLY_DISCOUNT` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DONT APPLY AUTOMATICALLY\r\n1:APPLY AUTOMATICALLY',
+  `PRICE_OVERRIDE` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DO NOT ALLOW PRICE OVER RIDE IN SALES FORM\r\n1:ALLOW PRICE OVER RIDE IN SALES FORM',
+  `SHOW_CURRENCY_NOTES` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DO NOT SHOW CURRENCY NOTES IN SALES FORM\r\n1:SHOW CURRENCY NOTES IN SALES FORM',
+  `FONT_SIZE` int(10) UNSIGNED NOT NULL DEFAULT 30 COMMENT 'CHOOSE FORM FONT SIZE',
+  `MENU_POSITION` int(10) UNSIGNED NOT NULL DEFAULT 0 COMMENT '0->LEFT   1->RIGHT  2->TOP'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tax`
+--
+
+CREATE TABLE `tax` (
+  `ID` int(10) UNSIGNED NOT NULL,
+  `RATE` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `tax`
+--
+
+INSERT INTO `tax` (`ID`, `RATE`) VALUES
+(1, 18),
+(2, 12);
 
 -- --------------------------------------------------------
 
@@ -457,6 +557,19 @@ ALTER TABLE `sales_detail`
   ADD KEY `item_promotion_item_itemid1` (`TRANSACTION_TYPE`);
 
 --
+-- Indexes for table `sales_sundry`
+--
+ALTER TABLE `sales_sundry`
+  ADD KEY `SALES_SUNDRY_SALES_TRANSACTION_ID` (`TRANSACTION_ID`),
+  ADD KEY `SALES_SUNDRY_TYPE` (`TYPE`);
+
+--
+-- Indexes for table `tax`
+--
+ALTER TABLE `tax`
+  ADD PRIMARY KEY (`ID`);
+
+--
 -- Indexes for table `tran_types`
 --
 ALTER TABLE `tran_types`
@@ -516,6 +629,12 @@ ALTER TABLE `receipt_promotion`
   MODIFY `PROMO_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY', AUTO_INCREMENT=22;
 
 --
+-- AUTO_INCREMENT for table `tax`
+--
+ALTER TABLE `tax`
+  MODIFY `ID` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT for table `units`
 --
 ALTER TABLE `units`
@@ -555,6 +674,13 @@ ALTER TABLE `sales`
 ALTER TABLE `sales_detail`
   ADD CONSTRAINT `SALES_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`TRANSACTION_ID`) REFERENCES `sales` (`ID`),
   ADD CONSTRAINT `item_promotion_item_itemid1` FOREIGN KEY (`TRANSACTION_TYPE`) REFERENCES `tran_types` (`ID`);
+
+--
+-- Constraints for table `sales_sundry`
+--
+ALTER TABLE `sales_sundry`
+  ADD CONSTRAINT `SALES_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`TRANSACTION_ID`) REFERENCES `sales` (`ID`),
+  ADD CONSTRAINT `SALES_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`TYPE`) REFERENCES `tran_types` (`ID`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
