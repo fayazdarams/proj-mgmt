@@ -25,7 +25,7 @@
                 
 
                 <li>
-                   <a onclick="showAllItems()"><i class="fas fa-box fa-fw"></i> Sales</a>
+                   <a onclick="showSalesForm()"><i class="fas fa-box fa-fw"></i> Sales</a>
                 </li>
 
                 <li>
