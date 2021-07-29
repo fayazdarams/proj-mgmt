@@ -227,7 +227,7 @@
         this.clear(); 
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save"; 
-        this.cancel.onclick=showDashboard;
+        this.cancel.onclick=showAllItems;
        }
        ItemForm.editItem=function(obj){
             ItemForm.item=obj;
