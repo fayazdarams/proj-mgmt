@@ -282,7 +282,6 @@ var sundryEditorParams={
        this.sundryTable= new Tabulator(this.sundryTableContainer,{
               // layout:"fitData",
               layout:"fitColumns",      //fit columns to width of table
-        
             height:180,
             paginationSize:10,         //allow 7 rows per page of data
             headerSort:false,
@@ -297,8 +296,6 @@ var sundryEditorParams={
                     rowData.filled=false;
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Sundry type Row
-                             // console.log(k);
-                           // rowData.quantity=1; 
                              if(k.type==1){ /// DISCOUNT   //ToDo
                               var am=SalesForm.getTotalAmountOfSalesTable();
                                am=(k.value*am/100);
@@ -319,7 +316,7 @@ var sundryEditorParams={
                            } 
                         });
                         SalesForm.sundryTable.redraw(true);
-                        console.log(cell);
+                      //  console.log(cell);
                       
                     }, editorParams: sundryEditorParams
                   
@@ -421,7 +418,18 @@ SalesForm.getFilledSundryTableData=function(){
 }
 
  SalesForm.updateSundryTable=function(){
-        getFilledSalesTableData();
+       var data= this.sundryTable.getData();
+       var amount= this.getTotalAmountOfSalesTable();
+         for(var i=0;i<data.length;i++)
+            {
+              row=data[i];
+             if(row.filled){
+              row.amount= (amount*row.at/100);
+              console.log(row.amount);
+             }
+           
+         }
+         SalesForm.sundryTable.redraw(true);
        }
 SalesForm.getTotalAmountOfSalesTable=function(){
       var data= this.getFilledSalesTableData();
