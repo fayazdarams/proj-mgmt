@@ -5,7 +5,10 @@ class User{
 public $con;
 
   function __construct(){
-
+    $this->initConnection();
+  }
+  function __destruct(){
+    $this->closeConnection();
   }
   
   function initConnection(){
@@ -85,7 +88,7 @@ public $con;
    }
 
    function userNameExists($u){
-    mysqli_select_db($this->con,"test");
+   // mysqli_select_db($this->con,"test");
     $res= mysqli_query($this->con,"SELECT 1 from auth WHERE username='".$u."';");
     $count=mysqli_num_rows($res);
      if($count)
@@ -138,6 +141,10 @@ function getAllReceiptPromotions(){
          }
      }
    return  '[' . $res . "]";  
+ }
+
+ function rawQuery($q){
+    return  mysqli_query($this->con,$q);
  }
 
    function getConnection(){

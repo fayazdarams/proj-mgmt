@@ -89,3 +89,12 @@ DataForm.prototype.getRoot=function(){
     });
    return promise;
   }
+
+  DataForm.prototype.sendJSON=function(_url,_data){
+   return $.ajax({
+    url: _url,
+    type: 'POST',
+    dataType: 'text',//no need for setting this to JSON if you don't receive a json response.
+    data: _data
+   });
+  }

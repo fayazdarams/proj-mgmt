@@ -121,16 +121,11 @@ input[type=number] {
               <div class="col-7">
               <select data-id="group" data-field="_11" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
-           // include "../user.php";
-            unset($u);
-            $u=new User();
-            $u->initConnection();
-            $con=$u->getConnection();
-            $rs=mysqli_query($con,"SELECT * FROM account_types");
+            $rs=$u->rawQuery("SELECT * FROM account_types");
              while($row = mysqli_fetch_row($rs)){
                echo "<option value=$row[0]>" . $row[1] . "</option>"; 
              }
-             $u->closeConnection();
+         
             
           ?>
             </select>

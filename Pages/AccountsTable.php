@@ -13,20 +13,6 @@
 </div>
 
 
-<style type="text/css">
-.tabulator-row .tabulator-cell  {
-  border-right: 1px solid #e0e0e0;
-
-}
-
-
-.tabulator-row .tabulator-cell{
-    padding:8px 4px;
-   
-}
-
-  
-  </style>
 <script>
 var AccountsTable= document.getElementById("AccountsTable");
 function filterItems(el){

@@ -23,7 +23,7 @@
               <div 
                   class="row m-1">
                   <div  class="col">Item Name</div>
-                  <div class="col-9"> <input autocomplete="off" data-field="_3" data-id="itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
+                  <div class="col-9"> <input autocomplete="off" data-field="_3" id="pttt" data-id="itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
               </div>
               
               <div class="row m-1">
@@ -125,7 +125,7 @@
                    
              }
         }
-        this.itemname.onkeyup=function()
+        this.itemname.oninput=function(e)
         {
               var xhttp = new XMLHttpRequest();
               xhttp.onreadystatechange = function() 

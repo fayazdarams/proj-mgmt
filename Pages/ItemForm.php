@@ -62,16 +62,16 @@
               <select data-field="_6" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
-            unset($u);
-            $u=new User();
-            $u->initConnection();
-            $con=$u->getConnection();
-            mysqli_select_db($con,"test");
-            $rs=mysqli_query($con,"SELECT * FROM units");
+           // unset($u);
+           // $u=new User();
+           // $u->initConnection();
+           // $con=$u->getConnection();
+           // mysqli_select_db($con,"test");
+            $rs=$u->rawQuery("SELECT * FROM units");
              while($row = mysqli_fetch_row($rs)){
                echo "<option value=$row[0]>" . $row[1] . "</option>"; 
              }
-             $u->closeConnection();
+             //$u->closeConnection();
             
           ?>
             </select>
