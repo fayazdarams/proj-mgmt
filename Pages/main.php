@@ -1,21 +1,15 @@
 <?php
-
-
 include "../user.php";
 date_default_timezone_set("Asia/Kolkata");
 
   $u=new User();
-   $u->initConnection();  
+  // $u->initConnection();  
    if(! $u->authWithCookies()){
-    $u->closeConnection();
     header("Location: ../index.php");
     exit();
     }
-    $u->closeConnection();
+ 
      
-      
-
-
 ?>
 
 
@@ -24,7 +18,7 @@ date_default_timezone_set("Asia/Kolkata");
   <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
 
     <!--
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/tabulator_site.min.css"/>
@@ -43,7 +37,16 @@ date_default_timezone_set("Asia/Kolkata");
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <link rel="stylesheet" href="style.css">
 
-  <style type="text/css">
+<style type="text/css">
+
+html {
+  height: 100%;
+}
+body {
+  min-height: 100%;
+}
+
+
   #sidebar {
 
     background:#3d40a9;
@@ -52,6 +55,21 @@ date_default_timezone_set("Asia/Kolkata");
   border: 1px solid rgba(34,36,78,0.6);
   box-shadow: 0px 0px 1px black;
 }  
+
+
+.tabulator-row {
+  border-bottom: 1px solid rgba(34,36,38,.3);
+}
+.tabulator-row .tabulator-cell {
+  border-right: 1px solid rgba(34,36,38,.3);
+  padding:8px 4px;
+}
+
+.tabulator-edit-select-list{
+  border: 1px solid rgba(34,36,38,.5);
+  box-shadow: 0px 0px 2px black; 
+}
+
 .tabulator .tabulator-header {
   background:#d0d0f0; 
 }
@@ -67,6 +85,10 @@ date_default_timezone_set("Asia/Kolkata");
 
     #sidebar ul li a {
       font-size: 1em;
+    }
+    #sidebar {
+      max-width:210px;
+      min-width:210px;
     }
 
  fieldset {
@@ -125,121 +147,7 @@ date_default_timezone_set("Asia/Kolkata");
     <title></title>
   </head>
   <body class="bg-ligh" style="background-color:#d0d0ff">
-
- 
-
-
-  <!-- Example single danger button -->
-<!-- Example single danger button -->
-
-<nav class="navba navbar-light p-3" style="display:none; background-image: linear-gradient(#a0a0ff, #8080ff);">
-
-<div class="btn-group ">
-  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    Administration
-  </button>
-  <div class="dropdown-menu">
-    <span onclick="$('#it2').toggle(200),event.stopPropagation()" class="dropdown-item" >
-       Account
-    </span>
-
-  <div id="it2" style="display:none;">
-
-    <div class="card card-body">
-    <a class="dropdown-item" href="#">Add</a>
-    <a class="dropdown-item" href="#">Modify</a>
-    <a class="dropdown-item" href="#">List</a>  
-      </div>
- </div>
-
-
- <span onclick="$('#item2').toggle(200),event.stopPropagation()" class="dropdown-item" >
-       Item
-    </span>
-
-  <div id="item2" style="display:none;">
-    <div class="card card-body">
-    <span class="dropdown-item" onclick="showItem()">Add</span>
-    <span class="dropdown-item" onclick="showAllItems()">List</span>
-    
-      </div>
- </div>
-
-  </div>
-</div>
-
-
-
-<div class="btn-group">
-  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    Transactions
-  </button>
-  <div class="dropdown-menu">
-
-  <span onclick="$('#item_sales').toggle(200),event.stopPropagation()" class="dropdown-item" >
-       Sales
-    </span>
-  <div id="item_sales" style="display:none;">
-    <div class="card card-body">
-    <a class="dropdown-item" href="#">Add</a>
-    <a class="dropdown-item" href="#">Modify</a>
-    <a class="dropdown-item" href="#">List</a>  
-      </div>
- </div>
-
- <span onclick="$('#item_purchase').toggle(200),event.stopPropagation()" class="dropdown-item" >
-       Purchase
-    </span>
-  <div id="item_purchase" style="display:none;">
-    <div class="card card-body">
-    <a class="dropdown-item" href="#">Add</a>
-    <a class="dropdown-item" href="#">Modify</a>
-    <a class="dropdown-item" href="#">List</a>  
-      </div>
- </div>
-
- <div class="dropdown-divider"></div>
- <span onclick="$('#item_sales_return').toggle(200),event.stopPropagation()" class="dropdown-item" >
-       Sales Return
-    </span>
-  <div id="item_sales_return" style="display:none;">
-    <div class="card card-body">
-    <a class="dropdown-item" href="#">Add</a>
-    <a class="dropdown-item" href="#">Modify</a>
-    <a class="dropdown-item" href="#">List</a>  
-      </div>
- </div>
-
- <span onclick="$('#item_purchase_return').toggle(200),event.stopPropagation()" class="dropdown-item" >
-       Purchase return
-    </span>
-  <div id="item_purchase_return" style="display:none;">
-    <div class="card card-body">
-    <a class="dropdown-item" href="#">Add</a>
-    <a class="dropdown-item" href="#">Modify</a>
-    <a class="dropdown-item" href="#">List</a>  
-      </div>
- </div>
-
-
-
-    <a class="dropdown-item" href="#">Action</a>
-    <a class="dropdown-item" href="#">Another action</a>
-    <a class="dropdown-item" href="#">Something else here</a>
-    <div class="dropdown-divider"></div>
-    <a class="dropdown-item" href="#">Separated link</a>
-  </div>
-</div>
-</nav>
-
-
-<div class="wrapper">
- <?php
-   include "sidebar.php";
- ?>
-
-<!--MENU END-->
-<script>
+  <script>
 
 
 function traceChildren(root,parent,child){
@@ -317,7 +225,7 @@ include "DataForm.php"; //   JS
       if (!val) { return false;}
       currentFocus = -1;
       a = document.createElement("DIV");
-      a.setAttribute("id", this.id + "autocomplete-list");
+      a.setAttribute("id", inp.id + "autocomplete-list");
       a.setAttribute("class", "autocomplete-items");
       inp.parentNode.appendChild(a);
       for (i = 0; i < arr.length; i++) {
@@ -341,25 +249,20 @@ include "DataForm.php"; //   JS
         }
       }
   }
+ // inp.addEventListener("input",function(){populateList();});
   populateList();
   /*execute a function presses a key on the keyboard:*/
   inp.addEventListener("keydown", function(e) {
       var x = document.getElementById(this.id + "autocomplete-list");
+     // console.log("as  "+x);
       if (x) x = x.getElementsByTagName("div");
-      if (e.keyCode == 40) {
-        /*If the arrow DOWN key is pressed,
-        increase the currentFocus variable:*/
+      if (e.keyCode == 40) {  // DOWN key
         currentFocus++;
-        /*and and make the current item more visible:*/
         addActive(x);
       } else if (e.keyCode == 38) { //up
-        /*If the arrow UP key is pressed,
-        decrease the currentFocus variable:*/
         currentFocus--;
-        /*and and make the current item more visible:*/
         addActive(x);
       } else if (e.keyCode == 13) {
-        /*If the ENTER key is pressed, prevent the form from being submitted,*/
         e.preventDefault();
         if (currentFocus > -1) {
           /*and simulate a click on the "active" item:*/
@@ -375,7 +278,8 @@ include "DataForm.php"; //   JS
     if (currentFocus >= x.length) currentFocus = 0;
     if (currentFocus < 0) currentFocus = (x.length - 1);
     /*add class "autocomplete-active":*/
-    x[currentFocus].classList.add("autocomplete-active");
+      if( x[currentFocus])
+     x[currentFocus].classList.add("autocomplete-active");
   }
   function removeActive(x) {
     /*a function to remove the "active" class from all autocomplete items:*/
@@ -399,19 +303,29 @@ include "DataForm.php"; //   JS
   });
 }
 
-/*An array containing all the country names in the world:*/
-//var countries = ["Afghanistan","Albania","Algeria","Andorra","Angola","Anguilla","Antigua & Barbuda","Argentina","Armenia","Aruba","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bosnia & Herzegovina","Botswana","Brazil","British Virgin Islands","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Cayman Islands","Central Arfrican Republic","Chad","Chile","China","Colombia","Congo","Cook Islands","Costa Rica","Cote D Ivoire","Croatia","Cuba","Curacao","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Ethiopia","Falkland Islands","Faroe Islands","Fiji","Finland","France","French Polynesia","French West Indies","Gabon","Gambia","Georgia","Germany","Ghana","Gibraltar","Greece","Greenland","Grenada","Guam","Guatemala","Guernsey","Guinea","Guinea Bissau","Guyana","Haiti","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Isle of Man","Israel","Italy","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Macedonia","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar","Namibia","Nauro","Nepal","Netherlands","Netherlands Antilles","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","North Korea","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Reunion","Romania","Russia","Rwanda","Saint Pierre & Miquelon","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","St Kitts & Nevis","St Lucia","St Vincent","Sudan","Suriname","Swaziland","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor L'Este","Togo","Tonga","Trinidad & Tobago","Tunisia","Turkey","Turkmenistan","Turks & Caicos","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States of America","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Virgin Islands (US)","Yemen","Zambia","Zimbabwe"];
-
-/*initiate the autocomplete function on the "myInput" element, and pass along the countries array as possible autocomplete values:*/
-//autocomplete(document.getElementById("myInput"), countries);
-
+$(document).ready(function(){
+ // console.log(this);
+  $("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
+  //document.body.requestFullscreen();
+});
 
 </script>
 
-<div id="mainContainer" style="width:100%" class="px-3"><?php 
-include "dash.php";
-?>
-</div>
+
+  <?php
+// include "navbar.php"; 
+  ?>
+ 
+
+  
+
+<div id="mainWrapper" class="wrapper" style="">
+   <div>
+   <?php  include "sidebar.php";?>
+   </div>
+   <div id="mainContainer" style="width:100%;background-color:#d0d0ff;" class="px-2">
+     <?php include "dash.php"; ?>
+   </div>
 </div>
 <!--END OF MAIN CONTAINER-->
 
@@ -491,7 +405,7 @@ function showReceiptPromotionTable(){
 function showSalesForm(){
    clearMainContainer();
    mainContainer.appendChild( SalesForm.getRoot());
-   
+   SalesForm.newSale();
 
 }
 
@@ -545,9 +459,6 @@ function clearMainContainer(){
   }
   
 }
-
-
-
 
 
 
