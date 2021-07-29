@@ -1,5 +1,5 @@
 <!--Menu-->
-<nav id="sidebar">
+<nav id="sidebar" style="height:100%">
           
             <ul class="list-unstyled components">
                 <li>
