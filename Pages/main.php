@@ -309,6 +309,9 @@ $(document).ready(function(){
   //document.body.requestFullscreen();
 });
 
+function adjustHeight(){
+  $("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
+}
 </script>
 
 
@@ -318,7 +321,7 @@ $(document).ready(function(){
  
 
   
-
+<button onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class="text-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;">ABC</button>
 <div id="mainWrapper" class="wrapper" style="">
    <div>
    <?php  include "sidebar.php";?>

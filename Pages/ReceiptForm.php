@@ -2,47 +2,18 @@
 <div id="ReceiptForm" class="container shadow card px-4 pb-2 pt-1 my-1">
 
   <div class="row-12">
-    
-
-   <!-- ITEM DETAILS --> 
-    <fieldset class="cardb px-2 py-1 pb-2" style="">
-    <legend class="ml-1 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">ADD Sales Voucher </b> </legend>
-      <div class="row">
-              <div class="col">
-                <div class="row ">
-                        <div class="col">Invoice No</div>
-                        <div class="col-7"> 
-                        <input type="hidden" data-id="id" data-field="_1"  >  
-                        <input autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
-                        </div>  
-                 </div>
-                   
-
-              </div>
-
-              <div class="col">
-                    <div class="row">
-                      <div class="col">Party</div>
-                        <div class="col-8">
-                        <input autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
-                        </div>  
-                      </div>
-              </div>
-             <div class="col-5">
-                 <div class="row">
-                      <div class="col">Date & Time</div>
-                      <div class="col-6">
-                        <input autocomplete="off" data-id="date-time" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="<?php $t=time(); echo date("Y-m-d",$t). "T" . date("H:i",$t);  ?>">
-                      </div>  
-                  </div>
+    <fieldset class="cardb px-2 py-1 pb-2" style="border: 2px solid #5050FF;">
+    <div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;">  <b class=" " data-id="title">ADD Receipt Voucher </b> </div>
+       
+        <div class="col-8">
+           <div class="row">
+              <div class="col-4">Date:&nbsp;&nbsp; <span data-id="date" data-field="_4"><?php $t=time(); echo date("Y-m-d",$t);  ?></span></div> 
+              <div class="col-4">Time:&nbsp; &nbsp;<span data-id="Time" data-field="_5"><?php $t=time(); echo date("H:i",$t);  ?></span></div> 
+              
+            </div>          
             </div>   
-
-      </div>
-     
-   
   
-  </fieldset>
-  </div>
+ 
 
   
 <style type="text/css">
@@ -76,7 +47,8 @@
 
 </div>
 
-
+</fieldset>
+  </div>
 
   </div>
 
@@ -108,17 +80,7 @@ input[type=number] {
   // traceChildren(ReceiptForm,ReceiptForm,ReceiptForm);
 
    ReceiptForm.newSale=function(){
-    ReceiptForm.save.onclick=ReceiptForm.saveSale;
-
-    this.queryServer("../functions.php?action=newsaledetails")
-      .then(function(response){
-           var o=JSON.parse(response); 
-           ReceiptForm.invoice.value=o.voucherNo;
-          //alert(response);
-      })
-      .catch(function(e){console.log("Quey server err "+e)});
-
-   }
+      }
   
 
    
