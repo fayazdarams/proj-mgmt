@@ -222,6 +222,27 @@ if(isset($_REQUEST["action"])){
            $u->closeConnection();  
 
        break; 
+       case "updatesettings":
+
+         $id = $_REQUEST["id"]; 
+         $value = $_REQUEST["value"];
+         $q="UPDATE SETTINGS SET 
+            value=$value
+            WHERE id =  $id";
+            $u=new User();
+            $u->initConnection();
+            $con=$u->getConnection();
+            mysqli_select_db($con,"test");  
+            $rs=mysqli_query($con,"$q");
+            if($rs)
+                echo '{"success":true,"message":"Settings updated successfuly!"}';
+            else 
+            {
+               $err=mysqli_error($con);
+               echo "{'success':false,'message':'$err'}";
+            }
+            $u->closeConnection();  
+       break; 
 
        case "saveaccount":
         
