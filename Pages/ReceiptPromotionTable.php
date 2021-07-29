@@ -28,8 +28,7 @@ var ReceiptPromotionTable= document.getElementById("ReceiptPromotionTable");
 
 function filterReceiptPromotion(el){
   //  var filtername=document.getElementById("filterName");
-
-  ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",el.value);
+    ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",el.value);
 
 }
 //traceChildren(ReceiptPromotionTable,ReceiptPromotionTable,ReceiptPromotionTable);

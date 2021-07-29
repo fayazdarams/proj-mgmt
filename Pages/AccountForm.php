@@ -236,7 +236,7 @@ input[type=number] {
        // this.clear(); 
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
-       // this.cancel.onclick=showDashboard;
+           this.cancel.onclick=showAccountsTable;
        }
        AccountForm.editAccount=function(obj){
             AccountForm
@@ -250,7 +250,7 @@ input[type=number] {
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
-            this.cancel.onclick= showAllItems;         
+            this.cancel.onclick= showAccountsTable;         
        }
  AccountForm
       .setTitle= function(t){
