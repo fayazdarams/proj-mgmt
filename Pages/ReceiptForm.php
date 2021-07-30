@@ -1,7 +1,7 @@
 
 <div id="ReceiptForm" class="container shadow card px-4 pb-2 pt-1 my-1">
-  <div class="row-1">
-      <fieldset class="cardb px-2 py-1 pb-2" >
+<div class="row-1">
+<fieldset class="cardb px-2 py-1 pb-2" >
         <div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark  data-id="title">ADD Receipt Voucher</b> </div>
           <div class="col-8">
              <div class="row">
@@ -14,7 +14,7 @@
               .tabulator-row { border-bottom: 1px solid rgba(34,36,38,.3);}
               .tabulator-row .tabulator-cell {  border-right: 1px solid rgba(34,36,38,.3);  padding:2px 4px;}
           </style>
-          <!-- TABLE -->
+          
         <div class="wrapper" >
           <div data-id="tableContainer" class="mx-0" ></div>  
          
