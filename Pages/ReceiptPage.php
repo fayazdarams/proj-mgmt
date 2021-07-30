@@ -1,22 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     
-    <title>Receipt page</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-	<script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
-    <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
-	<script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
-</head>
-<body>
-<div class="container bootdey">
+
+<div id="section-to-print" style="text-size:1.2em;" class="container bootdey bg-white">
+    
+
 <div class="row invoice row-printable">
-    <div class="col-md-10">
+    <div class="col-12">
         <!-- col-lg-12 start here -->
         <div class="panel panel-default plain" id="dash_0">
             <!-- Start .panel -->
-            <div class="panel-body p30">
+            <div style="border:1px solid #D0D0D0; border-radius:5px; margin:5px 0px;" class="panel-body p-4">
                 <div class="row">
                     <!-- Start .row -->
                     <div class="col-lg-6">
@@ -44,7 +41,7 @@
                                     <li><strong>Invoice</strong> #936988</li>
                                     <li><strong>Invoice Date:</strong> Monday, October 10th, 2015</li>
                                     <li><strong>Due Date:</strong> Thursday, December 1th, 2015</li>
-                                    <li><strong>Status:</strong> <span class="label label-danger">UNPAID</span></li>
+                                    <li><strong>Status:</strong> <span class="badge badge-danger">UNPAID</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -120,13 +117,6 @@
 </div>
 </div>
 
-<style type="text/css">
-body{
-    margin-top:10px;
-    background:#eee;    
-}
-</style>
-
 <script type="text/javascript">
     function myFunction() {
     window.print();
@@ -135,8 +125,3 @@ body{
 var dt = new Date();
 document.getElementById('date-time').innerHTML=dt;
 </script>
-</body>
-</html>
-<?php
-
-?>
