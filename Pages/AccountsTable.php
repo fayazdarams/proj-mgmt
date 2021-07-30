@@ -43,11 +43,11 @@ AccountsTable.filterAccounts=function (el)
            // movableColumns:true,  
 
       columns:[ //Define Table Columns
-              {title:"Name", field:"NAME", sorter:"string",editor:"input"},   //width:890
-              {title:"Print Name", field:"PRINTNAME", sorter:"string", hozAlign:"left"},
-              {title:"Alias", field:"ALIAS", sorter:"string" },
-              {title:"Address", field:"ADDRESS", sorter:"string"},
-              {title:"Cell", field:"MOBILE", sorter:"string"},
+              {title:"Name", field:"name", sorter:"string",editor:"input"},   //width:890
+              {title:"Print Name", field:"printName", sorter:"string", hozAlign:"left"},
+              {title:"Alias", field:"alias", sorter:"string" },
+              {title:"Address", field:"address", sorter:"string"},
+              {title:"Cell", field:"mobile", sorter:"string"},
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                  //  var p=document.createElement("hr");

@@ -24,7 +24,7 @@
                     <div class="row">
                       <div class="col">Party</div>
                         <div class="col-8">
-                        <input data-autocomplete-key="NAME" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                        <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                       </div>
               </div>
@@ -112,6 +112,7 @@ input[type=number] {
 
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
+           console.log(response);
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
           
@@ -261,8 +262,8 @@ var sundryEditorParams={
                        freetext:false, //allow the user to set the value of the cell to a free text entry
                       allowEmpty:true, //allow empty string values
                       values:[
-                          {name:"Discount",type:1, value:12},
-                          {name:"IGST",type:2, value:18}
+                          {name:"Discount",type:6, value:12},
+                          {name:"IGST",type:7, value:18}
                           
                           ],
                       searchFunc:function(term, values){
@@ -390,35 +391,67 @@ SalesForm.getFilledSalesTableData=function(){
     return _data;     
 }
 SalesForm.saveSale=function(){
-    /* var _data=[];
-      var row;
-      var currentData=SalesForm.table.getData();
-      var rowsCount= currentData.length;
-      var serialNo=1;
-        for(var i=0;i<rowsCount;i++)
-              if(currentData[i].filled){
-                row={};
-                Object.assign(row, currentData[i]);
-                row.serialNo=serialNo++;
-                row.transactionType=1;
-                _data.push(row);
-              }
-       */
-     if(!SalesForm.account.selectedAutocompleteData){
+   
+       var partyData=SalesForm.account.selectedAutocompleteData;
+     if(!partyData){
       alert("Please specify Party Name");
       SalesForm.account.focus();  
       return;
      }
-        
-     var salesData={
-         account:SalesForm.account.autocompleteSelectedData.name
+    // console.log(partyData);   
+     var partyData={
+         id:SalesForm.invoice.value,     /// id
+         accountId:partyData.id,          // accountId
+         mode:1,            // trainig/
+         status: 1,
+         dateTimestamp: ""
+         
      };  
-     var salesTableData=this.getFilledSalesTableData();
-     var sundryTableData=this.getFilledSundryTableData();
 
-      console.log(_data);
-   // this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
+     var salesTableData=[];
+     var sundryTableData=[];
+     var data=SalesForm.getFilledSalesTableData();
+     data.forEach(function(row){
+         var obj={
+              transactionId: partyData.id,
+              serialNumber: row.serialNo,
+              type: 1,
+              itemId: row.itemId,
+              promoId:1,
+              quantity: row.quantity,
+              actualAmount: row.price,
+              overridenAmount:row.price,
+
+         };
+         salesTableData.push(obj);
+     });
+
+     var data=SalesForm.getFilledSundryTableData();
+     data.forEach(function(row){
+         var obj={
+              transactionId: partyData.id,
+              serialNumber: row.serialNo,
+              type: row._type,
+              value:row.at
+
+         };
+         sundryTableData.push(obj);
+     });
+
+      var totalData={
+        sales:JSON.stringify(partyData),
+        salesDetails:JSON.stringify(salesTableData),
+        salesSundry:JSON.stringify(sundryTableData) 
+      };
+
+     console.log(totalData);
+
+    //this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
     //.done(function(res){alert(res)});
+
+    SalesForm.sendJSON("../functions.php?action=savesales",totalData)
+    .done(function(res){alert(res)});
+
    }
 
 SalesForm.getFilledSundryTableData=function(){
