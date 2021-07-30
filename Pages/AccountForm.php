@@ -243,8 +243,7 @@ input[type=number] {
           .item=obj;
             this.populateWith(obj);
             this.save.onclick=function(){
-                      AccountForm
-                    .updateItem();
+                      AccountForm.updateItem();
                      // confirm(AccountForm.item + "Update ele");
                       
                       };

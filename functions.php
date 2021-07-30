@@ -1,6 +1,6 @@
 <?php
 include "user.php";
-
+date_default_timezone_set("Asia/Kolkata");
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 //sleep(2);
@@ -56,13 +56,17 @@ $u=new User();
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        
-        // $u->initConnection();
-        // mysqli_select_db($u->getConnection(),"test");
         $rs= $u->query("SELECT * from items where name LIKE '$key%';");
         echo '{"values":'. $rs .'}';
-       // $u->closeConnection();
       break;
+
+      case "accountlistname":
+         $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
+         $type=$_REQUEST["type"]; 
+        $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
+        echo '{"values":'. $rs .'}';
+      break;
+
     case "login":
        
       //  $u->initConnection();   // 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918

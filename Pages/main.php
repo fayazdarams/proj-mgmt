@@ -39,11 +39,33 @@ date_default_timezone_set("Asia/Kolkata");
 
 <style type="text/css">
 
+
+@media print {
+  body * {
+   
+  }
+  #mainWrapper, #hiddenContainer {
+    display:none;
+  }
+  #section-to-print, #section-to-print * {
+   
+  }
+  #section-to-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+
 html {
   height: 100%;
 }
 body {
   min-height: 100%;
+  height: 100%;
+  flex-flow: column;
+  display:flex;
 }
 
 
@@ -124,7 +146,7 @@ body {
 }
 
 .autocomplete-items div {
-  padding: 10px;
+  padding: 5px;
   cursor: pointer;
   background-color: #fff; 
   border-bottom: 1px solid #d4d4d4; 
@@ -147,6 +169,11 @@ body {
     <title></title>
   </head>
   <body class="bg-ligh" style="background-color:#d0d0ff">
+
+  <?php
+    include "DataForm.php"; //   JS 
+?>  
+
   <script>
 
 
@@ -195,12 +222,6 @@ function traceChildren(root,parent,child){
 
 
 
-<?php
-include "DataForm.php"; //   JS
-?>
-
-
-
   
    function autocomplete(inp, arrObj) {
     var arr=[];
@@ -214,8 +235,6 @@ include "DataForm.php"; //   JS
        arr.push(arrObj[i]["name"]);
     }
     
-  /*the autocomplete function takes two arguments,
-  the text field element and an array of possible autocompleted values:*/
   var currentFocus;
   /*execute a function when someone writes in the text field:*/
     function populateList (e) {
@@ -271,9 +290,8 @@ include "DataForm.php"; //   JS
       }
   });
   function addActive(x) {
-    /*a function to classify an item as "active":*/
-    if (!x) return false;
-    /*start by removing the "active" class on all items:*/
+    if (!x)
+     return false;
     removeActive(x);
     if (currentFocus >= x.length) currentFocus = 0;
     if (currentFocus < 0) currentFocus = (x.length - 1);
@@ -282,21 +300,22 @@ include "DataForm.php"; //   JS
      x[currentFocus].classList.add("autocomplete-active");
   }
   function removeActive(x) {
-    /*a function to remove the "active" class from all autocomplete items:*/
     for (var i = 0; i < x.length; i++) {
       x[i].classList.remove("autocomplete-active");
     }
   }
+
+  
   function closeAllLists(elmnt) {
-    /*close all autocomplete lists in the document,
-    except the one passed as an argument:*/
     var x = document.getElementsByClassName("autocomplete-items");
     for (var i = 0; i < x.length; i++) {
-      if (elmnt != x[i] && elmnt != inp) {
+      if (elmnt != x[i] && elmnt != inp) 
         x[i].parentNode.removeChild(x[i]);
-      }
+      
     }
   }
+
+
   /*execute a function when someone clicks in the document:*/
   document.addEventListener("click", function (e) {
       closeAllLists(e.target);
@@ -305,12 +324,12 @@ include "DataForm.php"; //   JS
 
 $(document).ready(function(){
  // console.log(this);
-  $("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
+ // $("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
   //document.body.requestFullscreen();
 });
 
 function adjustHeight(){
-  $("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
+  //$("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
 }
 </script>
 
@@ -321,8 +340,8 @@ function adjustHeight(){
  
 
   
-<button onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class="text-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;">ABC</button>
-<div id="mainWrapper" class="wrapper" style="">
+<span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class=" fa expand-arrows-alt fa-awtext-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
+<div id="mainWrapper" class="wrapper" style="height:100%;">
    <div>
    <?php  include "sidebar.php";?>
    </div>
@@ -344,9 +363,13 @@ include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesForm.php";
 include "ReceiptForm.php";
-include "SettingsForm.php" ;
+//include "SettingsForm.php" ;
 ?>
 </div>
+
+<?php
+  // include "ReceiptPage.php";
+?>
 
 <script>
 
@@ -374,7 +397,7 @@ ReceiptPromotionTable.init();
 AccountsTable.init();
 SalesForm.init();
 ReceiptForm.init();
-SettingsForm.init();
+//SettingsForm.init();
 
 
 // PROMOS START
@@ -437,7 +460,6 @@ function showSettings(item){
  
  clearMainContainer();
     SettingsForm.editSettings();
-   
    mainContainer.appendChild( SettingsForm.root);
 
 }
@@ -481,6 +503,30 @@ function clearMainContainer(){
 }
 
 
+
+function printReceipt(){
+
+  DataForm.prototype.queryServer("../pages/ReceiptPage.php")
+   .then(function(response){
+       var c=document.createElement("DIV");
+         c.setAttribute("id","printDialog");
+         c.setAttribute("style"," width:100%; position:fixed; top:0px; z-index:100; margin:auto; ");
+        c.innerHTML=response;
+        document.body.appendChild(c);
+        window.onafterprint= function(){
+            var d=document.getElementById("printDialog");
+              if(d){
+              d.parentNode.removeChild(d);
+              }
+          }
+        window.print();
+      // alert(response);
+   })
+    .catch(function(e){
+      alert(e);
+    });
+
+}
 
 </script>
 

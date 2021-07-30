@@ -1,5 +1,5 @@
 
-<div id="SalesForm" class="container shadow card px-4 pb-2 pt-1 my-1">
+<div id="SalesForm" style="height:99%; display:flex-flow: column;" class="container shadow card px-4 pb-2 pt-1 my-1">
 
   <div class="row-12">
     
@@ -13,7 +13,7 @@
                         <div class="col">Invoice No</div>
                         <div class="col-7"> 
                         <input type="hidden" data-id="id" data-field="_1"  >  
-                        <input autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+                        <input disabled="true" autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                  </div>
                    
@@ -24,7 +24,7 @@
                     <div class="row">
                       <div class="col">Party</div>
                         <div class="col-8">
-                        <input autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                        <input data-autocomplete-key="NAME" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                       </div>
               </div>
@@ -114,10 +114,10 @@ input[type=number] {
       .then(function(response){
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
-          //alert(response);
+          
       })
       .catch(function(e){console.log("Quey server err "+e)});
-
+      this.registerAutocomplete(this.account); 
    }
   
 
@@ -156,7 +156,7 @@ input[type=number] {
                       return matches;
                   },
                   searchingPlaceholder:"Filtering ...", //set the search placeholder
-                  emptyPlaceholder:"(Not found)", //set the empty list placeholder
+                 // emptyPlaceholder:"(Not found)", //set the empty list placeholder
                  
             values:[]
       };
@@ -176,7 +176,6 @@ input[type=number] {
       columns:[ //Define Table Columns
               {title:"#", field:"serialNo",headerSort:false,width:50},
               {title:"Product Name", field:"name",width:220, sorter:"string", editor:"autocomplete",cellEdited:function(cell){
-                    //console.log("cell Edited"+cell.getValue());
                     var val=cell.getValue();
                     var rowData=cell.getRow().getData();
                     var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
@@ -194,7 +193,7 @@ input[type=number] {
                            } 
                         });
                         SalesForm.table.redraw(true);
-                        console.log(cell);
+                      //  console.log(cell);
                       
                     }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:"number",formatter:clearNotFilledFormatter,cellEdited:function(cell){
@@ -206,6 +205,7 @@ input[type=number] {
                            rowData.amount=0;
                          else 
                          rowData.amount=rowData.price*rowData.quantity;
+                         SalesForm.updateSundryTable();
                          SalesForm.table.redraw(true);
                   },editorParams:{min:1}},
               {title:"Unit", field:"unit", width:80, headerSort:false, editor:"select", editorParams:{
@@ -227,6 +227,7 @@ input[type=number] {
                       return "";
                      rowData.amount=rowData.price*rowData.quantity;  
                      SalesForm.table.redraw(true);
+                     SalesForm.updateSundryTable();
                     } },
               {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
@@ -322,7 +323,14 @@ var sundryEditorParams={
                   
                   },   
               
-              {title:"@", field:"at",  headerSort:false, editor:"number", editorParams:{min:0},
+              {title:"@", field:"at",  headerSort:false, editor:"number",
+                     cellEdited:function(cell){
+                      var rowData=cell.getRow().getData();
+                      var am=SalesForm.getTotalAmountOfSalesTable();
+                      rowData.amount=(cell.getValue()*am/100);
+                      SalesForm.sundryTable.redraw(true);
+                    }, 
+                    editorParams:{min:0},
                       formatter:function(cell, formatterParams, onRendered){
                         var rowData=cell.getRow().getData();
                         if(!rowData.filled)
@@ -382,7 +390,7 @@ SalesForm.getFilledSalesTableData=function(){
     return _data;     
 }
 SalesForm.saveSale=function(){
-     var _data=[];
+    /* var _data=[];
       var row;
       var currentData=SalesForm.table.getData();
       var rowsCount= currentData.length;
@@ -395,6 +403,19 @@ SalesForm.saveSale=function(){
                 row.transactionType=1;
                 _data.push(row);
               }
+       */
+     if(!SalesForm.account.selectedAutocompleteData){
+      alert("Please specify Party Name");
+      SalesForm.account.focus();  
+      return;
+     }
+        
+     var salesData={
+         account:SalesForm.account.autocompleteSelectedData.name
+     };  
+     var salesTableData=this.getFilledSalesTableData();
+     var sundryTableData=this.getFilledSundryTableData();
+
       console.log(_data);
    // this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
     //.done(function(res){alert(res)});
@@ -425,11 +446,12 @@ SalesForm.getFilledSundryTableData=function(){
               row=data[i];
              if(row.filled){
               row.amount= (amount*row.at/100);
-              console.log(row.amount);
+             // console.log(row.amount);
              }
            
          }
-         SalesForm.sundryTable.redraw(true);
+         SalesForm.sundryTable.replaceData(data);
+        // SalesForm.sundryTable.redraw(true);
        }
 SalesForm.getTotalAmountOfSalesTable=function(){
       var data= this.getFilledSalesTableData();
