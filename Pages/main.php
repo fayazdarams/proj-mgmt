@@ -441,9 +441,7 @@ function showSalesForm(){
 function showReceiptForm(){
    clearMainContainer();
    mainContainer.appendChild( ReceiptForm.getRoot());
-   ReceiptForm.newSale();
-
-}
+  }
 
 function showItem(item){
  

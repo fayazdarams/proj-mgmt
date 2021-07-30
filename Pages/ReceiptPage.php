@@ -83,19 +83,23 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <th colspan="2" class="text-right">Sub Total:</th>
+                                            <th colspan="2" class="text-center">Sub Total :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>237.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-right">18% GST:</th>
+                                            <th colspan="2" class="text-center">18% GST :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>47.40</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-right">Credit:</th>
+                                            <th colspan="2" class="text-center">Discount :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-right">Total:</th>
+                                            <th colspan="2" class="text-center">Credit :</th>
+                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="2" class="text-center">Total :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>284.40</th>
                                         </tr>
                                     </tfoot>
