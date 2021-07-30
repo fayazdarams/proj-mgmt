@@ -15,9 +15,9 @@
               .tabulator-row .tabulator-cell {  border-right: 1px solid rgba(34,36,38,.3);  padding:2px 4px;}
           </style>
           <!-- TABLE -->
-        <div class="wrapper">
-          <div data-id="tableContainer" class="mx-0" style="max-width:730px;"></div>  
-          <div style="width:300px"> </div>
+        <div class="wrapper" >
+          <div data-id="tableContainer" class="mx-0" ></div>  
+         
         </div>
         <div class="text-center m-2">
           <button data-id="save" type="button" class="btn btn-success">Save</button>
@@ -58,13 +58,7 @@ input[type=number] {
 
 
    var ReceiptForm=new DataForm("ReceiptForm"); 
-  // traceChildren(ReceiptForm,ReceiptForm,ReceiptForm);
-
-   ReceiptForm.newSale=function(){
-      }
   
-
-   
    ReceiptForm.init = function(){
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
@@ -112,55 +106,32 @@ input[type=number] {
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
             //pagination:"local",       //paginate the data
-            height:300,
+            height:430,
             paginationSize:10,         //allow 7 rows per page of data
             headerSort:false,
            // movableColumns:true,  
       columns:[ //Define Table Columns
-              {title:"#", field:"serialNo",headerSort:false,width:50},
-              {title:"D/C", field:"entry_type",width:10, sorter:"string", editor:"autocomplete"},
-              {title:"Account", field:"account",width:300,  editor:"number"},
-              {title:"Debit", field:"debit", width:100, editor:"number"},
-              {title:"credit", field:"credit", width:100, editor:"number"},
-              {title:"short Narration", field:"remarks", width:300, editor:"number"}
+              {title:"S.No", field:"serialNo", width:60},
+              {title:"D/C", field:"entry_type", width:60, editor:"autocomplete"},
+              {title:"Account", field:"account", width:300, editor:"autocomplete",
+                cellEdited:function(cell)
+                {
+                    //console.log("cell Edited"+cell.getValue());
+                    var val=cell.getValue();
+                    var rowData=cell.getRow().getData();
+                    var items=AccountForm.table.getColumnDefinitions()[1].editorParams.values;
+                    rowData.filled=false;
+                                                                     
+                 }, editorParams:nameEditorParams},   
+              {title:"Debit", field:"debit",  editor:"number"},
+              {title:"credit", field:"credit",  editor:"number"},
+              {title:"short Narration", width:400, field:"remarks", editor:"number"}
             ]
-
      });
        var rows=[];
-       for(var i=1;i<50;i++)
+       for(var i=1;i<30;i++)
           rows.push({serialNo:i, entry_type: "",account: "",debit: "",credit: "",remarks: "" });
-      this.table.setData(rows);
-var sundryEditorParams={
-                  showListOnEmpty:true, //show all values when the list is empty,
-                       freetext:false, //allow the user to set the value of the cell to a free text entry
-                      allowEmpty:true, //allow empty string values
-                      values:[
-                          {name:"Discount",type:1, value:12},
-                          {name:"IGST",type:2, value:18}
-                          
-                          ],
-                      searchFunc:function(term, values){
-                        var matches = [];
-                         values
-                         .forEach(function(o){
-                          if(o.name.toLowerCase().indexOf(term.toLowerCase())==0){
-                              matches.push(o.name);
-                          }
-                           });
-                           return matches;
-                        },
-                      searchingPlaceholder:"Filtering ...", //set the search placeholder
-                      emptyPlaceholder:"(Not found)", //set the empty list placeholder
-                      };
-
-      
-        
-
-          var sundryRows=[];
-          for(var i=1;i<17;i++)
-          sundryRows.push({serialNo:i, type: "",sign: "%",at:"12",unit: "",price: "",amount: "",ac:"",id: "",filled:false });
-           this.sundryTable.setData(sundryRows);
-        
+          this.table.setData(rows);
        }; 
 
 
