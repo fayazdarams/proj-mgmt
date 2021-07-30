@@ -132,14 +132,13 @@
               {
                 if (this.readyState == 4 && this.status == 200) 
                 {
-                    //  console.log(this.responseText);
                     var obj=JSON.parse(this.responseText);         
                     autocomplete(ItemPromotion.itemname,obj.values);
                 };
               }
               xhttp.open("GET", "../functions.php?action=itemlistname&key="+ ItemPromotion.itemname.value, true);
             xhttp.send();
-           }
+         }
 
     this.save.onclick= function(){ ItemPromotion.saveItemPromo()};
 
