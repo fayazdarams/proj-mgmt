@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 29, 2021 at 12:18 PM
+-- Generation Time: Jul 30, 2021 at 11:08 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -28,38 +28,25 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `accounts` (
-  `ID` int(11) UNSIGNED NOT NULL,
-  `NAME` varchar(255) NOT NULL,
-  `PRINTNAME` varchar(255) NOT NULL,
-  `ALIAS` varchar(255) DEFAULT NULL,
-  `ADDRESS` varchar(255) DEFAULT NULL,
-  `MOBILE` double UNSIGNED DEFAULT NULL,
-  `WHATSAPP` double UNSIGNED DEFAULT NULL,
-  `EMAIL` varchar(50) DEFAULT NULL,
-  `FAX` double UNSIGNED DEFAULT NULL,
-  `AADHAR` bigint(20) UNSIGNED DEFAULT NULL,
-  `TYPE` int(11) UNSIGNED NOT NULL,
-  `OPBALANCECR` double UNSIGNED NOT NULL DEFAULT 0,
-  `OPBALANCEDR` double UNSIGNED NOT NULL DEFAULT 0,
-  `GST` int(15) UNSIGNED DEFAULT NULL,
-  `LST` int(11) UNSIGNED DEFAULT NULL,
-  `TIN` int(11) UNSIGNED DEFAULT NULL,
-  `PAN` varchar(12) DEFAULT NULL,
-  `WARD` varchar(12) DEFAULT NULL
+  `id` int(11) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `printName` varchar(255) NOT NULL,
+  `alias` varchar(255) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `mobile` double UNSIGNED DEFAULT NULL,
+  `whatsapp` double UNSIGNED DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL,
+  `fax` double UNSIGNED DEFAULT NULL,
+  `aadhar` bigint(20) UNSIGNED DEFAULT NULL,
+  `type` int(11) UNSIGNED NOT NULL,
+  `opBalanceCr` double UNSIGNED NOT NULL DEFAULT 0,
+  `opBalanceDr` double UNSIGNED NOT NULL DEFAULT 0,
+  `gst` int(15) UNSIGNED DEFAULT NULL,
+  `lst` int(11) UNSIGNED DEFAULT NULL,
+  `tin` int(11) UNSIGNED DEFAULT NULL,
+  `pan` varchar(12) DEFAULT NULL,
+  `ward` varchar(12) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `accounts`
---
-
-INSERT INTO `accounts` (`ID`, `NAME`, `PRINTNAME`, `ALIAS`, `ADDRESS`, `MOBILE`, `WHATSAPP`, `EMAIL`, `FAX`, `AADHAR`, `TYPE`, `OPBALANCECR`, `OPBALANCEDR`, `GST`, `LST`, `TIN`, `PAN`, `WARD`) VALUES
-(41, '', '', '', '', 0, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(44, 'Fayaz Dar', 'Fayaz Dar', '', 'anantnag Kashmir', 8899620585, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(45, 'aaaa', 'aaaa', '', '', 99999999, 99999999, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(46, 'Aqib', 'Aqib', 'aqq', 'S K Colony Lazibal', 0, 0, '', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(47, 'ssss', 'ssss', '', 'K.P Road Anantnag Kashmir', 8197624649, 8197624649, 'fayaz.dar.ams@gmail.com', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(49, 'rrr', 'rrr', '', 'K.P Road Anantnag Kashmir', 8197624649, 8197624649, 'fayaz.dar.ams@gmail.com', 0, 0, 6, 0, 0, 0, 0, 0, '', ''),
-(50, 'Aqqqq', 'Aqqqq', '', '', 0, 0, '', 0, 0, 6, 99999, 0, 0, 0, 0, '', '');
 
 -- --------------------------------------------------------
 
@@ -79,23 +66,6 @@ CREATE TABLE `account_types` (
 INSERT INTO `account_types` (`id`, `description`) VALUES
 (6, 'SALE'),
 (7, 'PURCHASE');
-
--- --------------------------------------------------------
-
---
--- Stand-in structure for view `artakt`
--- (See below for the actual view)
---
-CREATE TABLE `artakt` (
-`PROMO_ID` int(11) unsigned
-,`DESCRIPTION` varchar(255)
-,`ITEMID` int(11) unsigned
-,`THRESH_QUANTITY` int(11) unsigned
-,`FIXED_DISCOUNT` int(11)
-,`PERCENT_DISCOUNT` int(11)
-,`BONUSCARD_REQ` tinyint(1)
-,`COUPONCODE` int(10) unsigned
-);
 
 -- --------------------------------------------------------
 
@@ -125,59 +95,11 @@ INSERT INTO `auth` (`id`, `username`, `password`, `fullName`, `role`) VALUES
 --
 
 CREATE TABLE `club_registration` (
-  `BONUSCARD_NUMBER` int(11) UNSIGNED NOT NULL,
-  `CLUB_CODE` varchar(2) NOT NULL,
-  `VALID_FROM` date NOT NULL,
-  `VALID_TO` date DEFAULT NULL
+  `bonusCardNumber` int(11) UNSIGNED NOT NULL,
+  `clubCode` varchar(2) NOT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `customers_seq`
---
-
-CREATE TABLE `customers_seq` (
-  `next_not_cached_value` bigint(21) NOT NULL,
-  `minimum_value` bigint(21) NOT NULL,
-  `maximum_value` bigint(21) NOT NULL,
-  `start_value` bigint(21) NOT NULL COMMENT 'start value when sequences is created or value if RESTART is used',
-  `increment` bigint(21) NOT NULL COMMENT 'increment value',
-  `cache_size` bigint(21) UNSIGNED NOT NULL,
-  `cycle_option` tinyint(1) UNSIGNED NOT NULL COMMENT '0 if no cycles are allowed, 1 if the sequence should begin a new cycle when maximum_value is passed',
-  `cycle_count` bigint(21) NOT NULL COMMENT 'How many cycles have been done'
-) ENGINE=InnoDB;
-
---
--- Dumping data for table `customers_seq`
---
-
-INSERT INTO `customers_seq` (`next_not_cached_value`, `minimum_value`, `maximum_value`, `start_value`, `increment`, `cache_size`, `cycle_option`, `cycle_count`) VALUES
-(1000, 1, 9223372036854775806, 1000, 1, 0, 0, 0);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `dar`
---
-
-CREATE TABLE `dar` (
-  `next_not_cached_value` bigint(21) NOT NULL,
-  `minimum_value` bigint(21) NOT NULL,
-  `maximum_value` bigint(21) NOT NULL,
-  `start_value` bigint(21) NOT NULL COMMENT 'start value when sequences is created or value if RESTART is used',
-  `increment` bigint(21) NOT NULL COMMENT 'increment value',
-  `cache_size` bigint(21) UNSIGNED NOT NULL,
-  `cycle_option` tinyint(1) UNSIGNED NOT NULL COMMENT '0 if no cycles are allowed, 1 if the sequence should begin a new cycle when maximum_value is passed',
-  `cycle_count` bigint(21) NOT NULL COMMENT 'How many cycles have been done'
-) ENGINE=InnoDB;
-
---
--- Dumping data for table `dar`
---
-
-INSERT INTO `dar` (`next_not_cached_value`, `minimum_value`, `maximum_value`, `start_value`, `increment`, `cache_size`, `cycle_option`, `cycle_count`) VALUES
-(1, 1, 9223372036854775806, 1, 1, 1000, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -186,13 +108,13 @@ INSERT INTO `dar` (`next_not_cached_value`, `minimum_value`, `maximum_value`, `s
 --
 
 CREATE TABLE `group_articles` (
-  `GROUP_ID` int(11) UNSIGNED NOT NULL,
-  `ITEM_ID` int(11) UNSIGNED NOT NULL,
-  `THRESH_QUANTITY` int(10) UNSIGNED NOT NULL DEFAULT 1,
-  `PERCENT_DISCOUNT` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `CLUB_CODE` int(11) DEFAULT NULL,
-  `VALID_FROM` date NOT NULL,
-  `VALID_TO` date DEFAULT NULL
+  `id` int(11) UNSIGNED NOT NULL,
+  `itemId` int(11) UNSIGNED NOT NULL,
+  `threshQuantity` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `percenDiscount` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `clubCode` int(11) DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -202,13 +124,13 @@ CREATE TABLE `group_articles` (
 --
 
 CREATE TABLE `group_promotion` (
-  `PROMO_ID` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `DESCRIPTION` varchar(255) NOT NULL,
-  `GROUP_ID` int(11) UNSIGNED NOT NULL,
-  `BONUSCARD_REQ` tinyint(1) NOT NULL DEFAULT 0,
-  `CLUB_CODE` varchar(2) DEFAULT NULL,
-  `VALID_FROM` date NOT NULL,
-  `VALID_TO` date DEFAULT NULL
+  `promoId` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `description` varchar(255) NOT NULL,
+  `groupId` int(11) UNSIGNED NOT NULL,
+  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
+  `clubCode` varchar(2) DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -259,23 +181,23 @@ INSERT INTO `items` (`id`, `name`, `printName`, `alias`, `description`, `unitId`
 --
 
 CREATE TABLE `item_promotion` (
-  `PROMO_ID` int(11) UNSIGNED NOT NULL,
-  `DESCRIPTION` varchar(255) NOT NULL,
-  `ITEMID` int(11) UNSIGNED NOT NULL,
-  `THRESH_QUANTITY` int(11) UNSIGNED NOT NULL DEFAULT 1,
-  `FIXED_DISCOUNT` int(11) NOT NULL DEFAULT 0,
-  `PERCENT_DISCOUNT` int(11) NOT NULL DEFAULT 0,
-  `BONUSCARD_REQ` tinyint(1) NOT NULL DEFAULT 0,
-  `COUPONCODE` int(10) UNSIGNED DEFAULT NULL,
-  `VALID_FROM` date NOT NULL,
-  `VALID_TO` date DEFAULT NULL
+  `promoId` int(11) UNSIGNED NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `itemId` int(11) UNSIGNED NOT NULL,
+  `threshQuantity` int(11) UNSIGNED NOT NULL DEFAULT 1,
+  `fixedDiscount` int(11) NOT NULL DEFAULT 0,
+  `percentDiscount` int(11) NOT NULL DEFAULT 0,
+  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
+  `couponCode` int(10) UNSIGNED DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `item_promotion`
 --
 
-INSERT INTO `item_promotion` (`PROMO_ID`, `DESCRIPTION`, `ITEMID`, `THRESH_QUANTITY`, `FIXED_DISCOUNT`, `PERCENT_DISCOUNT`, `BONUSCARD_REQ`, `COUPONCODE`, `VALID_FROM`, `VALID_TO`) VALUES
+INSERT INTO `item_promotion` (`promoId`, `description`, `itemId`, `threshQuantity`, `fixedDiscount`, `percentDiscount`, `bonusCardRequired`, `couponCode`, `validFrom`, `validTo`) VALUES
 (15, 'def', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
 (17, 'HI', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
 (18, 'HO', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
@@ -308,22 +230,22 @@ INSERT INTO `item_promotion` (`PROMO_ID`, `DESCRIPTION`, `ITEMID`, `THRESH_QUANT
 --
 
 CREATE TABLE `receipt_promotion` (
-  `PROMO_ID` int(11) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
-  `DESCRIPTION` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
-  `THRESH_AMOUNT` int(10) UNSIGNED NOT NULL DEFAULT 1,
-  `FIXED_DISCOUNT` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `PERCENT_DISCOUNT` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `BONUSCARD_REQ` tinyint(1) NOT NULL DEFAULT 0,
-  `COUPONCODE` int(10) UNSIGNED DEFAULT NULL,
-  `VALID_FROM` date NOT NULL,
-  `VALID_TO` date DEFAULT NULL
+  `promoId` int(11) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
+  `description` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
+  `threshAmount` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `fixedDiscount` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `percentDiscount` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
+  `couponCode` int(10) UNSIGNED DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `receipt_promotion`
 --
 
-INSERT INTO `receipt_promotion` (`PROMO_ID`, `DESCRIPTION`, `THRESH_AMOUNT`, `FIXED_DISCOUNT`, `PERCENT_DISCOUNT`, `BONUSCARD_REQ`, `COUPONCODE`, `VALID_FROM`, `VALID_TO`) VALUES
+INSERT INTO `receipt_promotion` (`promoId`, `description`, `threshAmount`, `fixedDiscount`, `percentDiscount`, `bonusCardRequired`, `couponCode`, `validFrom`, `validTo`) VALUES
 (15, 'AAA', 1, 0, 0, 0, NULL, '2021-07-26', NULL),
 (18, 'bbb', 100, 0, 0, 0, NULL, '2021-07-26', NULL),
 (20, 'ccc', 1, 0, 0, 0, NULL, '2021-07-26', NULL),
@@ -336,24 +258,12 @@ INSERT INTO `receipt_promotion` (`PROMO_ID`, `DESCRIPTION`, `THRESH_AMOUNT`, `FI
 --
 
 CREATE TABLE `sales` (
-  `ID` double UNSIGNED NOT NULL,
-  `ACCOUNT_ID` int(11) UNSIGNED NOT NULL,
-  `MODE` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Training, 1=Normal',
-  `STATUS` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal',
-  `DATETIMESTAMP` timestamp NOT NULL DEFAULT current_timestamp()
+  `id` double UNSIGNED NOT NULL,
+  `accountId` int(11) UNSIGNED NOT NULL,
+  `mode` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Training, 1=Normal',
+  `status` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal',
+  `dateTimestamp` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `sales`
---
-
-INSERT INTO `sales` (`ID`, `ACCOUNT_ID`, `MODE`, `STATUS`, `DATETIMESTAMP`) VALUES
-(3, 41, 1, 1, '2021-07-28 11:40:28'),
-(9, 45, 1, 1, '2021-07-28 11:41:34'),
-(2021052834, 46, 1, 1, '2021-07-28 11:46:08'),
-(2021072810, 46, 1, 1, '2021-07-28 11:42:33'),
-(2021072811, 50, 1, 1, '2021-07-28 11:43:25'),
-(202107287712346, 41, 1, 1, '2021-07-27 06:44:49');
 
 -- --------------------------------------------------------
 
@@ -362,14 +272,14 @@ INSERT INTO `sales` (`ID`, `ACCOUNT_ID`, `MODE`, `STATUS`, `DATETIMESTAMP`) VALU
 --
 
 CREATE TABLE `sales_detail` (
-  `TRANSACTION_ID` double UNSIGNED NOT NULL,
-  `SERIAL_NUMBER` int(11) UNSIGNED NOT NULL,
-  `TRANSACTION_TYPE` int(11) UNSIGNED NOT NULL,
-  `ITEMID` int(11) UNSIGNED DEFAULT NULL,
-  `PROMO_ID` int(11) UNSIGNED DEFAULT NULL,
-  `QUANTITY` int(11) UNSIGNED NOT NULL,
-  `ACTUAL_AMOUNT` int(11) UNSIGNED NOT NULL,
-  `ENTERED_AMOUNT` int(11) UNSIGNED NOT NULL
+  `transactionId` double UNSIGNED NOT NULL,
+  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `type` int(11) UNSIGNED NOT NULL,
+  `itemId` int(11) UNSIGNED DEFAULT NULL,
+  `promoId` int(11) UNSIGNED DEFAULT NULL,
+  `quantity` int(11) UNSIGNED NOT NULL,
+  `actualAmount` int(11) UNSIGNED NOT NULL,
+  `overridenAmount` int(11) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -379,10 +289,10 @@ CREATE TABLE `sales_detail` (
 --
 
 CREATE TABLE `sales_sundry` (
-  `TRANSACTION_ID` double UNSIGNED NOT NULL,
-  `SERIAL_NUMBER` int(11) UNSIGNED NOT NULL,
-  `TYPE` int(11) UNSIGNED NOT NULL,
-  `VALUE` int(11) UNSIGNED DEFAULT NULL
+  `transactionId` double UNSIGNED NOT NULL,
+  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `type` int(11) UNSIGNED NOT NULL,
+  `value` int(11) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -392,12 +302,12 @@ CREATE TABLE `sales_sundry` (
 --
 
 CREATE TABLE `settings` (
-  `AUTO_APPLY_GST` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DONT APPLY AUTOMATICALLY\r\n1:APPLY AUTOMATICALLY',
-  `AUTO_APPLY_DISCOUNT` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DONT APPLY AUTOMATICALLY\r\n1:APPLY AUTOMATICALLY',
-  `PRICE_OVERRIDE` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DO NOT ALLOW PRICE OVER RIDE IN SALES FORM\r\n1:ALLOW PRICE OVER RIDE IN SALES FORM',
-  `SHOW_CURRENCY_NOTES` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DO NOT SHOW CURRENCY NOTES IN SALES FORM\r\n1:SHOW CURRENCY NOTES IN SALES FORM',
-  `FONT_SIZE` int(10) UNSIGNED NOT NULL DEFAULT 30 COMMENT 'CHOOSE FORM FONT SIZE',
-  `MENU_POSITION` int(10) UNSIGNED NOT NULL DEFAULT 0 COMMENT '0->LEFT   1->RIGHT  2->TOP'
+  `autoApplyGst` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DONT APPLY AUTOMATICALLY\r\n1:APPLY AUTOMATICALLY',
+  `autoApplyDiscount` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DONT APPLY AUTOMATICALLY\r\n1:APPLY AUTOMATICALLY',
+  `overridenPrice` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DO NOT ALLOW PRICE OVER RIDE IN SALES FORM\r\n1:ALLOW PRICE OVER RIDE IN SALES FORM',
+  `showCurrencyNotes` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0:DO NOT SHOW CURRENCY NOTES IN SALES FORM\r\n1:SHOW CURRENCY NOTES IN SALES FORM',
+  `fontSize` int(10) UNSIGNED NOT NULL DEFAULT 30 COMMENT 'CHOOSE FORM FONT SIZE',
+  `menuPosition` int(10) UNSIGNED NOT NULL DEFAULT 0 COMMENT '0->LEFT   1->RIGHT  2->TOP'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -407,15 +317,15 @@ CREATE TABLE `settings` (
 --
 
 CREATE TABLE `tax` (
-  `ID` int(10) UNSIGNED NOT NULL,
-  `RATE` int(10) UNSIGNED NOT NULL
+  `id` int(10) UNSIGNED NOT NULL,
+  `rate` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `tax`
 --
 
-INSERT INTO `tax` (`ID`, `RATE`) VALUES
+INSERT INTO `tax` (`id`, `rate`) VALUES
 (1, 18),
 (2, 12);
 
@@ -426,15 +336,15 @@ INSERT INTO `tax` (`ID`, `RATE`) VALUES
 --
 
 CREATE TABLE `tran_types` (
-  `ID` int(11) UNSIGNED NOT NULL,
-  `DESCRIPTION` varchar(255) NOT NULL
+  `id` int(11) UNSIGNED NOT NULL,
+  `description` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `tran_types`
 --
 
-INSERT INTO `tran_types` (`ID`, `DESCRIPTION`) VALUES
+INSERT INTO `tran_types` (`id`, `description`) VALUES
 (1, 'SALE - ITEM ENTERED MANUALLY'),
 (2, 'SALE - ITEM SCANNED'),
 (3, 'DISCOUNT ON ITEM'),
@@ -466,15 +376,6 @@ INSERT INTO `units` (`id`, `unit`) VALUES
 (1, 'PCs'),
 (3, 'Strips');
 
--- --------------------------------------------------------
-
---
--- Structure for view `artakt`
---
-DROP TABLE IF EXISTS `artakt`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `artakt`  AS SELECT `item_promotion`.`PROMO_ID` AS `PROMO_ID`, `item_promotion`.`DESCRIPTION` AS `DESCRIPTION`, `item_promotion`.`ITEMID` AS `ITEMID`, `item_promotion`.`THRESH_QUANTITY` AS `THRESH_QUANTITY`, `item_promotion`.`FIXED_DISCOUNT` AS `FIXED_DISCOUNT`, `item_promotion`.`PERCENT_DISCOUNT` AS `PERCENT_DISCOUNT`, `item_promotion`.`BONUSCARD_REQ` AS `BONUSCARD_REQ`, `item_promotion`.`COUPONCODE` AS `COUPONCODE` FROM `item_promotion` WHERE curdate() between `item_promotion`.`VALID_FROM` and ifnull(`item_promotion`.`VALID_TO`,curdate() + 1) ;
-
 --
 -- Indexes for dumped tables
 --
@@ -483,9 +384,9 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- Indexes for table `accounts`
 --
 ALTER TABLE `accounts`
-  ADD PRIMARY KEY (`ID`),
-  ADD UNIQUE KEY `NAME` (`NAME`),
-  ADD KEY `type` (`TYPE`);
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `NAME` (`name`),
+  ADD KEY `type` (`type`);
 
 --
 -- Indexes for table `account_types`
@@ -503,21 +404,21 @@ ALTER TABLE `auth`
 -- Indexes for table `club_registration`
 --
 ALTER TABLE `club_registration`
-  ADD PRIMARY KEY (`BONUSCARD_NUMBER`,`CLUB_CODE`) USING BTREE;
+  ADD PRIMARY KEY (`bonusCardNumber`,`clubCode`) USING BTREE;
 
 --
 -- Indexes for table `group_articles`
 --
 ALTER TABLE `group_articles`
-  ADD PRIMARY KEY (`GROUP_ID`),
-  ADD KEY `item_ID` (`ITEM_ID`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `item_ID` (`itemId`);
 
 --
 -- Indexes for table `group_promotion`
 --
 ALTER TABLE `group_promotion`
-  ADD PRIMARY KEY (`PROMO_ID`),
-  ADD KEY `GROUP_ID` (`GROUP_ID`);
+  ADD PRIMARY KEY (`promoId`),
+  ADD KEY `GROUP_ID` (`groupId`);
 
 --
 -- Indexes for table `items`
@@ -531,49 +432,49 @@ ALTER TABLE `items`
 -- Indexes for table `item_promotion`
 --
 ALTER TABLE `item_promotion`
-  ADD PRIMARY KEY (`PROMO_ID`),
-  ADD UNIQUE KEY `DESCRIPTION` (`DESCRIPTION`),
-  ADD KEY `ITEM_ID` (`ITEMID`) USING BTREE;
+  ADD PRIMARY KEY (`promoId`),
+  ADD UNIQUE KEY `DESCRIPTION` (`description`),
+  ADD KEY `ITEM_ID` (`itemId`) USING BTREE;
 
 --
 -- Indexes for table `receipt_promotion`
 --
 ALTER TABLE `receipt_promotion`
-  ADD PRIMARY KEY (`PROMO_ID`),
-  ADD UNIQUE KEY `DESCRIPTION` (`DESCRIPTION`);
+  ADD PRIMARY KEY (`promoId`),
+  ADD UNIQUE KEY `DESCRIPTION` (`description`);
 
 --
 -- Indexes for table `sales`
 --
 ALTER TABLE `sales`
-  ADD PRIMARY KEY (`ID`),
-  ADD KEY `SALES_ACCOUNT_ACCOUNT_ID` (`ACCOUNT_ID`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `SALES_ACCOUNT_ACCOUNT_ID` (`accountId`);
 
 --
 -- Indexes for table `sales_detail`
 --
 ALTER TABLE `sales_detail`
-  ADD KEY `SALES_TABLE_SALES_TRANSACTION_ID` (`TRANSACTION_ID`),
-  ADD KEY `item_promotion_item_itemid1` (`TRANSACTION_TYPE`);
+  ADD KEY `SALES_TABLE_SALES_TRANSACTION_ID` (`transactionId`),
+  ADD KEY `sales_detail_tran_types_type` (`type`);
 
 --
 -- Indexes for table `sales_sundry`
 --
 ALTER TABLE `sales_sundry`
-  ADD KEY `SALES_SUNDRY_SALES_TRANSACTION_ID` (`TRANSACTION_ID`),
-  ADD KEY `SALES_SUNDRY_TYPE` (`TYPE`);
+  ADD KEY `SALES_SUNDRY_SALES_TRANSACTION_ID` (`transactionId`),
+  ADD KEY `SALES_SUNDRY_TYPE` (`type`);
 
 --
 -- Indexes for table `tax`
 --
 ALTER TABLE `tax`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `tran_types`
 --
 ALTER TABLE `tran_types`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `units`
@@ -590,7 +491,7 @@ ALTER TABLE `units`
 -- AUTO_INCREMENT for table `accounts`
 --
 ALTER TABLE `accounts`
-  MODIFY `ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `account_types`
@@ -608,7 +509,7 @@ ALTER TABLE `auth`
 -- AUTO_INCREMENT for table `group_articles`
 --
 ALTER TABLE `group_articles`
-  MODIFY `GROUP_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `items`
@@ -620,19 +521,19 @@ ALTER TABLE `items`
 -- AUTO_INCREMENT for table `item_promotion`
 --
 ALTER TABLE `item_promotion`
-  MODIFY `PROMO_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
+  MODIFY `promoId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
 -- AUTO_INCREMENT for table `receipt_promotion`
 --
 ALTER TABLE `receipt_promotion`
-  MODIFY `PROMO_ID` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY', AUTO_INCREMENT=22;
+  MODIFY `promoId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY', AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `tax`
 --
 ALTER TABLE `tax`
-  MODIFY `ID` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `units`
@@ -648,7 +549,19 @@ ALTER TABLE `units`
 -- Constraints for table `accounts`
 --
 ALTER TABLE `accounts`
-  ADD CONSTRAINT `accounts_account_types_type` FOREIGN KEY (`TYPE`) REFERENCES `account_types` (`id`);
+  ADD CONSTRAINT `accounts_account_types_type` FOREIGN KEY (`type`) REFERENCES `account_types` (`id`);
+
+--
+-- Constraints for table `group_articles`
+--
+ALTER TABLE `group_articles`
+  ADD CONSTRAINT `group_articles_ibfk_1` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`);
+
+--
+-- Constraints for table `group_promotion`
+--
+ALTER TABLE `group_promotion`
+  ADD CONSTRAINT `group_promotion_group_articles_groups` FOREIGN KEY (`groupId`) REFERENCES `group_articles` (`id`);
 
 --
 -- Constraints for table `items`
@@ -660,27 +573,27 @@ ALTER TABLE `items`
 -- Constraints for table `item_promotion`
 --
 ALTER TABLE `item_promotion`
-  ADD CONSTRAINT `item_promotion_item_itemid` FOREIGN KEY (`ITEMID`) REFERENCES `items` (`id`);
+  ADD CONSTRAINT `item_promotion_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`);
 
 --
 -- Constraints for table `sales`
 --
 ALTER TABLE `sales`
-  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`ACCOUNT_ID`) REFERENCES `accounts` (`ID`);
+  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`ID`);
 
 --
 -- Constraints for table `sales_detail`
 --
 ALTER TABLE `sales_detail`
-  ADD CONSTRAINT `SALES_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`TRANSACTION_ID`) REFERENCES `sales` (`ID`),
-  ADD CONSTRAINT `item_promotion_item_itemid1` FOREIGN KEY (`TRANSACTION_TYPE`) REFERENCES `tran_types` (`ID`);
+  ADD CONSTRAINT `SALES_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `sales` (`id`),
+  ADD CONSTRAINT `sales_detail_tran_types_type` FOREIGN KEY (`type`) REFERENCES `tran_types` (`ID`);
 
 --
 -- Constraints for table `sales_sundry`
 --
 ALTER TABLE `sales_sundry`
-  ADD CONSTRAINT `SALES_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`TRANSACTION_ID`) REFERENCES `sales` (`ID`),
-  ADD CONSTRAINT `SALES_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`TYPE`) REFERENCES `tran_types` (`ID`);
+  ADD CONSTRAINT `ALES_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`type`) REFERENCES `tran_types` (`ID`),
+  ADD CONSTRAINT `SALES_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `sales` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
