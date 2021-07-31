@@ -1,9 +1,4 @@
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    
 
 <div id="section-to-print" style="text-size:1.2em;" class="container bootdey bg-white">
 
@@ -69,9 +64,12 @@
                                        //
                                     </tbody>
                                     <tfoot>
+                                        <tr> <td colspan="4"></td>
+                                        </tr>
                                         <tr>
-                                            <th rowspan="4" colspan="2" class="text-center">Sub Total :</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>237.00</th>
+                                            <th rowspan="5" colspan="2" class="text-center"></th>
+                                            <th class="text-center">Sub Total :</th>
+                                            <th class="text-center"> <i class="fas fa-rupee-sign"></i>237.00</th>
                                         </tr>
                                         <tr>
                                             <th colspan="1" class="text-center">18% GST :</th>
@@ -131,7 +129,7 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
      {sNo:1, name:"abc", quantity:1,amount:500}
 
     ]
-console.log("Pop");
+//console.log("Pop");
     var tr=document.createElement("TR");
     var str="";
     data.forEach(function(row){
@@ -139,8 +137,8 @@ console.log("Pop");
         var tr=document.createElement("TR");
         str="<td>"+ row.sNo+"</td>";
          str+="<td>"+ row.name+"</td>";
-         str+="<td>"+ row.quantity+"</td>";
-         str+="<td>"+ row.amount+"</td>"; 
+         str+='<td  class="text-center">'+ row.quantity+"</td>";
+         str+='<td class="text-center">'+ row.amount+"</td>"; 
          tr.innerHTML=str;
          ReceiptPage.tbody.appendChild(tr);
 

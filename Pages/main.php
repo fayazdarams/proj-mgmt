@@ -511,7 +511,7 @@ function printReceipt(){
   ReceiptPage.populate();
        var c=document.createElement("DIV");
          c.setAttribute("id","printDialog");
-         c.setAttribute("style"," width:100%; position:fixed; top:0px; z-index:100; margin:auto; ");
+         c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
        // c.innerHTML=response;
        c.appendChild(ReceiptPage.getRoot());
        ReceiptPage.show();
