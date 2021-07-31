@@ -99,11 +99,7 @@
           <!-- PRODUCTS ROW -->
 
 
-     <div class="container">
-		    <div class="text-right">
-           <button onclick="showSettings()" data-id="vbvbvb" type="button" class="btn btn-success style=float: right">Settings</button>
-        </div>
-    </div>
+   
           
           
           
