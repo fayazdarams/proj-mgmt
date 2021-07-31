@@ -345,7 +345,7 @@ function adjustHeight(){
    <div>
    <?php  include "sidebar.php";?>
    </div>
-   <div id="mainContainer" style="width:100%;background-color:#d0d0ff;" class="px-2">
+   <div id="mainContainer" style="width:100%;background-color:#d0d0ff;" class="">
      <?php include "dash.php"; ?>
    </div>
 </div>
