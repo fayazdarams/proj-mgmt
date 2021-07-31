@@ -6,7 +6,6 @@
     
 
 <div id="section-to-print" style="text-size:1.2em;" class="container bootdey bg-white">
-    
 
 <div class="row invoice row-printable">
     <div class="col-12">
@@ -56,6 +55,7 @@
                         </div>
                         <div class="invoice-items">
                             <div class="table-responsive" style="overflow: hidden; outline: none;" tabindex="0">
+                            </div>
                                 <table class="table table-bordered">
                                     <thead>
                                         <tr>
@@ -64,7 +64,7 @@
                                             <th class="per25 text-center">Total</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody dat-id="tbody">
                                         <tr>
                                             <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
                                             <td class="text-center">1</td>
@@ -104,8 +104,9 @@
                                         </tr>
                                     </tfoot>
                                 </table>
-                            </div>
+                                
                         </div>
+                        
                         <div class="invoice-footer mt25">
                             <p class="text-center" onclick="myFunction()">Generated on <span id='date-time'></span> <a href="#" class="btn btn-default ml15"> Print Receipt</a></p>
                         </div>
@@ -123,8 +124,23 @@
 
 <script type="text/javascript">
     function myFunction() {
-    window.print();
+   // window.print();
 }
+
+    
+var ReceiptPage=new DataForm("section-to-print");
+ReceiptPage.init=function(){};
+ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
+
+                                           //  <tr>
+                                          //  <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
+                                          //  <td class="text-center">1</td>
+                                          //  <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
+                                        //</tr>
+
+};
+
+
 
 var dt = new Date();
 document.getElementById('date-time').innerHTML=dt;
