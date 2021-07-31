@@ -148,7 +148,7 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
     };
 
 
-///
+
        // var dt = new Date();
       //  document.getElementById('date-time').innerHTML=dt;
 </script>
