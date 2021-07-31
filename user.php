@@ -111,7 +111,7 @@ public $con;
       return $res;
  }
  function getAllAccounts(){
-  $q="SELECT * FROM accounts ORDER BY `NAME` ASC;";
+  $q="SELECT * FROM accounts ORDER BY `name` ASC;";
    $res=$this->query($q);
   // return '{"items":' . $res . "}";  
     return $res;

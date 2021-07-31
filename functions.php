@@ -1,18 +1,18 @@
 <?php
 include "user.php";
-
+date_default_timezone_set("Asia/Kolkata");
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 //sleep(2);
 $u=new User();
  switch($action){
     case "newsaledetails":
-   
      // $u->initConnection();
-       $rs=$u->rawQuery("select MAX(ID) from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE");
+       $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
          if($rs && mysqli_num_rows($rs)>0){
-            $row = mysqli_fetch_array($rs, MYSQLI_ASSOC);
-             if($row && $row[0] && $row[0]>0){
+            $row = mysqli_fetch_array($rs);
+            // var_dump($row);
+             if($row && $row[0]>0){
                 $vno=$row[0];
                 $vno=substr($vno,7);
                 $vno++;  
@@ -21,13 +21,42 @@ $u=new User();
    
         if(!isSet($vno))
          $vno=date("Ymd",time()) . "1";
+         else 
+         $vno=date("Ymd",time()) . $vno;
          echo '{"voucherNo":"' . $vno . '"}';
         //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
         
       break;
     case "savesales":
-        // $data=json_decode($_POST['data']);
-         var_dump($_REQUEST);
+         $sales=json_decode($_POST['sales']);
+         $salesDetails= json_decode($_POST['salesDetails']);
+         $salesSundry= json_decode($_POST['salesSundry']);
+        // echo  $salesDetails[0]->;
+         $sales->dateTimestamp= date("Y-m-d H:i:s");;
+         $err=false;
+         $str=getParams2($sales);
+           $u->rawQuery("INSERT INTO sales VALUES$str");
+
+        foreach ($salesDetails as $row){
+           $str= getParams2($row);
+           if(! $u->rawQuery("INSERT INTO sales_detail VALUES$str")){
+              $err=true;
+           }
+              
+        }
+
+        foreach ($salesSundry as $row){
+         $str= getParams2($row);
+          if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str")){
+            $err=true;
+          }
+        }
+         if($err)
+         echo "{status:false, message:'". mysqli_error($u->getConnection())."'}";
+          else
+          echo '{status:true, message:"Done!"}';
+       //  var_dump( $salesDetails[0]);
+
       break;
     case "saveitempromo":
       $str=getParams();
@@ -56,13 +85,23 @@ $u=new User();
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        
-        // $u->initConnection();
-        // mysqli_select_db($u->getConnection(),"test");
         $rs= $u->query("SELECT * from items where name LIKE '$key%';");
         echo '{"values":'. $rs .'}';
-       // $u->closeConnection();
       break;
+
+      case "accountlistname":
+         $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
+        
+         if(!isSet($_REQUEST["type"]))
+         $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
+         else{
+            $type=$_REQUEST["type"];     
+          $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
+         }
+       
+        echo '{"values":'. $rs .'}';
+      break;
+
     case "login":
        
       //  $u->initConnection();   // 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
@@ -219,6 +258,27 @@ function getParams(){
    $str="(";
    $ct=0;
    foreach($_REQUEST as $key => $val){
+      if($key!="action"){
+           if($val=='')
+             $val='NULL';
+             else
+             $val="'$val'"; 
+         if($ct==0)
+            $str = $str . "" . $val . "";
+         else 
+            $str = $str . "," . $val . "";
+         $ct++;
+      }
+  }
+
+ $str =$str . ");";
+ return $str;
+ }
+
+ function getParams2($arr){
+   $str="(";
+   $ct=0;
+   foreach($arr as $key => $val){
       if($key!="action"){
            if($val=='')
              $val='NULL';

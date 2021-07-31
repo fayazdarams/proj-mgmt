@@ -1,5 +1,5 @@
 
-<div id="SalesForm" class="container shadow card px-4 pb-2 pt-1 my-1">
+<div id="SalesForm" style="height:99%; display:flex-flow: column;" class="container shadow card px-4 pb-2 pt-1 my-1">
 
   <div class="row-12">
     
@@ -13,7 +13,7 @@
                         <div class="col">Invoice No</div>
                         <div class="col-7"> 
                         <input type="hidden" data-id="id" data-field="_1"  >  
-                        <input autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+                        <input disabled="true" autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                  </div>
                    
@@ -24,7 +24,7 @@
                     <div class="row">
                       <div class="col">Party</div>
                         <div class="col-8">
-                        <input autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                        <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                       </div>
               </div>
@@ -112,12 +112,13 @@ input[type=number] {
 
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
+           console.log(response);
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
-          //alert(response);
+          
       })
       .catch(function(e){console.log("Quey server err "+e)});
-
+      this.registerAutocomplete(this.account); 
    }
   
 
@@ -149,7 +150,9 @@ input[type=number] {
                           SalesForm.queryServer("../functions.php?action=itemlistname&key="+ term)
                            .then(function(response){
                                var obj=JSON.parse(response);  
-                              _this.values=obj.values;    
+                                  if(obj.values.length>0)
+                                  _this.values=obj.values
+                                      
                            } 
                              ).catch(function(errorCode){});
                       }
@@ -176,25 +179,7 @@ input[type=number] {
       columns:[ //Define Table Columns
               {title:"#", field:"serialNo",headerSort:false,width:50},
               {title:"Product Name", field:"name",width:220, sorter:"string", editor:"autocomplete",cellEdited:function(cell){
-                    //console.log("cell Edited"+cell.getValue());
-                    var val=cell.getValue();
-                    var rowData=cell.getRow().getData();
-                    var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
-                    rowData.filled=false;
-                        items.forEach(function(k){
-                           if(k.name==val){  /// K represents Item table Row
-                             // console.log(k);
-                            rowData.quantity=1;  
-                            rowData.unit=k.unitId;
-                            rowData.price=k.salesPrice;
-                            rowData.filled=true;
-                            rowData.amount=rowData.price*rowData.quantity;
-                            rowData.itemId=k.id;
-                           // console.log(k);
-                           } 
-                        });
-                        SalesForm.table.redraw(true);
-                        console.log(cell);
+                   SalesForm.autoFillSalesRow(cell);
                       
                     }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:"number",formatter:clearNotFilledFormatter,cellEdited:function(cell){
@@ -206,6 +191,7 @@ input[type=number] {
                            rowData.amount=0;
                          else 
                          rowData.amount=rowData.price*rowData.quantity;
+                         SalesForm.updateSundryTable();
                          SalesForm.table.redraw(true);
                   },editorParams:{min:1}},
               {title:"Unit", field:"unit", width:80, headerSort:false, editor:"select", editorParams:{
@@ -227,6 +213,7 @@ input[type=number] {
                       return "";
                      rowData.amount=rowData.price*rowData.quantity;  
                      SalesForm.table.redraw(true);
+                     SalesForm.updateSundryTable();
                     } },
               {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
@@ -256,12 +243,12 @@ input[type=number] {
 
 
 var sundryEditorParams={
-                  showListOnEmpty:true, //show all values when the list is empty,
+                     showListOnEmpty:true, //show all values when the list is empty,
                        freetext:false, //allow the user to set the value of the cell to a free text entry
                       allowEmpty:true, //allow empty string values
                       values:[
-                          {name:"Discount",type:1, value:12},
-                          {name:"IGST",type:2, value:18}
+                          {name:"Discount",type:6, value:12},
+                          {name:"IGST",type:7, value:18}
                           
                           ],
                       searchFunc:function(term, values){
@@ -290,39 +277,21 @@ var sundryEditorParams={
               {title:"#", field:"serialNo",width:50,headerSort:false},
               {title:"Bill Sundry", field:"type", width:220,sorter:"string", editor:"autocomplete",cellEdited:function(cell){
                     //console.log("cell Edited"+cell.getValue());
-                    var val=cell.getValue();
-                    var rowData=cell.getRow().getData();
-                    var items=SalesForm.sundryTable.getColumnDefinitions()[1].editorParams.values;
-                    rowData.filled=false;
-                        items.forEach(function(k){
-                           if(k.name==val){  /// K represents Sundry type Row
-                             if(k.type==1){ /// DISCOUNT   //ToDo
-                              var am=SalesForm.getTotalAmountOfSalesTable();
-                               am=(k.value*am/100);
-                              rowData.amount=am;
-                             }  
-                             else if(k.type==2){ /// DISCOUNT   //ToDo
-                              var am=SalesForm.getTotalAmountOfSalesTable();
-                               am=(k.value*am/100);
-                              rowData.amount=am;
-                             }
-                            rowData.at=k.value;    
-                            rowData._type=k.type;
-                            rowData.price=k.salesPrice;
-                            rowData.filled=true;
-                           
-                           // rowData.itemId=k.id;
-                           // console.log(k);
-                           } 
-                        });
-                        SalesForm.sundryTable.redraw(true);
-                      //  console.log(cell);
+                            SalesForm.autoFillSundaryRow(cell);
+                          
                       
                     }, editorParams: sundryEditorParams
                   
                   },   
               
-              {title:"@", field:"at",  headerSort:false, editor:"number", editorParams:{min:0},
+              {title:"@", field:"at",  headerSort:false, editor:"number",
+                     cellEdited:function(cell){
+                      var rowData=cell.getRow().getData();
+                      var am=SalesForm.getTotalAmountOfSalesTable();
+                      rowData.amount=(cell.getValue()*am/100);
+                      SalesForm.sundryTable.redraw(true);
+                    }, 
+                    editorParams:{min:0},
                       formatter:function(cell, formatterParams, onRendered){
                         var rowData=cell.getRow().getData();
                         if(!rowData.filled)
@@ -382,23 +351,109 @@ SalesForm.getFilledSalesTableData=function(){
     return _data;     
 }
 SalesForm.saveSale=function(){
-     var _data=[];
-      var row;
-      var currentData=SalesForm.table.getData();
-      var rowsCount= currentData.length;
-      var serialNo=1;
-        for(var i=0;i<rowsCount;i++)
-              if(currentData[i].filled){
-                row={};
-                Object.assign(row, currentData[i]);
-                row.serialNo=serialNo++;
-                row.transactionType=1;
-                _data.push(row);
-              }
-      console.log(_data);
-   // this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
+   
+       var partyData=SalesForm.account.selectedAutocompleteData;
+     if(!partyData){
+      alert("Please specify Party Name");
+      SalesForm.account.focus();  
+      return;
+     }
+    // console.log(partyData);   
+     var partyData={
+         id:SalesForm.invoice.value,     /// id
+         accountId:partyData.id,          // accountId
+         mode:1,            // trainig/
+         status: 1,
+         dateTimestamp: ""
+         
+     };  
+
+     var salesTableData=[];
+     var sundryTableData=[];
+     var data=SalesForm.getFilledSalesTableData();
+     data.forEach(function(row){
+         var obj={
+              transactionId: partyData.id,
+              serialNumber: row.serialNo,
+              type: 1,
+              itemId: row.itemId,
+              promoId:1,
+              quantity: row.quantity,
+              actualAmount: row.price,
+              overridenAmount:row.price,
+
+         };
+         salesTableData.push(obj);
+     });
+
+     var data=SalesForm.getFilledSundryTableData();
+     data.forEach(function(row){
+         var obj={
+              transactionId: partyData.id,
+              serialNumber: row.serialNo,
+              type: row.typeCode,
+              value:row.at
+
+         };
+         sundryTableData.push(obj);
+     });
+
+      var totalData={
+        sales:JSON.stringify(partyData),
+        salesDetails:JSON.stringify(salesTableData),
+        salesSundry:JSON.stringify(sundryTableData) 
+      };
+
+    // console.log(totalData);
+
+    //this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
     //.done(function(res){alert(res)});
+
+    SalesForm.sendJSON("../functions.php?action=savesales",totalData)
+    .done(function(res){alert(res)});
+
    }
+
+SalesForm.autoFillSalesRow=function(cell){
+                   var val=cell.getValue();
+                    var rowData=cell.getRow().getData();
+                    var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+                    rowData.filled=false;
+                        items.forEach(function(k){
+                           if(k.name==val){  /// K represents Item table Row
+                            rowData.quantity=1;  
+                            rowData.unit=k.unitId;
+                            rowData.price=k.salesPrice;
+                            rowData.filled=true;
+                            rowData.amount=rowData.price*rowData.quantity;
+                            rowData.itemId=k.id;
+                            SalesForm.updateSundryTable();
+                           } 
+                        });
+                        SalesForm.table.redraw(true);
+                      //  console.log(cell);
+}
+
+SalesForm.autoFillSundaryRow=function(cell){
+                   var val=cell.getValue();
+                    var rowData=cell.getRow().getData();
+                    var items=SalesForm.sundryTable.getColumnDefinitions()[1].editorParams.values;
+                    rowData.filled=false;
+                        items.forEach(function(k){
+                           if(k.name==val){  /// K represents Sundry type Row
+                              var am=SalesForm.getTotalAmountOfSalesTable();
+                               am=(k.value*am/100);
+                            rowData.amount=am;
+                            rowData.filled=true;
+                            rowData.at=k.value;    
+                            rowData.type=k.name;    // TYPE code
+                            rowData.typeCode= k.type;  /// DETAIL
+                            console.log( k);
+                          } 
+                        });
+                        SalesForm.sundryTable.redraw(true);
+                      //  console.log(cell);
+}
 
 SalesForm.getFilledSundryTableData=function(){
   var _data=[];
@@ -425,11 +480,12 @@ SalesForm.getFilledSundryTableData=function(){
               row=data[i];
              if(row.filled){
               row.amount= (amount*row.at/100);
-              console.log(row.amount);
+             // console.log(row.amount);
              }
            
          }
-         SalesForm.sundryTable.redraw(true);
+         SalesForm.sundryTable.replaceData(data);
+        // SalesForm.sundryTable.redraw(true);
        }
 SalesForm.getTotalAmountOfSalesTable=function(){
       var data= this.getFilledSalesTableData();
