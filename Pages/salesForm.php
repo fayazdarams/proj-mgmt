@@ -66,7 +66,7 @@
        <span class="text-center  text-primary ">Sales Info</span> 
      </legend>
       <div class="row">
-         <div class="col-7">Sales Total</div><div data-id="salesTotal" class="col-5">--</div> 
+         <div class="col-7">Sales Amount</div><div data-id="salesTotal" class="col-5">--</div> 
       </div> 
       <div class="row">
          <div class="col-7">Discount</div><div data-id="discount" class="col-5">--</div> 
