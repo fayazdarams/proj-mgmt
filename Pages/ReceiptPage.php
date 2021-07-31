@@ -124,7 +124,7 @@
 
 <script type="text/javascript">
     function myFunction() {
-   // window.print();
+   window.print();
 }
 
     
@@ -137,11 +137,18 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
                                           //  <td class="text-center">1</td>
                                           //  <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
                                         //</tr>
+                                    
 
+};
+    ReceiptPage.show=function(){
+    this.getRoot().style.display="block";
+
+    ReceiptPage.hidefunction(){
+    this.getRoot().style.display="none";
 };
 
 
 
-var dt = new Date();
-document.getElementById('date-time').innerHTML=dt;
+        var dt = new Date();
+        document.getElementById('date-time').innerHTML=dt;
 </script>
