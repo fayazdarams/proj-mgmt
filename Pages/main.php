@@ -403,7 +403,7 @@ ReceiptForm.init();
 // PROMOS START
 function showItemPromotion(){
  clearMainContainer(); 
-   mainContainer.appendChild( ItemPromotion);
+   mainContainer.appendChild( ItemPromotion.getRoot());
    ItemPromotion.newPromo();  
 
 }
@@ -416,7 +416,7 @@ function showItemPromotionTable(){
 
 function showReceiptPromotion(){
  clearMainContainer();
-   mainContainer.appendChild( ReceiptPromotion);
+   mainContainer.appendChild( ReceiptPromotion.getRoot());
    ReceiptPromotion.newPromo();
   // ReceiptPromotionTable.refresh();  
 
@@ -424,7 +424,7 @@ function showReceiptPromotion(){
 
 function showReceiptPromotionTable(){
  clearMainContainer();
-   mainContainer.appendChild( ReceiptPromotionTable);
+   mainContainer.appendChild( ReceiptPromotionTable.getRoot());
    ReceiptPromotionTable.refresh();  
 
 }
@@ -472,12 +472,12 @@ function showAccount(item){
     else{
       AccountForm.editAccount(item);
     }
-    mainContainer.appendChild(AccountForm);
+    mainContainer.appendChild(AccountForm.getRoot());
 
 }
 function showAccountsTable(){
   clearMainContainer();
-    mainContainer.appendChild(AccountsTable);
+    mainContainer.appendChild(AccountsTable.getRoot());
     AccountsTable.refresh()
 }
 
@@ -490,7 +490,7 @@ function showDashboard(){
 
 function showAllItems(){
   clearMainContainer();
-  mainContainer.appendChild(ItemsTable);
+  mainContainer.appendChild(ItemsTable.getRoot());
   ItemsTable.refresh();
 }
 

@@ -60,12 +60,12 @@ ItemPromotionTable.table = new Tabulator("#ItemPromotionTableContainer",{
               } },
               {title:"Action", field:"promoId", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
-                  // var p=document.createElement("hr");
-                  // returnItemPromotionTable.getActionField(cell, formatterParams, onRendered); 
-                  // var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                  //  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                  //  str+="</div>";
-                    return "----";
+                  var p=document.createElement("hr");
+                   return ItemPromotionTable.getActionField(cell, formatterParams, onRendered); 
+                   var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                    str+="</div>";
+                    return str;
               } }
               
             ]

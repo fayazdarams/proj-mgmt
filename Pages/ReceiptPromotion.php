@@ -71,8 +71,8 @@
 
 
 <script>
-   var ReceiptPromotion=document.getElementById("ReceiptPromotion");
-   traceChildren(ReceiptPromotion,ReceiptPromotion,ReceiptPromotion);
+   var ReceiptPromotion=new DataForm("ReceiptPromotion");
+   
    
    ReceiptPromotion.init=function()
    {

@@ -215,10 +215,8 @@ input[type=number] {
 
 
 
-   var AccountForm=document.getElementById("AccountForm"); 
-   traceChildren(AccountForm,AccountForm,AccountForm);
-
-//hjjkk
+   var AccountForm=new DataForm("AccountForm"); 
+   
    AccountForm
   .init = function(){
     this.name.onkeyup=function(e){
@@ -239,11 +237,9 @@ input[type=number] {
            this.cancel.onclick=showAccountsTable;
        }
        AccountForm.editAccount=function(obj){
-            AccountForm
-          .item=obj;
+            AccountForm.item=obj;
             this.populateWith(obj);
-            this.save.onclick=function(){
-                      AccountForm.updateItem();
+            this.save.onclick=function(){  AccountForm.updateItem();
                      // confirm(AccountForm.item + "Update ele");
                       
                       };
@@ -289,24 +285,14 @@ AccountForm
            return rval;
           
        }
- AccountForm
-      .populateWith=function(obj){
+ AccountForm.populateWith=function(obj){
+   console.log(obj);
         this.name.value=obj.name;
         this.alias.value=obj.alias;
         this.printName.value=obj.printName;
-        this.description.value=obj.description;
-     var ct=this.unit.children.length;
-     var child;
+        //this.description.value=obj.description;
      
-        for(var i=0;i<ct;i++){
-          child=this.unit.children[i];
-           if(child.value==obj.unitId)
-              child.setAttribute("selected","true");
-            else
-            child.removeAttribute("selected");  
-        }
-
-     
+         
       this.messageBox.style.visibility="hidden";
 
        }
