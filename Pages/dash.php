@@ -1,5 +1,5 @@
 <!--cmtttt-->
-<div id="Dashboard" class="row show-grid py-3"> 
+<div id="Dashboard" class="row show-grid m-0 py-3"> 
             <!-- Customer ROW -->
             <div class="col-md-6">
             <!-- Customer record -->
