@@ -56,21 +56,46 @@
 </style>
 
 <!-- TABLE -->
-<div class="wrapper">
-  <div data-id="tableContainer" class="mx-0" style="max-width:730px;"></div>  
-   <div style="width:300px"> </div>
+<div class="row">
+  <div class="col-8"> 
+  <div data-id="tableContainer" class="mx-0 " style=""></div> 
+</div> 
+   <div class="col-4" style="">
+   <fieldset class="cardb px-3" style="">
+     <legend class="ml-1 p-0  text-left" style="display:inline-block; font-size:1em; width:inherit;"> 
+       <span class="text-center  text-primary ">Sales Info</span> 
+     </legend>
+      <div class="row">
+         <div class="col-7">Sales Total</div><div data-id="salesTotal" class="col-5">--</div> 
+      </div> 
+      <div class="row">
+         <div class="col-7">Discount</div><div data-id="discount" class="col-5">--</div> 
+      </div> 
+      <div class="row">
+         <div class="col-7">Tax</div><div data-id="tax" class="col-5">--</div> 
+      </div> 
+  </fieldset>
+  </div>
 </div>
 
-<div class="wrapper"> 
-  <div data-id="sundryTableContainer" class="ml-1" style="max-width:730px;"></div>
-  <div>
+<div class="row"> 
+  <div class="col-8">
+  <div data-id="sundryTableContainer" class="" style=""></div>
+  </div>
+    <div class="col-4">
     <div class="text-center m-2">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
-     <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-       Indicates a successful action
-    </div>        
+       <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+         Indicates a successful action
+       </div> 
+   </div> 
+  <div>
+
+
+
+           
 
     </div>
 
