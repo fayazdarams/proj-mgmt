@@ -135,9 +135,10 @@ input[type=number] {
 
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
+       
        <div class="col-4"> <input autocomplete="off" data-id="openingBalance"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
-          <select class="form-control form-control-sm" data-id="openingBalanceCrDr"> 
+          <select class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
               <option value="2">Dr.</option>
           </select>
@@ -149,8 +150,8 @@ input[type=number] {
     <div class="row m-1">
             <div class="col">GSTIN/UIN Number</div>
             <div class="col-7"> 
-            <input type="hidden" data-field="_12" >  
-            <input type="hidden" data-field="_13" >  
+            <input type="hidden" data-field="_12" value="0">  
+            <input type="hidden" data-field="_13" value="0">  
               <input data-id="gstin" data-field="_14" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
               </div>
     </div>
@@ -347,42 +348,30 @@ AccountForm
    AccountForm.saveAccount= function(){
     //if(!this.validate())
      //     return;
-    
-     var account={  };   /// new obj
-     
-     fetchFieldsFromForm(account,this,this,this);
-   console.log(account);
-   if(this.openingBalanceCrDr.value==1){
-        account["_12"]= this.openingBalance.value;
-        account["_13"]= 0;
+    if( AccountForm.openingBalanceCrDr.value==1 ){
+     AccountForm.dataFields[11].value=AccountForm.openingBalance.value;
+     AccountForm.dataFields[12].value="0";
      }
-      else{
-        account["_12"]= 0;
-        account["_13"]= this.openingBalance.value;
-      }
+    else{
+      AccountForm.dataFields[11].value="0"; 
+    AccountForm.dataFields[12].value=AccountForm.openingBalance.value;
+    }
+   // console.log(AccountForm.dataFields);
+    AccountForm.sendData("../functions.php?action=saveaccount&")
+    .then(function(res){
 
-        var link="";
-      for(var k in account){
-        link+=k+"="+encodeURIComponent(account[k])+"&";
-      }
-        
-        // return ;
-
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-              console.log(this.responseText);
-           var obj=JSON.parse(this.responseText);
-           //  var mb=document.getElementById("messageBox");
+      var obj=JSON.parse(res);
               if(obj.success)
                 AccountForm.showSuccess(obj.message);
               else
-              AccountForm.showError(obj.message);   
+              AccountForm.showError(obj.message);  
 
-              };
-          }
-          xhttp.open("GET", "../functions.php?action=saveaccount&"+link, true);
-          xhttp.send();
+    })
+    .catch(function(e){ AccountForm.showError(e); });
+
+
+    return;
+     
 }
 
         AccountForm

@@ -62,8 +62,8 @@ ItemPromotionTable.table = new Tabulator("#ItemPromotionTableContainer",{
                   //  console.log(cell);
                   var p=document.createElement("hr");
                    return ItemPromotionTable.getActionField(cell, formatterParams, onRendered); 
-                   var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                    str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                   var str='<div><span onclick="showItemPromotion('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showItemPromotion('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
                     str+="</div>";
                     return str;
               } }
@@ -79,7 +79,7 @@ ItemPromotionTable.getActionField=function(cell,formatterParams, onRendered){
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        edit.onclick=function(){
              // console.log(cell);
-             showItem(cell._cell.row.data);
+             showItemPromotion(cell._cell.row.data);
        };
        del.onclick=function(){
              // console.log(cell);
