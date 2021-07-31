@@ -49,23 +49,23 @@ ItemPromotionTable.table = new Tabulator("#ItemPromotionTableContainer",{
            // movableColumns:true,  
 
       columns:[ //Define Table Columns
-              {title:"Promotion Name", field:"DESCRIPTION", sorter:"string"},   //width:890
-              {title:"Item ID", field:"ITEM_ID", sorter:"string", hozAlign:"left"},
-              {title:"Fixed Discount", field:"FIXED_DISCOUNT", sorter:"string"},   //width:890
-              {title:"Percent Discount", field:"PERCENT_DISCOUNT", sorter:"string"},   //width:890
-              {title:"VALID_FROM", field:"VALID_FROM", sorter:"string" },
-              {title:"VALddID_TO", field:"VALID_TO", sorter:"string", formatter:function(cell, formatterParams, onRendered){
+              {title:"Promotion Name", field:"description", sorter:"string"},   //width:890
+              {title:"Item ID", field:"itemId", sorter:"string", hozAlign:"left"},
+              {title:"Fixed Discount", field:"fixedDiscount", sorter:"string"},   //width:890
+              {title:"Percent Discount", field:"percentDiscount", sorter:"string"},   //width:890
+              {title:"VALID_FROM", field:"validFrom", sorter:"string" },
+              {title:"VALddID_TO", field:"validTo", sorter:"string", formatter:function(cell, formatterParams, onRendered){
                    // console.log(cell._cell.row.data.id);
                   return  "";
               } },
-              {title:"Action", field:"PROMO_ID", formatter:function(cell, formatterParams, onRendered){
+              {title:"Action", field:"promoId", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
-                  // var p=document.createElement("hr");
-                  // returnItemPromotionTable.getActionField(cell, formatterParams, onRendered); 
-                  // var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                  //  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                  //  str+="</div>";
-                    return "----";
+                  var p=document.createElement("hr");
+                   return ItemPromotionTable.getActionField(cell, formatterParams, onRendered); 
+                   var str='<div><span onclick="showItemPromotion('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showItemPromotion('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                    str+="</div>";
+                    return str;
               } }
               
             ]
@@ -79,7 +79,7 @@ ItemPromotionTable.getActionField=function(cell,formatterParams, onRendered){
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        edit.onclick=function(){
              // console.log(cell);
-             showItem(cell._cell.row.data);
+             showItemPromotion(cell._cell.row.data);
        };
        del.onclick=function(){
              // console.log(cell);

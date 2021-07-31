@@ -1,5 +1,5 @@
-<div id="ReceiptForm" class="container shadow card px-4 pb-2 pt-1 my-1">
-    <div class="row-1">
+<div id="ReceiptForm" class="container shadow card  p-0 m-0 pt-1 ">
+    <div class="row-1  m-0">
         <fieldset class="cardb px-2 py-1 pb-2">
             <div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark data-id="title">ADD Receipt Voucher</b> </div>
             <div class="col-8">
@@ -60,11 +60,12 @@
                 });
                 if (matches.length == 0) 
                 {
-                      ReceiptForm.queryServer("../functions.php?action=itemlistname&key=" + term)
+                      ReceiptForm.queryServer("../functions.php?action=accountlistname&key=" + term)
                       .then(function(response) 
                       {
                             var obj = JSON.parse(response);
-                            _this.values = obj.values;
+                            if(obj.values.length>0)
+                                  _this.values=obj.values
                       }).catch(function(errorCode) {});
                 }
                 return matches;
@@ -81,12 +82,20 @@
             headerSort: false,
             columns:
             [
-                { title: "#",field: "serialNo", width:25 ,align:"right"},
+                { title: "#",field: "serialNo", width:25 },
                 { title: "D/C", field: "entry_type",  width: 60,  editor:"select", 
                     editorParams:
                     {
-                      "C":"Credit",
-                      "D":"Debit",                      
+                        //showListOnEmpty:true, //show all values when the list is empty,
+                      // freetext:false, //allow the user to set the value of the cell to a free text entry
+                      //allowEmpty:true, //allow empty string values
+                      values:[ 
+                         //[
+                          { label:"C",value:"Cr"},
+                          {  label:"D", value:"Dr"}
+                          ]  
+                     // ,
+                      //"D":"Debit"                     
                     }
                 },
                
@@ -95,13 +104,14 @@
                     {
                         var val = cell.getValue();
                         var rowData = cell.getRow().getData();
-                        var accounts = AccountForm.table.getColumnDefinitions()[1].editorParams.values;
+                        var accounts = ReceiptForm.table.getColumnDefinitions()[1].editorParams.values;
                         rowData.filled = false;
+
                     }, editorParams: nameEditorParams
                 },
               
               {
-                  title: "Debit </br>Amount", field: "debit", align:"right" , formatter:"money",
+                  title: "Debit Amount", field: "debit", 
                   formatter:"money", formatterParams:
                   {
                     decimal:".",
@@ -114,7 +124,7 @@
               },
               
               {
-                  title: "credit </br>Amount",field: "credit", align:"right" ,formatter:"money",
+                  title: "credit Amount",field: "credit" ,
                   formatter:"money", formatterParams:
                   {
                     decimal:".",
@@ -127,8 +137,8 @@
               },
               
               {
-                  title: "short </br> Narration",
-                  width: 400,
+                  title: "short  Narration",
+                  
                   field: "remarks",
                   editor: "number"
               }

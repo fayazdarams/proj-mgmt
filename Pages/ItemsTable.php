@@ -27,7 +27,7 @@
 
 
 <script>
-var ItemsTable= document.getElementById("ItemsTable");
+var ItemsTable= new DataForm("ItemsTable");
 function filterItems(){
  var filtername=document.getElementById("filterName");
  ItemsTable.table.setFilter("name","like",filterName.value);
@@ -77,10 +77,10 @@ function filterItems(){
                   //  console.log(cell);
                    var p=document.createElement("hr");
                    return ItemsTable.getActionField(cell, formatterParams, onRendered); 
-                   var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                    str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                    str+="</div>";
-                    return str;
+                  // var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                  //  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                  //  str+="</div>";
+                  //  return str;
               } }
               
             ]

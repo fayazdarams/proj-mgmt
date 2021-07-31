@@ -56,21 +56,46 @@
 </style>
 
 <!-- TABLE -->
-<div class="wrapper">
-  <div data-id="tableContainer" class="mx-0" style="max-width:730px;"></div>  
-   <div style="width:300px"> </div>
+<div class="row">
+  <div class="col-8"> 
+  <div data-id="tableContainer" class="mx-0 " style=""></div> 
+</div> 
+   <div class="col-4" style="">
+   <fieldset class="cardb px-3" style="">
+     <legend class="ml-1 p-0  text-left" style="display:inline-block; font-size:1em; width:inherit;"> 
+       <span class="text-center  text-primary ">Sales Info</span> 
+     </legend>
+      <div class="row">
+         <div class="col-7">Sales Total</div><div data-id="salesTotal" class="col-5">--</div> 
+      </div> 
+      <div class="row">
+         <div class="col-7">Discount</div><div data-id="discount" class="col-5">--</div> 
+      </div> 
+      <div class="row">
+         <div class="col-7">Tax</div><div data-id="tax" class="col-5">--</div> 
+      </div> 
+  </fieldset>
+  </div>
 </div>
 
-<div class="wrapper"> 
-  <div data-id="sundryTableContainer" class="ml-1" style="max-width:730px;"></div>
-  <div>
+<div class="row"> 
+  <div class="col-8">
+  <div data-id="sundryTableContainer" class="" style=""></div>
+  </div>
+    <div class="col-4">
     <div class="text-center m-2">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
-     <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-       Indicates a successful action
-    </div>        
+       <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+         Indicates a successful action
+       </div> 
+   </div> 
+  <div>
+
+
+
+           
 
     </div>
 
@@ -150,14 +175,16 @@ input[type=number] {
                           SalesForm.queryServer("../functions.php?action=itemlistname&key="+ term)
                            .then(function(response){
                                var obj=JSON.parse(response);  
-                              _this.values=obj.values;    
+                                  if(obj.values.length>0)
+                                  _this.values=obj.values
+                                      
                            } 
                              ).catch(function(errorCode){});
                       }
                       return matches;
                   },
                   searchingPlaceholder:"Filtering ...", //set the search placeholder
-                 // emptyPlaceholder:"(Not found)", //set the empty list placeholder
+                  emptyPlaceholder:"(Not found)", //set the empty list placeholder
                  
             values:[]
       };
@@ -177,24 +204,7 @@ input[type=number] {
       columns:[ //Define Table Columns
               {title:"#", field:"serialNo",headerSort:false,width:50},
               {title:"Product Name", field:"name",width:220, sorter:"string", editor:"autocomplete",cellEdited:function(cell){
-                    var val=cell.getValue();
-                    var rowData=cell.getRow().getData();
-                    var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
-                    rowData.filled=false;
-                        items.forEach(function(k){
-                           if(k.name==val){  /// K represents Item table Row
-                             // console.log(k);
-                            rowData.quantity=1;  
-                            rowData.unit=k.unitId;
-                            rowData.price=k.salesPrice;
-                            rowData.filled=true;
-                            rowData.amount=rowData.price*rowData.quantity;
-                            rowData.itemId=k.id;
-                           // console.log(k);
-                           } 
-                        });
-                        SalesForm.table.redraw(true);
-                      //  console.log(cell);
+                   SalesForm.autoFillSalesRow(cell);
                       
                     }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:"number",formatter:clearNotFilledFormatter,cellEdited:function(cell){
@@ -258,7 +268,7 @@ input[type=number] {
 
 
 var sundryEditorParams={
-                  showListOnEmpty:true, //show all values when the list is empty,
+                     showListOnEmpty:true, //show all values when the list is empty,
                        freetext:false, //allow the user to set the value of the cell to a free text entry
                       allowEmpty:true, //allow empty string values
                       values:[
@@ -292,33 +302,8 @@ var sundryEditorParams={
               {title:"#", field:"serialNo",width:50,headerSort:false},
               {title:"Bill Sundry", field:"type", width:220,sorter:"string", editor:"autocomplete",cellEdited:function(cell){
                     //console.log("cell Edited"+cell.getValue());
-                    var val=cell.getValue();
-                    var rowData=cell.getRow().getData();
-                    var items=SalesForm.sundryTable.getColumnDefinitions()[1].editorParams.values;
-                    rowData.filled=false;
-                        items.forEach(function(k){
-                           if(k.name==val){  /// K represents Sundry type Row
-                             if(k.type==1){ /// DISCOUNT   //ToDo
-                              var am=SalesForm.getTotalAmountOfSalesTable();
-                               am=(k.value*am/100);
-                              rowData.amount=am;
-                             }  
-                             else if(k.type==2){ /// DISCOUNT   //ToDo
-                              var am=SalesForm.getTotalAmountOfSalesTable();
-                               am=(k.value*am/100);
-                              rowData.amount=am;
-                             }
-                            rowData.at=k.value;    
-                            rowData._type=k.type;
-                            rowData.price=k.salesPrice;
-                            rowData.filled=true;
-                           
-                           // rowData.itemId=k.id;
-                           // console.log(k);
-                           } 
-                        });
-                        SalesForm.sundryTable.redraw(true);
-                      //  console.log(cell);
+                            SalesForm.autoFillSundaryRow(cell);
+                          
                       
                     }, editorParams: sundryEditorParams
                   
@@ -431,7 +416,7 @@ SalesForm.saveSale=function(){
          var obj={
               transactionId: partyData.id,
               serialNumber: row.serialNo,
-              type: row._type,
+              type: row.typeCode,
               value:row.at
 
          };
@@ -444,7 +429,7 @@ SalesForm.saveSale=function(){
         salesSundry:JSON.stringify(sundryTableData) 
       };
 
-     console.log(totalData);
+    // console.log(totalData);
 
     //this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
     //.done(function(res){alert(res)});
@@ -453,6 +438,47 @@ SalesForm.saveSale=function(){
     .done(function(res){alert(res)});
 
    }
+
+SalesForm.autoFillSalesRow=function(cell){
+                   var val=cell.getValue();
+                    var rowData=cell.getRow().getData();
+                    var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+                    rowData.filled=false;
+                        items.forEach(function(k){
+                           if(k.name==val){  /// K represents Item table Row
+                            rowData.quantity=1;  
+                            rowData.unit=k.unitId;
+                            rowData.price=k.salesPrice;
+                            rowData.filled=true;
+                            rowData.amount=rowData.price*rowData.quantity;
+                            rowData.itemId=k.id;
+                            SalesForm.updateSundryTable();
+                           } 
+                        });
+                        SalesForm.table.redraw(true);
+                      //  console.log(cell);
+}
+
+SalesForm.autoFillSundaryRow=function(cell){
+                   var val=cell.getValue();
+                    var rowData=cell.getRow().getData();
+                    var items=SalesForm.sundryTable.getColumnDefinitions()[1].editorParams.values;
+                    rowData.filled=false;
+                        items.forEach(function(k){
+                           if(k.name==val){  /// K represents Sundry type Row
+                              var am=SalesForm.getTotalAmountOfSalesTable();
+                               am=(k.value*am/100);
+                            rowData.amount=am;
+                            rowData.filled=true;
+                            rowData.at=k.value;    
+                            rowData.type=k.name;    // TYPE code
+                            rowData.typeCode= k.type;  /// DETAIL
+                            console.log( k);
+                          } 
+                        });
+                        SalesForm.sundryTable.redraw(true);
+                      //  console.log(cell);
+}
 
 SalesForm.getFilledSundryTableData=function(){
   var _data=[];

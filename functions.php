@@ -91,8 +91,14 @@ $u=new User();
 
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
-         $type=$_REQUEST["type"]; 
-        $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
+        
+         if(!isSet($_REQUEST["type"]))
+         $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
+         else{
+            $type=$_REQUEST["type"];     
+          $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
+         }
+       
         echo '{"values":'. $rs .'}';
       break;
 
