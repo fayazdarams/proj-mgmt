@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="row m-1">
-                <label class="form-check-label" style="width:180px">Aloow Overwriting Price</label> 
+                <label class="form-check-label" style="width:180px">Allow Overwriting Price</label> 
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="custom-control-input" id="PriceOverride">
                     <label class="custom-control-label" for="PriceOverride"></label>
@@ -35,7 +35,7 @@
             </div>
             
             <div class="row m-1">
-                <label for="Fontsize" class="form-label" style="width:180px;">Set Font Size</label>
+                <label for="Fontsize" class="form-label" style="width:180px;">Font Size</label>
                 <input type="range" class="form-range" min="0" max="5" step="1" id="Fontsize">       
             </div>
             
@@ -55,21 +55,24 @@
             </div>
         </fieldset>
         
-        <div >
+        <div>
             <fieldset>
-            <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Set Password </legend>     
-            <div class="row m-1">
-                    <div class="col-4"> Old Password </div>
-                    <div class="col-8 "> <input id="oldPswd" autocomplete="off" class="form-control form-control-user" placeholder="Old Password"   type="password" value="">
-            </div>
-            <div class="row m-1">
-                    <div class="col-xs-2"> New Password </div>
-                    <div class="col-xs-2 "> <input   id="newPswd" class="form-control form-control-user" placeholder="New Password"  type="password" value="">
-            </div>
-            <div class="row m-1">
-                    <div class="col-xs-2">  Confirm Password </div>
-                    <div class="col-xs-2 "> <input   id="confirmPswd" class="form-control form-control-user" placeholder="Confirm Password"  type="password" value="">
-            <div>
+                <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Set Password </legend>     
+                <div class="row m-1">
+                      <div class="col">Old Password</div>
+                      <div class="col-9"><input data-id="oldPswd" autocomplete="off" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                </div>
+
+                <div class="row m-1">
+                    <div class="col">New Password</div>
+                    <div class="col-9"><input data-id="newPswd" autocomplete="off" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="New Password"></div> 
+              </div>
+
+              <div class="row m-1">
+                    <div class="col">Confirm Password</div>
+                    <div class="col-9"><input data-id="confirmPswd" autocomplete="off" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
+              </div>
+            
             </fieldset>
         <div>
                 

@@ -368,7 +368,7 @@ include "SettingsForm.php" ;
 </div>
 
 <?php
-  // include "ReceiptPage.php";
+  include "ReceiptPage.php";
 ?>
 
 <script>
