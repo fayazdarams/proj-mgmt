@@ -27,7 +27,7 @@
 
 
 <script>
-var ItemsTable= document.getElementById("ItemsTable");
+var ItemsTable= new DataForm("ItemsTable");
 function filterItems(){
  var filtername=document.getElementById("filterName");
  ItemsTable.table.setFilter("name","like",filterName.value);
