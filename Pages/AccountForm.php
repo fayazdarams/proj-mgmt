@@ -217,8 +217,7 @@ input[type=number] {
 
    var AccountForm=document.getElementById("AccountForm"); 
    traceChildren(AccountForm,AccountForm,AccountForm);
-
-//hjjkk
+  
    AccountForm
   .init = function(){
     this.name.onkeyup=function(e){

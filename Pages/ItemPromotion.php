@@ -76,8 +76,8 @@
 
 
 <script>
-   var ItemPromotion=document.getElementById("ItemPromotion");
-   traceChildren(ItemPromotion,ItemPromotion,ItemPromotion);
+   var ItemPromotion=new DataForm("ItemPromotion");
+   
    
    ItemPromotion.init=function()
    {

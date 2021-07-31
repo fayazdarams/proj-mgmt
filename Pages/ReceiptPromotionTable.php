@@ -24,7 +24,7 @@
 
 
 <script>
-var ReceiptPromotionTable= document.getElementById("ReceiptPromotionTable");
+var ReceiptPromotionTable= new DataForm("ReceiptPromotionTable");
 
 function filterReceiptPromotion(el){
   //  var filtername=document.getElementById("filterName");
@@ -59,12 +59,12 @@ ReceiptPromotionTable.table = new Tabulator("#ReceiptPromotionTableContainer",{
               } },
               {title:"Action", field:"PROMO_ID", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
-                  // var p=document.createElement("hr");
-                  // returnReceiptPromotionTable.getActionField(cell, formatterParams, onRendered); 
-                  // var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                  //  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                  //  str+="</div>";
-                    return "----";
+                  var p=document.createElement("hr");
+                   return ReceiptPromotionTable.getActionField(cell, formatterParams, onRendered); 
+                   var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                    str+="</div>";
+                    return str;
               } }
               
             ]

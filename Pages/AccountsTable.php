@@ -15,19 +15,13 @@
 
 
 <script>
-var AccountsTable= document.getElementById("AccountsTable");
-AccountsTable.filterAccounts=function (el)
-{
- // var filtername=document.getElementById("filterName");
-  //console.log(filtername)
-  AccountsTable.table.setFilter("NAME","like",el.value);
+var AccountsTable= new DataForm("AccountsTable");
+function filterAccounts()
+{var filtername=document.getElementById("filterName");
+ AccountsTable.table.setFilter("name","like",filterName.value);
 }
 
-
-
-
-
-  AccountsTable.init = function(){
+ AccountsTable.init = function(){
     AccountsTable.table = new Tabulator("#allAccountsTableContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
      // height:120, // set height of table to enable virtual DOM
@@ -50,13 +44,13 @@ AccountsTable.filterAccounts=function (el)
               {title:"Cell", field:"mobile", sorter:"string"},
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
-                 //  var p=document.createElement("hr");
-                 //  return AccountsTable.getActionField(cell, formatterParams, onRendered); 
-                 //  var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                 //   str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                 //   str+="</div>";
-                 //   return str;
-                 return "--";
+                   var p=document.createElement("hr");
+                   return AccountsTable.getActionField(cell, formatterParams, onRendered); 
+                   var str='<div><span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                    str+="</div>";
+                   return str;
+                
               } }
               
             ]
@@ -70,7 +64,7 @@ AccountsTable.filterAccounts=function (el)
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        edit.onclick=function(){
              // console.log(cell);
-             showItem(cell._cell.row.data);
+             showAccount(cell._cell.row.data);
        };
        del.onclick=function(){
              // console.log(cell);
