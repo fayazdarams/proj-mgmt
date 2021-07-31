@@ -215,22 +215,30 @@ $u=new User();
 
        break; 
        case "updatesettings":
-
-         $id = $_REQUEST["id"]; 
-         $value = $_REQUEST["value"];
+         $id = $_REQUEST["id"];     
+         $gst = $_REQUEST["gst"]; 
+         $discount = $_REQUEST["discount"];
+         $priceOverride = $_REQUEST["priceOverride"];
+         $showCurrencyNotes = $_REQUEST["showCurrencyNotes"];
+         $fontsize = $_REQUEST["fontsize"];
+         $Menuposition = $_REQUEST["Menuposition"];
+         $newPswd = $_REQUEST["newPswd"];
+         $confirmPswd = $_REQUEST["confirmPswd"];
+         
          $q="UPDATE SETTINGS SET 
-            value=$value
-            WHERE id =  $id";
-            $u=new User();
-            $u->initConnection();
-            $con=$u->getConnection();
-            mysqli_select_db($con,"test");  
-            $rs=mysqli_query($con,"$q");
+            autoApplyGst=$gst
+            autoApplyDiscount=$discount
+            overridenPrice=$priceOverride
+            showCurrencyNotes=$showCurrencyNotes
+            fontSize=$fontsize
+            menuPosition=$Menuposition;";
+          $rs= $u->rawQuery($q);
+           // $rs=mysqli_query($con,"$q");
             if($rs)
                 echo '{"success":true,"message":"Settings updated successfuly!"}';
             else 
             {
-               $err=mysqli_error($con);
+               $err=mysqli_error($u->getConnection());
                echo "{'success':false,'message':'$err'}";
             }
             $u->closeConnection();  

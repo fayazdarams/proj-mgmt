@@ -397,7 +397,7 @@ ReceiptPromotionTable.init();
 AccountsTable.init();
 SalesForm.init();
 ReceiptForm.init();
-//SettingsForm.init();
+SettingsForm.init();
 
 
 // PROMOS START
@@ -460,7 +460,7 @@ function showSettings(item){
  
  clearMainContainer();
     SettingsForm.editSettings();
-   mainContainer.appendChild( SettingsForm.root);
+   mainContainer.appendChild( SettingsForm.getRoot());
 
 }
 
