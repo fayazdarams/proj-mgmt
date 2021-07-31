@@ -217,6 +217,7 @@ input[type=number] {
                          else 
                          rowData.amount=rowData.price*rowData.quantity;
                          SalesForm.updateSundryTable();
+                         SalesForm.updateUi();
                          SalesForm.table.redraw(true);
                   },editorParams:{min:1}},
               {title:"Unit", field:"unit", width:80, headerSort:false, editor:"select", editorParams:{
@@ -239,6 +240,7 @@ input[type=number] {
                      rowData.amount=rowData.price*rowData.quantity;  
                      SalesForm.table.redraw(true);
                      SalesForm.updateSundryTable();
+                     SalesForm.updateUi();
                     } },
               {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
@@ -315,6 +317,7 @@ var sundryEditorParams={
                       var am=SalesForm.getTotalAmountOfSalesTable();
                       rowData.amount=(cell.getValue()*am/100);
                       SalesForm.sundryTable.redraw(true);
+                      SalesForm.updateUi();
                     }, 
                     editorParams:{min:0},
                       formatter:function(cell, formatterParams, onRendered){
@@ -334,13 +337,7 @@ var sundryEditorParams={
                         return cell.getValue()
                                                   
                       }},       
-              {title:"Amount(Rs)", field:"amount", editor:"number", headerSort:false, sorter:"string",formatter:clearNotFilledFormatter,cellEdited:function(cell){
-                   var  rowData=cell.getRow().getData();
-                   if(!rowData.filled)
-                      return "";
-                    // rowData.amount=rowData.price*rowData.quantity;  
-                    // SalesForm.table.redraw(true);
-                    } },
+              {title:"Amount(Rs)", field:"amount",  headerSort:false, sorter:"string",formatter:clearNotFilledFormatter},
              
              // {title:"Id", field:"id", visible:false}
               
@@ -452,10 +449,11 @@ SalesForm.autoFillSalesRow=function(cell){
                             rowData.filled=true;
                             rowData.amount=rowData.price*rowData.quantity;
                             rowData.itemId=k.id;
-                            SalesForm.updateSundryTable();
                            } 
                         });
                         SalesForm.table.redraw(true);
+                        SalesForm.updateSundryTable();
+                        SalesForm.updateUi();
                       //  console.log(cell);
 }
 
@@ -473,10 +471,11 @@ SalesForm.autoFillSundaryRow=function(cell){
                             rowData.at=k.value;    
                             rowData.type=k.name;    // TYPE code
                             rowData.typeCode= k.type;  /// DETAIL
-                            console.log( k);
+                           // console.log( k);
                           } 
                         });
                         SalesForm.sundryTable.redraw(true);
+                        SalesForm.updateUi();
                       //  console.log(cell);
 }
 
@@ -520,6 +519,33 @@ SalesForm.getTotalAmountOfSalesTable=function(){
         });
         return amount;
     }
+
+    SalesForm.getTotalDiscount=function(){
+      var data= this.getFilledSundryTableData();
+       var discount=0;
+        data.forEach(function(row){
+             if(row.typeCode==6)    /// Discount 6 ,  GST 7
+            discount+=row.amount;
+        });
+        return discount;
+    }
+
+    SalesForm.getTotalTax=function(){
+      var data= this.getFilledSundryTableData();
+       var tax=0;
+        data.forEach(function(row){
+             if(row.typeCode==7)    /// Discount 6 ,  GST 7
+            tax+=row.amount;
+        });
+        return tax;
+    }
+
+
+    SalesForm.updateUi=function(){
+        SalesForm.salesTotal.innerText=SalesForm.getTotalAmountOfSalesTable();
+        SalesForm.discount.innerText= SalesForm.getTotalDiscount();
+        SalesForm.tax.innerText= SalesForm.getTotalTax();
+    }   
 
 
 </script>
