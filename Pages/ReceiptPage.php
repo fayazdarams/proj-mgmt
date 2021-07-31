@@ -59,47 +59,34 @@
                                 <table class="table table-bordered">
                                     <thead>
                                         <tr>
+                                            <th class="per5 text-center">Sno</th> 
                                             <th class="per70 text-center">Item Description</th>
                                             <th class="per5 text-center">Qty</th>
-                                            <th class="per25 text-center">Total</th>
+                                            <th class="per20 text-center">Total</th>
                                         </tr>
                                     </thead>
-                                    <tbody dat-id="tbody">
-                                        <tr>
-                                            <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
-                                            <td class="text-center">1</td>
-                                            <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>item</td>
-                                            <td class="text-center">1</td>
-                                            <td class="text-center"><i class="fas fa-rupee-sign"></i>200.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Backup - 1024MB Cloud 2.0 Server - elisium.dynamic.com</td>
-                                            <td class="text-center">12</td>
-                                            <td class="text-center"><i class="fas fa-rupee-sign"></i>12.00</td>
-                                        </tr>
+                                    <tbody data-id="tbody">
+                                       
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <th colspan="2" class="text-center">Sub Total :</th>
+                                            <th rowspan="4" colspan="2" class="text-center">Sub Total :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>237.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">18% GST :</th>
+                                            <th colspan="1" class="text-center">18% GST :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>47.40</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">Discount :</th>
+                                            <th colspan="1" class="text-center">Discount :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">Credit :</th>
+                                            <th colspan="1" class="text-center">Credit :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">Total :</th>
+                                            <th colspan="1" class="text-center">Total :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>284.40</th>
                                         </tr>
                                     </tfoot>
@@ -138,6 +125,27 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
                                           //  <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
                                         //</tr>
                                     
+   this.tbody;
+
+    var data=[
+     {sNo:1, name:"abc", quantity:1,amount:500}
+
+    ]
+console.log("Pop");
+    var tr=document.createElement("TR");
+    var str="";
+    data.forEach(function(row){
+
+        var tr=document.createElement("TR");
+        str="<td>"+ row.sNo+"</td>";
+         str+="<td>"+ row.name+"</td>";
+         str+="<td>"+ row.quantity+"</td>";
+         str+="<td>"+ row.amount+"</td>"; 
+         tr.innerHTML=str;
+         ReceiptPage.tbody.appendChild(tr);
+
+    });
+
 
 };
     ReceiptPage.show=function(){
