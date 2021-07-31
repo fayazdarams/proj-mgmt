@@ -1,82 +1,77 @@
 <div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-4">
-<div class="row p-0">
-<div class="col-12 text-center  text-primary" style="">
-   <b data-id="title">Change Settings </b>
-  </div>
- </div>
-
-  <div class="row">
-      <div class="col-6">
-          <fieldset class="card px-2 pb-2" style="">
-             <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Settings </legend>
-              <div class="row m-1">
-              <label class="form-check-label" style="width:180px">Gst</label> 
-                   <div class="custom-control custom-switch">
-                   <input type="checkbox" class="custom-control-input" id="Gst">
-                   <label class="custom-control-label" for="Gst"></label>   
-                      
-                    </div>
-              </div>
-              <div class="row m-1">
-                    <label class="form-check-label" style="width:180px">Discount</label> 
-                   <div class="custom-control custom-switch">
-                      <input type="checkbox" class="custom-control-input" id="Discount">
-                      <label class="custom-control-label" for="Discount"></label>
-                   </div>
-              </div>
-              <div class="row m-1">
-                    <label class="form-check-label" style="width:180px">PriceOverride</label> 
-                    <div class="custom-control custom-switch">
-                      <input type="checkbox" class="custom-control-input" id="PriceOverride">
-                      <label class="custom-control-label" for="PriceOverride"></label>
-                   </div>
-              </div>
-              <div class="row m-1">
-                    <label class="form-check-label" style="width:180px">ShowCurrencyNotes</label> 
-                    <div class="custom-control custom-switch">
-                      <input type="checkbox" class="custom-control-input" id="ShowCurrencyNotes">
-                      <label class="custom-control-label" for="ShowCurrencyNotes"></label>
-                   </div>
-              </div>
-             
-              <div class="row m-1">
-                <label for="Fontsize" class="form-label" style="width:180px;">Font Size</label>
-                <input type="range" class="form-range" min="0" max="5" step="1" id="Fontsize">       
-              </div>
-              
-
-        <div class="row m-1">
-            
-            <label class="form-check-label" style="width:180px;">Reposition Menu at</label>
-            <div class="form-check form-check-inline" style="border:solid 1px;">
-                    <label class="form-check-label col px-md-3" >Left</label>     
-                    <input class="form-check-input" type="radio" name="Menuposition" id="Left" value="1">
-                    <label class="form-check-label" for="Left"></label>
-                    
-                    <label class="form-check-label col px-md-3" style="Margin:5;" >Right</label>     
-                    <input class="form-check-input" type="radio" name="Menuposition" id="Right" value="1">
-                    <label class="form-check-label" for="Right"></label>
-                    
-                    <label class="form-check-label col px-md-3" style="Margin:5;" >Top</label>     
-                    <input class="form-check-input" type="radio" name="Menuposition" id="Top" value="1">
-                    <label class="form-check-label" for="Top"></label>
+    <div class="row p-0">
+        <div class="col-12 text-center  text-primary" style="">  <b data-id="title">Settings </b> </div>
+    </div>
+    <div class="row-1">
+        <fieldset class="card px-2 pb-2" style="">
+            <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Settings </legend>     
+            <div class="row m-1">
+                <label class="form-check-label" style="width:180px">Gst</label> 
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="Gst">
+                    <label class="custom-control-label" for="Gst"></label>   
+                 </div>
             </div>
+            <div class="row m-1">
+                <label class="form-check-label" style="width:180px">Discount</label> 
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="Discount">
+                    <label class="custom-control-label" for="Discount"></label>
+                </div>
+            </div>
+            <div class="row m-1">
+                <label class="form-check-label" style="width:180px">PriceOverride</label> 
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="PriceOverride">
+                    <label class="custom-control-label" for="PriceOverride"></label>
+                </div>
+            </div>
+            <div class="row m-1">
+            <label class="form-check-label" style="width:180px">ShowCurrencyNotes</label> 
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="ShowCurrencyNotes">
+                            <label class="custom-control-label" for="ShowCurrencyNotes"></label>
+                        </div>
+                    </div>
+             
+                    <div class="row m-1">
+                        <label for="Fontsize" class="form-label" style="width:180px;">Font Size</label>
+                        <input type="range" class="form-range" min="0" max="5" step="1" id="Fontsize">       
+                    </div>
+                    
+                    <div class="row m-1">
+                            <label class="form-check-label" style="width:180px;">Reposition Menu at</label>
+                        <div class="form-check form-check-inline" style="border:solid 1px;">
+                                <label class="form-check-label col px-md-3" >Left</label>     
+                                <input class="form-check-input" type="radio" name="Menuposition" id="Left" value="1">
+                                <label class="form-check-label" for="Left"></label>
+                                <label class="form-check-label col px-md-3" style="Margin:5;" >Right</label>     
+                                <input class="form-check-input" type="radio" name="Menuposition" id="Right" value="1">
+                                <label class="form-check-label" for="Right"></label>
+                                <label class="form-check-label col px-md-3" style="Margin:5;" >Top</label>     
+                                <input class="form-check-input" type="radio" name="Menuposition" id="Top" value="1">
+                                <label class="form-check-label" for="Top"></label>
+                            </div>
+                    </div>
+                                      
+                 </fieldset>
+                 
+                 <fieldset>
+                     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> </legend>
+                            <input id="oldPswd" autocomplete="off" class="form-control form-control-user" placeholder="Old Password"  type="text" value="" >
+                            <input   id="pswd" class="form-control form-control-user" placeholder="New Password" name="password" type="password" value="">
+                            <input   id="confirmPswd" class="form-control form-control-user" placeholder="Confirm New Password" name="password" type="password" value="">
+                    </legend>
+                </fieldset>
+                
+                <div class="text-center pt-4 pr-4">
+                        <button data-id="save" type="button" class="btn btn-success">Save</button>
+                        <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+                </div>
+                <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
         </div>
-                
-                    
-                    
-                
-               
-           </fieldset>
-          <div class="text-center pt-4 pr-4">
-            <button data-id="save" type="button" class="btn btn-success">Save</button>
-            <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-          </div>
-          <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-              Indicates a successful action
-          </div>        
-       </div>
-  </div>
+        
+</div>
 
 <script>
   var SettingsForm=new DataForm("SettingsForm"); 

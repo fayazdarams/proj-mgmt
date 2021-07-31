@@ -363,7 +363,7 @@ include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesForm.php";
 include "ReceiptForm.php";
-//include "SettingsForm.php" ;
+include "SettingsForm.php" ;
 ?>
 </div>
 

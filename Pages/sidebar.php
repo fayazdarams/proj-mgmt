@@ -40,5 +40,10 @@
                              <li><a onclick="showReceiptPromotionTable()">Receipt Promotion</a></li>
                     </ul>
                 </li> 
+                <li> 
+		            <a onclick="showSettings()" style="color: greenyellow;font-family:verdana;font-size:15px;color: greenyellow;";><i class="fas fa-wrench fa-fw"></i> Settings</a>     
+                    
+                </li> 
+    
               </ul>
 </nav>
