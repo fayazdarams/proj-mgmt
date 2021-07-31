@@ -142,13 +142,13 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
 };
     ReceiptPage.show=function(){
     this.getRoot().style.display="block";
-
-    ReceiptPage.hidefunction(){
+    }      
+    ReceiptPage.hide=function(){
     this.getRoot().style.display="none";
-};
+    };
 
 
 
-        var dt = new Date();
-        document.getElementById('date-time').innerHTML=dt;
+       // var dt = new Date();
+      //  document.getElementById('date-time').innerHTML=dt;
 </script>
