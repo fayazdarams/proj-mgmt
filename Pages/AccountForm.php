@@ -21,7 +21,7 @@
     </div>
 
     <div class="row m-1">
-            <div class="col">Print Name</div>
+            <div class="col">Print Name </div>
               <div class="col-8">
               <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
