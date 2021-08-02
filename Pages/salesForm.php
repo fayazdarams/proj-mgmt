@@ -416,7 +416,8 @@ SalesForm.saveSale=function(){
    
        var partyData=SalesForm.account.selectedAutocompleteData;
      if(!partyData){
-      alert("Please specify Party Name");
+      //alert("Please specify Party Name");
+      SalesForm.showError("Please specify Party Name");
       SalesForm.account.focus();  
       return;
      }
