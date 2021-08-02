@@ -1,4 +1,4 @@
-<div id="ReceiptForm" class="container shadow card  p-0 m-0 pt-1 ">
+<div id="ReceiptFormSingleEntry" class="container shadow card  p-0 m-0 pt-1 ">
     <div class="row-1  m-0">
         <fieldset class="cardb px-2 py-1 pb-2">
             <div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark data-id="title">ADD Receipt Voucher</b> </div>
@@ -33,8 +33,8 @@
 </style>
 
 <script>
-    var ReceiptForm = new DataForm("ReceiptForm");
-    ReceiptForm.init = function() 
+    var ReceiptFormSingleEntry = new DataForm("ReceiptFormSingleEntry");
+    ReceiptFormSingleEntry.init = function() 
     {
         var clearNotFilledFormatter = function(cell, formatterParams, onRendered) 
         {
@@ -60,7 +60,7 @@
                 });
                 if (matches.length == 0) 
                 {
-                      ReceiptForm.queryServer("../functions.php?action=accountlistname&key=" + term)
+                      ReceiptFormSingleEntry.queryServer("../functions.php?action=accountlistname&key=" + term)
                       .then(function(response) 
                       {
                             var obj = JSON.parse(response);
@@ -104,7 +104,7 @@
                     {
                         var val = cell.getValue();
                         var rowData = cell.getRow().getData();
-                        var accounts = ReceiptForm.table.getColumnDefinitions()[1].editorParams.values;
+                        var accounts = ReceiptFormSingleEntry.table.getColumnDefinitions()[1].editorParams.values;
                         rowData.filled = false;
 
                     }, editorParams: nameEditorParams
@@ -149,11 +149,11 @@
             rows.push( {serialNo: i,entry_type: "",account: "",debit: "",credit: "",remarks: "" } );
             this.table.setData(rows);
     }; //End init function
-    ReceiptForm.getFilledSalesTableData = function() 
+    ReceiptFormSingleEntry.getFilledSalesTableData = function() 
     {
       var _data = [];
       var row;
-      var currentData = ReceiptForm.table.getData();
+      var currentData = ReceiptFormSingleEntry.table.getData();
       var rowsCount = currentData.length;
       var serialNo = 1;
       for (var i = 0; i < rowsCount; i++)
@@ -167,11 +167,11 @@
       }
       return _data;
     }
-    ReceiptForm.saveSale = function() 
+    ReceiptFormSingleEntry.saveSale = function() 
     {
         var _data = [];
         var row;
-        var currentData = ReceiptForm.table.getData();
+        var currentData = ReceiptFormSingleEntry.table.getData();
         var rowsCount = currentData.length;
         var serialNo = 1;
         for (var i = 0; i < rowsCount; i++)
@@ -186,11 +186,11 @@
           console.log(_data);
       }
 
-      ReceiptForm.getFilledSundryTableData = function() 
+      ReceiptFormSingleEntry.getFilledSundryTableData = function() 
       {
           var _data = [];
           var row;
-          var currentData = ReceiptForm.sundryTable.getData();
+          var currentData = ReceiptFormSingleEntry.sundryTable.getData();
           var rowsCount = currentData.length;
           var serialNo = 1;
           for (var i = 0; i < rowsCount; i++)

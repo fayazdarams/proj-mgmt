@@ -1,12 +1,6 @@
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    
 
 <div id="section-to-print" style="text-size:1.2em;" class="container bootdey bg-white">
-    
 
 <div class="row invoice row-printable">
     <div class="col-12">
@@ -56,56 +50,48 @@
                         </div>
                         <div class="invoice-items">
                             <div class="table-responsive" style="overflow: hidden; outline: none;" tabindex="0">
+                            </div>
                                 <table class="table table-bordered">
                                     <thead>
                                         <tr>
+                                            <th class="per5 text-center">Sno</th> 
                                             <th class="per70 text-center">Item Description</th>
                                             <th class="per5 text-center">Qty</th>
-                                            <th class="per25 text-center">Total</th>
+                                            <th class="per20 text-center">Total</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
-                                            <td class="text-center">1</td>
-                                            <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>item</td>
-                                            <td class="text-center">1</td>
-                                            <td class="text-center"><i class="fas fa-rupee-sign"></i>200.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Backup - 1024MB Cloud 2.0 Server - elisium.dynamic.com</td>
-                                            <td class="text-center">12</td>
-                                            <td class="text-center"><i class="fas fa-rupee-sign"></i>12.00</td>
-                                        </tr>
+                                    <tbody data-id="tbody">
+                                       
                                     </tbody>
                                     <tfoot>
-                                        <tr>
-                                            <th colspan="2" class="text-center">Sub Total :</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>237.00</th>
+                                        <tr> <td colspan="4"></td>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">18% GST :</th>
+                                            <th rowspan="5" colspan="2" class="text-center"></th>
+                                            <th class="text-center">Sub Total :</th>
+                                            <th class="text-center"> <i class="fas fa-rupee-sign"></i>237.00</th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="1" class="text-center">18% GST :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>47.40</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">Discount :</th>
+                                            <th colspan="1" class="text-center">Discount :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">Credit :</th>
+                                            <th colspan="1" class="text-center">Credit :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
                                         </tr>
                                         <tr>
-                                            <th colspan="2" class="text-center">Total :</th>
+                                            <th colspan="1" class="text-center">Total :</th>
                                             <th class="text-center"><i class="fas fa-rupee-sign"></i>284.40</th>
                                         </tr>
                                     </tfoot>
                                 </table>
-                            </div>
+                                
                         </div>
+                        
                         <div class="invoice-footer mt25">
                             <p class="text-center" onclick="myFunction()">Generated on <span id='date-time'></span> <a href="#" class="btn btn-default ml15"> Print Receipt</a></p>
                         </div>
@@ -123,9 +109,52 @@
 
 <script type="text/javascript">
     function myFunction() {
-    window.print();
+   window.print();
 }
 
-var dt = new Date();
-document.getElementById('date-time').innerHTML=dt;
+    
+var ReceiptPage=new DataForm("section-to-print");
+ReceiptPage.init=function(){};
+ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
+
+                                           //  <tr>
+                                          //  <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
+                                          //  <td class="text-center">1</td>
+                                          //  <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
+                                        //</tr>
+                                    
+   this.tbody;
+
+    var data=[
+     {sNo:1, name:"abc", quantity:1,amount:500}
+
+    ]
+//console.log("Pop");
+    var tr=document.createElement("TR");
+    var str="";
+    data.forEach(function(row){
+
+        var tr=document.createElement("TR");
+        str="<td>"+ row.sNo+"</td>";
+         str+="<td>"+ row.name+"</td>";
+         str+='<td  class="text-center">'+ row.quantity+"</td>";
+         str+='<td class="text-center">'+ row.amount+"</td>"; 
+         tr.innerHTML=str;
+         ReceiptPage.tbody.appendChild(tr);
+
+    });
+
+
+};
+    ReceiptPage.show=function(){
+    this.getRoot().style.display="block";
+    }      
+    ReceiptPage.hide=function(){
+    this.getRoot().style.display="none";
+    };
+
+
+
+       // var dt = new Date();
+      //  document.getElementById('date-time').innerHTML=dt;
 </script>

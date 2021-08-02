@@ -341,6 +341,9 @@ function adjustHeight(){
 
   
 <span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class=" fa expand-arrows-alt fa-awtext-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
+
+
+
 <div id="mainWrapper" class="wrapper" style="height:100%;">
    <div>
    <?php  include "sidebar.php";?>
@@ -362,14 +365,15 @@ include "ReceiptPromotionTable.php";
 include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesForm.php";
-include "ReceiptForm.php";
+include "ReceiptFormDoubleEntry.php";
+include "ReceiptFormSingleEntry.php";
+
 include "SettingsForm.php" ;
+include "ReceiptPage.php";
 ?>
 </div>
 
-<?php
-  // include "ReceiptPage.php";
-?>
+
 
 <script>
 
@@ -396,8 +400,9 @@ ReceiptPromotionTable.init();
 
 AccountsTable.init();
 SalesForm.init();
-ReceiptForm.init();
-//SettingsForm.init();
+ReceiptFormDoubleEntry.init();
+ReceiptFormSingleEntry.init();
+SettingsForm.init();
 
 
 // PROMOS START
@@ -438,10 +443,17 @@ function showSalesForm(){
 
 }
 
-function showReceiptForm(){
+function showReceiptFormSingleEntry(){
    clearMainContainer();
-   mainContainer.appendChild( ReceiptForm.getRoot());
+   mainContainer.appendChild( ReceiptFormSingleEntry.getRoot());
   }
+
+function showReceiptFormDoubleEntry(){
+   clearMainContainer();
+   mainContainer.appendChild( ReceiptFormDoubleEntry.getRoot());
+  }
+
+  
 
 function showItem(item){
  
@@ -460,7 +472,7 @@ function showSettings(item){
  
  clearMainContainer();
     SettingsForm.editSettings();
-   mainContainer.appendChild( SettingsForm.root);
+   mainContainer.appendChild( SettingsForm.getRoot());
 
 }
 
@@ -506,14 +518,18 @@ function clearMainContainer(){
 
 function printReceipt(){
 
-  DataForm.prototype.queryServer("../pages/ReceiptPage.php")
-   .then(function(response){
+  ReceiptPage.populate();
        var c=document.createElement("DIV");
          c.setAttribute("id","printDialog");
-         c.setAttribute("style"," width:100%; position:fixed; top:0px; z-index:100; margin:auto; ");
-        c.innerHTML=response;
+         c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+       // c.innerHTML=response;
+       c.appendChild(ReceiptPage.getRoot());
+       ReceiptPage.show();
         document.body.appendChild(c);
+
         window.onafterprint= function(){
+          ReceiptPage.hide();
+           document.body.appendChild(ReceiptPage.getRoot());
             var d=document.getElementById("printDialog");
               if(d){
               d.parentNode.removeChild(d);
@@ -521,10 +537,9 @@ function printReceipt(){
           }
         window.print();
       // alert(response);
-   })
-    .catch(function(e){
-      alert(e);
-    });
+
+
+  
 
 }
 

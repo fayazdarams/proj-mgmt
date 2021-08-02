@@ -1,5 +1,5 @@
 <!--cmtttt-->
-<div id="Dashboard" class="row show-grid py-3"> 
+<div id="Dashboard" class="row show-grid m-0 py-3"> 
             <!-- Customer ROW -->
             <div class="col-md-6">
             <!-- Customer record -->
@@ -122,7 +122,7 @@
                 var xhttp = new XMLHttpRequest();
                   xhttp.onreadystatechange = function() {
                     if (this.readyState == 4 && this.status == 200) {
-                    // console.log(this.responseText);
+                     console.log(this.responseText);
                     var obj=JSON.parse(this.responseText); 
                       Dashboard.productsCount.innerHTML=obj.products;     
                   };
