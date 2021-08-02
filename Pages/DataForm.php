@@ -16,12 +16,67 @@ class DataForm{
   this.children.forEach(function(el){
     Object.defineProperty(ref,el.getAttribute("data-id"),{value:el,writable:false});
     });
+    
   }
   
 }
 DataForm.prototype.getRoot=function(){
     return this.root;
 }
+
+DataForm.prototype.clear=function(){
+      if(this.messageBox)
+      this.messageBox.style.visibility="hidden";
+     this.dataFields.forEach(function(tag){
+        if(tag.nodeName.toLowerCase()=="input"){
+            if(tag.hasAttribute("type")){
+                switch(tag.getAttribute("type")){
+                  case "text":
+                    tag.value="";
+                  break;
+                  case "number":
+                    tag.value=0;
+                  break;
+                }
+            }
+        }
+       
+     }); 
+  
+}
+
+DataForm.prototype.showError=function(msg){
+    if(this.messageBox){
+        this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
+        this.messageBox.innerHTML=msg;
+        this.messageBox.style.visibility="visible";
+      }
+       };
+DataForm.prototype.showSuccess=function(msg){
+  if(this.messageBox){
+        this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
+        this.messageBox.innerHTML=msg;
+        this.messageBox.style.visibility="visible";
+     }     
+};
+DataForm.prototype.showInfo=function(msg){
+  if(this.messageBox){
+        this.messageBox.setAttribute("class","alert alert-info mt-2 p-2");
+        this.messageBox.innerHTML=msg;
+        this.messageBox.style.visibility="visible";
+     }     
+ };  
+ DataForm.prototype.showWarning=function(msg){
+  if(this.messageBox){
+        this.messageBox.setAttribute("class","alert alert-warning mt-2 p-2");
+        this.messageBox.innerHTML=msg;
+        this.messageBox.style.visibility="visible";
+     }     
+ };  
+
+
+
+
   DataForm.prototype.getDataFieldsAsObject=function(){
     var obj={};
     this.dataFields.forEach(function(el){

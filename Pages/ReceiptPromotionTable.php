@@ -16,11 +16,6 @@
 
 
 
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
-
-	
-
-
 
 
 <script>

@@ -8,11 +8,13 @@
 
                <li>
                    <a onclick="showAccountsTable()"><i class="fas fa-users fa-fw"></i> Account</a>
-</li>
+                </li>
                 <li>
                     <a onclick="showAllItems()"><i class="fas fa-table fa-fw"></i> Items</a>
                 </li>
-
+                <li>
+                   <a onclick="showSalesTable()"><i class="fas fa-box fa-fw"></i> Sales</a>
+                </li>   
                 <li>
                    <a onclick="showAllItems()"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
                         </li>
@@ -20,16 +22,9 @@
                 </li>
                 <li>
                     <a onclick="showAllItems()"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
-                    
-                        </li>
-                
-
-                <li>
-                   <a onclick="showSalesForm()"><i class="fas fa-box fa-fw"></i> Sales</a>
                 </li>
-
                 <li>
-<a onclick="showReceiptForm()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
+                    <a onclick="showReceiptForm()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
           
                 <li>

@@ -11,10 +11,9 @@ $u=new User();
        $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
          if($rs && mysqli_num_rows($rs)>0){
             $row = mysqli_fetch_array($rs);
-            // var_dump($row);
              if($row && $row[0]>0){
                 $vno=$row[0];
-                $vno=substr($vno,7);
+                $vno=substr($vno,8);
                 $vno++;  
              }
          }
@@ -34,11 +33,11 @@ $u=new User();
         // echo  $salesDetails[0]->;
          $sales->dateTimestamp= date("Y-m-d H:i:s");;
          $err=false;
-         $str=getParams2($sales);
+         $str=getParams($sales);
            $u->rawQuery("INSERT INTO sales VALUES$str");
 
         foreach ($salesDetails as $row){
-           $str= getParams2($row);
+           $str= getParams($row);
            if(! $u->rawQuery("INSERT INTO sales_detail VALUES$str")){
               $err=true;
            }
@@ -46,7 +45,7 @@ $u=new User();
         }
 
         foreach ($salesSundry as $row){
-         $str= getParams2($row);
+         $str= getParams($row);
           if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str")){
             $err=true;
           }
@@ -59,7 +58,7 @@ $u=new User();
 
       break;
     case "saveitempromo":
-      $str=getParams();
+      $str=getParams($_REQUEST);
      
      // $u->initConnection();
       $con=$u->getConnection();
@@ -72,7 +71,7 @@ $u=new User();
       break;
 
       case "savereceiptpromo":
-         $str=getParams();
+         $str=getParams($_REQUEST);
        
         // $u->initConnection();
          $con=$u->getConnection();
@@ -88,6 +87,20 @@ $u=new User();
         $rs= $u->query("SELECT * from items where name LIKE '$key%';");
         echo '{"values":'. $rs .'}';
       break;
+
+      case "saleslist":
+       //  $key= $_REQUEST["key"];
+
+       // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+        $rs= $u->query("
+        select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
+        accounts a , sales b , items c, sales_detail d , units e
+        where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
+        order by b.accountId,d.transactionId,d.serialNumber
+        
+        ;");
+        echo  $rs;  // Array of objects
+      break;  
 
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
@@ -140,7 +153,7 @@ $u=new User();
          echo '{"success":false,"message":"Error!"}';
       break;
     case "saveitem":
-        $vals=getParams();
+        $vals=getParams($_REQUEST);
         $rs=$u->rawQuery("INSERT INTO items values $vals");
        if($rs)
         echo '{"success":true,"message":"Data entered successfuly!"}';
@@ -238,7 +251,7 @@ $u=new User();
 
        case "saveaccount":
         
-       $str=getParams();
+       $str=getParams($_REQUEST);
       $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
        if($rs)
        echo '{"success":true,"message":"Account added successfully!"}'; 
@@ -254,28 +267,7 @@ $u=new User();
 }
 
 
-function getParams(){
-   $str="(";
-   $ct=0;
-   foreach($_REQUEST as $key => $val){
-      if($key!="action"){
-           if($val=='')
-             $val='NULL';
-             else
-             $val="'$val'"; 
-         if($ct==0)
-            $str = $str . "" . $val . "";
-         else 
-            $str = $str . "," . $val . "";
-         $ct++;
-      }
-  }
-
- $str =$str . ");";
- return $str;
- }
-
- function getParams2($arr){
+ function getParams($arr){
    $str="(";
    $ct=0;
    foreach($arr as $key => $val){

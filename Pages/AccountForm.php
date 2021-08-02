@@ -232,7 +232,8 @@ input[type=number] {
 
        AccountForm.newAccount = function(){
         this.save.onclick=function(){AccountForm.saveAccount();};
-       // this.clear(); 
+        this.clear(); 
+       
         this.setTitle("Add New Account"); 
         //this.save.innerHTML="Save"; 
            this.cancel.onclick=showAccountsTable;
@@ -240,6 +241,7 @@ input[type=number] {
        AccountForm.editAccount=function(obj){
             AccountForm.item=obj;
             this.populateWith(obj);
+
             this.save.onclick=function(){  AccountForm.updateItem();
                      // confirm(AccountForm.item + "Update ele");
                       
@@ -252,24 +254,7 @@ input[type=number] {
       .setTitle= function(t){
            this.title.innerHTML=t;
        };
-AccountForm
-      .clear=function(){
-        this.name.value="";
-        this.alias.value="";
-        this.printName.value="";
-        this.description.value="";
-        this.openingStockQuantity.value="0";
-        this.openingStockValue.value="0";
-        this.salesPrice.value="0";
-        this.purchasePrice.value="0";
-        this.mrp.value="0";
-        this.minSalesPrice.value="0";
-        this.selfValuePrice.value="0";
-        this.minStockLevel.value="0";
-        this.minReorderLevel.value="0";
-        this.messageBox.style.visibility="hidden";
 
-       }; 
  AccountForm
       .validate=function(){
          var rval=true;
