@@ -365,7 +365,9 @@ include "ReceiptPromotionTable.php";
 include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesForm.php";
-include "ReceiptForm.php";
+include "ReceiptFormDoubleEntry.php";
+include "ReceiptFormSingleEntry.php";
+
 include "SettingsForm.php" ;
 include "ReceiptPage.php";
 ?>
@@ -398,7 +400,8 @@ ReceiptPromotionTable.init();
 
 AccountsTable.init();
 SalesForm.init();
-ReceiptForm.init();
+ReceiptFormDoubleEntry.init();
+ReceiptFormSingleEntry.init();
 SettingsForm.init();
 
 
@@ -440,10 +443,17 @@ function showSalesForm(){
 
 }
 
-function showReceiptForm(){
+function showReceiptFormSingleEntry(){
    clearMainContainer();
-   mainContainer.appendChild( ReceiptForm.getRoot());
+   mainContainer.appendChild( ReceiptFormSingleEntry.getRoot());
   }
+
+function showReceiptFormDoubleEntry(){
+   clearMainContainer();
+   mainContainer.appendChild( ReceiptFormDoubleEntry.getRoot());
+  }
+
+  
 
 function showItem(item){
  
