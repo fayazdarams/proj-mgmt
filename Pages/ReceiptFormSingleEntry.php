@@ -82,9 +82,9 @@
             headerSort: false,
             columns:
             [
-                { title: "Serial Number",field: "serialNo", width:25 },
-                { title: "VchNo", field: "vochureNumber", width:25, editor:"Text"},
-                 { title: "Mode", field: "mode",  width: 60,  editor:"select", 
+                { title: "Serial Number",field: "serialNo", width:70 },
+                { title: "VchNo", field: "vochureNumber", width:70, editor:"input"},
+                { title: "Mode", field: "mode",  width: 70,  editor:"select", 
                     editorParams:
                     {
                         values:
@@ -96,9 +96,10 @@
                         
                     }
                 },
-                { title: "PDC Date", field: "pdcDate",  width: 60,  formatter:"datetime",
-                  formatterParams:{  inputFormat:"YYYY-MM-DD",    outputFormat:"DD/MM/YY", invalidPlaceholder:"(invalid date)"
-                  }
+                { title: "PDC Date", field: "pdcDate",  width: 90, editor:"input", formatter:"datetime",   //datetime
+                  formatterParams:{  
+                      inputFormat:"YYYY-MM-DD",    outputFormat:"DD/MM/YY", invalidPlaceholder:""
+                         }
                 },
                                 
                 { title: "Account",field: "account",width: 300,editor: "autocomplete",
@@ -127,18 +128,17 @@
                             
               {
                   title: "short  Narration",
-                  
                   field: "remarks",
                   editor: "number"
               }
           ]
+
         });
         var rows = [];
         for (var i = 1; i < 30; i++)
-            rows.push( {serialNo: i,vochureNumber: "",mode: "",pdcDate: "",Account: "",Amount: "",remarks: "" } );
+            rows.push( {serialNo: i,vochureNumber: "",mode: "",pdcDate: "",account: "",amount: "",remarks: "" } );
             this.table.setData(rows);
     }; //End init function
-    
     ReceiptFormSingleEntry.getFilledSalesTableData = function() 
     {
       var _data = [];
