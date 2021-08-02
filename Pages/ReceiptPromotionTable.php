@@ -26,7 +26,7 @@ function filterReceiptPromotion(el){
     ReceiptPromotionTable.table.setFilter("DESCRIPTION","like",el.value);
 
 }
-//traceChildren(ReceiptPromotionTable,ReceiptPromotionTable,ReceiptPromotionTable);
+
 
 ReceiptPromotionTable.init = function(){
 ReceiptPromotionTable.table = new Tabulator("#ReceiptPromotionTableContainer",{
@@ -56,8 +56,8 @@ ReceiptPromotionTable.table = new Tabulator("#ReceiptPromotionTableContainer",{
                   //  console.log(cell);
                   var p=document.createElement("hr");
                    return ReceiptPromotionTable.getActionField(cell, formatterParams, onRendered); 
-                   var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                    str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                   var str='<div><span onclick="showReceiptPromotion('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showReceiptPromotion('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
                     str+="</div>";
                     return str;
               } }
@@ -73,7 +73,7 @@ ReceiptPromotionTable.getActionField=function(cell,formatterParams, onRendered){
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        edit.onclick=function(){
              // console.log(cell);
-             showItem(cell._cell.row.data);
+             showReceiptPromotion(cell._cell.row.data);
        };
        del.onclick=function(){
              // console.log(cell);

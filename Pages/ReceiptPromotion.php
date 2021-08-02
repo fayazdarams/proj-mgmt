@@ -118,6 +118,29 @@
     this.save.onclick= function(){ ReceiptPromotion.saveReceiptPromo()};
 
    }
+   ReceiptPromotion.newReceiptPromotion = function(){
+        this.save.onclick=function(){ReceiptPromotion.saveReceiptPromo();};
+       // this.clear(); 
+        this.setTitle("Add New Receipt Promotion"); 
+        //this.save.innerHTML="Save"; 
+           this.cancel.onclick=showReceiptPromotionTable;
+       }
+       ReceiptPromotion.editReceiptPromotion=function(obj){
+            ReceiptPromotion.item=obj;
+            this.populateWith(obj);
+            this.save.onclick=function(){  ReceiptPromotion.updateReceiptPromotion();
+                     // confirm(ReceiptPromotion.item + "Update ele");
+                      
+                      };
+            this.save.innerHTML="Update";          
+            this.setTitle("Update Item");  
+            this.cancel.onclick= showReceiptPromotionTable;         
+       }
+ ReceiptPromotion
+      .setTitle= function(t){
+           this.title.innerHTML=t;
+       };
+
    ReceiptPromotion.saveReceiptPromo=function(){
          
          var promoData={};   /// new obj
@@ -154,6 +177,35 @@
     this.messageBox.style.visibility="hidden";
     this.cancel.onclick=showReceiptPromotionTable;
    }
+   ReceiptPromotion.updateReceiptPromotion= function(){
+       if(!this.validate())
+          return;
+        var item =this.getFieldsAsObject();
+        item.id=this.item.id;
+        var link="";
+      for(var k in item){
+        link+=k+"="+encodeURIComponent(item[k])+"&";
+      }
+
+        var xhttp = new XMLHttpRequest();
+          xhttp.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+             // console.log(this.responseText);
+            var obj=JSON.parse(this.responseText);
+
+           //  var mb=document.getElementById("messageBox");
+              if(obj.success)
+                ReceiptPromotion.showSuccess(obj.message);
+              else
+              ReceiptPromotion.showError(obj.message);              
+              
+
+          };
+          }
+          xhttp.open("GET", "../functions.php?action=update&"+link, true);
+          xhttp.send();
+
+       };
 
 ReceiptPromotion
 .showError=function(msg){

@@ -9,7 +9,7 @@
   <div class="row">
     <div class="col-5">
 
-   <!-- ITEM DETAILS --> 
+   <!-- ACCOUNT DETAILS --> 
     <fieldset class="cardb px-2 pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Details </legend>
     <div class="row m-1">
@@ -86,7 +86,7 @@
  
 
   </fieldset>
-<!-- ITEM DETAILS END -->
+<!--ACCOUNT DETAILS END -->
 
 
     <style>
@@ -111,7 +111,7 @@ input[type=number] {
     
     <div class="col">
 
-<!-- ITEM PRICE INFO  -->
+<!-- ACCOUNT OTHER DETAILS  -->
 <fieldset class=" px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Other Details </legend>
     
@@ -191,7 +191,7 @@ input[type=number] {
     
 
    </fieldset>
-<!--  ITEM PRICE INFO  END -->
+<!--  ACCOUNT OTHER DETAILS  END -->
 
 
 
@@ -235,11 +235,11 @@ input[type=number] {
         this.clear(); 
        
         this.setTitle("Add New Account"); 
-        //this.save.innerHTML="Save"; 
+        this.save.innerHTML="Save"; 
            this.cancel.onclick=showAccountsTable;
        }
        AccountForm.editAccount=function(obj){
-            AccountForm.item=obj;
+            AccountForm.account=obj;
             this.populateWith(obj);
 
             this.save.onclick=function(){  AccountForm.updateItem();
@@ -247,27 +247,22 @@ input[type=number] {
                       
                       };
             this.save.innerHTML="Update";          
-            this.setTitle("Update Item");  
+            this.setTitle("Update Account");  
             this.cancel.onclick= showAccountsTable;         
        }
  AccountForm
       .setTitle= function(t){
            this.title.innerHTML=t;
        };
-
  AccountForm
       .validate=function(){
          var rval=true;
          if(this.name.value.length==0){
             rval=false;
-            alert("Empty Item Name");
+            alert("Empty Account Name");
             this.name.focus();
          }
-         else if(this.alias.value.length==0){
-          rval=false;
-            alert("Empty Alias Name");
-            this.alias.focus(); 
-         }
+         
            return rval;
           
        }
@@ -283,21 +278,20 @@ input[type=number] {
 
        }
       
- AccountForm
-.updateItem= function(){
+ AccountForm.updateAccount= function(){
        if(!this.validate())
           return;
-        var item =this.getFieldsAsObject();
-        item.id=this.item.id;
+        var acccount =this.getFieldsAsObject();
+        account.id=this.account.id;
         var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
+      for(var k in account){
+        link+=k+"="+encodeURIComponent(account[k])+"&";
       }
 
         var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
-             // console.log(this.responseText);
+              console.log(this.responseText);
             var obj=JSON.parse(this.responseText);
 
            //  var mb=document.getElementById("messageBox");
@@ -311,7 +305,7 @@ input[type=number] {
 
           };
           }
-          xhttp.open("GET", "../functions.php?action=updateitem&"+link, true);
+          xhttp.open("GET", "../functions.php?action=updateaccount&"+link, true);
           xhttp.send();
 
        };
@@ -359,22 +353,7 @@ input[type=number] {
      
 }
 
-        AccountForm
-      .toggleThreshold=function(ch){
-          var min_stock_level=document.getElementById("itemDetails_minStockLevel");
-          var min_reorder_level=document.getElementById("itemDetails_minReorderLevel");
-          if(ch){
-            min_stock_level.removeAttribute("disabled");
-            min_reorder_level.removeAttribute("disabled");
-
-          }
-          else{
-            min_stock_level.setAttribute("disabled","true");
-            min_reorder_level.setAttribute("disabled","true");
-          }
-
-}
-   
+       
  
 
 

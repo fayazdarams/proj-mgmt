@@ -228,22 +228,30 @@ $u=new User();
 
        break; 
        case "updatesettings":
-
-         $id = $_REQUEST["id"]; 
-         $value = $_REQUEST["value"];
+         $id = $_REQUEST["id"];     
+         $gst = $_REQUEST["gst"]; 
+         $discount = $_REQUEST["discount"];
+         $priceOverride = $_REQUEST["priceOverride"];
+         $showCurrencyNotes = $_REQUEST["showCurrencyNotes"];
+         $fontsize = $_REQUEST["fontsize"];
+         $Menuposition = $_REQUEST["Menuposition"];
+         $newPswd = $_REQUEST["newPswd"];
+         $confirmPswd = $_REQUEST["confirmPswd"];
+         
          $q="UPDATE SETTINGS SET 
-            value=$value
-            WHERE id =  $id";
-            $u=new User();
-            $u->initConnection();
-            $con=$u->getConnection();
-            mysqli_select_db($con,"test");  
-            $rs=mysqli_query($con,"$q");
+            autoApplyGst=$gst
+            autoApplyDiscount=$discount
+            overridenPrice=$priceOverride
+            showCurrencyNotes=$showCurrencyNotes
+            fontSize=$fontsize
+            menuPosition=$Menuposition;";
+          $rs= $u->rawQuery($q);
+           // $rs=mysqli_query($con,"$q");
             if($rs)
                 echo '{"success":true,"message":"Settings updated successfuly!"}';
             else 
             {
-               $err=mysqli_error($con);
+               $err=mysqli_error($u->getConnection());
                echo "{'success':false,'message':'$err'}";
             }
             $u->closeConnection();  
@@ -261,7 +269,94 @@ $u=new User();
 
          break;
 
-    }
+         case "updateaccount":
+
+            $id = $_REQUEST["id"];     
+            $name = $_REQUEST["name"]; 
+            $printName = $_REQUEST["printName"];
+            $alias = $_REQUEST["alias"];
+            $address=$_REQUEST["address"];
+            $mobile= $_REQUEST["mobile"];
+            $whatsapp=$_REQUEST["whatsapp"];
+            $email=$_REQUEST["email"];
+            $fax=$_REQUEST["fax"];
+            $aadhar=$_REQUEST["aadhar"];
+            $type=$_REQUEST["type"];
+            $opBalanceCr=$_REQUEST["opBalanceCr"];
+            $opBalanceDr=$_REQUEST["opBalanceDr"];
+            $gst=$_REQUEST["gst"];
+            $lst=$_REQUEST["lst"];
+            $tin=$_REQUEST["tin"];
+            $pan=$_REQUEST["pan"];
+            $ward=$_REQUEST["ward"];
+
+           
+            $q="UPDATE accounts SET 
+               name= '$name' 
+               , printName= '$printName' 
+               , alias= '$alias' 
+               , address= '$address'
+               , mobile = '$mobile' 
+               , whatsapp= '$whatsapp' 
+               , email= '$email'
+               , fax= '$fax'
+               , aadhar= '$aadhar'
+               , type = '$type' 
+               , opBalanceCr= '$opBalanceCr'
+               , opBalanceDr= '$opBalanceDr'
+               , gst= '$gst'
+               , lst = '$lst'
+               , tin = '$tin'
+               , pan = '$pan'
+               , ward = '$ward'
+                 WHERE id =  $id";
+              // $u=new User();
+             //  $u->initConnection();
+              // $con=$u->getConnection();
+              // mysqli_select_db($con,"test");  
+              $rs=$u->rawQuery("$q");
+                  if($rs)
+                   echo '{"success":true,"message":"Item updated successfuly!"}';
+                  else {
+                     $err=mysqli_error($u->getConnection());
+                      echo "{'success':false,'message':'$err'}";
+                   }
+            
+             
+             // $u->closeConnection();  
+   
+          break; 
+          
+          case "updatesettings":
+   
+            $id = $_REQUEST["id"]; 
+            $value = $_REQUEST["value"];
+            $q="UPDATE SETTINGS SET 
+               value=$value
+               WHERE id =  $id";
+               $u=new User();
+               $u->initConnection();
+               $con=$u->getConnection();
+               mysqli_select_db($con,"test");  
+               $rs=mysqli_query($con,"$q");
+               if($rs)
+                   echo '{"success":true,"message":"Settings updated successfuly!"}';
+               else 
+               {
+                  $err=mysqli_error($con);
+                  echo "{'success':false,'message':'$err'}";
+               }
+               $u->closeConnection();  
+          break; 
+   
+   
+   
+   
+   
+   
+   
+   
+      }
 
 
 }
