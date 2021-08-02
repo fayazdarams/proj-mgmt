@@ -51,9 +51,9 @@ $u=new User();
           }
         }
          if($err)
-         echo "{status:false, message:'". mysqli_error($u->getConnection())."'}";
+            echo '{"status":false, message:"' . mysqli_error($u->getConnection()) . '"}';
           else
-          echo '{status:true, message:"Done!"}';
+          echo '{"status":true, message:"Done!"}';
        //  var_dump( $salesDetails[0]);
 
       break;

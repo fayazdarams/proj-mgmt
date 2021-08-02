@@ -2,109 +2,172 @@
 
 <div id="section-to-print" style="text-size:1.2em;" class="container bootdey bg-white">
 
-<div class="row invoice row-printable">
-    <div class="col-12">
-        <!-- col-lg-12 start here -->
-        <div class="panel panel-default plain" id="dash_0">
-            <!-- Start .panel -->
-            <div style="border:1px solid #D0D0D0; border-radius:5px; margin:5px 0px;" class="panel-body p-4">
-                <div class="row">
-                    <!-- Start .row -->
-                    <div class="col-lg-6">
-                        <!-- col-lg-6 start here -->
-                        <div class="invoice-logo"><img width="100" src="Logo" alt="Invoice logo"></div>
-                    </div>
-                    <!-- col-lg-6 end here -->
-                    <div class="col-lg-6">
-                        <!-- col-lg-6 start here -->
-                        <div class="invoice-from">
-                            <ul class="list-unstyled text-right">
-                                <li>NAME</li>
-                                <li>ADDRESS</li>
-                                <li>CONTACT NUMBER</li>
-                                <li>VAT Number 26113958</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- col-lg-6 end here -->
-                    <div class="col-lg-12">
-                        <!-- col-lg-12 start here -->
-                        <div class="invoice-details mt25">
-                            <div class="well">
-                                <ul class="list-unstyled mb0">
-                                    <li><strong>Invoice</strong> #936988</li>
-                                    <li><strong>Invoice Date:</strong> Monday, October 10th, 2015</li>
-                                    <li><strong>Due Date:</strong> Thursday, December 1th, 2015</li>
-                                    <li><strong>Status:</strong> <span class="badge badge-danger">UNPAID</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="invoice-to mt25">
-                            <ul class="list-unstyled">
-                                <li><strong>Invoiced To</strong></li>
-                                <li>NAME</li>
-                                <li>ADDRESS</li>
-                                <li>CONTACT NO</li>
-                                <li>STATE</li>
-                            </ul>
-                        </div>
-                        <div class="invoice-items">
-                            <div class="table-responsive" style="overflow: hidden; outline: none;" tabindex="0">
-                            </div>
-                                <table class="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th class="per5 text-center">Sno</th> 
-                                            <th class="per70 text-center">Item Description</th>
-                                            <th class="per5 text-center">Qty</th>
-                                            <th class="per20 text-center">Total</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody data-id="tbody">
-                                       
-                                    </tbody>
-                                    <tfoot>
-                                        <tr> <td colspan="4"></td>
-                                        </tr>
-                                        <tr>
-                                            <th rowspan="5" colspan="2" class="text-center"></th>
-                                            <th class="text-center">Sub Total :</th>
-                                            <th class="text-center"> <i class="fas fa-rupee-sign"></i>237.00</th>
-                                        </tr>
-                                        <tr>
-                                            <th colspan="1" class="text-center">18% GST :</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>47.40</th>
-                                        </tr>
-                                        <tr>
-                                            <th colspan="1" class="text-center">Discount :</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
-                                        </tr>
-                                        <tr>
-                                            <th colspan="1" class="text-center">Credit :</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>00.00</th>
-                                        </tr>
-                                        <tr>
-                                            <th colspan="1" class="text-center">Total :</th>
-                                            <th class="text-center"><i class="fas fa-rupee-sign"></i>284.40</th>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                                
-                        </div>
-                        
-                        <div class="invoice-footer mt25">
-                            <p class="text-center" onclick="myFunction()">Generated on <span id='date-time'></span> <a href="#" class="btn btn-default ml15"> Print Receipt</a></p>
-                        </div>
-                    </div>
-                    <!-- col-lg-12 end here -->
-                </div>
-                <!-- End .row -->
-            </div>
-        </div>
-        <!-- End .panel -->
-    </div>
-    <!-- col-lg-12 end here -->
-</div>
+<style type="text/css">
+.invoice-item {
+     border-right:1px solid #c8c8c8;
+  }
+  .invoice-item:first-child{
+    border-left:1px solid #c8c8c8; 
+  }
+
+  .invoice-item-heading{
+    border-bottom:1px solid #c8c8c8;
+     border-right:1px solid #c8c8c8; 
+     border-top:#c8c8c8 1px solid;
+     font-family:Verdana, Geneva, sans-serif;
+     text-align:center;
+     font-size:13px;
+  }
+  .invoice-item-heading:first-child{
+    border-left:1px solid #c8c8c8; 
+  }
+</style>
+
+<table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td height="100" colspan="2" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;"><strong>Company Name</strong></td>
+    </td>
+  </tr>
+  <tr>
+    <td height="31" colspan="2" style="padding-left:10px; font-size:18px; font-family:Verdana, Geneva, sans-serif;"><strong>INVOICE</strong></td>
+  </tr>
+
+  <tr>
+    <td width="61%" height="28">
+        <table style="box-sizing:border-box;margin:10px;" width="60%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td  width="40%" height="25"><strong>Name </strong></td>  <td width="75%">Samsung</td>
+      </tr>
+      <tr>
+        <td  width="40%" height="25"><strong>Address: </strong></td>  <td width="75%">KP Roas</td>
+      </tr>
+
+      <tr>
+        <td  width="40%" height="25"><strong>Cell </strong></td>  <td width="75%">4567</td>
+      </tr>  
+    </table></td>
+    <td width="39%" align="right">
+        <table style="box-sizing:border-box; margin:10px;" width="70%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                 <td height="25" align="left" ><strong>Invoice No</strong></td>
+                    <td height="25" align="left" >#202104011</td>
+                </tr>
+                    <td height="25" align="left" ><strong>Date: </strong></td>
+                    <td height="25" align="left" >20/1/2021</td>
+                </tr>
+                </tr>
+                    <td height="25" align="left" ><strong>GR/RR No: </strong></td>
+                    <td height="25" align="left" ></td>
+                </tr>
+                </tr>
+                    <td height="25" align="left" ><strong>Transport: </strong></td>
+                    <td height="25" align="left" ></td>
+                </tr>
+                </tr>
+                    <td height="25" align="left" ><strong>Vehicle N0: </strong></td>
+                    <td height="25" align="left" ></td>
+                </tr>
+                </tr>
+                    <td height="25" align="left" ><strong>Station: </strong></td>
+                    <td height="25" align="left" ></td>
+                </tr>
+    </table>
+</td>
+  </tr>
+  
+  <tr>
+    <td style="padding:10px;" height="28" colspan="2">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="6%" height="28" class="invoice-item-heading"><strong>S.NO</strong></td>
+        <td width="35%" class="invoice-item-heading"><strong>ITEM DESCRIPTION </strong></td>
+        <td width="8%" class="invoice-item-heading"><strong>QUANTITY</strong></td>
+        <td width="8%" class="invoice-item-heading"><strong>UNIT</strong></td>
+        <td width="8%" class="invoice-item-heading"><strong>PRICE</strong></td>
+        <td width="10%" class="invoice-item-heading"><strong>AMOUNT</strong></td>
+      </tr>
+      <tr>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">Samsung</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">500</td>
+      </tr>
+      <tr>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">Samsung</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">500</td>
+      </tr>
+      <tr>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">Samsung</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">500</td>
+      </tr>
+      <tr>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">Samsung</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">1</td>
+        <td class="invoice-item">500</td>
+        <td class="invoice-item">500</td>
+      </tr>
+       <tr><td  class="invoice-item-heading" colspan="6"> </td></tr>
+      <tr>
+          <td width="100%" colspan="4" class="invoice-item-heading"><strong>AMOUNT</strong></td>
+          <td  class="invoice-item-heading"><strong>Grand Total</strong></td>
+          <td  class="invoice-item-heading"><strong>t6767</strong></td>
+     </tr> 
+    </table>
+       
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px;" height="28"></td>
+    <td style="padding:10px;" height="28"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-top:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" width="20%" height="29"><strong>Total Amount</strong></td>
+        <td width="20%" align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-top:1px solid #c8c8c8;">6000</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>GST </strong></td>
+        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">200</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>Discount </strong></td>
+        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">200</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>Total Amount</strong></td>
+        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">6200</td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td height="28" colspan="2"></td>
+  </tr>
+  <tr>
+    <td style="font-family:Verdana, Geneva, sans-serif; font-size:13px;" height="28" colspan="2" align="center">
+     <strong>Company Name</strong>
+                            <br>
+                            Company Address
+                            <br>
+                            Tel: +00 000 000 0000 | Email: abc.com
+            
+                            <br>
+                            
+    </td>
+  </tr>
+  <tr>
+    <td height="28" colspan="2"></td>
+  </tr>
+</table>
 </div>
 
 <script type="text/javascript">
@@ -140,7 +203,7 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
          str+='<td  class="text-center">'+ row.quantity+"</td>";
          str+='<td class="text-center">'+ row.amount+"</td>"; 
          tr.innerHTML=str;
-         ReceiptPage.tbody.appendChild(tr);
+        // ReceiptPage.tbody.appendChild(tr);
 
     });
 
