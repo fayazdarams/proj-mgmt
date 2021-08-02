@@ -83,26 +83,23 @@
             columns:
             [
                 { title: "Serial Number",field: "serialNo", width:25 },
-                { title: "VchNo", field: "vochureNumber", width:25, editor="TextDecoder"},
-                { title: "Mode", field: "mode",  width: 60,  editor:"select", 
+                { title: "VchNo", field: "vochureNumber", width:25, editor:"Text"},
+                 { title: "Mode", field: "mode",  width: 60,  editor:"select", 
                     editorParams:
                     {
-                        //showListOnEmpty:true, //show all values when the list is empty,
-                      // freetext:false, //allow the user to set the value of the cell to a free text entry
-                      //allowEmpty:true, //allow empty string values
-                      values:[ 
-                         //[
+                        values:
+                        [ 
                           { label:"Cash",value:"C"},
                           { label:"Bank", value:"B"},
                           { label:"Cheque", value:"C"}
-                          ]  
+                        ]  
                         
                     }
                 },
                 { title: "PDC Date", field: "pdcDate",  width: 60,  formatter:"datetime",
-                  formatterParams:{  inputFormat:"YYYY-MM-DD",    outputFormat:"DD/MM/YY", invalidPlaceholder:"(invalid date)",
+                  formatterParams:{  inputFormat:"YYYY-MM-DD",    outputFormat:"DD/MM/YY", invalidPlaceholder:"(invalid date)"
                   }
-                }
+                },
                                 
                 { title: "Account",field: "account",width: 300,editor: "autocomplete",
                     cellEdited: function(cell) 
@@ -141,6 +138,7 @@
             rows.push( {serialNo: i,vochureNumber: "",mode: "",pdcDate: "",Account: "",Amount: "",remarks: "" } );
             this.table.setData(rows);
     }; //End init function
+    
     ReceiptFormSingleEntry.getFilledSalesTableData = function() 
     {
       var _data = [];
