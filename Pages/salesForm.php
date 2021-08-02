@@ -140,6 +140,16 @@ input[type=number] {
            console.log(response);
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
+           
+           
+           var rows=[];
+       for(var i=1;i<101;i++)
+          rows.push({serialNo:i, name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+         SalesForm.table.setData(rows);
+          var sundryRows=[];
+          for(var i=1;i<17;i++)
+          sundryRows.push({serialNo:i, type: "",sign: "%",at:"12",unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
+           SalesForm.sundryTable.setData(sundryRows);
           
       })
       .catch(function(e){console.log("Quey server err "+e)});
@@ -155,15 +165,13 @@ input[type=number] {
                       return cell.getValue();
                       else
                       return "";
-                      }; 
+                 }; 
   var nameEditorParams={
                 showListOnEmpty:true, //show all values when the list is empty,
                  freetext:false, //allow the user to set the value of the cell to a free text entry
                   allowEmpty:true, //allow empty string values
                   searchFunc:function(term, values){ //search for exact matches
                var _this=this;     
-              
-                     // console.log(this.values);
                       var matches = [];
                       values
                          .forEach(function(o){
@@ -189,6 +197,7 @@ input[type=number] {
             values:[]
       };
    
+ 
 
     this.table = new Tabulator(this.tableContainer,{
               // layout:"fitData",
@@ -200,45 +209,60 @@ input[type=number] {
             height:300,
             paginationSize:10,         //allow 7 rows per page of data
             headerSort:false,
+            cellEditCancelled:function(cell){
+              // console.log("Cancelled")
+               cell.getTable().redrawRow(cell); 
+                    },
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNo",headerSort:false,width:50},
               {title:"Product Name", field:"name",width:220, sorter:"string", editor:"autocomplete",cellEdited:function(cell){
                    SalesForm.autoFillSalesRow(cell);
-                      
+                   cell.getTable().redrawRow(cell); 
                     }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:"number",formatter:clearNotFilledFormatter,cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
-                    if(isNaN(parseInt(cell.getValue())) || cell.getValue()<1)
-                           rowData.quantity=1;
-                        //console.log(cell.getValue());
-                        if(isNaN(rowData.price*rowData.quantity))
-                           rowData.amount=0;
-                         else 
                          rowData.amount=rowData.price*rowData.quantity;
+                       cell.getTable().redrawRow(cell); 
                          SalesForm.updateSundryTable();
                          SalesForm.updateUi();
-                         SalesForm.table.redraw(true);
                   },editorParams:{min:1}},
-              {title:"Unit", field:"unit", width:80, headerSort:false, editor:"select", editorParams:{
-                    
-                        values:{1:"PC"}
+              {title:"Unit", field:"unit", width:80, headerSort:false, editor:"select",
+                     editorParams:{      
+                        values:[
+                              {value:1,label:"PC"},
+                              {value:2,label:"KG"},
+                              {value:3,label:"Strips"},
+                              {value:4,label:"Dozen"},
+                              {value:5,label:"Ltr"}
+                              ]
                       },
-                      formatter(cell, formatterParams, onRendered){
+                      cellEdited:function(cell){ 
+                        cell.getTable().redrawRow(cell);  
+                      },
+                      formatter: function(cell, formatterParams, onRendered){
                         var rowData=cell.getRow().getData();
+                        var rval="";
                         if(!rowData.filled)
-                           return "";
-                        if(cell.getValue()==1)
-                           return "PC";
+                           return rval;
+                           var value=cell.getValue();
+                           var columnDefinitions=cell.getTable().getColumnDefinitions()[3].editorParams.values;
+                            var len=columnDefinitions.length;
+                             for(var i=0;i<len;i++)
+                                 if(columnDefinitions[i].value==value){
+                                    rval=columnDefinitions[i].label;
+                                   break;
+                                 }
+                                      
+                           return rval;
                        
-                        
                       }},
-              {title:"Price(Rs)", field:"price",width:120, editor:"number", headerSort:false, sorter:"string",formatter:clearNotFilledFormatter,cellEdited:function(cell){
+              {title:"Price(Rs)", field:"price",width:120, editor:"number", headerSort:false,formatter:clearNotFilledFormatter,cellEdited:function(cell){
                    var  rowData=cell.getRow().getData();
                    if(!rowData.filled)
                       return "";
                      rowData.amount=rowData.price*rowData.quantity;  
-                     SalesForm.table.redraw(true);
+                      cell.getTable().redrawRow(cell); 
                      SalesForm.updateSundryTable();
                      SalesForm.updateUi();
                     } },
@@ -261,10 +285,27 @@ input[type=number] {
             ]
 
      });
-       var rows=[];
-       for(var i=1;i<101;i++)
-          rows.push({serialNo:i, name: "",quantity: "",unit: "",price: "",amount: "",ac:"",id: "",filled:false });
-      this.table.setData(rows);
+     this.table.redrawRow=function(cell){    /// REDRAWS ROW AND NAVIGATES TO THE NEXT CELL
+         var  rowData=cell.getRow().getData();
+          // if(!rowData.filled)
+          //   return;
+        
+         var table=cell.getTable();
+          var cells=cell.getRow().getCells();
+          var i=0;
+          var colNo=0;
+          var length=cells.length;
+           for(i=0;i<length;i++){
+                if(cells[i]===cell){
+                  colNo=i;
+                  break;
+                }
+                }
+          var rowNo=cell.getRow().getPosition();
+          table.redraw(true);
+          table.getRowFromPosition(rowNo).getCells()[colNo].nav().next(); 
+     };
+     
 
 
 
@@ -299,6 +340,9 @@ var sundryEditorParams={
             height:180,
             paginationSize:10,         //allow 7 rows per page of data
             headerSort:false,
+            keybindings:{
+            "navRight" : 40, 
+                },
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNo",width:50,headerSort:false},
@@ -345,11 +389,7 @@ var sundryEditorParams={
 
           });
         
-
-          var sundryRows=[];
-          for(var i=1;i<17;i++)
-          sundryRows.push({serialNo:i, type: "",sign: "%",at:"12",unit: "",price: "",amount: "",ac:"",id: "",filled:false });
-           this.sundryTable.setData(sundryRows);
+        
         
        }; 
 
@@ -432,29 +472,36 @@ SalesForm.saveSale=function(){
     //.done(function(res){alert(res)});
 
     SalesForm.sendJSON("../functions.php?action=savesales",totalData)
-    .done(function(res){alert(res)});
+    .done(function(res){
+      //alert(res);
+        res=JSON.parse(res);
+          if(res.status)
+            
+        SalesForm.newSale();
+
+      });
 
    }
 
 SalesForm.autoFillSalesRow=function(cell){
                    var val=cell.getValue();
                     var rowData=cell.getRow().getData();
+                    var cells=cell.getRow().getCells();
                     var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
                     rowData.filled=false;
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
                             rowData.quantity=1;  
-                            rowData.unit=k.unitId;
+                            rowData.unit=-1;  //parseInt(k.unitId);
                             rowData.price=k.salesPrice;
                             rowData.filled=true;
                             rowData.amount=rowData.price*rowData.quantity;
                             rowData.itemId=k.id;
                            } 
                         });
-                        SalesForm.table.redraw(true);
+                     
                         SalesForm.updateSundryTable();
                         SalesForm.updateUi();
-                      //  console.log(cell);
 }
 
 SalesForm.autoFillSundaryRow=function(cell){
