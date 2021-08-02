@@ -42,6 +42,14 @@
             if (rowData.filled)       return cell.getValue();
             else    return "";
         };
+        
+ var editCheck = function(cell){
+ var data = cell.getRow().getData();
+return data.account; // only allow the name cell to be edited if account field is filled
+}
+        
+        
+        
         var nameEditorParams = 
         {
             showListOnEmpty: true, //show all values when the list is empty,
@@ -71,7 +79,7 @@
                 return matches;
             },
             searchingPlaceholder: "Filtering ...", //set the search placeholder
-            emptyPlaceholder: "(Not found)", //set the empty list placeholder
+            //emptyPlaceholder: "(Not found)", //set the empty list placeholder
             values: []
         };
         this.table = new Tabulator(this.tableContainer,
@@ -80,28 +88,12 @@
             height: 430,
             paginationSize: 10, //allow 7 rows per page of data
             headerSort: false,
+            responsiveLayout:"hide",
+            
             columns:
             [
-                { title: "Serial Number",field: "serialNo", width:70 },
-                { title: "VchNo", field: "vochureNumber", width:70, editor:"input"},
-                { title: "Mode", field: "mode",  width: 70,  editor:"select", 
-                    editorParams:
-                    {
-                        values:
-                        [ 
-                          { label:"Cash",value:"C"},
-                          { label:"Bank", value:"B"},
-                          { label:"Cheque", value:"C"}
-                        ]  
-                        
-                    }
-                },
-                { title: "PDC Date", field: "pdcDate",  width: 90, editor:"input", formatter:"datetime",   //datetime
-                  formatterParams:{  
-                      inputFormat:"YYYY-MM-DD",    outputFormat:"DD/MM/YY", invalidPlaceholder:""
-                         }
-                },
-                                
+                { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
+               
                 { title: "Account",field: "account",width: 300,editor: "autocomplete",
                     cellEdited: function(cell) 
                     {
@@ -112,31 +104,71 @@
 
                     }, editorParams: nameEditorParams
                 },
-              
+                              
+               
+                { title: "Mode", field: "mode",  width: 70,  editable:editCheck, editor:"select", 
+                    editorParams:
+                    {
+                        values:
+                        [ 
+                          { label:"Cash",value:"Cash"},
+                          { label:"Bank", value:"Bank"},
+                          { label:"Cheque", value:"Cheque"}
+                        ]  
+                        
+                    }
+                    
+                },
+                { title: "Date", field: "DateTime",  width: 100, editable:editCheck ,editor:"input", formatter:"datetime",   //datetime
+                  formatterParams:{  
+                      inputFormat:"DD/MM/YYYY",    outputFormat:"DD/MM/YYYY", invalidPlaceholder:""
+                         },
+                         editable:editCheck,
+                },
+                                
+                             
               {
-                  title: "Amount", field: "amount", 
+                  title: "Amount", field: "amount", width:100, 
                   formatter:"money", formatterParams:
                   {
                     decimal:".",
                     thousand:",",
-                    symbol:"₹",
-                    symbolAfter:"p",
-                 },
+
+                  },
                  editor: "number" ,
+                 editable:editCheck,
                  bottomCalc:"sum", bottomCalcParams :{ precision:2}
               },
                             
               {
                   title: "short  Narration",
                   field: "remarks",
-                  editor: "number"
+                  editor: "number",
+                  editable:editCheck,
+              },
+              
+              {
+                  title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered)
+                  {
+                        var p=document.createElement("hr");
+                        var str='<span onclick="tableData.shift();" class="text-danger pl-1"><i class="fa fa-trash fa-fw"></i></span>';
+                        var  rowData=cell.getRow().getData();
+                        if(rowData.filled)
+                            return str;
+                         else
+                              return str;
+                  } 
               }
+
+
+
+
           ]
 
         });
         var rows = [];
-        for (var i = 1; i < 30; i++)
-            rows.push( {serialNo: i,vochureNumber: "",mode: "",pdcDate: "",account: "",amount: "",remarks: "" } );
+        for (var i = 1; i < 101; i++)
+            rows.push( {serialNo: i,account: "", mode: "",Date: "",amount: "",remarks: "" } );
             this.table.setData(rows);
     }; //End init function
     ReceiptFormSingleEntry.getFilledSalesTableData = function() 
