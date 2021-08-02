@@ -87,15 +87,12 @@
                 { title: "Mode", field: "mode",  width: 70,  editor:"select", 
                     editorParams:
                     {
-                        //showListOnEmpty:true, //show all values when the list is empty,
-                      // freetext:false, //allow the user to set the value of the cell to a free text entry
-                      //allowEmpty:true, //allow empty string values
-                      values:[ 
-                         //[
+                        values:
+                        [ 
                           { label:"Cash",value:"C"},
                           { label:"Bank", value:"B"},
                           { label:"Cheque", value:"C"}
-                          ]  
+                        ]  
                         
                     }
                 },
@@ -142,7 +139,6 @@
             rows.push( {serialNo: i,vochureNumber: "",mode: "",pdcDate: "",account: "",amount: "",remarks: "" } );
             this.table.setData(rows);
     }; //End init function
-
     ReceiptFormSingleEntry.getFilledSalesTableData = function() 
     {
       var _data = [];
