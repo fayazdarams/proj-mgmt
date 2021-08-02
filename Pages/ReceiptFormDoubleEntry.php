@@ -186,22 +186,5 @@
           console.log(_data);
       }
 
-      ReceiptFormDoubleEntry.getFilledSundryTableData = function() 
-      {
-          var _data = [];
-          var row;
-          var currentData = ReceiptFormDoubleEntry.sundryTable.getData();
-          var rowsCount = currentData.length;
-          var serialNo = 1;
-          for (var i = 0; i < rowsCount; i++)
-              if (currentData[i].filled) 
-              {
-                  row = {};
-                  Object.assign(row, currentData[i]);
-                  row.serialNo = serialNo++;
-                //row.transactionType=1;
-                _data.push(row);
-              }
-              return _data;
-      }
+     
 </script>
