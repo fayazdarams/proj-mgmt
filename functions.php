@@ -308,11 +308,12 @@ $u=new User();
                      $err=mysqli_error($u->getConnection());
                       echo "{'success':false,'message':'$err'}";
                    }
-            }
+            
              
              // $u->closeConnection();  
    
           break; 
+          
           case "updatesettings":
    
             $id = $_REQUEST["id"]; 
