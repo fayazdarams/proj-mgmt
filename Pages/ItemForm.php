@@ -202,8 +202,7 @@
 (
  function(){
    
-
-   ItemForm.init = function(){
+ItemForm.init = function(){
         this.name.onkeyup=function(e){
            ItemForm.printName.value=ItemForm.name.value; 
        

@@ -128,7 +128,7 @@ function getAllReceiptPromotions(){
     return $res;
 }
 
-   function query($q){
+   function query($q){          // ToDo  Fix JSon encoding
     $res="";
     if($result = mysqli_query($this->con,$q)){
         $sz= mysqli_num_rows($result);
@@ -146,7 +146,15 @@ function getAllReceiptPromotions(){
  function rawQuery($q){
     return  mysqli_query($this->con,$q);
  }
-
+function autocommit($v){
+  mysqli_autocommit($this->con, $v);
+}
+function commit(){
+  mysqli_commit($this->con);
+}
+function rollback(){
+  mysqli_rollback($this->con);
+}
    function getConnection(){
      return $this->con;
    }

@@ -1,0 +1,146 @@
+<div id="SalesTable" class="container shadow card  pb-4 pt-3 my-4">
+<div id="tabulator-controls" class="table-controls  hidden-xs">
+<div class="input-group input-group mb-1">
+    <div class="input-group-prepend">
+    <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
+    </div>
+    <input style="max-width:300px;" onkeyup="SalesTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+    <button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success ml-3">New Sale</button>
+  </div>
+
+		</div>
+
+<div id="allSalesTableContainer" class="" style="">
+</div>
+
+
+<script>
+var SalesTable= new DataForm("SalesTable");
+SalesTable.filter=function(el)
+{
+ //   var filtername=document.getElementById("filterName");
+ SalesTable.table.setFilter("id","like",el.value);
+}
+
+ SalesTable.init = function(){
+    SalesTable.table = new Tabulator("#allSalesTableContainer",{
+      //ajaxURL:"../functions.php?action=getallitems",
+     // height:120, // set height of table to enable virtual DOM
+           // data:tabledata, //load initial data into table
+            //layout:"fitData", //fit columns to width of table (optional)
+              layout:"fitColumns",      //fit columns to width of table
+            //responsiveLayout:"hide",  //hide columns that dont fit on the table
+           // tooltips:true,            //show tool tips on cells
+          //  addRowPos:"top",          //when adding a new row, add it to the top of the table
+           //  autoColumns:true,
+            pagination:"local",       //paginate the data
+            paginationSize:10,         //allow 7 rows per page of data
+           // movableColumns:true,  
+           dataTree:true,
+      columns:[ //Define Table Columns
+              {title:"Date", field:"Date", sorter:"string"},   //width:890
+              {title:"Vch/Bill No", field:"Vch/Bill No", sorter:"string", hozAlign:"left"},
+              {title:"Account", field:"Account Name", sorter:"string" },
+              {title:"Item", field:"Item Name", sorter:"string" },
+              {title:"Quantity", field:"quantity", sorter:"string"},
+              {title:"Unit", field:"unit", sorter:"string"},
+              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+                  //  console.log(cell);
+                   var p=document.createElement("hr");
+                   return SalesTable.getActionField(cell, formatterParams, onRendered); 
+                   var str='<div><span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+                    str+='<span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+                    str+="</div>";
+                   return str;
+                
+              } }
+              
+            ]
+
+     });
+  };
+  SalesTable.getActionField=function(cell,formatterParams, onRendered){
+     var div=document.createElement("div");
+     var edit=document.createElement("span");
+     var del=document.createElement("span");
+       edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
+       edit.onclick=function(){
+             // console.log(cell);
+             showAccount(cell._cell.row.data);
+       };
+       del.onclick=function(){
+             // console.log(cell);
+             if(confirm("Delete item?")){
+             SalesTable.deleteItem(cell._cell.row.data);
+             this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+             }
+       };
+       del.setAttribute("class","text-danger pl-3");
+       edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
+       del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+       div.appendChild(edit);
+       div.appendChild(del);
+       return div;
+     };
+
+  SalesTable.refresh=function(){
+
+    //  this.table.setData("../functions.php?action=saleslist")
+    this.queryServer("../functions.php?action=saleslist")
+      .then(
+        function(response){
+          var data=JSON.parse(response);
+          var rowsCount=data.length;
+          var vno=null;
+          var groups=[];
+          var gno=0;
+          var _data;
+           for(var i=0;i<rowsCount;i++){
+             _data=data[i];
+             _data.id=_data["Vch/Bill No"];
+               if(vno!=_data["Vch/Bill No"]){
+                  vno=_data["Vch/Bill No"];
+                  groups.push(_data);
+                  // gno++;
+                   groups[ groups.length-1]._children=[];
+                  }
+                  else{
+                    _data["Date"]="";
+                    _data["Vch/Bill No"]="";
+                    _data["Account Name"]="";
+                     groups[groups.length-1]._children.push(_data);
+
+                  }
+                 
+           }  
+                console.log(groups);
+                console.log("END GR");
+                SalesTable.table.setData(groups);
+        }
+      );
+  };
+
+
+  SalesTable.deleteItem=function(row){
+   
+   var xhttp = new XMLHttpRequest();
+          xhttp.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+             var obj=JSON.parse(this.responseText);
+              if(obj.success)
+              SalesTable.table.deleteRow(row.id);
+          };
+          }
+          xhttp.open("GET", "../functions.php?action=deleteitem&id="+row.id, true);
+          xhttp.send();
+
+  };
+  
+   
+      
+
+
+</script>
+
+
+</div>
