@@ -134,7 +134,7 @@ input[type=number] {
 
    SalesForm.newSale=function(){
     SalesForm.save.onclick=SalesForm.saveSale;
-
+    SalesForm.cancel=function(){showSalesTable()};
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
            console.log(response);
@@ -475,10 +475,15 @@ SalesForm.saveSale=function(){
     SalesForm.sendJSON("../functions.php?action=savesales",totalData)
     .done(function(res){
       //alert(res);
+       
         res=JSON.parse(res);
-          if(res.status)
-            
-        SalesForm.newSale();
+          if(res.status){
+          SalesForm.showSuccess(res.message);
+          SalesForm.newSale();
+          }
+           else
+           SalesForm.showError(res.message); 
+       
 
       });
 
