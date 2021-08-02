@@ -82,8 +82,9 @@
             headerSort: false,
             columns:
             [
-                { title: "#",field: "serialNo", width:25 },
-                { title: "D/C", field: "entry_type",  width: 60,  editor:"select", 
+                { title: "Serial Number",field: "serialNo", width:25 },
+                { title: "VchNo", field: "vochureNumber", width:25, editor="TextDecoder"},
+                { title: "Mode", field: "mode",  width: 60,  editor:"select", 
                     editorParams:
                     {
                         //showListOnEmpty:true, //show all values when the list is empty,
@@ -91,14 +92,18 @@
                       //allowEmpty:true, //allow empty string values
                       values:[ 
                          //[
-                          { label:"C",value:"Cr"},
-                          {  label:"D", value:"Dr"}
+                          { label:"Cash",value:"C"},
+                          { label:"Bank", value:"B"},
+                          { label:"Cheque", value:"C"}
                           ]  
-                     // ,
-                      //"D":"Debit"                     
+                        
                     }
                 },
-               
+                { title: "PDC Date", field: "pdcDate",  width: 60,  formatter:"datetime",
+                  formatterParams:{  inputFormat:"YYYY-MM-DD",    outputFormat:"DD/MM/YY", invalidPlaceholder:"(invalid date)",
+                  }
+                }
+                                
                 { title: "Account",field: "account",width: 300,editor: "autocomplete",
                     cellEdited: function(cell) 
                     {
@@ -111,7 +116,7 @@
                 },
               
               {
-                  title: "Debit Amount", field: "debit", 
+                  title: "Amount", field: "amount", 
                   formatter:"money", formatterParams:
                   {
                     decimal:".",
@@ -122,20 +127,7 @@
                  editor: "number" ,
                  bottomCalc:"sum", bottomCalcParams :{ precision:2}
               },
-              
-              {
-                  title: "credit Amount",field: "credit" ,
-                  formatter:"money", formatterParams:
-                  {
-                    decimal:".",
-                    thousand:",",
-                    symbol:"₹",
-                    symbolAfter:"p",
-                 },
-                 editor: "number",
-                 bottomCalc:"sum", bottomCalcParams :{ precision:2}
-              },
-              
+                            
               {
                   title: "short  Narration",
                   
@@ -146,7 +138,7 @@
         });
         var rows = [];
         for (var i = 1; i < 30; i++)
-            rows.push( {serialNo: i,entry_type: "",account: "",debit: "",credit: "",remarks: "" } );
+            rows.push( {serialNo: i,vochureNumber: "",mode: "",pdcDate: "",Account: "",Amount: "",remarks: "" } );
             this.table.setData(rows);
     }; //End init function
     ReceiptFormSingleEntry.getFilledSalesTableData = function() 
