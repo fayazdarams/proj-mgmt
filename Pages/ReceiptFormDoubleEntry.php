@@ -1,0 +1,207 @@
+<div id="ReceiptFormDoubleEntry" class="container shadow card  p-0 m-0 pt-1 ">
+    <div class="row-1  m-0">
+        <fieldset class="cardb px-2 py-1 pb-2">
+            <div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark data-id="title">ADD Receipt Voucher</b> </div>
+            <div class="col-8">
+                <div class="row">
+                    <input type="hidden" data-field="_1" value="<?php echo time(); ?>">
+                    <div class="col-4">Date:&nbsp;&nbsp; <span><?php $t = time();echo date("Y-m-d", $t);  ?></span></div>
+                    <div class="col-4">Time:&nbsp; &nbsp;<span><?php $t = time();echo date("H:i", $t);  ?></span></div>
+                </div>
+            </div>
+            <style type="text/css">
+                .tabulator-row {border-bottom: 1px solid rgba(34, 36, 38, .3);}
+                .tabulator-row .tabulator-cell {border-right: 1px solid rgba(34, 36, 38, .3);padding: 2px 4px;}
+            </style>
+            <div class="wrapper">
+                <div data-id="tableContainer" class="mx-0"></div>
+            </div>
+            <div class="text-center m-2">
+                <button data-id="save" type="button" class="btn btn-success">Save</button>
+                <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+            </div>
+            <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
+        </fieldset>
+    </div>
+</div>
+
+<style>
+      /* Chrome, Safari, Edge, Opera */
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {-webkit-appearance: none; margin: 0; }
+      input[type=number] { -moz-appearance: textfield; }
+</style>
+
+<script>
+    var ReceiptFormDoubleEntry = new DataForm("ReceiptFormDoubleEntry");
+    ReceiptFormDoubleEntry.init = function() 
+    {
+        var clearNotFilledFormatter = function(cell, formatterParams, onRendered) 
+        {
+            var rowData = cell.getRow().getData();
+            if (rowData.filled)       return cell.getValue();
+            else    return "";
+        };
+        var nameEditorParams = 
+        {
+            showListOnEmpty: true, //show all values when the list is empty,
+            freetext: false, //allow the user to set the value of the cell to a free text entry
+            allowEmpty: true, //allow empty string values
+            searchFunc: function(term, values)
+            { //search for exact matches
+                var _this = this;
+                var matches = [];
+                values.forEach(function(o) 
+                {
+                    if (o.name.toLowerCase().indexOf(term.toLowerCase()) == 0) 
+                    {
+                        matches.push(o.name);
+                    }
+                });
+                if (matches.length == 0) 
+                {
+                      ReceiptFormDoubleEntry.queryServer("../functions.php?action=accountlistname&key=" + term)
+                      .then(function(response) 
+                      {
+                            var obj = JSON.parse(response);
+                            if(obj.values.length>0)
+                                  _this.values=obj.values
+                      }).catch(function(errorCode) {});
+                }
+                return matches;
+            },
+            searchingPlaceholder: "Filtering ...", //set the search placeholder
+            emptyPlaceholder: "(Not found)", //set the empty list placeholder
+            values: []
+        };
+        this.table = new Tabulator(this.tableContainer,
+        {
+            layout: "fitColumns", //fit columns to width of table
+            height: 430,
+            paginationSize: 10, //allow 7 rows per page of data
+            headerSort: false,
+            columns:
+            [
+                { title: "#",field: "serialNo", width:25 },
+                { title: "D/C", field: "entry_type",  width: 60,  editor:"select", 
+                    editorParams:
+                    {
+                        //showListOnEmpty:true, //show all values when the list is empty,
+                      // freetext:false, //allow the user to set the value of the cell to a free text entry
+                      //allowEmpty:true, //allow empty string values
+                      values:[ 
+                         //[
+                          { label:"C",value:"Cr"},
+                          {  label:"D", value:"Dr"}
+                          ]  
+                     // ,
+                      //"D":"Debit"                     
+                    }
+                },
+               
+                { title: "Account",field: "account",width: 300,editor: "autocomplete",
+                    cellEdited: function(cell) 
+                    {
+                        var val = cell.getValue();
+                        var rowData = cell.getRow().getData();
+                        var accounts = ReceiptFormDoubleEntry.table.getColumnDefinitions()[1].editorParams.values;
+                        rowData.filled = false;
+
+                    }, editorParams: nameEditorParams
+                },
+              
+              {
+                  title: "Debit Amount", field: "debit", 
+                  formatter:"money", formatterParams:
+                  {
+                    decimal:".",
+                    thousand:",",
+                    symbol:"₹",
+                    symbolAfter:"p",
+                 },
+                 editor: "number" ,
+                 bottomCalc:"sum", bottomCalcParams :{ precision:2}
+              },
+              
+              {
+                  title: "credit Amount",field: "credit" ,
+                  formatter:"money", formatterParams:
+                  {
+                    decimal:".",
+                    thousand:",",
+                    symbol:"₹",
+                    symbolAfter:"p",
+                 },
+                 editor: "number",
+                 bottomCalc:"sum", bottomCalcParams :{ precision:2}
+              },
+              
+              {
+                  title: "short  Narration",
+                  
+                  field: "remarks",
+                  editor: "number"
+              }
+          ]
+        });
+        var rows = [];
+        for (var i = 1; i < 30; i++)
+            rows.push( {serialNo: i,entry_type: "",account: "",debit: "",credit: "",remarks: "" } );
+            this.table.setData(rows);
+    }; //End init function
+    ReceiptFormDoubleEntry.getFilledSalesTableData = function() 
+    {
+      var _data = [];
+      var row;
+      var currentData = ReceiptFormDoubleEntry.table.getData();
+      var rowsCount = currentData.length;
+      var serialNo = 1;
+      for (var i = 0; i < rowsCount; i++)
+      if (currentData[i].filled) 
+      {
+          row = {};
+          Object.assign(row, currentData[i]);
+          row.serialNo = serialNo++;
+          row.transactionType = 1;
+          _data.push(row);
+      }
+      return _data;
+    }
+    ReceiptFormDoubleEntry.saveSale = function() 
+    {
+        var _data = [];
+        var row;
+        var currentData = ReceiptFormDoubleEntry.table.getData();
+        var rowsCount = currentData.length;
+        var serialNo = 1;
+        for (var i = 0; i < rowsCount; i++)
+          if (currentData[i].filled) 
+          {
+              row = {};
+              Object.assign(row, currentData[i]);
+              row.serialNo = serialNo++;
+              row.transactionType = 1;
+              _data.push(row);
+          }
+          console.log(_data);
+      }
+
+      ReceiptFormDoubleEntry.getFilledSundryTableData = function() 
+      {
+          var _data = [];
+          var row;
+          var currentData = ReceiptFormDoubleEntry.sundryTable.getData();
+          var rowsCount = currentData.length;
+          var serialNo = 1;
+          for (var i = 0; i < rowsCount; i++)
+              if (currentData[i].filled) 
+              {
+                  row = {};
+                  Object.assign(row, currentData[i]);
+                  row.serialNo = serialNo++;
+                //row.transactionType=1;
+                _data.push(row);
+              }
+              return _data;
+      }
+</script>
