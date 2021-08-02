@@ -124,7 +124,7 @@
             this.confirmPaswd.value=obj.confirmPaswd;
             this.messageBox.style.visibility="hidden";
         }
-        SettingsForm.getFieldsAsObject=function()
+        SettingsForm.getwieldsAsObject=function()
         {
             var settings =
             {
