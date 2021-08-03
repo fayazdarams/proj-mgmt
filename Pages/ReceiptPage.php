@@ -221,9 +221,9 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
 
 
       function triConvert(num){
-    var ones = new Array('', ' one', ' two', ' three', ' four', ' five', ' six', ' seven', ' eight', ' nine', ' ten', ' eleven', ' twelve', ' thirteen', ' fourteen', ' fifteen', ' sixteen', ' seventeen', ' eighteen', ' nineteen');
-    var tens = new Array('', '', ' twenty', ' thirty', ' forty', ' fifty', ' sixty', ' seventy', ' eighty', ' ninety');
-    var hundred = ' hundred';
+    var ones = new Array('', ' One', ' Two', ' Three', ' Four', ' Five', ' Six', ' Seven', ' Eight', ' Nine', ' Ten', ' Eleven', ' Twelve', ' Thirteen', ' Fourteen', ' Fifteen', ' Sixteen', ' Seventeen', ' Eighteen', ' Nineteen');
+    var tens = new Array('', '', ' Twenty', ' Thirty', ' Forty', ' Fifty', ' Sixty', ' Seventy', ' Eighty', ' Ninety');
+    var hundred = ' Hundred';
     var output = '';
     var numString = num.toString();
 
@@ -251,7 +251,7 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
 }   
 
 
-      var bigNumArry = new Array('', ' thousand', ' million', ' billion', ' trillion', ' quadrillion', ' quintillion');
+      var bigNumArry = new Array('', ' Thousand', ' Million', ' Billion', ' Trillion', ' Quadrillion', ' Quintillion');
 
     var output = '';
    // var numString =   document.getElementById('number').value;
@@ -296,7 +296,7 @@ ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
 
     for (b = finlOutPut.length - 1; b >= 0; b--) {
         if (finlOutPut[b] != "dontAddBigSufix") {
-            finlOutPut[b] = finlOutPut[b] + bigNumArry[bigScalCntr] + ' , ';
+            finlOutPut[b] = finlOutPut[b] + bigNumArry[bigScalCntr] + '  ';
             bigScalCntr++;
         }
         else {

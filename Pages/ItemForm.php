@@ -83,14 +83,14 @@
     <div class="row m-1">
             <div class="col-8">Opening stock Quantity</div>
               <div class="col">
-              <input data-field="_7" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="openingStockQuantity" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8" >Opening stock(Value)</div>
               <div class="col">
-              <input data-field="_8" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
+              <input data-field="openingStockValue" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
            </div>  
     </div>
 
@@ -107,25 +107,25 @@
 <!-- ITEM PRICE INFO  -->
 <fieldset class="card px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
-    
-    <div class="row m-1">
-            <div class="col-8"> Sales Price(Dozen)</div>
-              <div class="col">
-              <input data-field="_9" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
-
     <div class="row m-1">
             <div class="col-8">  Purchase Price(Dozen) </div>
               <div class="col">
-              <input data-field="_10" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="purchasePrice" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
+   
+    <div class="row m-1">
+            <div class="col-8"> Sales Price(Dozen)</div>
+              <div class="col">
+              <input data-field="salesPrice" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+
     
     <div class="row m-1">
          <div class="col-8">MRP.(Dozen)  </div>
               <div class="col">
-              <input data-field="_11" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="mrp" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
           </div>  
     </div>
 
@@ -134,14 +134,14 @@
     <div class="row m-1">
          <div class="col-8">Min Sales Price(Doz)  </div>
               <div class="col">
-              <input data-field="_12" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minSalesPrice" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input data-field="_13" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="selfValuePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -157,14 +157,14 @@
     <div class="row m-1">
          <div class="col-8">Minimum Stock Level(Qty)</div>
               <div class="col">
-              <input data-field="_14" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minStockLevel" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
     </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8">Reorder Stock Level(Qty)</div>
               <div class="col">
-              <input data-field="_15" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minReorderLevel" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
@@ -186,20 +186,8 @@
     
   </div>
 </div>
-
-
-
-
-
 <script>
-
-
-
-   //var ItemForm=document.getElementById("ItemForm");
-
-   var ItemForm=new DataForm("ItemForm");  
-
-
+var ItemForm=new DataForm("ItemForm");  
 
 (
  function(){
@@ -243,137 +231,66 @@ ItemForm.init = function(){
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
-       /*
-       ItemForm.clear=function(){
-        this.name.value="";
-        this.alias.value="";
-        this.printName.value="";
-        this.description.value="";
-        this.openingStockQuantity.value="0";
-        this.openingStockValue.value="0";
-        this.salesPrice.value="0";
-        this.purchasePrice.value="0";
-        this.mrp.value="0";
-        this.minSalesPrice.value="0";
-        this.selfValuePrice.value="0";
-        this.minStockLevel.value="0";
-        this.minReorderLevel.value="0";
-        this.messageBox.style.visibility="hidden";
-
-       }; 
-       */
-       ItemForm.validate=function(){
+      
+       
+    ItemForm.validate=function(){
          var rval=true;
          if(this.name.value.length==0){
             rval=false;
-            alert("Empty Item Name");
+           // alert("Empty Item Name");
+            ItemForm.showError("Empty Item Name");  
             this.name.focus();
          }
-         else if(this.alias.value.length==0){
+        else if(this.alias.value.length==0){
           rval=false;
-            alert("Empty Alias Name");
+           // alert("Empty Alias Name");
+            ItemForm.showError("Empty Alias Name");
             this.alias.focus(); 
+         }
+         else if(this.openingStockQuantity.value.length==0){
+           // alert("Empty opening Stock Quantity");
+            rval=false;
+            ItemForm.showError("Empty opening stock quantity");
+            this.openingStockQuantity.focus(); 
+         }
+         else if(this.openingStockValue.value.length==0){
+          rval=false;
+            //alert("Empty opening Stock Value");
+            ItemForm.showError("Empty opening Stock Value");
+            this.openingStockValue.focus(); 
+         }
+         else if(this.purchasePrice.value.length==0){
+          rval=false;
+            //alert("Empty purchase Price");
+            ItemForm.showError("Empty purchase Price");
+            this.purchasePrice.focus(); 
+         }
+         else if(this.salesPrice.value.length==0){
+          rval=false;
+           // alert("Empty sales Price");
+            ItemForm.showError("Empty sales Price");
+            this.salesPrice.focus(); 
          }
            return rval;
           
        }
-         // ToDo Remove this function
-       ItemForm.populateWith=function(obj){
-        this.name.value=obj.name;
-        this.alias.value=obj.alias;
-        this.printName.value=obj.printName;
-        this.description.value=obj.description;
-     var ct=this.unit.children.length;
-     var child;
-     
-        for(var i=0;i<ct;i++){
-          child=this.unit.children[i];
-           if(child.value==obj.unitId)
-              child.setAttribute("selected","true");
-            else
-            child.removeAttribute("selected");  
-        }
-
-      this.openingStockQuantity.value=obj.openingStockQuantity;
-      this.openingStockValue.value=obj.openingStockValue;
-      this.salesPrice.value=obj.salesPrice;
-      this.purchasePrice.value=obj.purchasePrice;
-      this.mrp.value=obj.mrp;
-      this.minSalesPrice.value=obj.minSalesprice;
-      this.selfValuePrice.value=obj.selfValuePrice;
-      this.minStockLevel.value=obj.minimumStockLevel;
-      this.minReorderLevel.value=obj.reorderStockLevel;
-      this.messageBox.style.visibility="hidden";
-
-       }
-       
-       ItemForm.getFieldsAsObject=function(){
-       
-          var item ={
-            "name": this.name.value,
-            "alias": this.alias.value,
-            "printName":this.printName.value,
-            "description":this.description.value,
-            "unit":this.unit.value,
-            "openingStockQuantity": this.openingStockQuantity.value,
-            "openingStockValue":this.openingStockValue.value,
-            "salesPrice": this.salesPrice.value,
-            "purchasePrice": this.purchasePrice.value,
-            "mrp": this.mrp.value,
-            "minSalesPrice": this.minSalesPrice.value,
-            "selfValuePrice": this.selfValuePrice.value,
-            "minStockLevel": this.minStockLevel.value,
-            "minReorderLevel": this.minReorderLevel.value,
-            
-          };
-          return item;
-       }
+    
  ItemForm.updateItem= function(){
        if(!this.validate())
           return;
-        var item =this.getFieldsAsObject();
-        item.id=this.item.id;
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
+   ItemForm.sendData("../functions.php?action=updateitem&")
+     .then(function(res){
+          res=JSON.parse(res);
+          console.log(res);
+           if(res.success)
+            ItemForm.showSuccess(res.message);
+            else
+            ItemForm.showError(res.message);
+     });
 
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-             // console.log(this.responseText);
-            var obj=JSON.parse(this.responseText);
-
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                ItemForm.showSuccess(obj.message);
-              else
-              ItemForm.showError(obj.message);              
-              
-
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=updateitem&"+link, true);
-          xhttp.send();
-
+ 
        };
- ItemForm.showError=function(msg){
-        this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };
- ItemForm.showSuccess=function(msg){
-        this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };     
-
-
-
-
-
-
-   ItemForm.saveItem= function(){  //ToDo Fix
+ ItemForm.saveItem= function(){  //ToDo Fix
     if(!this.validate())
           return;
 
@@ -388,31 +305,7 @@ ItemForm.init = function(){
             },
             function(errCode){ItemForm.showError("Failed"); }
           );
-/*
-      var fields={};
-      fetchFieldsFromForm(fields,this,this,this);    
-     var item =this.getFieldsAsObject();
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
-
-
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-           var obj=JSON.parse(this.responseText);
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                ItemForm.showSuccess(obj.message);
-              else
-              ItemForm.showError(obj.message);   
-
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
-          xhttp.send();
-      */    
+    
 }
 
         ItemForm.toggleThreshold=function(ch){
@@ -427,7 +320,6 @@ ItemForm.init = function(){
             min_stock_level.setAttribute("disabled","true");
             min_reorder_level.setAttribute("disabled","true");
           }
-
 }
    
  } 
