@@ -28,18 +28,19 @@ DataForm.prototype.clear=function(){
       if(this.messageBox)
       this.messageBox.style.visibility="hidden";
      this.dataFields.forEach(function(tag){
-        if(tag.nodeName.toLowerCase()=="input"){
-            if(tag.hasAttribute("type")){
-                switch(tag.getAttribute("type")){
-                  case "text":
+                switch(tag.nodeName.toLowerCase()){
+                  case "input":
+                     // if(tag.getAttribute("type"))
+                  case "textarea":
                     tag.value="";
+                 // case "email":
+                 // case "address":
+                 // case "number":
+                 //   tag.value="";
                   break;
-                  case "number":
-                    tag.value=0;
-                  break;
+
+                 
                 }
-            }
-        }
        
      }); 
   
@@ -93,6 +94,35 @@ DataForm.prototype.showInfo=function(msg){
     });  
    return obj;
   } 
+
+  DataForm.prototype.populateWith=function(obj){
+      var keys=Object.keys(obj);
+      var values=Object.values(obj);
+      this.dataFields.forEach(
+        function(node){
+           var attr=node.getAttribute("data-field");
+           if(keys.includes(attr)){   // ToDo
+           var val=obj[attr];
+             switch(node.nodeName.toLowerCase()){
+               case  "input":
+                 var type=node.getAttribute("type").toLowerCase();
+                    if(type=="checkbox" || type=="radio")
+                        node.checked=val;
+                      else
+                      node.value=val;    
+                break;
+                case "select":
+                    console.log()
+                break;
+
+             }
+           // node.value=obj[attr];
+           }
+               
+        }
+      );
+  }
+
   DataForm.prototype.objectToUrl=function(obj){
      var link="";
       for(var k in obj){
@@ -124,6 +154,7 @@ DataForm.prototype.showInfo=function(msg){
    return promise;
   }
 
+
   DataForm.prototype.queryServer=function(url){
     var ref=this;
     var promise=new Promise(function(resolve,reject){
@@ -149,7 +180,7 @@ DataForm.prototype.showInfo=function(msg){
    return $.ajax({
     url: _url,
     type: 'POST',
-    dataType: 'text',//no need for setting this to JSON if you don't receive a json response.
+    dataType: 'JSON',//no need for setting this to JSON if you don't receive a json response.
     data: _data
    });
   }

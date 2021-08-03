@@ -474,7 +474,7 @@ SalesForm.saveSale=function(){
 
     SalesForm.sendJSON("../functions.php?action=savesales",totalData)
     .done(function(res){
-      //alert(res);
+      alert(res);
        
         res=JSON.parse(res);
           if(res.status){
