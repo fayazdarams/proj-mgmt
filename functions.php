@@ -423,15 +423,28 @@ $u=new User();
                $u->closeConnection();  
           break; 
    
-   
-   
-   
-   
-   
-   
-   
+          case "savereceipt":
+            $receipt=json_decode($_POST['receiptData']);
+            // echo  $salesDetails[0]->;
+            $err=false;
+           foreach ($receipt as $row)
+           {
+              $row->entryDate= date("Y-m-d H:i:s");
+              $str= getParams($row);
+              if(! $u->rawQuery("INSERT INTO receipts VALUES$str"))
+              {
+                 $err=true;
+              }
+                 
+           }
+           if($err)
+               echo json_encode('{"status":"false", "message":"' . mysqli_error($u->getConnection()) . '"}');
+             else
+                echo json_encode('{"status":"true", "message":"Done!"}');
+        
+         break;
+  
       }
-
 
 }
 

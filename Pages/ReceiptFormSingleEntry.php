@@ -48,7 +48,7 @@
                 ReceiptFormSingleEntry.save.onclick=ReceiptFormSingleEntry.saveReceipt;
                 ReceiptFormSingleEntry.cancel=function() { showSalesTable() };
                 var rows=[];
-                for(var i=1;i<2;i++)
+                for(var i=1;i<20;i++)
                     rows.push( {serialNo: i,accountName: "", mode: "0",receiptDate: "20/10/2020",amount: "1000",remarks: "My first Receipt thru form", ac:"",filled:false,} );
                     ReceiptFormSingleEntry.table.setData(rows);
             }
@@ -120,6 +120,14 @@
                             var val = cell.getValue();
                             var rowData = cell.getRow().getData();
                             var accounts = ReceiptFormSingleEntry.table.getColumnDefinitions()[1].editorParams.values;
+                           
+                            accounts.forEach(function(a){
+                                if(a.name==val){
+                                    cell.getRow().getData().accountId=a.id;
+                                  //  console.log(a);
+                                }
+                                  
+                            });
                         }, editorParams: nameEditorParams
                     },
                                 
@@ -185,7 +193,7 @@
         {
             var obj=
             {
-                accountId:1, //Todo Account Id to be collected Here
+                accountId:row.accountId, //Todo Account Id to be collected Here
                 entryDate: row.receiptDate,
                 receiptDate: row.receiptDate,
                 mode: row.mode,
@@ -193,6 +201,7 @@
                 remarks:row.remarks,
              };
              receiptTableData.push(obj);
+             console.log(obj);
         });
                 
         var totalData=
@@ -200,7 +209,8 @@
             receiptData:JSON.stringify(receiptTableData)
         };
         
-        console.log("JSON Data is : ",totalData);
+        console.log(receiptTableData);
+        console.log(totalData.receiptData);
         ReceiptFormSingleEntry.sendJSON("../functions.php?action=savereceipt",totalData)
         .done(function(res)
         {
@@ -208,7 +218,7 @@
             res=JSON.parse(res);
             if(res.status)
             {
-                ReceiptFReceiptFormSingleEntry.showSuccess(res.message);
+                ReceiptFormSingleEntry.showSuccess(res.message);
                 ReceiptFormSingleEntry.newReceipt();
             }
             else

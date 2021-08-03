@@ -301,7 +301,7 @@ input[type=number] {
      
 }
 
-AccountForm.updateAccount()=function(){
+AccountForm.updateAccount=function(){
 
   if(!this.validate())
           return;
