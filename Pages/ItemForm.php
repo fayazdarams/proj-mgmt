@@ -16,28 +16,30 @@
                 Name
               </div>
               <div class="col-8">
-               <input data-field="_1" type="hidden"> 
-              <input data-field="_2" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
+               <input data-field="id" type="hidden"> 
+              <input data-field="name" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
+    </div>
+
+    <div class="row m-1">
+            <div class="col">Print Name</div>
+              <div class="col-8">
+              <input data-field="printName" data-id="printName" autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="Print Name">
+               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input data-field="_3" autocomplete="off" data-id="alias" type="text" class="form-control form-control-sm" placeholder="">
+              <input data-field="alias" data-id="alias" autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
-    <div class="row m-1">
-            <div class="col">Print Name</div>
-              <div class="col-8">
-              <input autocomplete="off" data-field="_4" data-id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
-               </div>  
-    </div>
+  
 
   
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
-    <textarea data-field="_5" data-id="description" style="border-width:0px;" rows=4></textarea>
+    <textarea data-field="description" data-id="description" style="border-width:0px;" rows=4></textarea>
 
    </fieldset>
 
@@ -59,7 +61,7 @@
     <div class="row m-1">
             <div class="col-7">  Unit </div>
               <div class="col">
-              <select data-field="_6" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
+              <select data-field="unitId" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
            // unset($u);
