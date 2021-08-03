@@ -92,6 +92,47 @@ $u=new User();
         echo '{"values":'. $rs .'}';
       break;
 
+      case "getsale":
+           $vno= $_REQUEST["vno"];  
+  
+         // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+         // $party=$u->query("SELECT * FROM accounts WHERE ");
+         $sale=$u->rawQuery("SELECT * FROM sales WHERE id=$vno");
+            if($sale && $sale=mysqli_fetch_array($sale,MYSQLI_ASSOC)){
+               $accountId=$sale["accountId"];
+               $party=$u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
+               if($party && mysqli_num_rows($party)>0)
+                   $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
+               $salesDetail=$u->rawQuery("SELECT * FROM sales_detail WHERE transactionId=$vno");
+               if($salesDetail && mysqli_num_rows($salesDetail)>0)
+                  $salesDetail=mysqli_fetch_array($salesDetail,MYSQLI_ASSOC);
+                else 
+                $salesDetail=array();
+               $salesSundry=$u->rawQuery("SELECT * FROM sales_sundry WHERE transactionId=$vno");
+               if($salesSundry && mysqli_num_rows($salesSundry)>0)
+                  $salesSundry=mysqli_fetch_array($salesSundry,MYSQLI_ASSOC);
+                else
+                $salesSundry=array();
+                  echo '{
+                      "party": "'. json_encode($party) .'",
+                      "sale": "'. json_encode($sale) .'",
+                      "salesDetail": "'. json_encode($salesDetail) .'",
+                      "salesSundry": "'. json_encode($salesSundry) .'"        
+
+                  }';
+              // echo  var_dump($party);
+            }
+        /*  $rs= $u->query("
+          select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
+          accounts a , sales b , items c, sales_detail d , units e
+          where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
+          order by b.accountId,d.transactionId,d.serialNumber
+          
+          ;");
+          echo  $rs;  // Array of objects
+          */
+        break;
+
       case "saleslist":
        //  $key= $_REQUEST["key"];
 

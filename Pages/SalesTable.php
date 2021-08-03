@@ -67,12 +67,14 @@ SalesTable.filter=function(el)
      var edit=document.createElement("span");
      var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
-       edit.onclick=function(){
-             // console.log(cell);
-             showAccount(cell._cell.row.data);
+       edit.onclick=function(e){
+              e.preventDefault();
+             // e.captureEvent();
+              var vno=cell.getRow().getData()["Vch/Bill No"];
+              alert(vno);
+            // showAccount(cell._cell.row.data);
        };
        del.onclick=function(){
-             // console.log(cell);
              if(confirm("Delete item?")){
              SalesTable.deleteItem(cell._cell.row.data);
              this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
