@@ -219,7 +219,8 @@ ItemForm.init = function(){
         this.cancel.onclick=showAllItems;
        }
        ItemForm.editItem=function(obj){
-            ItemForm.item=obj;
+            this.clear();
+          //  ItemForm.item=obj;
             this.populateWith(obj);
             this.save.onclick=function(){
                       ItemForm.updateItem();
