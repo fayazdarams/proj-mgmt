@@ -9,6 +9,7 @@ $u=new User();
     case "test":
          echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
       break;
+
     case "newsaledetails":
      // $u->initConnection();
        $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
@@ -91,6 +92,47 @@ $u=new User();
         echo '{"values":'. $rs .'}';
       break;
 
+      case "getsale":
+           $vno= $_REQUEST["vno"];  
+  
+         // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+         // $party=$u->query("SELECT * FROM accounts WHERE ");
+         $sale=$u->rawQuery("SELECT * FROM sales WHERE id=$vno");
+            if($sale && $sale=mysqli_fetch_array($sale,MYSQLI_ASSOC)){
+               $accountId=$sale["accountId"];
+               $party=$u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
+               if($party && mysqli_num_rows($party)>0)
+                   $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
+               $salesDetail=$u->rawQuery("SELECT * FROM sales_detail WHERE transactionId=$vno");
+               if($salesDetail && mysqli_num_rows($salesDetail)>0)
+                  $salesDetail=mysqli_fetch_array($salesDetail,MYSQLI_ASSOC);
+                else 
+                $salesDetail=array();
+               $salesSundry=$u->rawQuery("SELECT * FROM sales_sundry WHERE transactionId=$vno");
+               if($salesSundry && mysqli_num_rows($salesSundry)>0)
+                  $salesSundry=mysqli_fetch_array($salesSundry,MYSQLI_ASSOC);
+                else
+                $salesSundry=array();
+                  echo '{
+                      "party": "'. json_encode($party) .'",
+                      "sale": "'. json_encode($sale) .'",
+                      "salesDetail": "'. json_encode($salesDetail) .'",
+                      "salesSundry": "'. json_encode($salesSundry) .'"        
+
+                  }';
+              // echo  var_dump($party);
+            }
+        /*  $rs= $u->query("
+          select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
+          accounts a , sales b , items c, sales_detail d , units e
+          where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
+          order by b.accountId,d.transactionId,d.serialNumber
+          
+          ;");
+          echo  $rs;  // Array of objects
+          */
+        break;
+
       case "saleslist":
        //  $key= $_REQUEST["key"];
 
@@ -148,21 +190,7 @@ $u=new User();
             echo $u->getAllReceiptPromotions();
             break;
 
-    case "deleteitem":
-      $rs= $u->rawQuery("DELETE FROM items WHERE id = ". $_REQUEST["id"] .";");
-      if($rs)
-         echo '{"success":true,"message":"Item deleted successfuly!"}';
-      else
-         echo '{"success":false,"message":"Error!"}';
-      break;
-    case "saveitem":
-        $vals=getParams($_REQUEST);
-        $rs=$u->rawQuery("INSERT INTO items values $vals");
-       if($rs)
-        echo '{"success":true,"message":"Data entered successfuly!"}';
-        else
-        echo '{"success":false,"message":"Unknown Error!"}';
-       break;
+   
 
      case "dashboardinfo":
             $rs=$u->rawQuery("SELECT 1 from items");
@@ -175,6 +203,47 @@ $u=new User();
              }  
         break;
 
+        case "saveitem":
+         $vals=getParams($_REQUEST);
+         $rs=$u->rawQuery("INSERT INTO items values $vals");
+        if($rs)
+         echo '{"success":true,"message":"Data entered successfuly!"}';
+         else{
+            $err=mysqli_error($u->getConnection());
+         echo '{"success":false,"message":"'.$err.'"}';
+          }
+        break;
+
+        case "deleteitem":
+         $rs= $u->rawQuery("DELETE FROM items WHERE id = ". $_REQUEST["id"] .";");
+         if($rs)
+            echo '{"success":true,"message":"Item deleted successfuly!"}';
+         else
+            echo '{"success":false,"message":"Error!"}';
+         break;
+
+    case "updateitem":
+      $id=$_REQUEST["id"];
+      $name=$_REQUEST["name"];
+      $q=  getUpdateQuery("items",$_REQUEST,array("action","id"),"id=$id");
+
+      $rs=$u->rawQuery("SELECT 1 FROM items WHERE name LIKE '$name' AND id != $id;");
+      if(mysqli_num_rows($rs)>0){
+         echo '{"success":false,"message":"An item with the same name already exists!"}';
+      }
+      else{
+         $rs=$u->rawQuery("$q");
+         if($rs)
+          echo '{"success":true,"message":"Item updated successfuly!"}';
+         else {
+            $err=mysqli_error($u->getConnection());
+         echo "{'success':false,'message':'$err'}";
+          }
+        }
+      //  echo "Qr: "  . $q;    
+      break;
+
+/*
     case "updateitem":
 
          $id = $_REQUEST["id"];     
@@ -230,6 +299,8 @@ $u=new User();
           // $u->closeConnection();  
 
        break; 
+
+ */       
        case "updatesettings":
          $id = $_REQUEST["id"];     
          $gst = $_REQUEST["gst"]; 
@@ -365,7 +436,7 @@ $u=new User();
 }
 
 
- function getParams($arr,$exclude){
+ function getParams($arr){
    $str="(";
    $ct=0;
    foreach($arr as $key => $val){

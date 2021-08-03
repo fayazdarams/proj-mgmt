@@ -141,7 +141,7 @@
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input data-field="selfVlauePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="selfValuePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -186,20 +186,8 @@
     
   </div>
 </div>
-
-
-
-
-
 <script>
-
-
-
-   //var ItemForm=document.getElementById("ItemForm");
-
-   var ItemForm=new DataForm("ItemForm");  
-
-
+var ItemForm=new DataForm("ItemForm");  
 
 (
  function(){
@@ -245,86 +233,64 @@ ItemForm.init = function(){
        };
       
        
-       ItemForm.validate=function(){
+    ItemForm.validate=function(){
          var rval=true;
          if(this.name.value.length==0){
             rval=false;
-            alert("Empty Item Name");
+           // alert("Empty Item Name");
+            ItemForm.showError("Empty Item Name");  
             this.name.focus();
          }
-         else if(this.alias.value.length==0){
+        else if(this.alias.value.length==0){
           rval=false;
-            alert("Empty Alias Name");
+           // alert("Empty Alias Name");
+            ItemForm.showError("Empty Alias Name");
             this.alias.focus(); 
+         }
+         else if(this.openingStockQuantity.value.length==0){
+           // alert("Empty opening Stock Quantity");
+            rval=false;
+            ItemForm.showError("Empty opening stock quantity");
+            this.openingStockQuantity.focus(); 
+         }
+         else if(this.openingStockValue.value.length==0){
+          rval=false;
+            //alert("Empty opening Stock Value");
+            ItemForm.showError("Empty opening Stock Value");
+            this.openingStockValue.focus(); 
+         }
+         else if(this.purchasePrice.value.length==0){
+          rval=false;
+            //alert("Empty purchase Price");
+            ItemForm.showError("Empty purchase Price");
+            this.purchasePrice.focus(); 
+         }
+         else if(this.salesPrice.value.length==0){
+          rval=false;
+           // alert("Empty sales Price");
+            ItemForm.showError("Empty sales Price");
+            this.salesPrice.focus(); 
          }
            return rval;
           
        }
-       
-       ItemForm.getFieldsAsObject=function(){
-       
-          var item ={
-            "name": this.name.value,
-            "alias": this.alias.value,
-            "printName":this.printName.value,
-            "description":this.description.value,
-            "unit":this.unit.value,
-            "openingStockQuantity": this.openingStockQuantity.value,
-            "openingStockValue":this.openingStockValue.value,
-            "salesPrice": this.salesPrice.value,
-            "purchasePrice": this.purchasePrice.value,
-            "mrp": this.mrp.value,
-            "minSalesPrice": this.minSalesPrice.value,
-            "selfValuePrice": this.selfValuePrice.value,
-            "minStockLevel": this.minStockLevel.value,
-            "minReorderLevel": this.minReorderLevel.value,
-            
-          };
-          return item;
-       }
+    
  ItemForm.updateItem= function(){
        if(!this.validate())
           return;
-
-
-          ItemForm.sendData("../functions.php?action=test&")
+   ItemForm.sendData("../functions.php?action=updateitem&")
      .then(function(res){
-        alert(res);
+          res=JSON.parse(res);
+          console.log(res);
+           if(res.success)
+            ItemForm.showSuccess(res.message);
+            else
+            ItemForm.showError(res.message);
      });
-  return;
-        var item =this.getFieldsAsObject();
-        item.id=this.item.id;
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
 
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-             // console.log(this.responseText);
-            var obj=JSON.parse(this.responseText);
-
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                ItemForm.showSuccess(obj.message);
-              else
-              ItemForm.showError(obj.message);              
-              
-
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=updateitem&"+link, true);
-          xhttp.send();
-
+ 
        };
-
-
-
-
-
-
-   ItemForm.saveItem= function(){  //ToDo Fix
+ ItemForm.saveItem= function(){  //ToDo Fix
     if(!this.validate())
           return;
 
@@ -339,31 +305,7 @@ ItemForm.init = function(){
             },
             function(errCode){ItemForm.showError("Failed"); }
           );
-/*
-      var fields={};
-      fetchFieldsFromForm(fields,this,this,this);    
-     var item =this.getFieldsAsObject();
-        var link="";
-      for(var k in item){
-        link+=k+"="+encodeURIComponent(item[k])+"&";
-      }
-
-
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-           var obj=JSON.parse(this.responseText);
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                ItemForm.showSuccess(obj.message);
-              else
-              ItemForm.showError(obj.message);   
-
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=saveitem&"+link, true);
-          xhttp.send();
-      */    
+    
 }
 
         ItemForm.toggleThreshold=function(ch){
@@ -378,7 +320,6 @@ ItemForm.init = function(){
             min_stock_level.setAttribute("disabled","true");
             min_reorder_level.setAttribute("disabled","true");
           }
-
 }
    
  } 

@@ -15,15 +15,15 @@
     <div class="row m-1">
             <div class="col">Name</div>
               <div class="col-8"> 
-              <input type="hidden" data-id="id" data-field="_1"  >  
-              <input autocomplete="off" data-id="name" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+              <input   data-id="id" data-field="id"type="hidden"  >  
+              <input  data-id="name" data-field="name"autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Print Name </div>
               <div class="col-8">
-              <input autocomplete="off" data-id="printName" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="printName" data-field="printName"autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
@@ -31,7 +31,7 @@
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input autocomplete="off" data-id="alias" data-field="_4" type="text" class="form-control form-control-sm" placeholder="">
+              <input   data-id="alias" data-field="alias"autocomplete="off" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     
@@ -39,7 +39,7 @@
     <div class="row m-1">
             <div class="col">Address</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="address" data-field="_5" type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="address" data-field="address"autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -48,7 +48,7 @@
     <div class="row m-1">
             <div class="col-4">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-field="_6" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-field="mobile" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div> 
                
     </div>
@@ -56,7 +56,7 @@
     <div class="row m-1">
     <div class="col-4">WhatsApp</div>
          <div class="col-8">
-          <input data-id="whatsapp" data-field="_7" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+          <input data-id="whatsapp" data-field="whatsapp" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
            </div> 
      </div>
 
@@ -64,20 +64,20 @@
      <div class="row m-1">
             <div class="col"> Email</div>
               <div class="col-8">
-              <input data-id="email" data-field="_8" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" data-field="email" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
                </div>   
     </div>
     <div class="row m-1">
     <div class="col">Fax</div>
               <div class="col-8">
-              <input data-id="fax" data-field="_9" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
+              <input data-id="fax" data-field="fax" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>        
 
     <div class="row m-1">
             <div class="col"> Aadhaar No</div>
               <div class="col-8">
-              <input autocomplete="off" data-id="aadhaar" data-field="_10" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input  data-id="aadhar" data-field="aadhar"autocomplete="off" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
    
@@ -119,7 +119,7 @@ input[type=number] {
     <div class="row m-1">
             <div class="col"> Type of Account </div>
               <div class="col-7">
-              <select data-id="group" data-field="_11" style="max-width:150px;" class="form-control form-control-sm" >
+              <select data-id="group" data-field="type" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
             $rs=$u->rawQuery("SELECT * FROM account_types");
              while($row = mysqli_fetch_row($rs)){
@@ -136,7 +136,7 @@ input[type=number] {
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
        
-       <div class="col-4"> <input autocomplete="off" data-id="openingBalance"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col-4"> <input  data-id="openingBalance" autocomplete="off"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
           <select class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
@@ -150,22 +150,22 @@ input[type=number] {
     <div class="row m-1">
             <div class="col">GSTIN/UIN Number</div>
             <div class="col-7"> 
-            <input type="hidden" data-field="_12" value="0">  
-            <input type="hidden" data-field="_13" value="0">  
-              <input data-id="gstin" data-field="_14" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+            <input type="hidden" data-id="openingBalanceCr" data-field="openingBalanceCr" value="0">  
+            <input type="hidden" data-id="openingBalanceDr" data-field="openingBalanceDr" value="0">  
+              <input data-id="gstin" data-field="gst" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
               </div>
     </div>
     <div class="row m-1">
               <div class="col">LST Number</div>
               <div class="col-7">
-              <input data-id="lst" data-field="_15" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+              <input data-id="lst" data-field="lst" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
               <div class="col">TIN/CST/VAT Number</div>
               <div class="col-7">
-              <input data-id="tin" data-field="_16" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+              <input data-id="tin" data-field="tin" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -174,14 +174,14 @@ input[type=number] {
     <div class="row m-1">
               <div class="col">PAN Number</div>
               <div class="col-7">
-              <input data-id="pan" data-field="_17" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
+              <input data-id="pan" data-field="pan" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Ward</div>
               <div class="col-7">
-              <input data-id="ward"  data-field="_18" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
+              <input data-id="ward"  data-field="ward" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
       
@@ -218,8 +218,14 @@ input[type=number] {
 
    var AccountForm=new DataForm("AccountForm"); 
    
-   AccountForm
-  .init = function(){
+   AccountForm.init = function(){
+    AccountForm.openingBalanceCrDr.onchange=function(r){
+      AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
+      if(r.target.value==1)
+      AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
+      else
+      AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
+      } ;
     this.name.onkeyup=function(e){
            AccountForm
           .printName.value=AccountForm
@@ -242,7 +248,7 @@ input[type=number] {
             AccountForm.account=obj;
             this.populateWith(obj);
 
-            this.save.onclick=function(){  AccountForm.updateItem();
+            this.save.onclick=function(){  AccountForm.updateAccount();
                      // confirm(AccountForm.item + "Update ele");
                       
                       };
@@ -250,8 +256,7 @@ input[type=number] {
             this.setTitle("Update Account");  
             this.cancel.onclick= showAccountsTable;         
        }
- AccountForm
-      .setTitle= function(t){
+ AccountForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
  AccountForm
@@ -266,55 +271,19 @@ input[type=number] {
            return rval;
           
        }
- //AccountForm.populateWith=function(obj){   }
-      
- AccountForm.updateAccount= function(){
-       if(!this.validate())
-          return;
-        var acccount =this.getFieldsAsObject();
-        account.id=this.account.id;
-        var link="";
-      for(var k in account){
-        link+=k+"="+encodeURIComponent(account[k])+"&";
-      }
 
-        var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-              console.log(this.responseText);
-            var obj=JSON.parse(this.responseText);
-
-           //  var mb=document.getElementById("messageBox");
-              if(obj.success)
-                AccountForm
-              .showSuccess(obj.message);
-              else
-              AccountForm
-            .showError(obj.message);              
-              
-
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=updateaccount&"+link, true);
-          xhttp.send();
-
-       };
-
-   
-
-
-   AccountForm.saveAccount= function(){
+ AccountForm.saveAccount= function(){
     //if(!this.validate())
      //     return;
-    if( AccountForm.openingBalanceCrDr.value==1 ){
-     AccountForm.dataFields[11].value=AccountForm.openingBalance.value;
-     AccountForm.dataFields[12].value="0";
-     }
-    else{
-      AccountForm.dataFields[11].value="0"; 
-    AccountForm.dataFields[12].value=AccountForm.openingBalance.value;
-    }
-   // console.log(AccountForm.dataFields);
+   
+   AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
+   if( AccountForm.openingBalanceCrDr.value==1){
+      AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
+      }
+      else{
+      AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
+      }
+
     AccountForm.sendData("../functions.php?action=saveaccount&")
     .then(function(res){
 
@@ -332,6 +301,21 @@ input[type=number] {
      
 }
 
+AccountForm.updateAccount()=function(){
+
+  if(!this.validate())
+          return;
+    AccountForm.sendData("../functions.php?action=updateaccount&")
+     .then(function(res){
+          res=JSON.parse(res);
+          console.log(res);
+           if(res.success)
+           AccountForm.showSuccess(res.message);
+            else
+            AccountForm.showError(res.message);
+     });
+
+}
        
  
 
