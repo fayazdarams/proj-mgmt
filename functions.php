@@ -347,58 +347,23 @@ $u=new User();
 
             $id = $_REQUEST["id"];     
             $name = $_REQUEST["name"]; 
-            $printName = $_REQUEST["printName"];
-            $alias = $_REQUEST["alias"];
-            $address=$_REQUEST["address"];
-            $mobile= $_REQUEST["mobile"];
-            $whatsapp=$_REQUEST["whatsapp"];
-            $email=$_REQUEST["email"];
-            $fax=$_REQUEST["fax"];
-            $aadhar=$_REQUEST["aadhar"];
-            $type=$_REQUEST["type"];
-            $opBalanceCr=$_REQUEST["opBalanceCr"];
-            $opBalanceDr=$_REQUEST["opBalanceDr"];
-            $gst=$_REQUEST["gst"];
-            $lst=$_REQUEST["lst"];
-            $tin=$_REQUEST["tin"];
-            $pan=$_REQUEST["pan"];
-            $ward=$_REQUEST["ward"];
+            $q=  getUpdateQuery("accounts",$_REQUEST,array("action","id"),"id=$id");
+      
+            $rs=$u->rawQuery("SELECT 1 FROM accounts WHERE name LIKE '$name' AND id != $id;");
+            if(mysqli_num_rows($rs)>0){
+               echo '{"success":false,"message":"An Account with the same name already exists!"}';
+            }
+            else{
+               $rs=$u->rawQuery("$q");
+               if($rs)
+                echo '{"success":true,"message":"Account updated successfuly!"}';
+               else {
+                  $err=mysqli_error($u->getConnection());
+               echo "{'success':false,'message':'$err'}";
+                }
+              }
 
-           
-            $q="UPDATE accounts SET 
-               name= '$name' 
-               , printName= '$printName' 
-               , alias= '$alias' 
-               , address= '$address'
-               , mobile = '$mobile' 
-               , whatsapp= '$whatsapp' 
-               , email= '$email'
-               , fax= '$fax'
-               , aadhar= '$aadhar'
-               , type = '$type' 
-               , opBalanceCr= '$opBalanceCr'
-               , opBalanceDr= '$opBalanceDr'
-               , gst= '$gst'
-               , lst = '$lst'
-               , tin = '$tin'
-               , pan = '$pan'
-               , ward = '$ward'
-                 WHERE id =  $id";
-              // $u=new User();
-             //  $u->initConnection();
-              // $con=$u->getConnection();
-              // mysqli_select_db($con,"test");  
-              $rs=$u->rawQuery("$q");
-                  if($rs)
-                   echo '{"success":true,"message":"Item updated successfuly!"}';
-                  else {
-                     $err=mysqli_error($u->getConnection());
-                      echo "{'success':false,'message':'$err'}";
-                   }
-            
-             
-             // $u->closeConnection();  
-   
+
           break; 
           
           case "updatesettings":

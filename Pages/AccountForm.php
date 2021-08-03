@@ -301,12 +301,13 @@ input[type=number] {
      
 }
 
-AccountForm.updateAccount()=function(){
+AccountForm.updateAccount=function(){
 
   if(!this.validate())
           return;
     AccountForm.sendData("../functions.php?action=updateaccount&")
      .then(function(res){
+      console.log(res);
           res=JSON.parse(res);
           console.log(res);
            if(res.success)
