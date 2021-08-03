@@ -83,14 +83,14 @@
     <div class="row m-1">
             <div class="col-8">Opening stock Quantity</div>
               <div class="col">
-              <input data-field="_7" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="openingStockQuantity" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8" >Opening stock(Value)</div>
               <div class="col">
-              <input data-field="_8" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
+              <input data-field="openingStockValue" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
            </div>  
     </div>
 
@@ -107,25 +107,25 @@
 <!-- ITEM PRICE INFO  -->
 <fieldset class="card px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
-    
-    <div class="row m-1">
-            <div class="col-8"> Sales Price(Dozen)</div>
-              <div class="col">
-              <input data-field="_9" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
-
     <div class="row m-1">
             <div class="col-8">  Purchase Price(Dozen) </div>
               <div class="col">
-              <input data-field="_10" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="purchasePrice" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
+   
+    <div class="row m-1">
+            <div class="col-8"> Sales Price(Dozen)</div>
+              <div class="col">
+              <input data-field="salesPrice" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+
     
     <div class="row m-1">
          <div class="col-8">MRP.(Dozen)  </div>
               <div class="col">
-              <input data-field="_11" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="mrp" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
           </div>  
     </div>
 
@@ -134,14 +134,14 @@
     <div class="row m-1">
          <div class="col-8">Min Sales Price(Doz)  </div>
               <div class="col">
-              <input data-field="_12" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minSalesPrice" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input data-field="_13" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="selfVlauePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -157,14 +157,14 @@
     <div class="row m-1">
          <div class="col-8">Minimum Stock Level(Qty)</div>
               <div class="col">
-              <input data-field="_14" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minStockLevel" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
     </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8">Reorder Stock Level(Qty)</div>
               <div class="col">
-              <input data-field="_15" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minReorderLevel" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
