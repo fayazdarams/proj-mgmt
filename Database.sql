@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 30, 2021 at 11:08 AM
+-- Generation Time: Aug 03, 2021 at 09:07 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -47,6 +47,22 @@ CREATE TABLE `accounts` (
   `pan` varchar(12) DEFAULT NULL,
   `ward` varchar(12) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `accounts`
+--
+
+INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`, `whatsapp`, `email`, `fax`, `aadhar`, `type`, `opBalanceCr`, `opBalanceDr`, `gst`, `lst`, `tin`, `pan`, `ward`) VALUES
+(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, 232123, NULL, NULL, NULL, NULL),
+(52, 'Fayaz', 'Fayaz', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 7, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(53, 'Joseph', 'Joseph', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(54, 'ASif', 'ASif', 'n', NULL, NULL, NULL, NULL, NULL, NULL, 6, 100, 0, NULL, NULL, NULL, NULL, NULL),
+(55, 'altaf', 'altaf', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(56, 'kkk', 'kkk', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(57, 'Jim', 'Jim', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(58, 'Cash', 'Cash', NULL, 'Col', NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(59, 'Patanjali', 'Patanjali', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 9999, 0, NULL, NULL, NULL, NULL, NULL),
+(60, 'Patanjali2', 'Patanjali2', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 9999, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -162,17 +178,11 @@ CREATE TABLE `items` (
 --
 
 INSERT INTO `items` (`id`, `name`, `printName`, `alias`, `description`, `unitId`, `purchasePrice`, `salesPrice`, `mrp`, `minSalesprice`, `selfValuePrice`, `openingStockQuantity`, `openingStockValue`, `minStockLevel`, `minReorderLevel`) VALUES
-(2, 'Oppo', '', 'Op', '', 1, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(3, 'Samsung20', '', 'S-20', '', 1, '0.00', '6789.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(79, 'mosin', 'mosin', '', '', 1, '12.00', '11.00', '13.00', '14.00', '15.00', 9, '10.00', 0, 0),
+(2, 'Oppo', '', 'Op', '', 1, '0.00', '1200.00', '1300.00', '0.00', '0.00', 20, '0.00', 0, 0),
 (84, 'Or', 'Or', 'cs', '', 2, '1.00', '1.00', '1.00', '1.00', '1.00', 0, '0.00', 0, 0),
 (100, 'HTC', 'HTC', 'dd', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(101, 'nam', 'nam', 'kjhk', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(102, 'same', 'same', 'jh', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(103, 'snail', 'snail', 'jh', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
 (104, 'sony', 'sony', 'njh', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(105, 'art-1', 'art-1', 'art-1', 'art-1', 4, '0.00', '0.00', NULL, NULL, NULL, 10, '0.00', NULL, NULL),
-(106, 'sssdsdsd', 'aaa', 'sssdsdsd', 'fdsfdfd', 2, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0);
+(106, 'Samsung', 'Samsung2', 'Sam', 'fdsfdfd', 2, '0.00', '9300.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0);
 
 -- --------------------------------------------------------
 
@@ -198,30 +208,52 @@ CREATE TABLE `item_promotion` (
 --
 
 INSERT INTO `item_promotion` (`promoId`, `description`, `itemId`, `threshQuantity`, `fixedDiscount`, `percentDiscount`, `bonusCardRequired`, `couponCode`, `validFrom`, `validTo`) VALUES
-(15, 'def', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
-(17, 'HI', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
-(18, 'HO', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
-(20, 'HOL', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
-(22, 'HOP', 105, 2, 0, 2, 0, 0, '2021-07-25', '2021-07-31'),
-(23, 'AAAA', 3, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
-(31, 'abc', 102, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
-(33, '123', 102, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
-(38, 'aaaaa', 102, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
-(39, 'fff', 102, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
-(42, 'aaa', 102, 1, 0, 0, 1, 0, '2021-07-25', '0000-00-00'),
-(44, 'bbbbb', 102, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
-(45, 'ccccc', 102, 1, 0, 0, 1, 0, '2021-07-25', '0000-00-00'),
-(51, 'z', 105, 1, 0, 0, 0, NULL, '0000-00-00', NULL),
-(54, 'er', 105, 1, 0, 0, 0, 0, '2021-07-25', '0000-00-00'),
 (58, 'Promo123444', 104, 1, 0, 0, 1, 0, '2021-07-26', '0000-00-00'),
-(59, 'promosas', 104, 1, 0, 0, 1, 0, '2021-07-26', '0000-00-00'),
-(60, '456', 102, 1, 0, 0, 1, NULL, '2021-07-26', NULL),
-(62, '789', 102, 1, 0, 0, 1, NULL, '2021-07-26', NULL),
-(67, 'zero', 105, 1, 3, 0, 0, NULL, '2021-07-26', NULL),
-(68, 'aa', 102, 1, 0, 0, 0, NULL, '2021-07-26', NULL),
-(70, 'mmmm', 105, 1, 0, 0, 0, NULL, '2021-07-26', '2021-07-29'),
-(74, 'zzz', 105, 1, 0, 1, 1, NULL, '2021-07-26', NULL),
-(76, 'farhan', 105, 1, 0, 15, 1, NULL, '2021-07-26', NULL);
+(59, 'promosas', 104, 1, 0, 0, 1, 0, '2021-07-26', '0000-00-00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payments`
+--
+
+CREATE TABLE `payments` (
+  `accountId` int(11) UNSIGNED NOT NULL,
+  `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
+  `paymentDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
+  `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
+  `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
+  `remarks` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `payments`
+--
+
+INSERT INTO `payments` (`accountId`, `entryDate`, `paymentDate`, `mode`, `amount`, `remarks`) VALUES
+(53, '2021-08-03 12:37:03', '2021-08-03 12:37:03', 2, 10000, 'First Payment Made');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `receipts`
+--
+
+CREATE TABLE `receipts` (
+  `accountId` int(11) UNSIGNED NOT NULL,
+  `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
+  `receiptDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
+  `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
+  `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
+  `remarks` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `receipts`
+--
+
+INSERT INTO `receipts` (`accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
+(55, '2021-08-03 12:36:19', '2021-08-03 12:36:19', 0, 1000, 'First payment Received');
 
 -- --------------------------------------------------------
 
@@ -265,6 +297,22 @@ CREATE TABLE `sales` (
   `dateTimestamp` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+--
+-- Dumping data for table `sales`
+--
+
+INSERT INTO `sales` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUES
+(202108021, 51, 1, 1, '2021-08-02 10:00:34'),
+(202108022, 51, 1, 1, '2021-08-02 10:29:01'),
+(202108023, 51, 1, 1, '2021-08-02 11:21:50'),
+(202108024, 51, 1, 1, '2021-08-02 11:22:41'),
+(202108025, 54, 1, 1, '2021-08-02 11:31:19'),
+(202108026, 51, 1, 1, '2021-08-02 15:00:00'),
+(202108027, 51, 1, 1, '2021-08-02 15:02:08'),
+(202108028, 51, 1, 1, '2021-08-02 15:03:50'),
+(202108029, 51, 1, 1, '2021-08-02 15:04:35'),
+(202108031, 51, 1, 1, '2021-08-03 04:50:40');
+
 -- --------------------------------------------------------
 
 --
@@ -281,6 +329,27 @@ CREATE TABLE `sales_detail` (
   `actualAmount` int(11) UNSIGNED NOT NULL,
   `overridenAmount` int(11) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `sales_detail`
+--
+
+INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `promoId`, `quantity`, `actualAmount`, `overridenAmount`) VALUES
+(202108021, 1, 1, 106, 1, 2, 9300, 9300),
+(202108022, 1, 1, 106, 1, 2, 9300, 9300),
+(202108022, 2, 1, 2, 1, 1, 1200, 1200),
+(202108023, 1, 1, 106, 1, 1, 9300, 9300),
+(202108023, 1, 1, 106, 1, 1, 9300, 9300),
+(202108024, 1, 1, 106, 1, 1, 9300, 9300),
+(202108024, 1, 1, 106, 1, 1, 9300, 9300),
+(202108025, 1, 1, 106, 1, 1, 9300, 9300),
+(202108025, 2, 1, 2, 1, 1, 1200, 1200),
+(202108025, 3, 1, 100, 1, 3, 19, 19),
+(202108026, 1, 1, 106, 1, 1, 9300, 9300),
+(202108027, 1, 1, 106, 1, 1, 9300, 9300),
+(202108028, 1, 1, 106, 1, 1, 9300, 9300),
+(202108029, 1, 1, 106, 1, 1, 9300, 9300),
+(202108031, 1, 1, 106, 1, 1, 9300, 9300);
 
 -- --------------------------------------------------------
 
@@ -437,6 +506,18 @@ ALTER TABLE `item_promotion`
   ADD KEY `ITEM_ID` (`itemId`) USING BTREE;
 
 --
+-- Indexes for table `payments`
+--
+ALTER TABLE `payments`
+  ADD KEY `payment_accounts_accountId` (`accountId`);
+
+--
+-- Indexes for table `receipts`
+--
+ALTER TABLE `receipts`
+  ADD KEY `receipt_accounts_accountId` (`accountId`);
+
+--
 -- Indexes for table `receipt_promotion`
 --
 ALTER TABLE `receipt_promotion`
@@ -491,7 +572,7 @@ ALTER TABLE `units`
 -- AUTO_INCREMENT for table `accounts`
 --
 ALTER TABLE `accounts`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT for table `account_types`
@@ -573,27 +654,39 @@ ALTER TABLE `items`
 -- Constraints for table `item_promotion`
 --
 ALTER TABLE `item_promotion`
-  ADD CONSTRAINT `item_promotion_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`);
+  ADD CONSTRAINT `item_promotion_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `payments`
+--
+ALTER TABLE `payments`
+  ADD CONSTRAINT `payment_accounts_accountId` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
+
+--
+-- Constraints for table `receipts`
+--
+ALTER TABLE `receipts`
+  ADD CONSTRAINT `receipt_accounts_accountId` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
 
 --
 -- Constraints for table `sales`
 --
 ALTER TABLE `sales`
-  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`ID`);
+  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
 
 --
 -- Constraints for table `sales_detail`
 --
 ALTER TABLE `sales_detail`
-  ADD CONSTRAINT `SALES_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `sales` (`id`),
-  ADD CONSTRAINT `sales_detail_tran_types_type` FOREIGN KEY (`type`) REFERENCES `tran_types` (`ID`);
+  ADD CONSTRAINT `SALES_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `sales` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `sales_detail_tran_types_type` FOREIGN KEY (`type`) REFERENCES `tran_types` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `sales_sundry`
 --
 ALTER TABLE `sales_sundry`
-  ADD CONSTRAINT `ALES_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`type`) REFERENCES `tran_types` (`ID`),
-  ADD CONSTRAINT `SALES_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `sales` (`id`);
+  ADD CONSTRAINT `ALES_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`type`) REFERENCES `tran_types` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `SALES_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `sales` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -243,6 +243,7 @@ ItemForm.init = function(){
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
+       /*
        ItemForm.clear=function(){
         this.name.value="";
         this.alias.value="";
@@ -260,6 +261,7 @@ ItemForm.init = function(){
         this.messageBox.style.visibility="hidden";
 
        }; 
+       */
        ItemForm.validate=function(){
          var rval=true;
          if(this.name.value.length==0){
@@ -275,6 +277,7 @@ ItemForm.init = function(){
            return rval;
           
        }
+         // ToDo Remove this function
        ItemForm.populateWith=function(obj){
         this.name.value=obj.name;
         this.alias.value=obj.alias;
@@ -303,6 +306,7 @@ ItemForm.init = function(){
       this.messageBox.style.visibility="hidden";
 
        }
+       
        ItemForm.getFieldsAsObject=function(){
        
           var item ={

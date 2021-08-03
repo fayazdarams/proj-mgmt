@@ -266,17 +266,7 @@ input[type=number] {
            return rval;
           
        }
- AccountForm.populateWith=function(obj){
-   console.log(obj);
-        this.name.value=obj.name;
-        this.alias.value=obj.alias;
-        this.printName.value=obj.printName;
-        //this.description.value=obj.description;
-     
-         
-      this.messageBox.style.visibility="hidden";
-
-       }
+ //AccountForm.populateWith=function(obj){   }
       
  AccountForm.updateAccount= function(){
        if(!this.validate())
@@ -310,18 +300,7 @@ input[type=number] {
 
        };
 
- AccountForm
-.showError=function(msg){
-        this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };
- AccountForm
-.showSuccess=function(msg){
-        this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };     
+   
 
 
    AccountForm.saveAccount= function(){
