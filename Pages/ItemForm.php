@@ -243,25 +243,8 @@ ItemForm.init = function(){
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
-       /*
-       ItemForm.clear=function(){
-        this.name.value="";
-        this.alias.value="";
-        this.printName.value="";
-        this.description.value="";
-        this.openingStockQuantity.value="0";
-        this.openingStockValue.value="0";
-        this.salesPrice.value="0";
-        this.purchasePrice.value="0";
-        this.mrp.value="0";
-        this.minSalesPrice.value="0";
-        this.selfValuePrice.value="0";
-        this.minStockLevel.value="0";
-        this.minReorderLevel.value="0";
-        this.messageBox.style.visibility="hidden";
-
-       }; 
-       */
+      
+       
        ItemForm.validate=function(){
          var rval=true;
          if(this.name.value.length==0){
@@ -276,35 +259,6 @@ ItemForm.init = function(){
          }
            return rval;
           
-       }
-         // ToDo Remove this function
-       ItemForm.populateWith=function(obj){
-        this.name.value=obj.name;
-        this.alias.value=obj.alias;
-        this.printName.value=obj.printName;
-        this.description.value=obj.description;
-     var ct=this.unit.children.length;
-     var child;
-     
-        for(var i=0;i<ct;i++){
-          child=this.unit.children[i];
-           if(child.value==obj.unitId)
-              child.setAttribute("selected","true");
-            else
-            child.removeAttribute("selected");  
-        }
-
-      this.openingStockQuantity.value=obj.openingStockQuantity;
-      this.openingStockValue.value=obj.openingStockValue;
-      this.salesPrice.value=obj.salesPrice;
-      this.purchasePrice.value=obj.purchasePrice;
-      this.mrp.value=obj.mrp;
-      this.minSalesPrice.value=obj.minSalesprice;
-      this.selfValuePrice.value=obj.selfValuePrice;
-      this.minStockLevel.value=obj.minimumStockLevel;
-      this.minReorderLevel.value=obj.reorderStockLevel;
-      this.messageBox.style.visibility="hidden";
-
        }
        
        ItemForm.getFieldsAsObject=function(){
@@ -331,6 +285,13 @@ ItemForm.init = function(){
  ItemForm.updateItem= function(){
        if(!this.validate())
           return;
+
+
+          ItemForm.sendData("../functions.php?action=test&")
+     .then(function(res){
+        alert(res);
+     });
+  return;
         var item =this.getFieldsAsObject();
         item.id=this.item.id;
         var link="";
@@ -357,16 +318,6 @@ ItemForm.init = function(){
           xhttp.send();
 
        };
- ItemForm.showError=function(msg){
-        this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };
- ItemForm.showSuccess=function(msg){
-        this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };     
 
 
 
