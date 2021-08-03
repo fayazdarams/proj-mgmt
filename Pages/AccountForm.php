@@ -77,7 +77,7 @@
     <div class="row m-1">
             <div class="col"> Aadhaar No</div>
               <div class="col-8">
-              <input  data-id="aadhar" data-fiels="aadhar"autocomplete="off" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input  data-id="aadhar" data-field="aadhar"autocomplete="off" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
    
@@ -150,8 +150,8 @@ input[type=number] {
     <div class="row m-1">
             <div class="col">GSTIN/UIN Number</div>
             <div class="col-7"> 
-            <input type="hidden" data-field="openingBalenceCr" value="0">  
-            <input type="hidden" data-field="openingBalenceDr" value="0">  
+            <input type="hidden" data-id="openingBalanceCr" data-field="openingBalanceCr" value="0">  
+            <input type="hidden" data-id="openingBalanceDr" data-field="openingBalanceDr" value="0">  
               <input data-id="gstin" data-field="gst" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
               </div>
     </div>
@@ -219,6 +219,13 @@ input[type=number] {
    var AccountForm=new DataForm("AccountForm"); 
    
    AccountForm.init = function(){
+    AccountForm.openingBalanceCrDr.onchange=function(r){
+      AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
+      if(r.target.value==1)
+      AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
+      else
+      AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
+      } ;
     this.name.onkeyup=function(e){
            AccountForm
           .printName.value=AccountForm
@@ -241,7 +248,7 @@ input[type=number] {
             AccountForm.account=obj;
             this.populateWith(obj);
 
-            this.save.onclick=function(){  AccountForm.updateItem();
+            this.save.onclick=function(){  AccountForm.updateAccount();
                      // confirm(AccountForm.item + "Update ele");
                       
                       };
@@ -268,15 +275,15 @@ input[type=number] {
  AccountForm.saveAccount= function(){
     //if(!this.validate())
      //     return;
-    if( AccountForm.openingBalanceCrDr.value==1 ){
-     AccountForm.dataFields[openingBalenceCr].value=AccountForm.openingBalance.value;
-     AccountForm.dataFields[openingBalenceDr].value="0";
-     }
-    else{
-      AccountForm.dataFields[openingBalenceCr].value="0"; 
-    AccountForm.dataFields[openingBalenceDr].value=AccountForm.openingBalance.value;
-    }
-   // console.log(AccountForm.dataFields);
+   
+   AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
+   if( AccountForm.openingBalanceCrDr.value==1){
+      AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
+      }
+      else{
+      AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
+      }
+
     AccountForm.sendData("../functions.php?action=saveaccount&")
     .then(function(res){
 
@@ -294,6 +301,21 @@ input[type=number] {
      
 }
 
+AccountForm.updateAccount()=function(){
+
+  if(!this.validate())
+          return;
+    AccountForm.sendData("../functions.php?action=updateaccount&")
+     .then(function(res){
+          res=JSON.parse(res);
+          console.log(res);
+           if(res.success)
+           AccountForm.showSuccess(res.message);
+            else
+            AccountForm.showError(res.message);
+     });
+
+}
        
  
 
