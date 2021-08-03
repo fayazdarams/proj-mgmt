@@ -68,8 +68,8 @@ function filterAccounts()
        };
        del.onclick=function(){
              // console.log(cell);
-             if(confirm("Delete item?")){
-             AccountsTable.deleteItem(cell._cell.row.data);
+             if(confirm("Delete Account?")){
+             AccountsTable.deleteAccount(cell.getRow().getData().id);
              this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
              }
        };
@@ -84,17 +84,18 @@ function filterAccounts()
 
       this.table.setData("../functions.php?action=getallaccounts");
   };
-  AccountsTable.deleteItem=function(row){
+  AccountsTable.deleteAccount=function(row){
    
    var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
+              console.log(this.responseText);
              var obj=JSON.parse(this.responseText);
               if(obj.success)
-              AccountsTable.table.deleteRow(row.id);
+              AccountsTable.table.deleteRow(row);
           };
           }
-          xhttp.open("GET", "../functions.php?action=deleteitem&id="+row.id, true);
+          xhttp.open("GET", "../functions.php?action=deleteaccount&id="+row, true);
           xhttp.send();
 
   };
