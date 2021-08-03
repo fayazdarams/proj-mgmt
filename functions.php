@@ -9,6 +9,7 @@ $u=new User();
     case "test":
          echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
       break;
+
     case "newsaledetails":
      // $u->initConnection();
        $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
@@ -148,21 +149,7 @@ $u=new User();
             echo $u->getAllReceiptPromotions();
             break;
 
-    case "deleteitem":
-      $rs= $u->rawQuery("DELETE FROM items WHERE id = ". $_REQUEST["id"] .";");
-      if($rs)
-         echo '{"success":true,"message":"Item deleted successfuly!"}';
-      else
-         echo '{"success":false,"message":"Error!"}';
-      break;
-    case "saveitem":
-        $vals=getParams($_REQUEST);
-        $rs=$u->rawQuery("INSERT INTO items values $vals");
-       if($rs)
-        echo '{"success":true,"message":"Data entered successfuly!"}';
-        else
-        echo '{"success":false,"message":"Unknown Error!"}';
-       break;
+   
 
      case "dashboardinfo":
             $rs=$u->rawQuery("SELECT 1 from items");
@@ -175,6 +162,47 @@ $u=new User();
              }  
         break;
 
+        case "saveitem":
+         $vals=getParams($_REQUEST);
+         $rs=$u->rawQuery("INSERT INTO items values $vals");
+        if($rs)
+         echo '{"success":true,"message":"Data entered successfuly!"}';
+         else{
+            $err=mysqli_error($u->getConnection());
+         echo '{"success":false,"message":"'.$err.'"}';
+          }
+        break;
+
+        case "deleteitem":
+         $rs= $u->rawQuery("DELETE FROM items WHERE id = ". $_REQUEST["id"] .";");
+         if($rs)
+            echo '{"success":true,"message":"Item deleted successfuly!"}';
+         else
+            echo '{"success":false,"message":"Error!"}';
+         break;
+
+    case "updateitem":
+      $id=$_REQUEST["id"];
+      $name=$_REQUEST["name"];
+      $q=  getUpdateQuery("items",$_REQUEST,array("action","id"),"id=$id");
+
+      $rs=$u->rawQuery("SELECT 1 FROM items WHERE name LIKE '$name' AND id != $id;");
+      if(mysqli_num_rows($rs)>0){
+         echo '{"success":false,"message":"An item with the same name already exists!"}';
+      }
+      else{
+         $rs=$u->rawQuery("$q");
+         if($rs)
+          echo '{"success":true,"message":"Item updated successfuly!"}';
+         else {
+            $err=mysqli_error($u->getConnection());
+         echo "{'success':false,'message':'$err'}";
+          }
+        }
+      //  echo "Qr: "  . $q;    
+      break;
+
+/*
     case "updateitem":
 
          $id = $_REQUEST["id"];     
@@ -230,6 +258,8 @@ $u=new User();
           // $u->closeConnection();  
 
        break; 
+
+ */       
        case "updatesettings":
          $id = $_REQUEST["id"];     
          $gst = $_REQUEST["gst"]; 
@@ -365,7 +395,7 @@ $u=new User();
 }
 
 
- function getParams($arr,$exclude){
+ function getParams($arr){
    $str="(";
    $ct=0;
    foreach($arr as $key => $val){

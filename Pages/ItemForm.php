@@ -141,7 +141,7 @@
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input data-field="selfVlauePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="selfValuePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -260,7 +260,7 @@ ItemForm.init = function(){
            return rval;
           
        }
-       
+      /* 
        ItemForm.getFieldsAsObject=function(){
        
           var item ={
@@ -282,16 +282,23 @@ ItemForm.init = function(){
           };
           return item;
        }
+       */
  ItemForm.updateItem= function(){
        if(!this.validate())
           return;
 
-
-          ItemForm.sendData("../functions.php?action=test&")
+          ItemForm.sendData("../functions.php?action=updateitem&")
      .then(function(res){
-        alert(res);
+          res=JSON.parse(res);
+          console.log(res);
+           if(res.success)
+            ItemForm.showSuccess(res.message);
+            else
+            ItemForm.showError(res.message);
      });
+
   return;
+  /*
         var item =this.getFieldsAsObject();
         item.id=this.item.id;
         var link="";
@@ -316,7 +323,7 @@ ItemForm.init = function(){
           }
           xhttp.open("GET", "../functions.php?action=updateitem&"+link, true);
           xhttp.send();
-
+*/
        };
 
 
@@ -331,6 +338,7 @@ ItemForm.init = function(){
           this.sendData("../functions.php?action=saveitem")
           .then(
             function(response){
+              alert(response);
               var obj=JSON.parse(response);
               if(obj.success)
                 ItemForm.showSuccess(obj.message);
