@@ -64,7 +64,7 @@
                     <td height="25" align="left" ></td>
                 </tr>
                 </tr>
-                    <td height="25" align="left" ><strong>Vehicle N0: </strong></td>
+                    <td height="25" align="left" ><strong>Vehicle No: </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
                 </tr>
@@ -120,10 +120,12 @@
       </tr>
        <tr><td  class="invoice-item-heading" colspan="6"> </td></tr>
       <tr>
-          <td width="100%" colspan="4" class="invoice-item-heading"><strong>AMOUNT</strong></td>
+          <td width="100%" colspan="4" class="invoice-item-heading"><strong>Total Quantity</strong></td>
           <td  class="invoice-item-heading"><strong>Grand Total</strong></td>
-          <td  class="invoice-item-heading"><strong>t6767</strong></td>
+          <td  class="invoice-item-heading"><strong>86767</strong></td>
      </tr> 
+
+     
     </table>
        
     </td>
@@ -180,12 +182,7 @@ var ReceiptPage=new DataForm("section-to-print");
 ReceiptPage.init=function(){};
 ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
 
-                                           //  <tr>
-                                          //  <td>102 MANNN (12/04/2021 - 01/08/2021)</td>
-                                          //  <td class="text-center">1</td>
-                                          //  <td class="text-center"><i class="fas fa-rupee-sign"></i>25.00</td>
-                                        //</tr>
-                                    
+                                          
    this.tbody;
 
     var data=[
