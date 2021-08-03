@@ -89,7 +89,14 @@ return data.account; // only allow the name cell to be edited if account field i
             paginationSize: 10, //allow 7 rows per page of data
             headerSort: false,
             responsiveLayout:"hide",
-            
+            rowFormatter:function(row)
+            {
+                    var data = row.getData(); //get data object for row
+                    if(data.col == "blue")
+                    {
+                        row.getElement().style.backgroundColor = "#A6A6DF"; //apply css change to row element
+                    }
+            },
             columns:
             [
                 { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
@@ -148,16 +155,11 @@ return data.account; // only allow the name cell to be edited if account field i
               },
               
               {
-                  title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered)
-                  {
-                        var p=document.createElement("hr");
-                        var str='<span onclick="tableData.shift();" class="text-danger pl-1"><i class="fa fa-trash fa-fw"></i></span>';
-                        var  rowData=cell.getRow().getData();
-                        if(rowData.filled)
-                            return str;
-                         else
-                              return str;
-                  } 
+                  formatter:"buttonCross", align:"center", title:"del", headerSort:false,
+                cellClick:function(e, cell)
+                            {
+                                    cell.getRow().delete();
+                            }
               }
 
 
