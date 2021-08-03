@@ -462,6 +462,7 @@ function showSalesForm(){
 function showReceiptFormSingleEntry(){
    clearMainContainer();
    mainContainer.appendChild( ReceiptFormSingleEntry.getRoot());
+   ReceiptFormSingleEntry.newReceipt();
   }
 
 function showReceiptFormDoubleEntry(){

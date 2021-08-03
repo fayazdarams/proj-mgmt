@@ -33,182 +33,187 @@
 </style>
 
 <script>
-    var ReceiptFormSingleEntry = new DataForm("ReceiptFormSingleEntry");
-    ReceiptFormSingleEntry.init = function() 
-    {
-        var clearNotFilledFormatter = function(cell, formatterParams, onRendered) 
+        var ReceiptFormSingleEntry=new DataForm("ReceiptFormSingleEntry"); 
+      
+        ReceiptFormSingleEntry.init = function()
         {
-            var rowData = cell.getRow().getData();
-            if (rowData.filled)       return cell.getValue();
-            else    return "";
-        };
-        
- var editCheck = function(cell){
- var data = cell.getRow().getData();
-return data.account; // only allow the name cell to be edited if account field is filled
-}
-        
-        
-        
-        var nameEditorParams = 
-        {
-            showListOnEmpty: true, //show all values when the list is empty,
-            freetext: false, //allow the user to set the value of the cell to a free text entry
-            allowEmpty: true, //allow empty string values
-            searchFunc: function(term, values)
-            { //search for exact matches
-                var _this = this;
-                var matches = [];
-                values.forEach(function(o) 
-                {
-                    if (o.name.toLowerCase().indexOf(term.toLowerCase()) == 0) 
-                    {
-                        matches.push(o.name);
-                    }
-                });
-                if (matches.length == 0) 
-                {
-                      ReceiptFormSingleEntry.queryServer("../functions.php?action=accountlistname&key=" + term)
-                      .then(function(response) 
-                      {
-                            var obj = JSON.parse(response);
-                            if(obj.values.length>0)
-                                  _this.values=obj.values
-                      }).catch(function(errorCode) {});
-                }
-                return matches;
-            },
-            searchingPlaceholder: "Filtering ...", //set the search placeholder
-            //emptyPlaceholder: "(Not found)", //set the empty list placeholder
-            values: []
-        };
-        this.table = new Tabulator(this.tableContainer,
-        {
-            layout: "fitColumns", //fit columns to width of table
-            height: 430,
-            paginationSize: 10, //allow 7 rows per page of data
-            headerSort: false,
-            responsiveLayout:"hide",
-            rowFormatter:function(row)
+            var clearNotFilledFormatter=function(cell, formatterParams, onRendered)
             {
-                    var data = row.getData(); //get data object for row
-                    if(data.col == "blue")
+                var  rowData=cell.getRow().getData();
+            };
+        
+            ReceiptFormSingleEntry.newReceipt=function()
+            {
+                
+                ReceiptFormSingleEntry.save.onclick=ReceiptFormSingleEntry.saveReceipt;
+                ReceiptFormSingleEntry.cancel=function() { showSalesTable() };
+                var rows=[];
+                for(var i=1;i<2;i++)
+                    rows.push( {serialNo: i,accountName: "", mode: "0",receiptDate: "20/10/2020",amount: "1000",remarks: "My first Receipt thru form", ac:"",filled:false,} );
+                    ReceiptFormSingleEntry.table.setData(rows);
+            }
+        
+    
+            var editCheck = function(cell)
+            {
+                var data = cell.getRow().getData();
+                //console.log(data);
+                data.filled=true;
+                return data.accountName; // only allow the name cell to be edited if account is filled
+            }
+            
+            var nameEditorParams = 
+            {
+                showListOnEmpty: true, //show all values when the list is empty,
+                freetext: false, //allow the user to set the value of the cell to a free text entry
+                allowEmpty: true, //allow empty string values
+                searchFunc: function(term, values)
+                { //search for exact matches
+                    var _this = this;
+                    var matches = [];
+                    values.forEach(function(o) 
                     {
-                        row.getElement().style.backgroundColor = "#A6A6DF"; //apply css change to row element
+                        if (o.name.toLowerCase().indexOf(term.toLowerCase()) == 0) 
+                        {
+                            matches.push(o.name);
+                        }
+                    });
+                    if (matches.length == 0) 
+                    {
+                        ReceiptFormSingleEntry.queryServer("../functions.php?action=accountlistname&key=" + term)
+                        .then(function(response) 
+                        {
+                                var obj = JSON.parse(response);
+                                if(obj.values.length>0)
+                                    _this.values=obj.values
+                        }).catch(function(errorCode) {});
                     }
-            },
-            columns:
-            [
-                { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
-               
-                { title: "Account",field: "account",width: 300,editor: "autocomplete",
-                    cellEdited: function(cell) 
-                    {
-                        var val = cell.getValue();
-                        var rowData = cell.getRow().getData();
-                        var accounts = ReceiptFormSingleEntry.table.getColumnDefinitions()[1].editorParams.values;
-                        rowData.filled = false;
-
-                    }, editorParams: nameEditorParams
+                    return matches;
                 },
-                              
-               
-                { title: "Mode", field: "mode",  width: 70,  editable:editCheck, editor:"select", 
-                    editorParams:
-                    {
-                        values:
-                        [ 
-                          { label:"Cash",value:"Cash"},
-                          { label:"Bank", value:"Bank"},
-                          { label:"Cheque", value:"Cheque"}
-                        ]  
-                        
-                    }
-                    
+                searchingPlaceholder: "Filtering ...", //set the search placeholder
+                //emptyPlaceholder: "(Not found)", //set the empty list placeholder
+                values: []
+            };
+            
+            this.table = new Tabulator(this.tableContainer,
+            {
+                layout: "fitColumns", //fit columns to width of table
+                height: 430,
+                paginationSize: 10, //allow 7 rows per page of data
+                headerSort: false,
+                responsiveLayout:"hide",
+                rowFormatter:function(row)
+                {
+                        var data = row.getData(); //get data object for row
+                        if(data.col == "blue")
+                        {
+                            row.getElement().style.backgroundColor = "#A6A6DF"; //apply css change to row element
+                        }
                 },
-                { title: "Date", field: "DateTime",  width: 100, editable:editCheck ,editor:"input", formatter:"datetime",   //datetime
-                  formatterParams:{  
-                      inputFormat:"DD/MM/YYYY",    outputFormat:"DD/MM/YYYY", invalidPlaceholder:""
-                         },
-                         editable:editCheck,
-                },
+                columns:
+                [
+                    { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
+                
+                    { title: "Account",field: "accountName",width: 300,editor: "autocomplete",
+                        cellEdited: function(cell) 
+                        {
+                            var val = cell.getValue();
+                            var rowData = cell.getRow().getData();
+                            var accounts = ReceiptFormSingleEntry.table.getColumnDefinitions()[1].editorParams.values;
+                        }, editorParams: nameEditorParams
+                    },
                                 
-                             
-              {
-                  title: "Amount", field: "amount", width:100, 
-                  formatter:"money", formatterParams:
-                  {
-                    decimal:".",
-                    thousand:",",
+                
+                    { title: "Mode", field: "mode",  width: 70,  editable:editCheck, editor:"select", 
+                        editorParams:
+                        {
+                            values:
+                            [ { label:"Cash",value:0},  { label:"Bank", value:1}, { label:"Cheque", value:2} ]  
+                        }
+                        
+                    },
 
-                  },
-                 editor: "number" ,
-                 editable:editCheck,
-                 bottomCalc:"sum", bottomCalcParams :{ precision:2}
-              },
-                            
-              {
-                  title: "short  Narration",
-                  field: "remarks",
-                  editor: "number",
-                  editable:editCheck,
-              },
-              
-              {
-                  formatter:"buttonCross", align:"center", title:"del", headerSort:false,
-                cellClick:function(e, cell)
-                            {
-                                    cell.getRow().delete();
-                            }
-              }
+                    { title: "Date", field: "receiptDate",  width: 100, editable:editCheck ,editor:"input", formatter:"datetime",   //datetime
+                    formatterParams:{  inputFormat:"DD/MM/YYYY",    outputFormat:"DD/MM/YYYY", invalidPlaceholder:""},
+                    },
+                    
+                    {
+                    title: "Amount", field: "amount", width:100, editor: "number" , editable:editCheck,
+                    formatter:"money", formatterParams: { decimal:".", thousand:","},                 
+                    bottomCalc:"sum", bottomCalcParams :{ precision:2}
+                    },
+                    {
+                    title: "short  Narration", field: "remarks",    editor: "input",  editable:editCheck
+                    },
+                    {
+                    formatter:"buttonCross", align:"center", title:"", headerSort:false,
+                        cellClick:function(e, cell) {cell.getRow().delete(); }
+                    }
+            ]
 
-
-
-
-          ]
-
-        });
-        var rows = [];
-        for (var i = 1; i < 101; i++)
-            rows.push( {serialNo: i,account: "", mode: "",Date: "",amount: "",remarks: "" } );
-            this.table.setData(rows);
+            });
+            
     }; //End init function
-    ReceiptFormSingleEntry.getFilledSalesTableData = function() 
-    {
-      var _data = [];
-      var row;
-      var currentData = ReceiptFormSingleEntry.table.getData();
-      var rowsCount = currentData.length;
-      var serialNo = 1;
-      for (var i = 0; i < rowsCount; i++)
-      if (currentData[i].filled) 
-      {
-          row = {};
-          Object.assign(row, currentData[i]);
-          row.serialNo = serialNo++;
-          row.transactionType = 1;
-          _data.push(row);
-      }
-      return _data;
-    }
-    ReceiptFormSingleEntry.saveSale = function() 
-    {
-        var _data = [];
-        var row;
-        var currentData = ReceiptFormSingleEntry.table.getData();
-        var rowsCount = currentData.length;
-        var serialNo = 1;
-        for (var i = 0; i < rowsCount; i++)
-          if (currentData[i].filled) 
-          {
-              row = {};
-              Object.assign(row, currentData[i]);
-              row.serialNo = serialNo++;
-              row.transactionType = 1;
-              _data.push(row);
-          }
-          console.log(_data);
-      }
 
+
+    ReceiptFormSingleEntry.getFilledReceiptTableData=function()
+    {
+        var _data=[];
+        var row;
+        var currentData=ReceiptFormSingleEntry.table.getData();
+        var rowsCount= currentData.length;
+        
+        var serialNo=1;
+        for(var i=0;i<rowsCount;i++)
+            if(currentData[i].filled)
+            {
+                row={};
+                Object.assign(row, currentData[i]);
+                _data.push(row);
+            }
+            return _data;     
+    }
+   
+    ReceiptFormSingleEntry.saveReceipt=function()
+    {
+        
+        var receiptTableData=[];
+        var data=ReceiptFormSingleEntry.getFilledReceiptTableData();
+        
+        
+        data.forEach(function(row)
+        {
+            var obj=
+            {
+                accountId:1, //Todo Account Id to be collected Here
+                entryDate: row.receiptDate,
+                receiptDate: row.receiptDate,
+                mode: row.mode,
+                amount: row.amount,
+                remarks:row.remarks,
+             };
+             receiptTableData.push(obj);
+        });
+                
+        var totalData=
+        {
+            receiptData:JSON.stringify(receiptTableData)
+        };
+        
+        console.log("JSON Data is : ",totalData);
+        ReceiptFormSingleEntry.sendJSON("../functions.php?action=savereceipt",totalData)
+        .done(function(res)
+        {
+            alert(res);
+            res=JSON.parse(res);
+            if(res.status)
+            {
+                ReceiptFReceiptFormSingleEntry.showSuccess(res.message);
+                ReceiptFormSingleEntry.newReceipt();
+            }
+            else
+            ReceiptFormSingleEntry.showError(res.message); 
+        } );
+    }
      
 </script>
