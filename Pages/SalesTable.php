@@ -37,8 +37,11 @@ SalesTable.filter=function(el)
             paginationSize:10,         //allow 7 rows per page of data
            // movableColumns:true,  
            dataTree:true,
+           dataTreeStartExpanded:true,
+           dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
+           rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
-              {title:"Date", field:"Date", sorter:"string"},   //width:890
+              {title:"Date", field:"Date"},   //width:890
               {title:"Vch/Bill No", field:"Vch/Bill No", sorter:"string", hozAlign:"left"},
               {title:"Account", field:"Account Name", sorter:"string" },
               {title:"Item", field:"Item Name", sorter:"string" },
@@ -101,20 +104,18 @@ SalesTable.filter=function(el)
                if(vno!=_data["Vch/Bill No"]){
                   vno=_data["Vch/Bill No"];
                   groups.push(_data);
-                  // gno++;
-                   groups[ groups.length-1]._children=[];
                   }
-                  else{
+             else{
                     _data["Date"]="";
                     _data["Vch/Bill No"]="";
                     _data["Account Name"]="";
+                     if(! groups[ groups.length-1]._children)
+                       groups[ groups.length-1]._children=[];
                      groups[groups.length-1]._children.push(_data);
 
                   }
                  
            }  
-                console.log(groups);
-                console.log("END GR");
                 SalesTable.table.setData(groups);
         }
       );
