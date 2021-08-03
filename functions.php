@@ -6,6 +6,9 @@ if(isset($_REQUEST["action"])){
 //sleep(2);
 $u=new User();
  switch($action){
+    case "test":
+         echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
+      break;
     case "newsaledetails":
      // $u->initConnection();
        $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
@@ -362,11 +365,11 @@ $u=new User();
 }
 
 
- function getParams($arr){
+ function getParams($arr,$exclude){
    $str="(";
    $ct=0;
    foreach($arr as $key => $val){
-      if($key!="action"){
+      if($key!="action"){   //  $key!="action"
            if($val=='')
              $val='NULL';
              else
@@ -380,6 +383,28 @@ $u=new User();
   }
 
  $str =$str . ");";
+ return $str;
+ }
+
+
+ function getUpdateQuery($tableName,$arr,$exclude,$condition){
+   $str="UPDATE $tableName SET ";
+   $ct=0;
+   foreach($arr as $key => $val){
+      if(!in_array($key,$exclude)){   //  $key!="action"
+           if($val=='')
+             $val='NULL';
+             else
+             $val="'$val'"; 
+         if($ct==0)
+            $str = $str . "$key=" . $val . "";
+         else 
+            $str = $str . ",$key=" . $val . "";
+         $ct++;
+      }
+  }
+
+ $str =$str . " WHERE $condition;";
  return $str;
  }
   

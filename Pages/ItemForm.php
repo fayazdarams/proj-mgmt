@@ -16,28 +16,30 @@
                 Name
               </div>
               <div class="col-8">
-               <input data-field="_1" type="hidden"> 
-              <input data-field="_2" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
+               <input data-field="id" type="hidden"> 
+              <input data-field="name" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
+    </div>
+
+    <div class="row m-1">
+            <div class="col">Print Name</div>
+              <div class="col-8">
+              <input data-field="printName" data-id="printName" autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="Print Name">
+               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input data-field="_3" autocomplete="off" data-id="alias" type="text" class="form-control form-control-sm" placeholder="">
+              <input data-field="alias" data-id="alias" autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
-    <div class="row m-1">
-            <div class="col">Print Name</div>
-              <div class="col-8">
-              <input autocomplete="off" data-field="_4" data-id="printName" type="text" class="form-control form-control-sm" placeholder="Print Name">
-               </div>  
-    </div>
+  
 
   
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
-    <textarea data-field="_5" data-id="description" style="border-width:0px;" rows=4></textarea>
+    <textarea data-field="description" data-id="description" style="border-width:0px;" rows=4></textarea>
 
    </fieldset>
 
@@ -59,7 +61,7 @@
     <div class="row m-1">
             <div class="col-7">  Unit </div>
               <div class="col">
-              <select data-field="_6" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
+              <select data-field="unitId" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
            // include "../user.php";
            // unset($u);
@@ -81,14 +83,14 @@
     <div class="row m-1">
             <div class="col-8">Opening stock Quantity</div>
               <div class="col">
-              <input data-field="_7" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="openingStockQuantity" data-id="openingStockQuantity" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col-8" >Opening stock(Value)</div>
               <div class="col">
-              <input data-field="_8" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
+              <input data-field="openingStockValue" data-id="openingStockValue" style="max-width:80px;" type="number" value="0.0" class="form-control form-control-sm" placeholder="">
            </div>  
     </div>
 
@@ -105,25 +107,25 @@
 <!-- ITEM PRICE INFO  -->
 <fieldset class="card px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
-    
-    <div class="row m-1">
-            <div class="col-8"> Sales Price(Dozen)</div>
-              <div class="col">
-              <input data-field="_9" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
-               </div>  
-    </div>
-
     <div class="row m-1">
             <div class="col-8">  Purchase Price(Dozen) </div>
               <div class="col">
-              <input data-field="_10" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="purchasePrice" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
+   
+    <div class="row m-1">
+            <div class="col-8"> Sales Price(Dozen)</div>
+              <div class="col">
+              <input data-field="salesPrice" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+
     
     <div class="row m-1">
          <div class="col-8">MRP.(Dozen)  </div>
               <div class="col">
-              <input data-field="_11" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="mrp" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
           </div>  
     </div>
 
@@ -132,14 +134,14 @@
     <div class="row m-1">
          <div class="col-8">Min Sales Price(Doz)  </div>
               <div class="col">
-              <input data-field="_12" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minSalesPrice" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8"> Self Value Price(Dozen)</div>
               <div class="col">
-              <input data-field="_13" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="selfVlauePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  
     </div>
 
@@ -155,14 +157,14 @@
     <div class="row m-1">
          <div class="col-8">Minimum Stock Level(Qty)</div>
               <div class="col">
-              <input data-field="_14" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minStockLevel" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
     </div>  
     </div>
 
     <div class="row m-1">
          <div class="col-8">Reorder Stock Level(Qty)</div>
               <div class="col">
-              <input data-field="_15" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input data-field="minReorderLevel" data-id="minReorderLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
@@ -241,25 +243,8 @@ ItemForm.init = function(){
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
-       /*
-       ItemForm.clear=function(){
-        this.name.value="";
-        this.alias.value="";
-        this.printName.value="";
-        this.description.value="";
-        this.openingStockQuantity.value="0";
-        this.openingStockValue.value="0";
-        this.salesPrice.value="0";
-        this.purchasePrice.value="0";
-        this.mrp.value="0";
-        this.minSalesPrice.value="0";
-        this.selfValuePrice.value="0";
-        this.minStockLevel.value="0";
-        this.minReorderLevel.value="0";
-        this.messageBox.style.visibility="hidden";
-
-       }; 
-       */
+      
+       
        ItemForm.validate=function(){
          var rval=true;
          if(this.name.value.length==0){
@@ -274,35 +259,6 @@ ItemForm.init = function(){
          }
            return rval;
           
-       }
-         // ToDo Remove this function
-       ItemForm.populateWith=function(obj){
-        this.name.value=obj.name;
-        this.alias.value=obj.alias;
-        this.printName.value=obj.printName;
-        this.description.value=obj.description;
-     var ct=this.unit.children.length;
-     var child;
-     
-        for(var i=0;i<ct;i++){
-          child=this.unit.children[i];
-           if(child.value==obj.unitId)
-              child.setAttribute("selected","true");
-            else
-            child.removeAttribute("selected");  
-        }
-
-      this.openingStockQuantity.value=obj.openingStockQuantity;
-      this.openingStockValue.value=obj.openingStockValue;
-      this.salesPrice.value=obj.salesPrice;
-      this.purchasePrice.value=obj.purchasePrice;
-      this.mrp.value=obj.mrp;
-      this.minSalesPrice.value=obj.minSalesprice;
-      this.selfValuePrice.value=obj.selfValuePrice;
-      this.minStockLevel.value=obj.minimumStockLevel;
-      this.minReorderLevel.value=obj.reorderStockLevel;
-      this.messageBox.style.visibility="hidden";
-
        }
        
        ItemForm.getFieldsAsObject=function(){
@@ -329,6 +285,13 @@ ItemForm.init = function(){
  ItemForm.updateItem= function(){
        if(!this.validate())
           return;
+
+
+          ItemForm.sendData("../functions.php?action=test&")
+     .then(function(res){
+        alert(res);
+     });
+  return;
         var item =this.getFieldsAsObject();
         item.id=this.item.id;
         var link="";
@@ -355,16 +318,6 @@ ItemForm.init = function(){
           xhttp.send();
 
        };
- ItemForm.showError=function(msg){
-        this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };
- ItemForm.showSuccess=function(msg){
-        this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
-        this.messageBox.innerHTML=msg;
-        this.messageBox.style.visibility="visible";
-       };     
 
 
 
