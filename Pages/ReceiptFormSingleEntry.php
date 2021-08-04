@@ -336,7 +336,6 @@
         ReceiptFormSingleEntry.sendJSON("../functions.php?action=savereceipt",totalData)
         .done(function(res)
         {
-            alert(res);
             res=JSON.parse(res);
             if(res.success)
             {
