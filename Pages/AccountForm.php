@@ -245,7 +245,8 @@ input[type=number] {
            this.cancel.onclick=showAccountsTable;
        }
        AccountForm.editAccount=function(obj){
-            AccountForm.account=obj;
+            AccountForm.clear();
+           // AccountForm.account=obj;
             this.populateWith(obj);
 
             this.save.onclick=function(){  AccountForm.updateAccount();
@@ -264,7 +265,7 @@ input[type=number] {
          var rval=true;
          if(this.name.value.length==0){
             rval=false;
-            alert("Empty Account Name");
+            AccountForm.showError("Empty Account Name");
             this.name.focus();
          }
          
@@ -273,8 +274,8 @@ input[type=number] {
        }
 
  AccountForm.saveAccount= function(){
-    //if(!this.validate())
-     //     return;
+    if(!this.validate())
+          return;
    
    AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
    if( AccountForm.openingBalanceCrDr.value==1){
