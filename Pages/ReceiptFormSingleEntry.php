@@ -116,7 +116,9 @@
     editor.style.boxSizing = "border-box";
 
     //Set value of editor to the current value of the cell
-    editor.value = cell.getValue();  //moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD")
+    //console.log(cell.getValue());
+   // console.log( moment(cell.getValue(), "DD/MM/YYYY").format("DD/MM/YYYY"));
+    editor.value =   moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD");
     onRendered(function(){
         editor.focus();
         editor.style.css = "100%";
@@ -124,8 +126,8 @@
 
     //when the value has been set, trigger the cell to update
     function successFunc(e){
-       
-        success(moment(editor.value, "YYYY-MM-DD").format("YYYY-MM-DD"));   // DD/MM/YYYY
+        // success(editor.value);
+        success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY"));   // DD/MM/YYYY
     }
     editor.addEventListener("keydown", function(e){  //  change
      
@@ -174,13 +176,14 @@
                             {
                                 if(a.name==val)
                                 {
-                                    cell.getRow().getData().accountId=a.id;
-                                    cell.getRow().getData().filled=true;
+                                    rowData.accountId=a.id;
+                                    rowData.filled=true;
+                                    ReceiptFormSingleEntry.autoFillReceiptRow(cell);
                                   //  console.log(a);
                                 }
                                   
                             });
-                            ReceiptFormSingleEntry.autoFillReceiptRow(cell);
+                           
                         }, editorParams: nameEditorParams
                     },
                                 
@@ -189,7 +192,28 @@
                         editorParams:
                         {
                             values:
-                            [ { label:"Cash",value:"Cash"},  { label:"Bank", value:"Bank"}, { label:"Cheque", value:"Cheque"} ]  
+                            [ { label:"Cash",value:0}, 
+                             { label:"Bank", value:1},
+                              { label:"Cheque", value:2} 
+                              ]  
+                        },
+                        formatter:function(cell, formatterParams, onRendered){
+                          //  console.log("Invoked before");
+                                 if(!cell.getRow().getData().filled)
+                                     return "";
+
+                                  //   console.log("Invoked");
+                               var p= cell.getColumn().getDefinition().editorParams.values; 
+                               
+                               var rval="";
+                                for(var i=0;i<p.length;i++)
+                                    if(p[i].value==cell.getValue()){
+                                        rval =p[i].label;
+                                        break;
+                                    }
+                                  return rval;  
+                                                   
+
                         }
                         
                     },
@@ -252,8 +276,9 @@
 
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
-        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:moment(new Date(), "YYYY-MM-DD").format("YYYY-MM-DD")});
+        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
         ReceiptFormSingleEntry.table.navigateRight();
+        ReceiptFormSingleEntry.table.redraw(true);
     }
 
 
@@ -288,24 +313,11 @@
         data.forEach(function(row)
         {
            
-            switch(row.mode) 
-            {
-                    case "Cash":
-                        row.mode=0;
-                        break;
-                    case "Bank":
-                        row.mode=1;
-                    break;
-                    case "Cheque":
-                        row.mode=2;
-                    break;
-            }
-           
             var obj=
             {
                 accountId:row.accountId, //Todo Account Id to be collected Here
                 entryDate: row.receiptDate,
-                receiptDate: row.receiptDate,
+                receiptDate:  moment(row.receiptDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.receiptDate,
                 mode: row.mode,
                 amount: row.amount,
                 remarks:row.remarks,
