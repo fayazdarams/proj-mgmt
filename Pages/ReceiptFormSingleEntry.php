@@ -338,7 +338,7 @@
         {
             alert(res);
             res=JSON.parse(res);
-            if(res.status)
+            if(res.success)
             {
                 ReceiptFormSingleEntry.showSuccess(res.message);
                 ReceiptFormSingleEntry.newReceipt();

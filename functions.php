@@ -103,15 +103,9 @@ $u=new User();
                if($party && mysqli_num_rows($party)>0)
                    $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
                $salesDetail=$u->query("SELECT * FROM sales_detail WHERE transactionId=$vno");
-             //  if($salesDetail && mysqli_num_rows($salesDetail)>0)
-             //     $salesDetail=mysqli_fetch_array($salesDetail,MYSQLI_ASSOC);
-             //   else 
-             //   $salesDetail=array();
+            
                $salesSundry=$u->query("SELECT * FROM sales_sundry WHERE transactionId=$vno");
-             //  if($salesSundry && mysqli_num_rows($salesSundry)>0)
-             //     $salesSundry=mysqli_fetch_array($salesSundry,MYSQLI_ASSOC);
-             //   else
-             //   $salesSundry=array();
+            
                   echo '{
                       "party": '. json_encode($party) .',
                       "sale": '. json_encode($sale) .',
@@ -409,9 +403,9 @@ $u=new User();
                  
            }
            if($err)
-               echo json_encode('{"status":"false", "message":"' . mysqli_error($u->getConnection()) . '"}');
+               echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
              else
-                echo json_encode('{"status":"true", "message":"Done!"}');
+                echo json_encode('{"success":true, "message":"Done!"}');
         
          break;
   
