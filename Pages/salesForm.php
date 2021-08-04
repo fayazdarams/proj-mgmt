@@ -141,21 +141,39 @@ input[type=number] {
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
            
-           
            var rows=[];
        for(var i=1;i<101;i++)
-          rows.push({serialNo:i, name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+          rows.push({serialNumber:i, name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
          SalesForm.table.setData(rows);
           var sundryRows=[];
           for(var i=1;i<17;i++)
-          sundryRows.push({serialNo:i, type: "",sign: "%",at:"12",unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
+          sundryRows.push({serialNumber:i, type: "",sign: "%",at:"12",unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
            SalesForm.sundryTable.setData(sundryRows);
           
       })
       .catch(function(e){console.log("Quey server err "+e)});
       this.registerAutocomplete(this.account); 
    }
-  
+   SalesForm.editSale=function(obj){
+
+    var party,sale,salesDetail,salesSundry;
+      party=obj.party;  
+      sale=obj.sale;
+      salesDetail=obj.salesDetail;
+      salesSundry=obj.salesSundry; 
+     
+
+      salesDetail.forEach(function(e){
+          e.filled=true;
+      }); 
+      salesSundry.forEach(function(e){
+          e.filled=true;
+      });  
+      console.log(salesDetail);
+      SalesForm.table.setData(salesDetail);
+      SalesForm.sundryTable.setData(salesSundry);
+
+   }
 
    
    SalesForm.init = function(){
@@ -215,7 +233,7 @@ input[type=number] {
                     },
            // movableColumns:true,  
       columns:[ //Define Table Columns
-              {title:"#", field:"serialNo",headerSort:false,width:50},
+              {title:"#", field:"serialNumber",headerSort:false,width:50},
               {title:"Product Name", field:"name",width:220, sorter:"string", editor:"autocomplete",cellEdited:function(cell){
                    SalesForm.autoFillSalesRow(cell);
                    cell.getTable().redrawRow(cell); 
@@ -345,7 +363,7 @@ var sundryEditorParams={
                 },
            // movableColumns:true,  
       columns:[ //Define Table Columns
-              {title:"#", field:"serialNo",width:50,headerSort:false},
+              {title:"#", field:"serialNumber",width:50,headerSort:false},
               {title:"Bill Sundry", field:"type", width:220,sorter:"string", editor:"autocomplete",cellEdited:function(cell){
                     //console.log("cell Edited"+cell.getValue());
                             SalesForm.autoFillSundaryRow(cell);
@@ -401,12 +419,12 @@ SalesForm.getFilledSalesTableData=function(){
       var row;
       var currentData=SalesForm.table.getData();
       var rowsCount= currentData.length;
-      var serialNo=1;
+      var serialNumber=1;
         for(var i=0;i<rowsCount;i++)
               if(currentData[i].filled){
                 row={};
                 Object.assign(row, currentData[i]);
-                row.serialNo=serialNo++;
+                row.serialNumber=serialNumber++;
                 row.transactionType=1;
                 _data.push(row);
               }
@@ -434,10 +452,10 @@ SalesForm.saveSale=function(){
      var salesTableData=[];
      var sundryTableData=[];
      var data=SalesForm.getFilledSalesTableData();
-     data.forEach(function(row){
+     data.forEach(function(row){   
          var obj={
               transactionId: partyData.id,
-              serialNumber: row.serialNo,
+              serialNumber: row.serialNumber,
               type: 1,
               itemId: row.itemId,
               promoId:1,
@@ -453,7 +471,7 @@ SalesForm.saveSale=function(){
      data.forEach(function(row){
          var obj={
               transactionId: partyData.id,
-              serialNumber: row.serialNo,
+              serialNumber: row.serialNumber,
               type: row.typeCode,
               value:row.at
 
@@ -537,12 +555,12 @@ SalesForm.getFilledSundryTableData=function(){
       var row;
       var currentData=SalesForm.sundryTable.getData();
       var rowsCount= currentData.length;
-      var serialNo=1;
+      var  serialNumber=1;
         for(var i=0;i<rowsCount;i++)
               if(currentData[i].filled){
                 row={};
                 Object.assign(row, currentData[i]);
-                row.serialNo=serialNo++;
+                row.serialNumber=serialNumber++;
                 //row.transactionType=1;
                 _data.push(row);
               }
