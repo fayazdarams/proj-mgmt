@@ -287,15 +287,17 @@ input[type=number] {
                     } },
               {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
-                  //  console.log(cell);
-                   var p=document.createElement("hr");
-                 //  return ItemsTable.getActionField(cell, formatterParams, onRendered); 
-                   //var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                    var str='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-1"><i class="fa fa-trash fa-fw"></i></span>';
-                    //str+="</div>";
+                  
+                   var p=document.createElement("span");
+                     p.setAttribute("class","text-danger pl-1");
+                     p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+                     p.onclick=function(cell){
+                          alert("de");
+                     }
+                 
                     var  rowData=cell.getRow().getData();
                      if(rowData.filled)
-                      return str;
+                      return p;
                       else
                       return "";
               } },
