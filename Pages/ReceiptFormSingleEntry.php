@@ -248,6 +248,7 @@
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
         ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:moment(new Date(0), "YYYY-MM-DD").format("DD/MM/YYYY")});
+        ReceiptFormSingleEntry.table.navigateRight();
     }
 
 
