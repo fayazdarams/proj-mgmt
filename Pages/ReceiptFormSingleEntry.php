@@ -49,7 +49,7 @@
                 ReceiptFormSingleEntry.cancel=function() { showSalesTable() };
                 var rows=[];
                 for(var i=1;i<20;i++)
-                    rows.push( {serialNo: i,accountName: "", mode: "0",receiptDate: "20/10/2020",amount: "1000",remarks: "My first Receipt thru form", ac:"",filled:false,} );
+                    rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
                     ReceiptFormSingleEntry.table.setData(rows);
             }
         
@@ -58,7 +58,6 @@
             {
                 var data = cell.getRow().getData();
                 //console.log(data);
-                data.filled=true;
                 return data.accountName; // only allow the name cell to be edited if account is filled
             }
             
@@ -124,6 +123,7 @@
                             accounts.forEach(function(a){
                                 if(a.name==val){
                                     cell.getRow().getData().accountId=a.id;
+                                    cell.getRow().getData().filled=true;
                                   //  console.log(a);
                                 }
                                   
@@ -187,8 +187,11 @@
         
         var receiptTableData=[];
         var data=ReceiptFormSingleEntry.getFilledReceiptTableData();
-        
-        
+        if(data.length==0) {
+             alert("Nothing to save!");
+             return;
+        }
+           
         data.forEach(function(row)
         {
             var obj=
