@@ -1,12 +1,16 @@
-<div id="SalesTable" class="container shadow card  pb-4 pt-3 my-4">
+<div id="SalesTable" class="container shadow card  pb-4 pt-0 m-0 ">
+    <div class="row mb-1" style="">
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>SALES </b> </div>
+    </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-1">
+<div class="input-group input-group mb-0">
+<button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success mr-3"><i class="fas fa-box fa-fw"></i> New Sale</button>
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
     <input style="max-width:300px;" onkeyup="SalesTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success ml-3">New Sale</button>
-  </div>
+       
+   </div>
 
 		</div>
 
@@ -37,7 +41,7 @@ SalesTable.filter=function(el)
             paginationSize:10,         //allow 7 rows per page of data
            // movableColumns:true,  
            dataTree:true,
-           dataTreeStartExpanded:true,
+          // dataTreeStartExpanded:true,
            dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
@@ -49,14 +53,12 @@ SalesTable.filter=function(el)
               {title:"Unit", field:"unit", sorter:"string"},
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
-                  // if(!cell.getRow().getData()._children)
-                   //   return "";
+                   if(!cell.getRow().getData().isParent)
+                      return "";
                    var p=document.createElement("hr");
                    return SalesTable.getActionField(cell, formatterParams, onRendered); 
-                   var str='<div><span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                    str+='<span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                    str+="</div>";
-                   return str;
+                  
+                  
                 
               } }
               
@@ -67,9 +69,19 @@ SalesTable.filter=function(el)
   SalesTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
      var edit=document.createElement("span");
+     var print=document.createElement("span");
      var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
+       print.setAttribute("class","tabulator-cell my-0 py-0 text-success pl-3");
+       edit.setAttribute("title","View/Edit");
+       print.setAttribute("title","Print");
+       del.setAttribute("title","Delete"); 
        edit.onclick=function(e){
+              //e.preventDefault();
+             // e.captureEvent();
+             
+       };
+       print.onclick=function(e){
               //e.preventDefault();
              // e.captureEvent();
               e.stopPropagation();
@@ -81,9 +93,9 @@ SalesTable.filter=function(el)
                 response=JSON.parse(response);
                  printReceipt(response);
              });
-            //  alert(vno);
-            // showAccount(cell._cell.row.data);
+          
        };
+
        del.onclick=function(){
              if(confirm("Delete item?")){
              SalesTable.deleteItem(cell._cell.row.data);
@@ -92,8 +104,10 @@ SalesTable.filter=function(el)
        };
        del.setAttribute("class","text-danger pl-3");
        edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
+       print.innerHTML='<i class="fa fa-print fa-fw"></i>';
        del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
        div.appendChild(edit);
+       div.appendChild(print);
        div.appendChild(del);
        return div;
      };
@@ -116,6 +130,7 @@ SalesTable.filter=function(el)
                if(vno!=_data["Vch/Bill No"]){
                   vno=_data["Vch/Bill No"];
                   groups.push(_data);
+                  _data.isParent=true;
                   }
              else{
                     _data["Date"]="";
