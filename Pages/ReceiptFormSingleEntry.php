@@ -166,7 +166,7 @@
                 [
                     { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
                 
-                    { title: "Account",field: "accountName",width: 300,editor: "autocomplete",
+                    { title: "Account",field: "accountName",validator:"required", width: 300,editor: "autocomplete",
                         cellEdited: function(cell) 
                         {
                             var val = cell.getValue();
@@ -185,10 +185,11 @@
                             });
                            
                         }, editorParams: nameEditorParams
+                        
                     },
                                 
                 
-                    { title: "Mode", field: "mode",  width: 70,  editable:editCheck, editor:"select", 
+                    { title: "Mode", field: "mode", validator:"required", width: 70,  editable:editCheck, editor:"select", 
                         editorParams:
                         {
                             values:
@@ -218,22 +219,33 @@
                         
                     },
 
-                    { title: "Date", field: "receiptDate",  width: 160, editable:editCheck ,editor:dateEditor,
+                    { title: "Date", field: "receiptDate", validator:"required",  width: 160, editable:editCheck ,editor:dateEditor,
                        formatter:clearNotFilledFormatter
                     },
                     
                     {
-                    title: "Amount", field: "amount", width:100, editor: "number" , editable:editCheck,
-                    formatter:"money", formatterParams: { decimal:".", thousand:","},                 
-                    bottomCalc:"sum", bottomCalcParams :{ precision:2}
+                    title: "Amount", field: "amount", validator:["required", "min:1"], width:100, editor: "number" , editable:editCheck,
+                    formatter:"money", formatterParams: { decimal:".", thousand:",",lac:","},                 
+                   // formatter:function(cell,r,para){
+                        
+                         //  else
+                       //    return cell.getValue();
+                  //  },
+                     formatterParams: { decimal:".", thousand:","},                 
+                    bottomCalc:"sum", bottomCalcParams :{ precision:2},
                     },
+                    
                     {
                     title: "short  Narration", field: "remarks",    editor: "input",  editable:editCheck
                     },
                    
-                    {
-                    formatter:"buttonCross", align:"center", title:"", headerSort:false,
-                        cellClick:function(e, cell)
+                    {width:70,
+                    formatter:function(cell, formatterParams, onRendered){
+                  
+                  var p=document.createElement("span");
+                    p.setAttribute("class","text-danger pl-1");
+                    p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+                    p.onclick=function(e)
                          {
                                 rowValues=cell.getRow().getData(); // Get the data of the row to be deleted
                                 var cellValue=rowValues.serialNo;  // Get Serail Number of that row
@@ -267,7 +279,15 @@
                                     console.log("Error Inserting Row");
                                 });
                                 
-                        }
+                        };
+                
+                   var  rowData=cell.getRow().getData();
+                    if(rowData.filled)
+                     return p;
+                     else
+                     return "";
+             }, align:"center", title:"", headerSort:false,
+                        
                     }
                 ]
             });
@@ -276,7 +296,7 @@
 
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
-        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
+        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,amount:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
         ReceiptFormSingleEntry.table.navigateRight();
         ReceiptFormSingleEntry.table.redraw(true);
     }
@@ -337,7 +357,6 @@
         ReceiptFormSingleEntry.sendJSON("../functions.php?action=savereceipt",totalData)
         .done(function(res)
         {
-           /// alert(res);
             res=JSON.parse(res);
             if(res.success)
             {
