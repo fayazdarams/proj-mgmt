@@ -533,9 +533,9 @@ function clearMainContainer(){
 
 
 
-function printReceipt(){
+function printReceipt(obj){
 
-  ReceiptPage.populate();
+  ReceiptPage.populate(obj);
        var c=document.createElement("DIV");
          c.setAttribute("id","printDialog");
          c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");

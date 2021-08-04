@@ -180,9 +180,14 @@
     
 var ReceiptPage=new DataForm("section-to-print");
 ReceiptPage.init=function(){};
-ReceiptPage.populate=function(party,sales,salesDetails,sundrySales){
+ReceiptPage.populate=function(obj){
 
-                                          
+  var party,sale,salesDetail,salesSundry;
+      party=obj.party;  
+      sale=obj.sale;
+      salesDetail=obj.salesDetail;
+      salesSundry=obj.salesSundry;    
+                               
    this.tbody;
 
     var data=[
