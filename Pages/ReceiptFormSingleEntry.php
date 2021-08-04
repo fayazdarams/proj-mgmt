@@ -116,7 +116,7 @@
     editor.style.boxSizing = "border-box";
 
     //Set value of editor to the current value of the cell
-    editor.value = moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD")
+    editor.value = cell.getValue();  //moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD")
     onRendered(function(){
         editor.focus();
         editor.style.css = "100%";
@@ -125,7 +125,7 @@
     //when the value has been set, trigger the cell to update
     function successFunc(e){
        
-        success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY"));
+        success(moment(editor.value, "YYYY-MM-DD").format("YYYY-MM-DD"));   // DD/MM/YYYY
     }
     editor.addEventListener("keydown", function(e){  //  change
      
@@ -252,7 +252,7 @@
 
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
-        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:moment(new Date(), "YYYY-MM-DD").format("DD/MM/YYYY")});
+        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:moment(new Date(), "YYYY-MM-DD").format("YYYY-MM-DD")});
         ReceiptFormSingleEntry.table.navigateRight();
     }
 
