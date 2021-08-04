@@ -102,21 +102,21 @@ $u=new User();
                $party=$u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
                if($party && mysqli_num_rows($party)>0)
                    $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
-               $salesDetail=$u->rawQuery("SELECT * FROM sales_detail WHERE transactionId=$vno");
-               if($salesDetail && mysqli_num_rows($salesDetail)>0)
-                  $salesDetail=mysqli_fetch_array($salesDetail,MYSQLI_ASSOC);
-                else 
-                $salesDetail=array();
-               $salesSundry=$u->rawQuery("SELECT * FROM sales_sundry WHERE transactionId=$vno");
-               if($salesSundry && mysqli_num_rows($salesSundry)>0)
-                  $salesSundry=mysqli_fetch_array($salesSundry,MYSQLI_ASSOC);
-                else
-                $salesSundry=array();
+               $salesDetail=$u->query("SELECT * FROM sales_detail WHERE transactionId=$vno");
+             //  if($salesDetail && mysqli_num_rows($salesDetail)>0)
+             //     $salesDetail=mysqli_fetch_array($salesDetail,MYSQLI_ASSOC);
+             //   else 
+             //   $salesDetail=array();
+               $salesSundry=$u->query("SELECT * FROM sales_sundry WHERE transactionId=$vno");
+             //  if($salesSundry && mysqli_num_rows($salesSundry)>0)
+             //     $salesSundry=mysqli_fetch_array($salesSundry,MYSQLI_ASSOC);
+             //   else
+             //   $salesSundry=array();
                   echo '{
                       "party": '. json_encode($party) .',
                       "sale": '. json_encode($sale) .',
-                      "salesDetail": '. json_encode($salesDetail) .',
-                      "salesSundry": '. json_encode($salesSundry) .'        
+                      "salesDetail": '. $salesDetail .',
+                      "salesSundry": '. $salesSundry .'        
 
                   }';
               // echo  var_dump($party);

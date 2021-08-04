@@ -452,12 +452,16 @@ function showSalesTable(){
    SalesTable.refresh();
 }
 
-function showSalesForm(){
+function showSalesForm(obj){
    clearMainContainer();
    mainContainer.appendChild( SalesForm.getRoot());
+   if(obj)
+   SalesForm.editSale(obj);
+   else
    SalesForm.newSale();
 
 }
+
 
 function showReceiptFormSingleEntry(){
    clearMainContainer();

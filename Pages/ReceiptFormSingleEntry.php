@@ -50,14 +50,20 @@
                 ReceiptFormSingleEntry.save.onclick=ReceiptFormSingleEntry.saveReceipt;
                 ReceiptFormSingleEntry.cancel=function() { showSalesTable() };
                 var rows=[];
-
+                    
                 for(var i=1;i<=numberOfRows;i++)
                       rows.push( {serialNo: i,accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
                 ReceiptFormSingleEntry.table.setData(rows);
             }
         
             
-             
+            var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
+                 var  rowData=cell.getRow().getData();
+                 if(rowData.filled)
+                      return cell.getValue();
+                      else
+                      return "";
+                 };     
             
     
             var editCheck = function(cell)
@@ -99,7 +105,41 @@
                 //emptyPlaceholder: "(Not found)", //set the empty list placeholder
                 values: []
             };
-            
+
+  var dateEditor = function(cell, onRendered, success, cancel, editorParams){
+
+    var editor = document.createElement("input");
+    editor.setAttribute("type", "date");
+    //create and style input
+    editor.style.padding = "3px";
+    editor.style.width = "100%";
+    editor.style.boxSizing = "border-box";
+
+    //Set value of editor to the current value of the cell
+    editor.value = moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD")
+    onRendered(function(){
+        editor.focus();
+        editor.style.css = "100%";
+    });
+
+    //when the value has been set, trigger the cell to update
+    function successFunc(e){
+       
+        success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY"));
+    }
+
+    editor.addEventListener("keyup", function(e){  //  change
+        if(e.keyCode==13){
+        successFunc(e);
+         cell.nav().next();
+        }
+    });
+    editor.addEventListener("blur", successFunc);
+
+    return editor;
+};
+
+
             this.table = new Tabulator(this.tableContainer,
             {
                 layout: "fitColumns", //fit columns to width of table
@@ -149,8 +189,8 @@
                         
                     },
 
-                    { title: "Date", field: "receiptDate",  width: 100, editable:editCheck ,editor:"input", formatter:"datetime",   //datetime
-                    formatterParams:{  inputFormat:"DD/MM/YYYY",    outputFormat:"DD/MM/YYYY", invalidPlaceholder:""},
+                    { title: "Date", field: "receiptDate",  width: 140, editable:editCheck ,editor:dateEditor,
+                       formatter:clearNotFilledFormatter
                     },
                     
                     {
@@ -207,7 +247,7 @@
 
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
-        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:"date"});
+        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:moment(new Date(0), "YYYY-MM-DD").format("DD/MM/YYYY")});
     }
 
 

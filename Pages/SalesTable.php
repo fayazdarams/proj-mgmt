@@ -77,8 +77,15 @@ SalesTable.filter=function(el)
        print.setAttribute("title","Print");
        del.setAttribute("title","Delete"); 
        edit.onclick=function(e){
-              //e.preventDefault();
-             // e.captureEvent();
+        e.stopPropagation();
+              var vno=cell.getRow().getData()["Vch/Bill No"];
+             DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             .then(function(response){
+                response=JSON.parse(response);
+                // printReceipt(response);
+                 showSalesForm(response);
+             });
+
              
        };
        print.onclick=function(e){
