@@ -33,7 +33,9 @@
 </style>
 
 <script>
+        
         var ReceiptFormSingleEntry=new DataForm("ReceiptFormSingleEntry"); 
+        const numberOfRows=20;
       
         ReceiptFormSingleEntry.init = function()
         {
@@ -48,11 +50,15 @@
                 ReceiptFormSingleEntry.save.onclick=ReceiptFormSingleEntry.saveReceipt;
                 ReceiptFormSingleEntry.cancel=function() { showSalesTable() };
                 var rows=[];
-                for(var i=1;i<20;i++)
-                    rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
-                    ReceiptFormSingleEntry.table.setData(rows);
+
+                for(var i=1;i<=numberOfRows;i++)
+                      rows.push( {serialNo: i,accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
+                ReceiptFormSingleEntry.table.setData(rows);
             }
         
+            
+             
+            
     
             var editCheck = function(cell)
             {
@@ -119,15 +125,17 @@
                             var val = cell.getValue();
                             var rowData = cell.getRow().getData();
                             var accounts = ReceiptFormSingleEntry.table.getColumnDefinitions()[1].editorParams.values;
-                           
-                            accounts.forEach(function(a){
-                                if(a.name==val){
+                            accounts.forEach(function(a)
+                            {
+                                if(a.name==val)
+                                {
                                     cell.getRow().getData().accountId=a.id;
                                     cell.getRow().getData().filled=true;
                                   //  console.log(a);
                                 }
                                   
                             });
+                            ReceiptFormSingleEntry.autoFillReceiptRow(cell);
                         }, editorParams: nameEditorParams
                     },
                                 
@@ -136,7 +144,7 @@
                         editorParams:
                         {
                             values:
-                            [ { label:"Cash",value:0},  { label:"Bank", value:1}, { label:"Cheque", value:2} ]  
+                            [ { label:"Cash",value:"Cash"},  { label:"Bank", value:"Bank"}, { label:"Cheque", value:"Cheque"} ]  
                         }
                         
                     },
@@ -153,15 +161,54 @@
                     {
                     title: "short  Narration", field: "remarks",    editor: "input",  editable:editCheck
                     },
+                   
                     {
                     formatter:"buttonCross", align:"center", title:"", headerSort:false,
-                        cellClick:function(e, cell) {cell.getRow().delete(); }
+                        cellClick:function(e, cell)
+                         {
+                                rowValues=cell.getRow().getData(); // Get the data of the row to be deleted
+                                var cellValue=rowValues.serialNo;  // Get Serail Number of that row
+                                
+                                if (cellValue != numberOfRows ) row=cell.getRow().getNextRow(); //Fetch next row only if the to be deleted row is not the last one.
+                                else row=cell.getRow(); //Fetch the to be deleted row if the it is the last one.
+                                                               
+                                ReceiptFormSingleEntry.table.deleteRow(cell.getRow()) //Delete the Current Row , Row will shift up
+                                .then(function()
+                                {
+                                    for(var i=cellValue;i<=numberOfRows;i++)  // Renumber all rows which were shifted up due to deletion
+                                    {
+                                           ReceiptFormSingleEntry.table.updateRow(row, {serialNo:i});    
+                                            row=row.getNextRow();
+                                    }       
+                
+                                })      
+                                .catch(function(error)
+                                {
+                                        console.log("Error Deleting Row");
+                                });
+                                
+                                
+                                ReceiptFormSingleEntry.table.addRow({serialNo: numberOfRows,accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false} ,false) // Add New row at the bottom
+                                .then(function()
+                                {
+                                     
+                                })
+                                .catch(function(error)
+                                {
+                                    console.log("Error Inserting Row");
+                                });
+                                
+                        }
                     }
-            ]
-
+                ]
             });
             
     }; //End init function
+
+    ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
+    {
+        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:"Cash",receiptDate:"date"});
+    }
 
 
     ReceiptFormSingleEntry.getFilledReceiptTableData=function()
