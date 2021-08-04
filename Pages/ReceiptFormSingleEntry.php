@@ -218,7 +218,7 @@
                         
                     },
 
-                    { title: "Date", field: "receiptDate",  width: 140, editable:editCheck ,editor:dateEditor,
+                    { title: "Date", field: "receiptDate",  width: 160, editable:editCheck ,editor:dateEditor,
                        formatter:clearNotFilledFormatter
                     },
                     
