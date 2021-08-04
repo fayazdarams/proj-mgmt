@@ -287,6 +287,20 @@
            
         data.forEach(function(row)
         {
+           
+            switch(row.mode) 
+            {
+                    case "Cash":
+                        row.mode=0;
+                        break;
+                    case "Bank":
+                        row.mode=1;
+                    break;
+                    case "Cheque":
+                        row.mode=2;
+                    break;
+            }
+           
             var obj=
             {
                 accountId:row.accountId, //Todo Account Id to be collected Here
