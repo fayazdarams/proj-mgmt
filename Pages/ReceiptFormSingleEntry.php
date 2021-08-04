@@ -127,8 +127,13 @@
        
         success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY"));
     }
+    editor.addEventListener("keydown", function(e){  //  change
+     
+       e.stopPropagation();
+   });
 
     editor.addEventListener("keyup", function(e){  //  change
+       
         if(e.keyCode==13){
         successFunc(e);
          cell.nav().next();

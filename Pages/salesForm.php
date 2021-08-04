@@ -8,6 +8,15 @@
     <fieldset class="cardb px-2 py-1 pb-2" style="">
     <legend class="ml-1 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">ADD Sales Voucher </b> </legend>
       <div class="row">
+           <div class="col">
+                    <div class="row">
+                      <div class="col">Party</div>
+                        <div class="col-8">
+                        <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                        </div>  
+                      </div>
+              </div>
+
               <div class="col">
                 <div class="row ">
                         <div class="col">Invoice No</div>
@@ -17,17 +26,9 @@
                         </div>  
                  </div>
                    
-
               </div>
 
-              <div class="col">
-                    <div class="row">
-                      <div class="col">Party</div>
-                        <div class="col-8">
-                        <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
-                        </div>  
-                      </div>
-              </div>
+              
              <div class="col-5">
                  <div class="row">
                       <div class="col">Date & Time</div>
@@ -455,12 +456,12 @@ SalesForm.saveSale=function(){
      data.forEach(function(row){   
          var obj={
               transactionId: partyData.id,
-              serialNumber: row.serialNumber,
+              serialNumber: row.serialNumber,     ///name field is skipped
               type: 1,
               itemId: row.itemId,
               promoId:1,
               quantity: row.quantity,
-              actualAmount: row.price,
+              price: row.price,
               overridenAmount:row.price,
 
          };
