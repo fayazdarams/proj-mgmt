@@ -342,6 +342,14 @@ $u=new User();
     //  $u->closeConnection();
 
          break;
+      
+         case "deleteaccount":
+            $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
+            if($rs)
+               echo '{"success":true,"message":"Account deleted successfuly!"}';
+            else
+               echo '{"success":false,"message":"Error!"}';
+            break;
 
          case "updateaccount":
 
