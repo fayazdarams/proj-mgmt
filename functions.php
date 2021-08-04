@@ -102,7 +102,13 @@ $u=new User();
                $party=$u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
                if($party && mysqli_num_rows($party)>0)
                    $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
-               $salesDetail=$u->query("SELECT * FROM sales_detail WHERE transactionId=$vno");
+               $salesDetail=$u->query("
+                             
+                              SELECT items.name as name,sales_detail.* 
+                              FROM sales_detail,items
+                               WHERE transactionId=$vno
+                               AND items.id=sales_detail.itemId
+                              ;");
             
                $salesSundry=$u->query("SELECT * FROM sales_sundry WHERE transactionId=$vno");
             

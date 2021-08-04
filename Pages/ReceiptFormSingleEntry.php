@@ -306,7 +306,8 @@
         var receiptTableData=[];
         var data=ReceiptFormSingleEntry.getFilledReceiptTableData();
         if(data.length==0) {
-             alert("Nothing to save!");
+            // alert("Nothing to save!");
+             ReceiptFormSingleEntry.showError("Nothing to save!"); 
              return;
         }
            
@@ -336,7 +337,7 @@
         ReceiptFormSingleEntry.sendJSON("../functions.php?action=savereceipt",totalData)
         .done(function(res)
         {
-            alert(res);
+           /// alert(res);
             res=JSON.parse(res);
             if(res.success)
             {

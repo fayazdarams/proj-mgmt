@@ -134,6 +134,8 @@ input[type=number] {
   // traceChildren(SalesForm,SalesForm,SalesForm);
 
    SalesForm.newSale=function(){
+      if(this.account.hasAttribute("disabled"))
+       this.account.removeAttribute("disabled");
     SalesForm.save.onclick=SalesForm.saveSale;
     SalesForm.cancel=function(){showSalesTable()};
     this.queryServer("../functions.php?action=newsaledetails")
@@ -156,6 +158,7 @@ input[type=number] {
       this.registerAutocomplete(this.account); 
    }
    SalesForm.editSale=function(obj){
+    this.account.setAttribute("disabled","true");
 
     var party,sale,salesDetail,salesSundry;
       party=obj.party;  
@@ -163,7 +166,8 @@ input[type=number] {
       salesDetail=obj.salesDetail;
       salesSundry=obj.salesSundry; 
      
-
+      this.account.value=party.name;
+      this.invoice.value=sale.id;
       salesDetail.forEach(function(e){
           e.filled=true;
       }); 
