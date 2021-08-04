@@ -155,10 +155,16 @@ function commit(){
 function rollback(){
   mysqli_rollback($this->con);
 }
+
+function error(){
+  return mysqli_error($this->con);
+}
+
+
    function getConnection(){
      return $this->con;
    }
-
+   
    function closeConnection(){
     mysqli_close($this->con);
  

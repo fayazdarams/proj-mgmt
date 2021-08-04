@@ -4,7 +4,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="AccountsTable.filterAccounts(this)"  id="x" type="text" class="form-control" placeholder="Search Here">
+    <input style="max-width:300px;" onkeyup="AccountsTable.filterAccounts(this)"  type="text" class="form-control" placeholder="Search Here">
     <button onclick="showAccount()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Account</button>
   </div>
 
@@ -16,9 +16,10 @@
 
 <script>
 var AccountsTable= new DataForm("AccountsTable");
-function filterAccounts()
-{var filtername=document.getElementById("filterName");
- AccountsTable.table.setFilter("name","like",filterName.value);
+ AccountsTable.filterAccounts=function(el)
+{
+  //var filtername=document.getElementById("filterName");
+ AccountsTable.table.setFilter("name","like",el.value);
 }
 
  AccountsTable.init = function(){
@@ -35,7 +36,7 @@ function filterAccounts()
             pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
            // movableColumns:true,  
-
+           maxHeight:"100%",
       columns:[ //Define Table Columns
               {title:"Name", field:"name", sorter:"string",editor:"input"},   //width:890
               {title:"Print Name", field:"printName", sorter:"string", hozAlign:"left"},

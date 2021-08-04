@@ -7,7 +7,7 @@ if(isset($_REQUEST["action"])){
 $u=new User();
  switch($action){
     case "test":
-         echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
+       //  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
       break;
 
     case "newsaledetails":
@@ -34,7 +34,6 @@ $u=new User();
          $sales=json_decode($_POST['sales']);
          $salesDetails= json_decode($_POST['salesDetails']);
          $salesSundry= json_decode($_POST['salesSundry']);
-        // echo  $salesDetails[0]->;
          $sales->dateTimestamp= date("Y-m-d H:i:s");;
          $err=false;
          $str=getParams($sales);
@@ -55,7 +54,7 @@ $u=new User();
           }
         }
          if($err)
-            echo json_encode('{"status":"false", "message":"' . mysqli_error($u->getConnection()) . '"}');
+            echo json_encode('{"status":"false", "message":"' . $u->error() . '"}');
           else
           echo json_encode('{"status":"true", "message":"Done!"}');
        //  var_dump( $salesDetails[0]);
@@ -114,10 +113,10 @@ $u=new User();
                 else
                 $salesSundry=array();
                   echo '{
-                      "party": "'. json_encode($party) .'",
-                      "sale": "'. json_encode($sale) .'",
-                      "salesDetail": "'. json_encode($salesDetail) .'",
-                      "salesSundry": "'. json_encode($salesSundry) .'"        
+                      "party": '. json_encode($party) .',
+                      "sale": '. json_encode($sale) .',
+                      "salesDetail": '. json_encode($salesDetail) .',
+                      "salesSundry": '. json_encode($salesSundry) .'        
 
                   }';
               // echo  var_dump($party);
@@ -339,16 +338,15 @@ $u=new User();
        echo '{"success":true,"message":"Account added successfully!"}'; 
         else
       echo '{"success":false,"message":"' . mysqli_error($u->getConnection()) . '"}'; 
-    //  $u->closeConnection();
-
-         break;
+   
+    break;
       
          case "deleteaccount":
             $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
             if($rs)
                echo '{"success":true,"message":"Account deleted successfuly!"}';
             else
-               echo '{"success":false,"message":"Error!"}';
+               echo '{"success":false,"message":"'. $u->error().'"}';
             break;
 
          case "updateaccount":

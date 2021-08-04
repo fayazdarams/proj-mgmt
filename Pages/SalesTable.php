@@ -49,6 +49,8 @@ SalesTable.filter=function(el)
               {title:"Unit", field:"unit", sorter:"string"},
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
+                  // if(!cell.getRow().getData()._children)
+                   //   return "";
                    var p=document.createElement("hr");
                    return SalesTable.getActionField(cell, formatterParams, onRendered); 
                    var str='<div><span onclick="showAccount('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
@@ -68,10 +70,18 @@ SalesTable.filter=function(el)
      var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        edit.onclick=function(e){
-              e.preventDefault();
+              //e.preventDefault();
              // e.captureEvent();
+              e.stopPropagation();
               var vno=cell.getRow().getData()["Vch/Bill No"];
-              alert(vno);
+             // DataForm.q
+             DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             .then(function(response){
+              // alert(response);
+                response=JSON.parse(response);
+                 printReceipt(response);
+             });
+            //  alert(vno);
             // showAccount(cell._cell.row.data);
        };
        del.onclick=function(){
