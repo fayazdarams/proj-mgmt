@@ -76,7 +76,8 @@
                     <td height="25" align="left" ><strong>GR/RR No: </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
-                </tr>
+       <!--       
+           </tr>
                     <td height="25" align="left" ><strong>Transport: </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
@@ -88,6 +89,7 @@
                     <td height="25" align="left" ><strong>Station: </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
+         -->
     </table>
 </td>
   </tr>
