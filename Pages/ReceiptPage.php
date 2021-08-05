@@ -25,7 +25,7 @@
 
 <table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td height="100" colspan="2" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;"><strong>Company Name</strong></td>
+    <td height="100" colspan="2" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;"><strong>ESTIMATE</strong></td>
     </td>
   </tr>
   <tr>
@@ -156,11 +156,11 @@
   </tr>
   <tr>
     <td style="font-family:Verdana, Geneva, sans-serif; font-size:13px;" height="28" colspan="2" align="center">
-     <strong>Company Name</strong>
+     <strong>Estimate</strong>
                             <br>
-                            Company Address
+                            K.P Road Gen Bus Stand Anantnag
                             <br>
-                            Tel: +00 000 000 0000 | Email: abc.com
+                            Tel: +91 000 000 0000 | Email: xyz@abc.com
             
                             <br>
                             
