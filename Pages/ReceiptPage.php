@@ -32,7 +32,7 @@
 
 <table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td height="100" colspan="2" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;"><strong>Company Name</strong></td>
+    <td height="100" colspan="2" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;"><strong>ESTIMATE</strong></td>
     </td>
   </tr>
   <tr>
@@ -109,6 +109,7 @@
     </td>
   </tr>
   <tr>
+<<<<<<< HEAD
     <td style="padding:10px;" height="28" data-id="amountInFigures"></td>
     <td style="padding:5px;" height="28">
             <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -125,6 +126,38 @@
                 <td align="center" data-id="grandAmount">200</td>
               </tr>
 
+=======
+    <td style="padding:10px;" height="28"></td>
+    <td style="padding:10px;" height="28"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-top:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" width="20%" height="29"><strong>Total Amount</strong></td>
+        <td width="20%" align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-top:1px solid #c8c8c8;">6000</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>GST </strong></td>
+        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">200</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>Discount </strong></td>
+        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">200</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>Total Amount</strong></td>
+        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">6200</td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td height="28" colspan="2"></td>
+  </tr>
+  <tr>
+    <td style="font-family:Verdana, Geneva, sans-serif; font-size:13px;" height="28" colspan="2" align="center">
+     <strong>Estimate</strong>
+                            <br>
+                            K.P Road Gen Bus Stand Anantnag
+                            <br>
+                            Tel: +91 000 000 0000 | Email: xyz@abc.com
+>>>>>>> 32cf586f2fa36728de8718b45b93f8d55bb4cf59
             
             </table>
   </td>
@@ -211,7 +244,7 @@ ReceiptPage.populate=function(obj){
        }
 
 
-   // Total Quantity  
+   // Total Quantity    
    ReceiptPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
    ReceiptPage.total.innerText="Total Amount: "+total;   ///
   
