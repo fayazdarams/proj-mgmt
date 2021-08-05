@@ -297,7 +297,8 @@
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
         ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,amount:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
-        ReceiptFormSingleEntry.table.navigateRight();
+       // ReceiptFormSingleEntry.table.navigateRight();
+       cell.nav().next();
         ReceiptFormSingleEntry.table.redraw(true);
     }
 

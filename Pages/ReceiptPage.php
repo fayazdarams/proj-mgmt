@@ -5,9 +5,13 @@
 <style type="text/css">
 .invoice-item {
      border-right:1px solid #c8c8c8;
+     padding-left:3px;
   }
   .invoice-item:first-child{
-    border-left:1px solid #c8c8c8; 
+    border-left:0px solid #c8c8c8; 
+  }
+  .invoice-item:last-child{
+    border-right:0px solid #c8c8c8; 
   }
 
   .invoice-item-heading{
@@ -19,7 +23,10 @@
      font-size:13px;
   }
   .invoice-item-heading:first-child{
-    border-left:1px solid #c8c8c8; 
+    border-left:0px solid #c8c8c8; 
+  }
+  .invoice-item-heading:last-child{
+    border-right:0px solid #c8c8c8; 
   }
 </style>
 
@@ -36,24 +43,24 @@
     <td width="61%" height="28">
         <table style="box-sizing:border-box;margin:10px;" width="60%" border="0" cellspacing="0" cellpadding="0">
       <tr>
-        <td  width="40%" height="25"><strong>Name </strong></td>  <td width="75%">Samsung</td>
+        <td  width="40%" height="25"><strong>Name </strong></td>  <td width="75%" data-id="partyName">Samsung</td>
       </tr>
       <tr>
-        <td  width="40%" height="25"><strong>Address: </strong></td>  <td width="75%">KP Roas</td>
+        <td  width="40%" height="25"><strong>Address: </strong></td>  <td width="75%" data-id="partyAddress">KP Roas</td>
       </tr>
 
       <tr>
-        <td  width="40%" height="25"><strong>Cell </strong></td>  <td width="75%">4567</td>
+        <td  width="40%" height="25"><strong>Cell </strong></td>  <td width="75%" data-id="partyCell">4567</td>
       </tr>  
     </table></td>
     <td width="39%" align="right">
         <table style="box-sizing:border-box; margin:10px;" width="70%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                  <td height="25" align="left" ><strong>Invoice No</strong></td>
-                    <td height="25" align="left" >#202104011</td>
+                    <td height="25" align="left" data-id="invoiceNumber">#202104011</td>
                 </tr>
                     <td height="25" align="left" ><strong>Date: </strong></td>
-                    <td height="25" align="left" >20/1/2021</td>
+                    <td height="25" align="left"  data-id="invoiceDate" >20/1/2021</td>
                 </tr>
                 </tr>
                     <td height="25" align="left" ><strong>GR/RR No: </strong></td>
@@ -76,53 +83,24 @@
   </tr>
   
   <tr>
-    <td style="padding:10px;" height="28" colspan="2">
+    <td style="padding:0px;" height="28" colspan="2">
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
-      <tr>
+      <tr data-id="header">
         <td width="6%" height="28" class="invoice-item-heading"><strong>S.NO</strong></td>
         <td width="35%" class="invoice-item-heading"><strong>ITEM DESCRIPTION </strong></td>
         <td width="8%" class="invoice-item-heading"><strong>QUANTITY</strong></td>
-        <td width="8%" class="invoice-item-heading"><strong>UNIT</strong></td>
-        <td width="8%" class="invoice-item-heading"><strong>PRICE</strong></td>
+        <td width="7%" class="invoice-item-heading"><strong>UNIT</strong></td>
+        <td width="9%" class="invoice-item-heading"><strong>PRICE</strong></td>
         <td width="10%" class="invoice-item-heading"><strong>AMOUNT</strong></td>
       </tr>
+
+     
+      
+       <tr style="height:10px;" data-id="footer"><td  class="invoice-item-heading" colspan="6"> </td></tr>
       <tr>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">Samsung</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">500</td>
-      </tr>
-      <tr>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">Samsung</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">500</td>
-      </tr>
-      <tr>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">Samsung</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">500</td>
-      </tr>
-      <tr>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">Samsung</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">1</td>
-        <td class="invoice-item">500</td>
-        <td class="invoice-item">500</td>
-      </tr>
-       <tr><td  class="invoice-item-heading" colspan="6"> </td></tr>
-      <tr>
-          <td width="100%" colspan="4" class="invoice-item-heading"><strong>Total Quantity</strong></td>
-          <td  class="invoice-item-heading"><strong>Grand Total</strong></td>
-          <td  class="invoice-item-heading"><strong>86767</strong></td>
+          <td width="100%" colspan="4" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
+          
+          <td colspan="2" class="invoice-item-heading"><strong data-id="total">86767</strong></td>
      </tr> 
 
      
@@ -131,41 +109,42 @@
     </td>
   </tr>
   <tr>
-    <td style="padding:10px;" height="28"></td>
-    <td style="padding:10px;" height="28"><table width="100%" border="0" cellspacing="0" cellpadding="0">
-      <tr>
-        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-top:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" width="20%" height="29"><strong>Total Amount</strong></td>
-        <td width="20%" align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-top:1px solid #c8c8c8;">6000</td>
-      </tr>
-      <tr>
-        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>GST </strong></td>
-        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">200</td>
-      </tr>
-      <tr>
-        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>Discount </strong></td>
-        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">200</td>
-      </tr>
-      <tr>
-        <td style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8; border-left:1px solid #c8c8c8; font-family:Verdana, Geneva, sans-serif; font-size:13px; padding-left:10px;" height="29"><strong>Total Amount</strong></td>
-        <td align="center" style="border-bottom:1px solid #c8c8c8; border-right:1px solid #c8c8c8;">6200</td>
-      </tr>
-    </table></td>
-  </tr>
-  <tr>
-    <td height="28" colspan="2"></td>
-  </tr>
-  <tr>
-    <td style="font-family:Verdana, Geneva, sans-serif; font-size:13px;" height="28" colspan="2" align="center">
-     <strong>Company Name</strong>
-                            <br>
-                            Company Address
-                            <br>
-                            Tel: +00 000 000 0000 | Email: abc.com
+    <td style="padding:10px;" height="28" data-id="amountInFigures"></td>
+    <td style="padding:5px;" height="28">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td height="29">GST </td>
+                <td align="center" data-id="gst">200</td>
+              </tr>
+              <tr>
+                <td height="29">DISCOUNT </td>
+                <td align="center" data-id="discount">200</td>
+              </tr>
+              <tr>
+                <td height="29">Grand Amount</td>
+                <td align="center" data-id="grandAmount">200</td>
+              </tr>
+
             
-                            <br>
-                            
-    </td>
+            </table>
+  </td>
   </tr>
+  <tr style="border-top:1px solid #A0A0A0;">
+    <td height="28" rowspan="2" colspan="1">
+         <u class="ml-1">Terms and Conditions</u><br>
+          <span class="ml-2">E.& O.E.</span> 
+        <ul>
+         <li>Goods once sold will not be taken back.</li>
+         <li>Subject to 'Anantnag' Jurisdiction only.</li>
+       </ul>
+
+    </td>
+    <td  rowspan="1" colspan="1">------------</td> 
+  </tr>
+   <tr>
+   <td  rowspan="1" colspan="1">Authorised Signatory</td>   
+</tr>
+ 
   <tr>
     <td height="28" colspan="2"></td>
   </tr>
@@ -188,27 +167,76 @@ ReceiptPage.populate=function(obj){
       salesDetail=obj.salesDetail;
       salesSundry=obj.salesSundry;    
                                
-   this.tbody;
+   this.header;
+ var total=0;  
+ var grandTotal=0;
+ var itemsCount=0;    
+   ReceiptPage.partyName.innerText=party.name;
+   ReceiptPage.partyAddress.innerText=party.address;
+   ReceiptPage.partyCell.innerText=party.mobile;
+   ReceiptPage.invoiceNumber.innerText=sale.id;
+   ReceiptPage.invoiceDate.innerText=sale.date;
 
-    var data=[
-     {sNo:1, name:"abc", quantity:1,amount:500}
 
-    ]
-//console.log("Pop");
     var tr=document.createElement("TR");
     var str="";
-    data.forEach(function(row){
-
+    var index=0;
+    var length= salesDetail.length;
+    var row;
+    var sno;
+    for(;index<30;index++){
+            if(index>length-1){
+                row.name=" "
+                row.quantity=" ";
+                row.unitName=" ";
+                row.price=" ";
+                row.amount=" ";
+                sno="&nbsp;";
+            } 
+            else{
+              row=salesDetail[index];
+              sno=(index+1)+".";
+              total+= (row.quantity* row.price); 
+              itemsCount+=parseInt(row.quantity);
+              }
         var tr=document.createElement("TR");
-        str="<td>"+ row.sNo+"</td>";
-         str+="<td>"+ row.name+"</td>";
-         str+='<td  class="text-center">'+ row.quantity+"</td>";
-         str+='<td class="text-center">'+ row.amount+"</td>"; 
+        str='<td align="center" class="invoice-item">'+ sno +'</td>';
+         str+='<td class="invoice-item">'+ row.name+"</td>";
+         str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
+         str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
+         str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
+         str+='<td class="invoice-item">'+ row.amount+"</td>"; 
          tr.innerHTML=str;
-        // ReceiptPage.tbody.appendChild(tr);
+         ReceiptPage.header.parentNode.insertBefore(tr,ReceiptPage.footer);
+       }
 
+
+   // Total Quantity  
+   ReceiptPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
+   ReceiptPage.total.innerText="Total Amount: "+total;   ///
+  
+  var tax=0;
+  var discount=0;
+    salesSundry.forEach(function(s){
+          if(s.type==6)
+             discount+=parseInt(s.value);  
+            else if(s.type==7)
+              tax+=parseInt(s.value);  
     });
+   
+   var discountAmount,taxableAmount;
+    discountAmount= (discount*total/100);
+    taxableAmount = (tax*(discountAmount+total)/100);
 
+   //grandTotal-= (discount*total/100);  // apply discount
+   grandTotal= total+ discountAmount- taxableAmount;   // apply tax
+
+   ReceiptPage.gst.innerText=Number(discountAmount).toFixed(2);
+   ReceiptPage.discount.innerText=Number(taxableAmount).toFixed(2);
+   ReceiptPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
+   ReceiptPage.amountInFigures.innerHTML= update(Math.round(grandTotal));
+   
+    console.log("T: "+tax+ "   D: "+discount);
 
 };
     ReceiptPage.show=function(){

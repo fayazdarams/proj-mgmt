@@ -234,8 +234,11 @@ input[type=number] {
             headerSort:false,
             cellEditCancelled:function(cell){
               // console.log("Cancelled")
-               cell.getTable().redrawRow(cell); 
+              // cell.getTable().redrawRow(cell); 
                     },
+                    dataChanged:function(data){
+                    //data - the updated table data
+                   },       
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50},
@@ -260,8 +263,9 @@ input[type=number] {
                               {value:5,label:"Ltr"}
                               ]
                       },
-                      cellEdited:function(cell){ 
-                        cell.getTable().redrawRow(cell);  
+                      cellEdited:function(cell,e){ 
+                        console.log(cell);
+                       // cell.getTable().redrawRow(cell);  
                       },
                       formatter: function(cell, formatterParams, onRendered){
                         var rowData=cell.getRow().getData();
@@ -523,7 +527,7 @@ SalesForm.autoFillSalesRow=function(cell){
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
                             rowData.quantity=1;  
-                            rowData.unit=-1;  //parseInt(k.unitId);
+                            rowData.unit=parseInt(k.unitId);
                             rowData.price=k.salesPrice;
                             rowData.filled=true;
                             rowData.amount=rowData.price*rowData.quantity;
