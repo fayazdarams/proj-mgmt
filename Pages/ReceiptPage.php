@@ -109,24 +109,6 @@
     </td>
   </tr>
   <tr>
-<<<<<<< HEAD
-    <td style="padding:10px;" height="28" data-id="amountInFigures"></td>
-    <td style="padding:5px;" height="28">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-              <tr>
-                <td height="29">GST </td>
-                <td align="center" data-id="gst">200</td>
-              </tr>
-              <tr>
-                <td height="29">DISCOUNT </td>
-                <td align="center" data-id="discount">200</td>
-              </tr>
-              <tr>
-                <td height="29">Grand Amount</td>
-                <td align="center" data-id="grandAmount">200</td>
-              </tr>
-
-=======
     <td style="padding:10px;" height="28"></td>
     <td style="padding:10px;" height="28"><table width="100%" border="0" cellspacing="0" cellpadding="0">
       <tr>
@@ -157,7 +139,6 @@
                             K.P Road Gen Bus Stand Anantnag
                             <br>
                             Tel: +91 000 000 0000 | Email: xyz@abc.com
->>>>>>> 32cf586f2fa36728de8718b45b93f8d55bb4cf59
             
             </table>
   </td>
