@@ -32,17 +32,25 @@
 
 <table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td height="100" colspan="2" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;"><strong>ESTIMATE</strong></td>
-    </td>
+    <td height="" style="text-align:center;" colspan="2">
+          <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
+        </td>
   </tr>
-  <tr>
-    <td height="31" colspan="2" style="padding-left:10px; font-size:18px; font-family:Verdana, Geneva, sans-serif;"><strong>INVOICE</strong></td>
-  </tr>
+       <tr>
+            <td style="text-align:center;" colspan="2" >
+            K.P Road, General Bus Stand, Anantnag<br>
+            <b style="font-size:0.8em">Tel.: 8803388033 | 9419051171 Email: altafpa2011@gmail.com</b> 
+            </td>
+     </tr> 
+  
 
   <tr>
     <td width="61%" height="28">
         <table style="box-sizing:border-box;margin:10px;" width="60%" border="0" cellspacing="0" cellpadding="0">
-      <tr>
+        <tr>
+        <td  width="40%" height="25"><strong>Party Details: </strong></td>  <td width="75%"></td>
+      </tr>
+        <tr>
         <td  width="40%" height="25"><strong>Name </strong></td>  <td width="75%" data-id="partyName">Samsung</td>
       </tr>
       <tr>
@@ -121,7 +129,7 @@
                 <td align="center" data-id="discount">200</td>
               </tr>
               <tr>
-                <td height="29">Grand Amount</td>
+                <td height="29">Grand Total</td>
                 <td align="center" data-id="grandAmount">200</td>
               </tr>
 
@@ -129,7 +137,7 @@
             </table>
   </td>
   </tr>
-  <tr style="border-top:1px solid #A0A0A0;">
+  <tr style="border-top:1px solid #c8c8c8">
     <td height="28" rowspan="2" colspan="1">
          <u class="ml-1">Terms and Conditions</u><br>
           <span class="ml-2">E.& O.E.</span> 
@@ -139,15 +147,13 @@
        </ul>
 
     </td>
-    <td  rowspan="1" colspan="1">------------</td> 
+    <td style="border-left:1px solid #c8c8c8" rowspan="1" colspan="1">------------</td> 
   </tr>
    <tr>
-   <td  rowspan="1" colspan="1">Authorised Signatory</td>   
+   <td style="border-left:1px solid #c8c8c8"  rowspan="1" colspan="1" align="center">Authorised Signatory</td>   
 </tr>
  
-  <tr>
-    <td height="28" colspan="2"></td>
-  </tr>
+  
 </table>
 </div>
 
@@ -185,7 +191,7 @@ ReceiptPage.populate=function(obj){
     var row;
     var sno;
    $(".invoice-item_temp").remove();
-    for(;index<30;index++){
+    for(;index<35;index++){
             if(index>length-1){
                  row={};
                 row.name=" "
@@ -237,7 +243,7 @@ ReceiptPage.populate=function(obj){
    ReceiptPage.gst.innerText=Number(discountAmount).toFixed(2);
    ReceiptPage.discount.innerText=Number(taxableAmount).toFixed(2);
    ReceiptPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
-   ReceiptPage.amountInFigures.innerHTML= update(Math.round(grandTotal));
+   ReceiptPage.amountInFigures.innerHTML="<b>" + numberToFigure(Math.round(grandTotal))+"</b>";
    
     console.log("T: "+tax+ "   D: "+discount);
 
@@ -250,10 +256,11 @@ ReceiptPage.populate=function(obj){
     };
 
 
-    function update(numString){
+function numberToFigure(numString){
+/////////////////////////////////////////////////
+numString=String(numString);
 
-
-      function triConvert(num){
+function triConvert(num){
     var ones = new Array('', ' One', ' Two', ' Three', ' Four', ' Five', ' Six', ' Seven', ' Eight', ' Nine', ' Ten', ' Eleven', ' Twelve', ' Thirteen', ' Fourteen', ' Fifteen', ' Sixteen', ' Seventeen', ' Eighteen', ' Nineteen');
     var tens = new Array('', '', ' Twenty', ' Thirty', ' Forty', ' Fifty', ' Sixty', ' Seventy', ' Eighty', ' Ninety');
     var hundred = ' Hundred';
@@ -282,23 +289,17 @@ ReceiptPage.populate=function(obj){
 
     return output;
 }   
+////////////////////////////////////////////////
 
-
-      var bigNumArry = new Array('', ' Thousand', ' Million', ' Billion', ' Trillion', ' Quadrillion', ' Quintillion');
+ var bigNumArry = new Array('', ' Thousand', ' Million', ' Billion', ' Trillion', ' Quadrillion', ' Quintillion');
 
     var output = '';
-   // var numString =   document.getElementById('number').value;
     var finlOutPut = new Array();
-
-    if (numString == '0') {
-        document.getElementById('container').innerHTML = 'Zero';
-        return;
-    }
-
-    if (numString == 0) {
-        document.getElementById('container').innerHTML = 'messeg tell to enter numbers';
-        return;
-    }
+    if (numString == '0') 
+        return "Zero";
+    if (numString == 0)
+        return "0";
+    
 
     var i = numString.length;
     i = i - 1;
