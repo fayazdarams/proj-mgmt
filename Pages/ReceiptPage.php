@@ -50,30 +50,30 @@
     <td width="61%" height="28">
         <table style="box-sizing:border-box;margin:10px;" width="60%" border="0" cellspacing="0" cellpadding="0">
         <tr>
-        <td  width="40%" height="25"><strong>Party Details: </strong></td>  <td width="75%"></td>
+        <td  width="40%" height="25"><strong>Party Details:: </strong></td>  <td width="75%"></td>
       </tr>
         <tr>
-        <td  width="40%" height="25"><strong>Name </strong></td>  <td width="75%" data-id="partyName">Samsung</td>
+        <td  width="40%" height="25"><strong>Name :</strong></td>  <td width="75%" data-id="partyName">Samsung</td>
       </tr>
       <tr>
-        <td  width="40%" height="25"><strong>Address: </strong></td>  <td width="75%" data-id="partyAddress">KP Roas</td>
+        <td  width="40%" height="25"><strong>Address :</strong></td>  <td width="75%" data-id="partyAddress">KP Roas</td>
       </tr>
 
       <tr>
-        <td  width="40%" height="25"><strong>Cell </strong></td>  <td width="75%" data-id="partyCell">4567</td>
+        <td  width="40%" height="25"><strong>Cell :</strong></td>  <td width="75%" data-id="partyCell">4567</td>
       </tr>  
     </table></td>
     <td width="39%" align="right">
         <table style="box-sizing:border-box; margin:10px;" width="70%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
-                 <td height="25" align="left" ><strong>Invoice No</strong></td>
+                 <td height="25" align="left" ><strong>Invoice No : </strong></td>
                     <td height="25" align="left" data-id="invoiceNumber">#202104011</td>
                 </tr>
-                    <td height="25" align="left" ><strong>Date: </strong></td>
+                    <td height="25" align="left" ><strong>Date  : </strong></td>
                     <td height="25" align="left"  data-id="invoiceDate" >20/1/2021</td>
                 </tr>
                 </tr>
-                    <td height="25" align="left" ><strong>GR/RR No: </strong></td>
+                    <td height="25" align="left" ><strong>GR/RR No  : </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
        <!--       
