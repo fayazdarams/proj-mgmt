@@ -36,12 +36,14 @@
           <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
         </td>
   </tr>
+     <!--
        <tr>
             <td style="text-align:center;" colspan="2" >
             K.P Road, General Bus Stand, Anantnag<br>
-            <b style="font-size:0.8em">Tel.: 8803388033 | 9419051171 Email: altafpa2011@gmail.com</b> 
+            <b style="font-size:0.8em">Tel.: +91 0000000000 | +91 0000000000 Email: xyz@gmail.com</b> 
             </td>
      </tr> 
+-->
   
 
   <tr>
@@ -243,9 +245,9 @@ ReceiptPage.populate=function(obj){
    ReceiptPage.gst.innerText=Number(discountAmount).toFixed(2);
    ReceiptPage.discount.innerText=Number(taxableAmount).toFixed(2);
    ReceiptPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
-   ReceiptPage.amountInFigures.innerHTML="<b>" + numberToFigure(Math.round(grandTotal))+"</b>";
+   ReceiptPage.amountInFigures.innerHTML="<b>" + numToString(Math.round(grandTotal))+"</b>";
    
-    console.log("T: "+tax+ "   D: "+discount);
+   // console.log("T: "+tax+ "   D: "+discount);
 
 };
     ReceiptPage.show=function(){
@@ -256,106 +258,64 @@ ReceiptPage.populate=function(obj){
     };
 
 
-function numberToFigure(numString){
-/////////////////////////////////////////////////
-numString=String(numString);
 
-function triConvert(num){
-    var ones = new Array('', ' One', ' Two', ' Three', ' Four', ' Five', ' Six', ' Seven', ' Eight', ' Nine', ' Ten', ' Eleven', ' Twelve', ' Thirteen', ' Fourteen', ' Fifteen', ' Sixteen', ' Seventeen', ' Eighteen', ' Nineteen');
-    var tens = new Array('', '', ' Twenty', ' Thirty', ' Forty', ' Fifty', ' Sixty', ' Seventy', ' Eighty', ' Ninety');
-    var hundred = ' Hundred';
-    var output = '';
-    var numString = num.toString();
-
-    if (num == 0) {
-        return 'dontAddBigSufix';
-    }
-    //the case of 10, 11, 12 ,13, .... 19 
-    if (num < 20) {
-        output = ones[num];
-        return output;
-    }
-
-    //100 and more
-    if (numString.length == 3) {
-        output = ones[parseInt(numString.charAt(0))] + hundred;
-        output += tens[parseInt(numString.charAt(1))];
-        output += ones[parseInt(numString.charAt(2))];
-        return output;
-    }
-
-    output += tens[parseInt(numString.charAt(0))];
-    output += ones[parseInt(numString.charAt(1))];
-
-    return output;
-}   
-////////////////////////////////////////////////
-
- var bigNumArry = new Array('', ' Thousand', ' Million', ' Billion', ' Trillion', ' Quadrillion', ' Quintillion');
-
-    var output = '';
-    var finlOutPut = new Array();
-    if (numString == '0') 
-        return "Zero";
-    if (numString == 0)
-        return "0";
-    
-
-    var i = numString.length;
-    i = i - 1;
-
-    //cut the number to grups of three digits and add them to the Arry
-    while (numString.length > 3) {
-        var triDig = new Array(3);
-        triDig[2] = numString.charAt(numString.length - 1);
-        triDig[1] = numString.charAt(numString.length - 2);
-        triDig[0] = numString.charAt(numString.length - 3);
-
-        var varToAdd = triDig[0] + triDig[1] + triDig[2];
-        finlOutPut.push(varToAdd);
-        i--;
-        numString = numString.substring(0, numString.length - 3);
-    }
-    finlOutPut.push(numString);
-    finlOutPut.reverse();
-
-    //conver each grup of three digits to english word
-    //if all digits are zero the triConvert
-    //function return the string "dontAddBigSufix"
-    for (j = 0; j < finlOutPut.length; j++) {
-        finlOutPut[j] = triConvert(parseInt(finlOutPut[j]));
-    }
-
-    var bigScalCntr = 0; //this int mark the million billion trillion... Arry
-
-    for (b = finlOutPut.length - 1; b >= 0; b--) {
-        if (finlOutPut[b] != "dontAddBigSufix") {
-            finlOutPut[b] = finlOutPut[b] + bigNumArry[bigScalCntr] + '  ';
-            bigScalCntr++;
-        }
-        else {
-            //replace the string at finlOP[b] from "dontAddBigSufix" to empty String.
-            finlOutPut[b] = ' ';
-            bigScalCntr++; //advance the counter  
-        }
-    }
-
-        //convert The output Arry to , more printable string 
-        for(n = 0; n<finlOutPut.length; n++){
-            output +=finlOutPut[n];
-        }
-return output;
-//    document.getElementById('container').innerHTML = output;//print the output
-}
 
 //simple function to convert from numbers to words from 1 to 999
 
        // var dt = new Date();
       //  document.getElementById('date-time').innerHTML=dt;
-</script>
-<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+      
 function numToString(x)
 {
+  x=String(x);
+////////////////////////////////////////////////
+function onlyDigit(n)
+{
+//Arrays to store the string equivalent of the number to convert in words
+var units=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
+var randomer=['','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+var tens=['','Ten','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+var r=0;
+var num=parseInt(n);
+var str="";
+var pl="";
+var tenser="";
+while(num>=1)
+{
+r=parseInt(num%10);
+tenser=r+tenser;
+ if(tenser<=19 && tenser>10) //Logic for 10 to 19 numbers
+ {
+ str=randomer[tenser-10];
+ }
+ else
+ {
+  if(pl==0)        //If units place then call units array.
+  {
+  str=units[r];
+  }
+  else if(pl==1)    //If tens place then call tens array.
+  {
+  str=tens[r]+" "+str;
+  }
+ }
+ if(pl==2)        //If hundreds place then call units array.
+ {
+ str=units[r]+" Hundred "+str;
+ }
+ 
+num=parseInt(num/10);
+pl++;
+}
+return str;
+} 
+///////////////////////////////////////////////
+
+
 var r=0;
 var txter=x;
 var sizer=txter.length;
@@ -410,50 +370,12 @@ if(places==6)
 n=parseInt(n/10);
 places++;
 }
-alert(str);
-}
-
-
-
-
-function onlyDigit(n)
-{
-//Arrays to store the string equivalent of the number to convert in words
-var units=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
-var randomer=['','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-var tens=['','Ten','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-var r=0;
-var num=parseInt(n);
-var str="";
-var pl="";
-var tenser="";
-while(num>=1)
-{
-r=parseInt(num%10);
-tenser=r+tenser;
- if(tenser<=19 && tenser>10) //Logic for 10 to 19 numbers
- {
- str=randomer[tenser-10];
- }
- else
- {
-  if(pl==0)        //If units place then call units array.
-  {
-  str=units[r];
-  }
-  else if(pl==1)    //If tens place then call tens array.
-  {
-  str=tens[r]+" "+str;
-  }
- }
- if(pl==2)        //If hundreds place then call units array.
- {
- str=units[r]+" Hundred "+str;
- }
- 
-num=parseInt(num/10);
-pl++;
-}
 return str;
 }
-  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+
+
+
+</script>
+

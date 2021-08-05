@@ -134,6 +134,9 @@ input[type=number] {
   // traceChildren(SalesForm,SalesForm,SalesForm);
 
    SalesForm.newSale=function(){
+       this.clear();
+       SalesForm.account.selectedAutocompleteData=null;
+
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
     SalesForm.save.onclick=SalesForm.saveSale;
@@ -157,7 +160,9 @@ input[type=number] {
       .catch(function(e){console.log("Quey server err "+e)});
       this.registerAutocomplete(this.account); 
    }
+
    SalesForm.editSale=function(obj){
+   
     this.account.setAttribute("disabled","true");
 
     var party,sale,salesDetail,salesSundry;
@@ -170,9 +175,12 @@ input[type=number] {
       this.invoice.value=sale.id;
       salesDetail.forEach(function(e){
           e.filled=true;
+          e.unit=parseInt(e.unit);
       }); 
       salesSundry.forEach(function(e){
           e.filled=true;
+          e.type=parseInt(e.type);
+         // e.at=parseInt(e.value);
       });  
       console.log(salesDetail);
       SalesForm.table.setData(salesDetail);
@@ -182,6 +190,7 @@ input[type=number] {
 
    
    SalesForm.init = function(){
+    this.cancel.onclick=function(){showSalesTable();};   
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
                  if(rowData.filled)
