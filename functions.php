@@ -26,7 +26,7 @@ $u=new User();
          $vno=date("Ymd",time()) . "1";
          else 
          $vno=date("Ymd",time()) . $vno;
-         echo '{"voucherNo":"' . $vno . '"}';
+         echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
         //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
         
       break;
@@ -39,17 +39,25 @@ $u=new User();
          $str=getParams($sales);
            $u->rawQuery("INSERT INTO sales VALUES$str");
 
+        
+         $index=0;
+         $str="";
         foreach ($salesDetails as $row){
-           $str= getParams($row);
-           if(! $u->rawQuery("INSERT INTO sales_detail VALUES$str")){
-              $err=true;
-           }
-              
+            if($index>0)
+             $str.=",";
+             $str.= getParams($row); 
+             $index++;             
         }
 
+        if(! $u->rawQuery("INSERT INTO sales_detail VALUES$str;")){
+         $err=true;
+        // echo json_encode('{"status":"false", "message":"' . $u->error() . '"}');
+        // return;
+         }
+          $str="";  
         foreach ($salesSundry as $row){
          $str= getParams($row);
-          if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str")){
+          if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str;")){
             $err=true;
           }
         }
@@ -441,7 +449,7 @@ $u=new User();
       }
   }
 
- $str =$str . ");";
+ $str =$str . ")";
  return $str;
  }
 
