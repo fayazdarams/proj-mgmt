@@ -409,15 +409,8 @@ var myEditor = function(cell, onRendered, success, cancel, editorParams)
 
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
-<<<<<<< HEAD
        
         
-=======
-        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,amount:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
-       // ReceiptFormSingleEntry.table.navigateRight();
-       cell.nav().next();
-        ReceiptFormSingleEntry.table.redraw(true);
->>>>>>> ca12ef5d384deeb385d17c050fbc8f3d220a751f
     }
 
 
