@@ -66,20 +66,38 @@
                  };     
             
     
+
+            var editAccountCheck = function(cell)
+            {
+                if (!cell.getRow().getPosition() ) //If it is the first row the cell is editable
+                {
+                    return true;
+                }
+                else //If the Previous Record is filled then only is the row editable
+                {
+                        var data = cell.getRow().getPrevRow().getData();
+                        if (data.amount > 0)
+                        return true;
+                }
+                ReceiptFormSingleEntry.showError("Enter the previous row properly");  
+                
+                 return false;
+            }
+
             var editCheck = function(cell)
             {
                 var data = cell.getRow().getData();
-                //console.log(data);
-                return data.accountName; // only allow the name cell to be edited if account is filled
+                return data.accountName; // only allow other cells of the row to be  edited if account is filled
             }
             
             var nameEditorParams = 
             {
-                showListOnEmpty: true, //show all values when the list is empty,
+                showListOnEmpty: false, //show all values when the list is empty,
                 freetext: false, //allow the user to set the value of the cell to a free text entry
-                allowEmpty: true, //allow empty string values
+                allowEmpty: false, //allow empty string values
                 searchFunc: function(term, values)
                 { //search for exact matches
+                    
                     var _this = this;
                     var matches = [];
                     values.forEach(function(o) 
@@ -108,6 +126,7 @@
 
   var dateEditor = function(cell, onRendered, success, cancel, editorParams){
 
+    
     var editor = document.createElement("input");
     editor.setAttribute("type", "date");
     //create and style input
@@ -126,25 +145,109 @@
 
     //when the value has been set, trigger the cell to update
     function successFunc(e){
-        // success(editor.value);
+         // success(editor.value);
         success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY"));   // DD/MM/YYYY
+        
     }
-    editor.addEventListener("keydown", function(e){  //  change
-     
+   editor.addEventListener("keydown", function(e){  //  change
        e.stopPropagation();
    });
 
     editor.addEventListener("keyup", function(e){  //  change
        
-        if(e.keyCode==13){
-        successFunc(e);
-         cell.nav().next();
+        if(e.keyCode==13 || e.keyCode==9)
+        { 
+                validate(e);
         }
     });
-    editor.addEventListener("blur", successFunc);
+  
+  function validate(e){
+    enteredDate =   moment(e.target.value, "YYYYMMDD").format("YYYYMMDD");
+        today= moment(new Date(),"YYYYMMDD").format("YYYYMMDD");
+        
+        if (enteredDate=="Invalid date")
+        {
+            ReceiptFormSingleEntry.showError("Please correct date"); 
+            editor.focus(); 
+        }
+        else  if (enteredDate > today)
+        {
+            ReceiptFormSingleEntry.showError("Future date not accepted"); 
+            editor.focus(); 
+              
+        }
+        else {
+              successFunc(e);
+               cell.nav().next();
+        }
+        
+
+  }
+    editor.addEventListener("blur",  function(e)
+    {
+                    validate(e);
+  
+    
+    });  //successFunc
+   // editor.addEventListener("change", function(e){console.log("ch")});
 
     return editor;
 };
+//Validate Amount
+var myEditor = function(cell, onRendered, success, cancel, editorParams)
+{
+        console.log ("I am Here ")
+        var editor = document.createElement("input");
+        editor.setAttribute("type", "number");
+        
+        editor.value =   cell.getValue()
+        onRendered(function()
+        {
+                editor.focus();
+                editor.style.css = "100%";
+        });
+        function successFunc(e){
+         // success(editor.value);
+        success(editor.value);   // DD/MM/YYYY
+        
+    }
+
+        editor.addEventListener("keydown", function(e)    {  e.stopPropagation();  });
+
+        editor.addEventListener("keyup", function(e)
+        {
+                if(e.keyCode==13 || e.keyCode==9)
+                { 
+                    validates(e);
+                }
+        });
+        editor.addEventListener("blur",  function(e){  validates(e);});  //successFunc
+
+
+
+
+
+        function validates(e)
+        {
+            console.log(e.target.value);
+    
+            if (e.target.value<1)
+            {
+                ReceiptFormSingleEntry.showError("Amount can not be 0"); 
+                editor.focus(); 
+            }
+            else
+            {
+                successFunc(e);
+                cell.nav().next();
+            }
+        }
+        return editor;
+};
+
+
+
+
 
 
             this.table = new Tabulator(this.tableContainer,
@@ -154,6 +257,11 @@
                 paginationSize: 10, //allow 7 rows per page of data
                 headerSort: false,
                 responsiveLayout:"hide",
+                movableColumns: true,
+                tabEndNewRow: function(row)
+                {
+                        return {serialNo:row.getData().serialNo+1, accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false}; 
+                },
                 rowFormatter:function(row)
                 {
                         var data = row.getData(); //get data object for row
@@ -166,7 +274,7 @@
                 [
                     { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
                 
-                    { title: "Account",field: "accountName",validator:"required", width: 300,editor: "autocomplete",
+                    { title: "Account",field: "accountName",validator:"required", width: 300, editable:editAccountCheck,editor: "autocomplete",
                         cellEdited: function(cell) 
                         {
                             var val = cell.getValue();
@@ -178,8 +286,11 @@
                                 {
                                     rowData.accountId=a.id;
                                     rowData.filled=true;
-                                    ReceiptFormSingleEntry.autoFillReceiptRow(cell);
-                                  //  console.log(a);
+                                    ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
+                                    //ReceiptFormSingleEntry.table.redraw(true);
+                                    cell.nav().next();
+                                    
+                                    //  console.log(a);
                                 }
                                   
                             });
@@ -187,7 +298,9 @@
                         }, editorParams: nameEditorParams
                         
                     },
-                                
+                    
+
+                    
                 
                     { title: "Mode", field: "mode", validator:"required", width: 70,  editable:editCheck, editor:"select", 
                         editorParams:
@@ -197,8 +310,10 @@
                              { label:"Bank", value:1},
                               { label:"Cheque", value:2} 
                               ]  
+                              
                         },
-                        formatter:function(cell, formatterParams, onRendered){
+                        formatter:function(cell, formatterParams, onRendered)
+                        {
                           //  console.log("Invoked before");
                                  if(!cell.getRow().getData().filled)
                                      return "";
@@ -212,10 +327,11 @@
                                         rval =p[i].label;
                                         break;
                                     }
-                                  return rval;  
-                                                   
+                                    cell.nav().next();  
+                                    return rval;  
+                                               
 
-                        }
+                        },
                         
                     },
 
@@ -224,15 +340,10 @@
                     },
                     
                     {
-                    title: "Amount", field: "amount", validator:["required", "min:1"], width:100, editor: "number" , editable:editCheck,
-                    formatter:"money", formatterParams: { decimal:".", thousand:",",lac:","},                 
-                   // formatter:function(cell,r,para){
-                        
-                         //  else
-                       //    return cell.getValue();
-                  //  },
-                     formatterParams: { decimal:".", thousand:","},                 
-                    bottomCalc:"sum", bottomCalcParams :{ precision:2},
+                    title: "Amount", field: "amount",  width:100, editable:editCheck, editor: myEditor , 
+                    formatter:clearNotFilledFormatter
+                    /*formatter:"money", formatterParams: { decimal:".", thousand:","},                 
+                    bottomCalc:"sum", bottomCalcParams :{ precision:2},*/
                     },
                     
                     {
@@ -242,7 +353,7 @@
                     {width:70,
                     formatter:function(cell, formatterParams, onRendered){
                   
-                  var p=document.createElement("span");
+                    var p=document.createElement("span");
                     p.setAttribute("class","text-danger pl-1");
                     p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                     p.onclick=function(e)
@@ -252,11 +363,12 @@
                                 
                                 if (cellValue != numberOfRows ) row=cell.getRow().getNextRow(); //Fetch next row only if the to be deleted row is not the last one.
                                 else row=cell.getRow(); //Fetch the to be deleted row if the it is the last one.
-                                                               
+                                
                                 ReceiptFormSingleEntry.table.deleteRow(cell.getRow()) //Delete the Current Row , Row will shift up
                                 .then(function()
                                 {
-                                    for(var i=cellValue;i<=numberOfRows;i++)  // Renumber all rows which were shifted up due to deletion
+                                    
+                                    for(var i=cellValue;i<=ReceiptFormSingleEntry.table.getRows().length;i++)  // Renumber all rows which were shifted up due to deletion
                                     {
                                            ReceiptFormSingleEntry.table.updateRow(row, {serialNo:i});    
                                             row=row.getNextRow();
@@ -269,7 +381,7 @@
                                 });
                                 
                                 
-                                ReceiptFormSingleEntry.table.addRow({serialNo: numberOfRows,accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false} ,false) // Add New row at the bottom
+                                ReceiptFormSingleEntry.table.addRow({serialNo: ReceiptFormSingleEntry.table.getRows().length,accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false} ,false) // Add New row at the bottom
                                 .then(function()
                                 {
                                      
@@ -278,6 +390,7 @@
                                 {
                                     console.log("Error Inserting Row");
                                 });
+                                
                                 
                         };
                 
@@ -296,9 +409,8 @@
 
     ReceiptFormSingleEntry.autoFillReceiptRow=function(cell)
     {
-        ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,amount:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
-        ReceiptFormSingleEntry.table.navigateRight();
-        ReceiptFormSingleEntry.table.redraw(true);
+       
+        
     }
 
 
