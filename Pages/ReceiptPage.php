@@ -108,8 +108,8 @@
 
      
       
-       <tr style="height:10px;" data-id="footer"><td  class="invoice-item-heading" colspan="6"> </td></tr>
-      <tr>
+       
+      <tr data-id="footer" height="35">
           <td width="100%" colspan="4" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
           
           <td colspan="2" class="invoice-item-heading"><strong data-id="total">86767</strong></td>
@@ -121,20 +121,28 @@
     </td>
   </tr>
   <tr>
-    <td style="padding:10px;" height="28" data-id="amountInFigures"></td>
+    <td style="padding:10px;" height="28">
+       <div>Total Payable Amount:</div>
+       <div data-id="amountInFigures"></div> 
+     </td>
     <td style="padding:5px;" height="28">
             <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <td height="29">Discount </td>
+                <td align="left" data-id="discount">200</td>
+              </tr> 
               <tr>
+                <td height="29">Net Amount </td>
+                <td align="left" data-id="netAmount">200</td>
+              </tr> 
+            <tr>
                 <td height="29">GST </td>
-                <td align="center" data-id="gst">200</td>
+                <td align="left" data-id="gst">200</td>
               </tr>
-              <tr>
-                <td height="29">DISCOUNT </td>
-                <td align="center" data-id="discount">200</td>
-              </tr>
+             
               <tr>
                 <td height="29">Grand Total</td>
-                <td align="center" data-id="grandAmount">200</td>
+                <td align="left" data-id="grandAmount">200</td>
               </tr>
 
             
@@ -237,15 +245,18 @@ ReceiptPage.populate=function(obj){
               tax+=parseInt(s.value);  
     });
    
-   var discountAmount,taxableAmount;
+   var discountAmount,taxableAmount,netAmount;
     discountAmount= (discount*total/100);
-    taxableAmount = (tax*(discountAmount+total)/100);
-
+    netAmount=total-discountAmount;
+    taxableAmount = (tax*(netAmount)/100);
+    grandTotal= total- discountAmount+ taxableAmount;   // apply tax
    //grandTotal-= (discount*total/100);  // apply discount
-   grandTotal= total+ discountAmount- taxableAmount;   // apply tax
+   
 
-   ReceiptPage.gst.innerText=Number(discountAmount).toFixed(2);
-   ReceiptPage.discount.innerText=Number(taxableAmount).toFixed(2);
+   ReceiptPage.discount.innerText=Number(discountAmount).toFixed(2)+" ("+discount+"%)";
+   ReceiptPage.netAmount.innerText=Number(netAmount).toFixed(2);   //netAmount
+   ReceiptPage.gst.innerText=Number(taxableAmount).toFixed(2)+" ("+tax+"%)";
+   
    ReceiptPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
    ReceiptPage.amountInFigures.innerHTML="<b>" + numToString(Math.round(grandTotal))+"</b>";
    

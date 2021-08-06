@@ -63,17 +63,11 @@
               <div class="col">
               <select data-field="unitId" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
-           // include "../user.php";
-           // unset($u);
-           // $u=new User();
-           // $u->initConnection();
-           // $con=$u->getConnection();
-           // mysqli_select_db($con,"test");
-            $rs=$u->rawQuery("SELECT * FROM units");
+            $rs=$u->rawQuery("SELECT * FROM units ORDER BY id");
              while($row = mysqli_fetch_row($rs)){
                echo "<option value=$row[0]>" . $row[1] . "</option>"; 
              }
-             //$u->closeConnection();
+            
             
           ?>
             </select>
@@ -108,14 +102,14 @@
 <fieldset class="card px-2  pb-2" style="">
     <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Item price Information </legend>
     <div class="row m-1">
-            <div class="col-8">  Purchase Price(Dozen) </div>
+            <div class="col-8">  Purchase Price</div>
               <div class="col">
               <input data-field="purchasePrice" data-id="purchasePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
    
     <div class="row m-1">
-            <div class="col-8"> Sales Price(Dozen)</div>
+            <div class="col-8"> Sales Price</div>
               <div class="col">
               <input data-field="salesPrice" data-id="salesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
                </div>  
@@ -123,7 +117,7 @@
 
     
     <div class="row m-1">
-         <div class="col-8">MRP.(Dozen)  </div>
+         <div class="col-8">MRP.  </div>
               <div class="col">
               <input data-field="mrp" data-id="mrp" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
           </div>  
@@ -132,14 +126,14 @@
 
 
     <div class="row m-1">
-         <div class="col-8">Min Sales Price(Doz)  </div>
+         <div class="col-8">Min Sales Price </div>
               <div class="col">
               <input data-field="minSalesPrice" data-id="minSalesPrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
      </div>  
     </div>
 
     <div class="row m-1">
-         <div class="col-8"> Self Value Price(Dozen)</div>
+         <div class="col-8"> Self Value Price</div>
               <div class="col">
               <input data-field="selfValuePrice" data-id="selfValuePrice" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
        </div>  

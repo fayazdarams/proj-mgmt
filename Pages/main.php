@@ -79,9 +79,16 @@ body {
 
 
   #sidebar {
-
+    max-width:160px;
+    min-width:160px;
     background:#3d40a9;
   }
+
+  #sidebar ul li a {
+      font-size: 1em;
+    }
+    
+
 .tabulator {
   border: 1px solid rgba(34,36,78,0.6);
   box-shadow: 0px 0px 1px black;
@@ -114,13 +121,7 @@ body {
       background-color:#a0a0f0!;
     }
 
-    #sidebar ul li a {
-      font-size: 1em;
-    }
-    #sidebar {
-      max-width:210px;
-      min-width:210px;
-    }
+   
 
  fieldset {
    border: 1px solid #a0a0F0;
