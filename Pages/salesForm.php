@@ -134,6 +134,11 @@ input[type=number] {
   // traceChildren(SalesForm,SalesForm,SalesForm);
 
    SalesForm.newSale=function(){
+       this.clear();
+       SalesForm.account.selectedAutocompleteData=null;
+
+      if(this.account.hasAttribute("disabled"))
+       this.account.removeAttribute("disabled");
     SalesForm.save.onclick=SalesForm.saveSale;
     SalesForm.cancel=function(){showSalesTable()};
     this.queryServer("../functions.php?action=newsaledetails")
@@ -155,7 +160,10 @@ input[type=number] {
       .catch(function(e){console.log("Quey server err "+e)});
       this.registerAutocomplete(this.account); 
    }
+
    SalesForm.editSale=function(obj){
+   
+    this.account.setAttribute("disabled","true");
 
     var party,sale,salesDetail,salesSundry;
       party=obj.party;  
@@ -163,12 +171,16 @@ input[type=number] {
       salesDetail=obj.salesDetail;
       salesSundry=obj.salesSundry; 
      
-
+      this.account.value=party.name;
+      this.invoice.value=sale.id;
       salesDetail.forEach(function(e){
           e.filled=true;
+          e.unit=parseInt(e.unit);
       }); 
       salesSundry.forEach(function(e){
           e.filled=true;
+          e.type=parseInt(e.type);
+         // e.at=parseInt(e.value);
       });  
       console.log(salesDetail);
       SalesForm.table.setData(salesDetail);
@@ -178,6 +190,7 @@ input[type=number] {
 
    
    SalesForm.init = function(){
+    this.cancel.onclick=function(){showSalesTable();};   
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
                  if(rowData.filled)
@@ -230,8 +243,11 @@ input[type=number] {
             headerSort:false,
             cellEditCancelled:function(cell){
               // console.log("Cancelled")
-               cell.getTable().redrawRow(cell); 
+              // cell.getTable().redrawRow(cell); 
                     },
+                    dataChanged:function(data){
+                    //data - the updated table data
+                   },       
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50},
@@ -256,8 +272,9 @@ input[type=number] {
                               {value:5,label:"Ltr"}
                               ]
                       },
-                      cellEdited:function(cell){ 
-                        cell.getTable().redrawRow(cell);  
+                      cellEdited:function(cell,e){ 
+                        console.log(cell);
+                       // cell.getTable().redrawRow(cell);  
                       },
                       formatter: function(cell, formatterParams, onRendered){
                         var rowData=cell.getRow().getData();
@@ -519,7 +536,7 @@ SalesForm.autoFillSalesRow=function(cell){
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
                             rowData.quantity=1;  
-                            rowData.unit=-1;  //parseInt(k.unitId);
+                            rowData.unit=parseInt(k.unitId);
                             rowData.price=k.salesPrice;
                             rowData.filled=true;
                             rowData.amount=rowData.price*rowData.quantity;

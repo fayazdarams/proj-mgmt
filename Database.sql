@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 03, 2021 at 09:07 AM
+-- Generation Time: Aug 05, 2021 at 11:47 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -39,8 +39,8 @@ CREATE TABLE `accounts` (
   `fax` double UNSIGNED DEFAULT NULL,
   `aadhar` bigint(20) UNSIGNED DEFAULT NULL,
   `type` int(11) UNSIGNED NOT NULL,
-  `opBalanceCr` double UNSIGNED NOT NULL DEFAULT 0,
-  `opBalanceDr` double UNSIGNED NOT NULL DEFAULT 0,
+  `openingBalanceCr` double UNSIGNED NOT NULL DEFAULT 0,
+  `openingBalanceDr` double UNSIGNED NOT NULL DEFAULT 0,
   `gst` int(15) UNSIGNED DEFAULT NULL,
   `lst` int(11) UNSIGNED DEFAULT NULL,
   `tin` int(11) UNSIGNED DEFAULT NULL,
@@ -52,17 +52,16 @@ CREATE TABLE `accounts` (
 -- Dumping data for table `accounts`
 --
 
-INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`, `whatsapp`, `email`, `fax`, `aadhar`, `type`, `opBalanceCr`, `opBalanceDr`, `gst`, `lst`, `tin`, `pan`, `ward`) VALUES
-(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, 232123, NULL, NULL, NULL, NULL),
+INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`, `whatsapp`, `email`, `fax`, `aadhar`, `type`, `openingBalanceCr`, `openingBalanceDr`, `gst`, `lst`, `tin`, `pan`, `ward`) VALUES
+(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', 9697311599, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, 232123, NULL, NULL, NULL, NULL),
 (52, 'Fayaz', 'Fayaz', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 7, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (53, 'Joseph', 'Joseph', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (54, 'ASif', 'ASif', 'n', NULL, NULL, NULL, NULL, NULL, NULL, 6, 100, 0, NULL, NULL, NULL, NULL, NULL),
-(55, 'altaf', 'altaf', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
+(55, 'Aqib', 'Aqib', 'asas', 'Laa', 0, 0, NULL, 0, 0, 6, 0, 0, 0, 0, 0, NULL, NULL),
 (56, 'kkk', 'kkk', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (57, 'Jim', 'Jim', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (58, 'Cash', 'Cash', NULL, 'Col', NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
-(59, 'Patanjali', 'Patanjali', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 9999, 0, NULL, NULL, NULL, NULL, NULL),
-(60, 'Patanjali2', 'Patanjali2', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 9999, NULL, NULL, NULL, NULL, NULL);
+(59, 'Patanjali', 'Patanjali', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 9999, 0, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -181,8 +180,8 @@ INSERT INTO `items` (`id`, `name`, `printName`, `alias`, `description`, `unitId`
 (2, 'Oppo', '', 'Op', '', 1, '0.00', '1200.00', '1300.00', '0.00', '0.00', 20, '0.00', 0, 0),
 (84, 'Or', 'Or', 'cs', '', 2, '1.00', '1.00', '1.00', '1.00', '1.00', 0, '0.00', 0, 0),
 (100, 'HTC', 'HTC', 'dd', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(104, 'sony', 'sony', 'njh', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(106, 'Samsung', 'Samsung2', 'Sam', 'fdsfdfd', 2, '0.00', '9300.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0);
+(104, 'sony2', 'sony2', 'njh', 'fygfhgf', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
+(106, 'Oppo3', 'Oppo3', 'Sam', NULL, 4, '0.00', '9300.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0);
 
 -- --------------------------------------------------------
 
@@ -253,7 +252,11 @@ CREATE TABLE `receipts` (
 --
 
 INSERT INTO `receipts` (`accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
-(55, '2021-08-03 12:36:19', '2021-08-03 12:36:19', 0, 1000, 'First payment Received');
+(55, '2021-08-03 12:36:19', '2021-08-03 12:36:19', 0, 1000, 'First payment Received'),
+(51, '2021-08-04 15:33:54', '2021-08-06 00:00:00', 0, 4294967295, '23r'),
+(51, '2021-08-04 15:34:27', '0000-00-00 00:00:00', 0, 232, '23234r34fr'),
+(52, '2021-08-04 15:36:01', '2021-08-04 00:00:00', 0, 232, 'sdvadvs'),
+(57, '2021-08-04 16:23:20', '2021-08-04 00:00:00', 0, 12121, 'JIMMM');
 
 -- --------------------------------------------------------
 
@@ -311,7 +314,9 @@ INSERT INTO `sales` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUE
 (202108027, 51, 1, 1, '2021-08-02 15:02:08'),
 (202108028, 51, 1, 1, '2021-08-02 15:03:50'),
 (202108029, 51, 1, 1, '2021-08-02 15:04:35'),
-(202108031, 51, 1, 1, '2021-08-03 04:50:40');
+(202108031, 51, 1, 1, '2021-08-03 04:50:40'),
+(202108041, 51, 1, 1, '2021-08-04 12:24:53'),
+(202108051, 55, 1, 1, '2021-08-05 07:49:49');
 
 -- --------------------------------------------------------
 
@@ -326,7 +331,7 @@ CREATE TABLE `sales_detail` (
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
   `quantity` int(11) UNSIGNED NOT NULL,
-  `actualAmount` int(11) UNSIGNED NOT NULL,
+  `price` int(11) UNSIGNED NOT NULL,
   `overridenAmount` int(11) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -334,7 +339,7 @@ CREATE TABLE `sales_detail` (
 -- Dumping data for table `sales_detail`
 --
 
-INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `promoId`, `quantity`, `actualAmount`, `overridenAmount`) VALUES
+INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `promoId`, `quantity`, `price`, `overridenAmount`) VALUES
 (202108021, 1, 1, 106, 1, 2, 9300, 9300),
 (202108022, 1, 1, 106, 1, 2, 9300, 9300),
 (202108022, 2, 1, 2, 1, 1, 1200, 1200),
@@ -349,7 +354,12 @@ INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `
 (202108027, 1, 1, 106, 1, 1, 9300, 9300),
 (202108028, 1, 1, 106, 1, 1, 9300, 9300),
 (202108029, 1, 1, 106, 1, 1, 9300, 9300),
-(202108031, 1, 1, 106, 1, 1, 9300, 9300);
+(202108031, 1, 1, 106, 1, 1, 9300, 9300),
+(202108041, 1, 1, 106, 1, 1, 9300, 9300),
+(202108041, 2, 1, 100, 1, 1, 0, 0),
+(202108041, 3, 1, 100, 1, 1, 0, 0),
+(202108041, 4, 1, 104, 1, 2, 4, 4),
+(202108051, 1, 1, 100, 1, 1, 16, 16);
 
 -- --------------------------------------------------------
 
@@ -363,6 +373,14 @@ CREATE TABLE `sales_sundry` (
   `type` int(11) UNSIGNED NOT NULL,
   `value` int(11) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `sales_sundry`
+--
+
+INSERT INTO `sales_sundry` (`transactionId`, `serialNumber`, `type`, `value`) VALUES
+(202108051, 1, 6, 12),
+(202108051, 2, 7, 18);
 
 -- --------------------------------------------------------
 

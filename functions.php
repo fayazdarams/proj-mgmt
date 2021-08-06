@@ -96,13 +96,23 @@ $u=new User();
   
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
          // $party=$u->query("SELECT * FROM accounts WHERE ");
-         $sale=$u->rawQuery("SELECT * FROM sales WHERE id=$vno");
+         $sale=$u->rawQuery("SELECT  DATE_FORMAT(sales.dateTimestamp, '%d-%m-%Y') as date, sales.* FROM sales WHERE id=$vno");
             if($sale && $sale=mysqli_fetch_array($sale,MYSQLI_ASSOC)){
                $accountId=$sale["accountId"];
                $party=$u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
                if($party && mysqli_num_rows($party)>0)
                    $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
-               $salesDetail=$u->query("SELECT * FROM sales_detail WHERE transactionId=$vno");
+               $salesDetail=$u->query("
+                             
+                              SELECT units.unit as unitName,
+                              items.unitId as unit,
+                              items.name as name,
+                              sales_detail.quantity *  sales_detail.price as amount, 
+                              sales_detail.* 
+                              FROM sales_detail,items,units
+                               WHERE sales_detail.transactionId=$vno
+                               AND items.id=sales_detail.itemId AND items.unitId=units.id
+                              ;");
             
                $salesSundry=$u->query("SELECT * FROM sales_sundry WHERE transactionId=$vno");
             
