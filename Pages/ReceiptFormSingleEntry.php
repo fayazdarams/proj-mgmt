@@ -16,12 +16,17 @@
             <div class="wrapper">
                 <div data-id="tableContainer" class="mx-0"></div>
             </div>
-            <div class="text-center m-2">
+            <div class="text-center m-2 row">
+                <div class="col-8">
+                    <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
+     
+                </div>   
+                <div class="col-4">
                 <button data-id="save" type="button" class="btn btn-success">Save</button>
                 <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+                </div>
             </div>
-            <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
-        </fieldset>
+               </fieldset>
     </div>
 </div>
 
@@ -255,9 +260,9 @@ var validateAmount = function(cell,value)
                                     rowData.filled=true;
                                     ReceiptFormSingleEntry.table.updateRow(cell.getRow(),{mode:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
                                     //ReceiptFormSingleEntry.table.redraw(true);
-                                    cell.nav().next();
-                                    
-                                    //  console.log(a);
+                                   // cell.nav().next();
+                                    Editors.paintRow(cell.getRow(),cell);
+                                    cell.getRow().getCells()[4].getElement().focus();
                                 }
                                   
                             });
@@ -312,12 +317,17 @@ var validateAmount = function(cell,value)
                         /* formatter:"money", formatterParams: { decimal:".", thousand:","},                 */
                         bottomCalc:"sum", bottomCalcParams :{ precision:2},
                         validator: [ { type:validateAmount } ],
-                        cellEdited:function(cell){ cell.nav().next();},
-                        cellEditCancelled:function(cell){ 
+                        cellEdited:function(cell){ 
                             if(cell.getValue()>0)
                             cell.nav().next();
                             else
                             cell.getElement().focus();
+                            },
+                        cellEditCancelled:function(cell){ 
+                            // if(cell.getValue()>0)
+                            // cell.nav().next();
+                            // else
+                            // cell.getElement().focus();
                         }
                         
                     },
