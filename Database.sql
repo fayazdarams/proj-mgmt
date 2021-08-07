@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 05, 2021 at 11:47 AM
+-- Generation Time: Aug 07, 2021 at 12:52 PM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -53,7 +53,7 @@ CREATE TABLE `accounts` (
 --
 
 INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`, `whatsapp`, `email`, `fax`, `aadhar`, `type`, `openingBalanceCr`, `openingBalanceDr`, `gst`, `lst`, `tin`, `pan`, `ward`) VALUES
-(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', 9697311599, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, 232123, NULL, NULL, NULL, NULL),
+(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', 9697311599, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 1250, 250, 123, NULL, NULL, NULL, NULL),
 (52, 'Fayaz', 'Fayaz', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 7, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (53, 'Joseph', 'Joseph', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (54, 'ASif', 'ASif', 'n', NULL, NULL, NULL, NULL, NULL, NULL, 6, 100, 0, NULL, NULL, NULL, NULL, NULL),
@@ -62,6 +62,23 @@ INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`,
 (57, 'Jim', 'Jim', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (58, 'Cash', 'Cash', NULL, 'Col', NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (59, 'Patanjali', 'Patanjali', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 9999, 0, NULL, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `account_ledger`
+-- (See below for the actual view)
+--
+CREATE TABLE `account_ledger` (
+`accountid` int(11) unsigned
+,`DATE` datetime
+,`Typ` varchar(4)
+,`TransactionId` varchar(22)
+,`Particulars` varchar(8)
+,`Narration` varchar(255)
+,`Debit` varchar(67)
+,`credit` varchar(67)
+);
 
 -- --------------------------------------------------------
 
@@ -93,15 +110,16 @@ CREATE TABLE `auth` (
   `username` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
   `fullName` varchar(255) NOT NULL,
-  `role` int(255) NOT NULL
+  `role` int(255) NOT NULL,
+  `dummy` date NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `auth`
 --
 
-INSERT INTO `auth` (`id`, `username`, `password`, `fullName`, `role`) VALUES
-(1, 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'Admin', 0);
+INSERT INTO `auth` (`id`, `username`, `password`, `fullName`, `role`, `dummy`) VALUES
+(1, 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'Admin', 0, '2021-08-07');
 
 -- --------------------------------------------------------
 
@@ -213,6 +231,18 @@ INSERT INTO `item_promotion` (`promoId`, `description`, `itemId`, `threshQuantit
 -- --------------------------------------------------------
 
 --
+-- Stand-in structure for view `lastpayment`
+-- (See below for the actual view)
+--
+CREATE TABLE `lastpayment` (
+`accountID` int(11) unsigned
+,`receiptdate` datetime
+,`amount` decimal(32,0)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `payments`
 --
 
@@ -230,7 +260,112 @@ CREATE TABLE `payments` (
 --
 
 INSERT INTO `payments` (`accountId`, `entryDate`, `paymentDate`, `mode`, `amount`, `remarks`) VALUES
-(53, '2021-08-03 12:37:03', '2021-08-03 12:37:03', 2, 10000, 'First Payment Made');
+(51, '2021-08-07 15:20:54', '2021-08-07 15:20:54', 0, 800, '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `purchase`
+--
+
+CREATE TABLE `purchase` (
+  `id` double UNSIGNED NOT NULL,
+  `accountId` int(11) UNSIGNED NOT NULL,
+  `mode` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Training, 1=Normal',
+  `status` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal',
+  `dateTimestamp` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `purchase`
+--
+
+INSERT INTO `purchase` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUES
+(100, 51, 1, 1, '2021-08-06 09:46:21');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `purchase_detail`
+--
+
+CREATE TABLE `purchase_detail` (
+  `transactionId` double UNSIGNED NOT NULL,
+  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `type` int(11) UNSIGNED NOT NULL,
+  `itemId` int(11) UNSIGNED DEFAULT NULL,
+  `promoId` int(11) UNSIGNED DEFAULT NULL,
+  `quantity` int(11) UNSIGNED NOT NULL,
+  `price` int(11) UNSIGNED NOT NULL,
+  `overridenAmount` int(11) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `purchase_detail`
+--
+
+INSERT INTO `purchase_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `promoId`, `quantity`, `price`, `overridenAmount`) VALUES
+(100, 1, 1, 2, NULL, 1, 350, 350);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `purchase_discount`
+-- (See below for the actual view)
+--
+CREATE TABLE `purchase_discount` (
+`transactionId` double unsigned
+,`discount` decimal(59,4)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `purchase_gst`
+-- (See below for the actual view)
+--
+CREATE TABLE `purchase_gst` (
+`transactionId` double unsigned
+,`gst` decimal(65,8)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `purchase_subtotal`
+-- (See below for the actual view)
+--
+CREATE TABLE `purchase_subtotal` (
+`transactioniD` double unsigned
+,`subtotal` decimal(44,0)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `purchase_summary`
+-- (See below for the actual view)
+--
+CREATE TABLE `purchase_summary` (
+`transactionID` double unsigned
+,`subtotal` decimal(44,0)
+,`discount` decimal(59,4)
+,`gst` decimal(65,8)
+,`netAmount` decimal(65,8)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `purchase_sundry`
+--
+
+CREATE TABLE `purchase_sundry` (
+  `transactionId` double UNSIGNED NOT NULL,
+  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `type` int(11) UNSIGNED NOT NULL,
+  `value` int(11) UNSIGNED DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -252,11 +387,7 @@ CREATE TABLE `receipts` (
 --
 
 INSERT INTO `receipts` (`accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
-(55, '2021-08-03 12:36:19', '2021-08-03 12:36:19', 0, 1000, 'First payment Received'),
-(51, '2021-08-04 15:33:54', '2021-08-06 00:00:00', 0, 4294967295, '23r'),
-(51, '2021-08-04 15:34:27', '0000-00-00 00:00:00', 0, 232, '23234r34fr'),
-(52, '2021-08-04 15:36:01', '2021-08-04 00:00:00', 0, 232, 'sdvadvs'),
-(57, '2021-08-04 16:23:20', '2021-08-04 00:00:00', 0, 12121, 'JIMMM');
+(51, '2021-08-07 15:15:27', '2021-08-07 00:00:00', 0, 1000, 'Helllo');
 
 -- --------------------------------------------------------
 
@@ -305,18 +436,7 @@ CREATE TABLE `sales` (
 --
 
 INSERT INTO `sales` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUES
-(202108021, 51, 1, 1, '2021-08-02 10:00:34'),
-(202108022, 51, 1, 1, '2021-08-02 10:29:01'),
-(202108023, 51, 1, 1, '2021-08-02 11:21:50'),
-(202108024, 51, 1, 1, '2021-08-02 11:22:41'),
-(202108025, 54, 1, 1, '2021-08-02 11:31:19'),
-(202108026, 51, 1, 1, '2021-08-02 15:00:00'),
-(202108027, 51, 1, 1, '2021-08-02 15:02:08'),
-(202108028, 51, 1, 1, '2021-08-02 15:03:50'),
-(202108029, 51, 1, 1, '2021-08-02 15:04:35'),
-(202108031, 51, 1, 1, '2021-08-03 04:50:40'),
-(202108041, 51, 1, 1, '2021-08-04 12:24:53'),
-(202108051, 55, 1, 1, '2021-08-05 07:49:49');
+(202108071, 51, 1, 1, '2021-03-31 09:44:02');
 
 -- --------------------------------------------------------
 
@@ -340,26 +460,54 @@ CREATE TABLE `sales_detail` (
 --
 
 INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `promoId`, `quantity`, `price`, `overridenAmount`) VALUES
-(202108021, 1, 1, 106, 1, 2, 9300, 9300),
-(202108022, 1, 1, 106, 1, 2, 9300, 9300),
-(202108022, 2, 1, 2, 1, 1, 1200, 1200),
-(202108023, 1, 1, 106, 1, 1, 9300, 9300),
-(202108023, 1, 1, 106, 1, 1, 9300, 9300),
-(202108024, 1, 1, 106, 1, 1, 9300, 9300),
-(202108024, 1, 1, 106, 1, 1, 9300, 9300),
-(202108025, 1, 1, 106, 1, 1, 9300, 9300),
-(202108025, 2, 1, 2, 1, 1, 1200, 1200),
-(202108025, 3, 1, 100, 1, 3, 19, 19),
-(202108026, 1, 1, 106, 1, 1, 9300, 9300),
-(202108027, 1, 1, 106, 1, 1, 9300, 9300),
-(202108028, 1, 1, 106, 1, 1, 9300, 9300),
-(202108029, 1, 1, 106, 1, 1, 9300, 9300),
-(202108031, 1, 1, 106, 1, 1, 9300, 9300),
-(202108041, 1, 1, 106, 1, 1, 9300, 9300),
-(202108041, 2, 1, 100, 1, 1, 0, 0),
-(202108041, 3, 1, 100, 1, 1, 0, 0),
-(202108041, 4, 1, 104, 1, 2, 4, 4),
-(202108051, 1, 1, 100, 1, 1, 16, 16);
+(202108071, 1, 1, 2, 1, 2, 1200, 1200);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `sales_discount`
+-- (See below for the actual view)
+--
+CREATE TABLE `sales_discount` (
+`transactionId` double unsigned
+,`discount` decimal(59,4)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `sales_gst`
+-- (See below for the actual view)
+--
+CREATE TABLE `sales_gst` (
+`transactionId` double unsigned
+,`gst` decimal(65,8)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `sales_subtotal`
+-- (See below for the actual view)
+--
+CREATE TABLE `sales_subtotal` (
+`transactioniD` double unsigned
+,`subtotal` decimal(44,0)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `sales_summary`
+-- (See below for the actual view)
+--
+CREATE TABLE `sales_summary` (
+`transactionID` double unsigned
+,`subtotal` decimal(44,0)
+,`discount` decimal(59,4)
+,`gst` decimal(65,8)
+,`netAmount` decimal(65,8)
+);
 
 -- --------------------------------------------------------
 
@@ -379,8 +527,8 @@ CREATE TABLE `sales_sundry` (
 --
 
 INSERT INTO `sales_sundry` (`transactionId`, `serialNumber`, `type`, `value`) VALUES
-(202108051, 1, 6, 12),
-(202108051, 2, 7, 18);
+(202108071, 1, 6, 5),
+(202108071, 2, 7, 10);
 
 -- --------------------------------------------------------
 
@@ -463,6 +611,96 @@ INSERT INTO `units` (`id`, `unit`) VALUES
 (1, 'PCs'),
 (3, 'Strips');
 
+-- --------------------------------------------------------
+
+--
+-- Structure for view `account_ledger`
+--
+DROP TABLE IF EXISTS `account_ledger`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `account_ledger`  AS SELECT `a`.`accountId` AS `accountid`, `a`.`dateTimestamp` AS `DATE`, 'Sale' AS `Typ`, `a`.`id` AS `TransactionId`, 'Sales' AS `Particulars`, ' ' AS `Narration`, `b`.`netAmount` AS `Debit`, ' ' AS `credit` FROM (`sales` `a` join `sales_summary` `b`) WHERE `a`.`id` = `b`.`transactionID` ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `lastpayment`
+--
+DROP TABLE IF EXISTS `lastpayment`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `lastpayment`  AS SELECT `x`.`accountId` AS `accountID`, `x`.`receiptDate` AS `receiptdate`, sum(`x`.`amount`) AS `amount` FROM `receipts` AS `x` WHERE `x`.`receiptDate` = (select max(`y`.`receiptDate`) from `receipts` `y` where `x`.`accountId` = `y`.`accountId`) GROUP BY `x`.`accountId`, `x`.`receiptDate` ORDER BY `x`.`accountId` ASC, `x`.`receiptDate` ASC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `purchase_discount`
+--
+DROP TABLE IF EXISTS `purchase_discount`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `purchase_discount`  AS SELECT `a`.`transactionId` AS `transactionId`, `a`.`value`/ 100 * `b`.`subtotal` AS `discount` FROM (`purchase_sundry` `a` join `purchase_subtotal` `b`) WHERE `b`.`transactioniD` = `a`.`transactionId` AND `a`.`type` = 6 ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `purchase_gst`
+--
+DROP TABLE IF EXISTS `purchase_gst`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `purchase_gst`  AS SELECT `a`.`transactionId` AS `transactionId`, `a`.`value`/ 100 * (`c`.`subtotal` - `b`.`discount`) AS `gst` FROM ((`purchase_sundry` `a` join `purchase_discount` `b`) join `purchase_subtotal` `c`) WHERE `b`.`transactionId` = `a`.`transactionId` AND `b`.`transactionId` = `c`.`transactioniD` AND `a`.`type` = 7 ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `purchase_subtotal`
+--
+DROP TABLE IF EXISTS `purchase_subtotal`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `purchase_subtotal`  AS SELECT `purchase_detail`.`transactionId` AS `transactioniD`, sum(`purchase_detail`.`quantity` * `purchase_detail`.`overridenAmount`) AS `subtotal` FROM `purchase_detail` GROUP BY `purchase_detail`.`transactionId` ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `purchase_summary`
+--
+DROP TABLE IF EXISTS `purchase_summary`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `purchase_summary`  AS SELECT `a`.`transactioniD` AS `transactionID`, `a`.`subtotal` AS `subtotal`, ifnull(`b`.`discount`,0) AS `discount`, ifnull(`c`.`gst`,0) AS `gst`, `a`.`subtotal`- ifnull(`b`.`discount`,0) + ifnull(`c`.`gst`,0) AS `netAmount` FROM ((`purchase_subtotal` `a` left join `purchase_discount` `b` on(`a`.`transactioniD` = `b`.`transactionId`)) left join `purchase_gst` `c` on(`a`.`transactioniD` = `c`.`transactionId`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `sales_discount`
+--
+DROP TABLE IF EXISTS `sales_discount`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sales_discount`  AS SELECT `a`.`transactionId` AS `transactionId`, `a`.`value`/ 100 * `b`.`subtotal` AS `discount` FROM (`sales_sundry` `a` join `sales_subtotal` `b`) WHERE `b`.`transactioniD` = `a`.`transactionId` AND `a`.`type` = 6 ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `sales_gst`
+--
+DROP TABLE IF EXISTS `sales_gst`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sales_gst`  AS SELECT `a`.`transactionId` AS `transactionId`, `a`.`value`/ 100 * (`c`.`subtotal` - `b`.`discount`) AS `gst` FROM ((`sales_sundry` `a` join `sales_discount` `b`) join `sales_subtotal` `c`) WHERE `b`.`transactionId` = `a`.`transactionId` AND `b`.`transactionId` = `c`.`transactioniD` AND `a`.`type` = 7 ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `sales_subtotal`
+--
+DROP TABLE IF EXISTS `sales_subtotal`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sales_subtotal`  AS SELECT `sales_detail`.`transactionId` AS `transactioniD`, sum(`sales_detail`.`quantity` * `sales_detail`.`overridenAmount`) AS `subtotal` FROM `sales_detail` GROUP BY `sales_detail`.`transactionId` ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `sales_summary`
+--
+DROP TABLE IF EXISTS `sales_summary`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sales_summary`  AS SELECT `a`.`transactioniD` AS `transactionID`, `a`.`subtotal` AS `subtotal`, ifnull(`b`.`discount`,0) AS `discount`, ifnull(`c`.`gst`,0) AS `gst`, `a`.`subtotal`- ifnull(`b`.`discount`,0) + ifnull(`c`.`gst`,0) AS `netAmount` FROM ((`sales_subtotal` `a` left join `sales_discount` `b` on(`a`.`transactioniD` = `b`.`transactionId`)) left join `sales_gst` `c` on(`a`.`transactioniD` = `c`.`transactionId`)) ;
+
 --
 -- Indexes for dumped tables
 --
@@ -528,6 +766,27 @@ ALTER TABLE `item_promotion`
 --
 ALTER TABLE `payments`
   ADD KEY `payment_accounts_accountId` (`accountId`);
+
+--
+-- Indexes for table `purchase`
+--
+ALTER TABLE `purchase`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `PURCHASE_ACCOUNT_ACCOUNT_ID` (`accountId`);
+
+--
+-- Indexes for table `purchase_detail`
+--
+ALTER TABLE `purchase_detail`
+  ADD KEY `PURCHASE_TABLE_SALES_TRANSACTION_ID` (`transactionId`),
+  ADD KEY `PURCHASE_detail_tran_types_type` (`type`);
+
+--
+-- Indexes for table `purchase_sundry`
+--
+ALTER TABLE `purchase_sundry`
+  ADD KEY `PURCHASE_SUNDRY_TYPE_TRAN_TYPE` (`type`),
+  ADD KEY `PURCHASE_SUNDRY_SALES_TRANSACTION_ID` (`transactionId`);
 
 --
 -- Indexes for table `receipts`
@@ -681,6 +940,26 @@ ALTER TABLE `payments`
   ADD CONSTRAINT `payment_accounts_accountId` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
 
 --
+-- Constraints for table `purchase`
+--
+ALTER TABLE `purchase`
+  ADD CONSTRAINT `PURCHASE_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `purchase_detail`
+--
+ALTER TABLE `purchase_detail`
+  ADD CONSTRAINT `PURCHASE_TABLE_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `purchase` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `PURCHASE_detail_tran_types_type` FOREIGN KEY (`type`) REFERENCES `tran_types` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `purchase_sundry`
+--
+ALTER TABLE `purchase_sundry`
+  ADD CONSTRAINT `PURCHASE_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `purchase` (`id`),
+  ADD CONSTRAINT `PURCHASE_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`type`) REFERENCES `tran_types` (`id`) ON DELETE CASCADE;
+
+--
 -- Constraints for table `receipts`
 --
 ALTER TABLE `receipts`
@@ -690,7 +969,7 @@ ALTER TABLE `receipts`
 -- Constraints for table `sales`
 --
 ALTER TABLE `sales`
-  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
+  ADD CONSTRAINT `SALES_ACCOUNT_ACCOUNT_ID` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `sales_detail`
