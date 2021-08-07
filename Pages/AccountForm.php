@@ -239,16 +239,17 @@ input[type=number] {
        AccountForm.newAccount = function(){
         this.save.onclick=function(){AccountForm.saveAccount();};
         this.clear(); 
-       
+        AccountForm.openingBalance.value="";
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
            this.cancel.onclick=showAccountsTable;
        }
        AccountForm.editAccount=function(obj){
             AccountForm.clear();
+            AccountForm.openingBalance.value="";
            // AccountForm.account=obj;
             this.populateWith(obj);
-
+            this.adjustCrDr(obj);
             this.save.onclick=function(){  AccountForm.updateAccount();
                      // confirm(AccountForm.item + "Update ele");
                       
@@ -260,8 +261,7 @@ input[type=number] {
  AccountForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
- AccountForm
-      .validate=function(){
+ AccountForm.validate=function(){
          var rval=true;
          if(this.name.value.length==0){
             rval=false;
@@ -276,14 +276,7 @@ input[type=number] {
  AccountForm.saveAccount= function(){
     if(!this.validate())
           return;
-   
-   AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
-   if( AccountForm.openingBalanceCrDr.value==1){
-      AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
-      }
-      else{
-      AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
-      }
+          this.adjustCrDr();
 
     AccountForm.sendData("../functions.php?action=saveaccount&")
     .then(function(res){
@@ -306,11 +299,12 @@ AccountForm.updateAccount=function(){
 
   if(!this.validate())
           return;
+          this.adjustCrDr();
+
     AccountForm.sendData("../functions.php?action=updateaccount&")
      .then(function(res){
       console.log(res);
           res=JSON.parse(res);
-          console.log(res);
            if(res.success)
            AccountForm.showSuccess(res.message);
             else
@@ -319,7 +313,28 @@ AccountForm.updateAccount=function(){
 
 }
        
- 
+AccountForm.adjustCrDr=function(obj){
+    if(obj){
+       if(obj.openingBalanceCr>0){
+        AccountForm.openingBalance.value=obj.openingBalanceCr;
+        AccountForm.openingBalanceCrDr.value=1;
+       }else if(obj.openingBalanceDr>0){
+        AccountForm.openingBalance.value=obj.openingBalanceDr;
+        AccountForm.openingBalanceCrDr.value=2;
+       } 
+       else
+       AccountForm.openingBalance.value="";
+    }
+    else{  
+          AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
+          if( AccountForm.openingBalanceCrDr.value==1){
+              AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
+              }
+              else{
+              AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
+              }
+    }  
+} 
 
 
 
