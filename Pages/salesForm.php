@@ -62,35 +62,37 @@
   <div data-id="tableContainer" class="mx-0 " style=""></div> 
 </div> 
    <div class="col-4" style="">
-   <fieldset class="cardb px-3" style="">
-     <legend class="ml-1 p-0  text-left" style="display:inline-block; font-size:1em; width:inherit;"> 
-       <span class="text-center  text-primary ">Sales Info</span> 
-     </legend>
-      <div class="row">
-         <div class="col-7">Sales Amount</div><div data-id="salesTotal" class="col-5">--</div> 
-      </div> 
-      <div class="row">
-         <div class="col-7">Discount</div><div data-id="discount" class="col-5">--</div> 
-      </div> 
-      <div class="row">
-         <div class="col-7">Tax</div><div data-id="tax" class="col-5">--</div> 
-      </div> 
-  </fieldset>
+   <div data-id="sundryTableContainer" class="" style=""></div>
+        <fieldset class="cardb px-3" style="">
+          <legend class="ml-1 p-0  text-left" style="display:inline-block; font-size:1em; width:inherit;"> 
+            <span class="text-center  text-primary ">Sales Info</span> 
+          </legend>
+            <div class="row">
+              <div class="col-7">Sales Amount</div><div data-id="salesTotal" class="col-5">--</div> 
+            </div> 
+            <div class="row">
+              <div class="col-7">Discount</div><div data-id="discount" class="col-5">--</div> 
+            </div> 
+            <div class="row">
+              <div class="col-7">Tax</div><div data-id="tax" class="col-5">--</div> 
+            </div> 
+        </fieldset>
+        <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+         Indicates a successful action
+       </div>   
   </div>
 </div>
 
 <div class="row"> 
   <div class="col-8">
-  <div data-id="sundryTableContainer" class="" style="width:400px;"></div>
+  
   </div>
     <div class="col-4">
     <div class="text-center m-2">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
-       <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-         Indicates a successful action
-       </div> 
+      
    </div> 
   <div>
 
@@ -244,7 +246,7 @@ input[type=number] {
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
             //pagination:"local",       //paginate the data
-            height:300,
+            height:450,
             paginationSize:10,         //allow 7 rows per page of data
             headerSort:false,
             cellEditCancelled:function(cell){
@@ -257,17 +259,29 @@ input[type=number] {
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50},
-              {title:"Product Name", field:"name",width:220, sorter:"string", editor:"autocomplete",cellEdited:function(cell){
-                   SalesForm.autoFillSalesRow(cell);
-                   cell.getTable().redrawRow(cell); 
+              {title:"Product Name", field:"name", sorter:"string", editor:"autocomplete",cellEdited:function(cell){
+                  SalesForm.autoFillSalesRow(cell);
+                 //  cell.getTable().redrawRow(cell); 
+                 //  cell.getRow().getData().filled=true;
+                  // cell.getRow().update({filled:true,quantity:1,ac:""});
+                  // cell.getRow().reformat();
+                   cell.getTable().redrawRow(cell);
+                  // cell.nav().next();
                     }, editorParams:nameEditorParams},   
-              {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:"number",formatter:clearNotFilledFormatter,cellEdited:function(cell){
+              {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
-                       cell.getTable().redrawRow(cell); 
-                         SalesForm.updateSundryTable();
+                        // cell.getTable().redrawRow(cell); 
+                        // SalesForm.updateSundryTable();
+                        // SalesForm.updateUi();
+                       cell.getRow().update({amount:rowData.amount});
+                        SalesForm.updateSundryTable();
                          SalesForm.updateUi();
-                  },editorParams:{min:1}},
+                  // cell.getRow().reformat();
+                    
+                     Editors.paintRow(cell.getRow(),cell);   /// Paints row
+                 //  cell.getTable().redrawRow(cell);
+                  },editorParams:{properties:{type:"number",min:1}}},
               {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
                      editorParams:{      
                         values:[
@@ -278,10 +292,7 @@ input[type=number] {
                               {value:5,label:"Ltr"}
                               ]
                       },
-                      cellEdited:function(cell,e){ 
-                        console.log(cell);
-                       // cell.getTable().redrawRow(cell);  
-                      },
+                    
                       formatter: function(cell, formatterParams, onRendered){
                         var rowData=cell.getRow().getData();
                         var rval="";
@@ -299,16 +310,17 @@ input[type=number] {
                            return rval;
                        
                       }},
-              {title:"Price(Rs)", field:"price",width:120, editor:"number",editorParams:{min:1}, headerSort:false,formatter:clearNotFilledFormatter,cellEdited:function(cell){
+              {title:"Price(Rs)", field:"price",width:120, editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}}, headerSort:false,formatter:clearNotFilledFormatter,cellEdited:function(cell){
                    var  rowData=cell.getRow().getData();
                    if(!rowData.filled)
                       return "";
                      rowData.amount=rowData.price*rowData.quantity;  
-                      cell.getTable().redrawRow(cell); 
+                   //   cell.getTable().redrawRow(cell); 
+                      Editors.paintRow(cell.getRow(),cell);   /// Paints row
                      SalesForm.updateSundryTable();
                      SalesForm.updateUi();
                     } },
-              {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter },
+              {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter , bottomCalc:"sum", bottomCalcParams :{ precision:2}, },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
                   
                    var p=document.createElement("span");
@@ -346,7 +358,8 @@ input[type=number] {
                 }
                 }
           var rowNo=cell.getRow().getPosition();
-          table.redraw(true);
+          //table.redraw(true);
+          cell.getRow().reformat();      
           table.getRowFromPosition(rowNo).getCells()[colNo].nav().next(); 
      };
      
@@ -497,7 +510,7 @@ SalesForm.saveSale=function(){
          var obj={
               transactionId: partyData.id,
               serialNumber: row.serialNumber,
-              type: row.typeCode,
+              type: row.type,   // type;
               value:row.value
 
          };

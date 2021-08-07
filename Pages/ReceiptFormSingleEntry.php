@@ -39,10 +39,7 @@
       
         ReceiptFormSingleEntry.init = function()
         {
-            var clearNotFilledFormatter=function(cell, formatterParams, onRendered)
-            {
-                var  rowData=cell.getRow().getData();
-            };
+           
         
             ReceiptFormSingleEntry.newReceipt=function()
             {
@@ -52,7 +49,7 @@
                 var rows=[];
                     
                 for(var i=1;i<=numberOfRows;i++)
-                      rows.push( {serialNo: i,accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
+                      rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
                 ReceiptFormSingleEntry.table.setData(rows);
             }
         
@@ -150,15 +147,24 @@
         
     }
    editor.addEventListener("keydown", function(e){  //  change
-       e.stopPropagation();
+      
+      // console.log("Key:"+e.keyCode);
+         if(e.keyCode==13 || e.keyCode==9)
+        { 
+        validate(e);
+        }
+        else 
+        e.stopPropagation(); 
+        
    });
 
     editor.addEventListener("keyup", function(e){  //  change
        
-        if(e.keyCode==13 || e.keyCode==9)
-        { 
-                validate(e);
-        }
+      //  if(e.keyCode==13 || e.keyCode==9)
+      //  { 
+      //          validate(e);
+      //  }
+
     });
   
   function validate(e){
@@ -340,7 +346,7 @@ var myEditor = function(cell, onRendered, success, cancel, editorParams)
                     },
                     
                     {
-                    title: "Amount", field: "amount",  width:100, editable:editCheck, editor: myEditor , 
+                    title: "Amount", field: "amount",  width:100, editable:editCheck, editor: "number" , 
                     formatter:clearNotFilledFormatter
                     /*formatter:"money", formatterParams: { decimal:".", thousand:","},                 
                     bottomCalc:"sum", bottomCalcParams :{ precision:2},*/

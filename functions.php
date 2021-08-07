@@ -37,7 +37,7 @@ $u=new User();
          $sales->dateTimestamp= date("Y-m-d H:i:s");;
          $err=false;
          $str=getParams($sales);
-           $u->rawQuery("INSERT INTO sales VALUES$str");
+           $u->rawQuery("INSERT INTO sales VALUES$str;");
 
         
          $index=0;
@@ -62,7 +62,7 @@ $u=new User();
           }
         }
          if($err)
-            echo json_encode('{"status":"false", "message":"' . $u->error() . '"}');
+            echo json_encode('{"status":"false", "message":"' . $u->error() . $str . '"}');
           else
           echo json_encode('{"status":"true", "message":"Done!"}');
        //  var_dump( $salesDetails[0]);

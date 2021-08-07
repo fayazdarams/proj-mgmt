@@ -9,7 +9,7 @@ date_default_timezone_set("Asia/Kolkata");
     exit();
     }
  
-     
+
 ?>
 
 
@@ -182,6 +182,7 @@ body {
 
   <?php
     include "DataForm.php"; //   JS 
+    include "Editors.php"; //   JS 
   ?>  
 
   <script>
