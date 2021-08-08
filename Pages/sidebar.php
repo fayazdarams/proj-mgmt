@@ -24,7 +24,7 @@
                     <a onclick="showAllItems()"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
                 </li>
                 <li>
-<a onclick="showReceiptFormSingleEntry()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
+<a onclick="showReceiptSingleEntryTable()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
           
                 <li>

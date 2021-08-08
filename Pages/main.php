@@ -377,8 +377,8 @@ include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesTable.php";
 include "salesForm.php";
-include "ReceiptFormDoubleEntry.php";
-include "ReceiptFormSingleEntry.php";
+include "receiptSingleEntryTable.php";
+include "receiptSingleEntryForm.php";
 
 include "SettingsForm.php" ;
 include "ReceiptPage.php";
@@ -413,8 +413,8 @@ ReceiptPromotionTable.init();
 AccountsTable.init();
 SalesTable.init();
 SalesForm.init();
-ReceiptFormDoubleEntry.init();
-ReceiptFormSingleEntry.init();
+ReceiptSingleEntryTable.init();
+ReceiptSingleEntryForm.init();
 SettingsForm.init();
 
 
@@ -465,18 +465,23 @@ function showSalesForm(obj){
 }
 
 
-function showReceiptFormSingleEntry(){
+function showReceiptSingleEntryTable(){
    clearMainContainer();
-   mainContainer.appendChild( ReceiptFormSingleEntry.getRoot());
-   ReceiptFormSingleEntry.newReceipt();
+   mainContainer.appendChild( ReceiptSingleEntryTable.getRoot());
+   ReceiptSingleEntryTable.refresh();
   }
 
-function showReceiptFormDoubleEntry(){
-   clearMainContainer();
-   mainContainer.appendChild( ReceiptFormDoubleEntry.getRoot());
-  }
 
-  
+  function showReceiptSingleEntryForm(obj){
+   clearMainContainer();
+   mainContainer.appendChild( ReceiptSingleEntryForm.getRoot());
+   if(obj)
+   ReceiptSingleEntryForm.editSale(obj);
+   else
+   ReceiptSingleEntryForm.newReceipt();
+
+}
+
 
 function showItem(item){
  
