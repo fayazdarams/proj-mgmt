@@ -23,7 +23,7 @@ var ReceiptSingleEntryTable= new DataForm("ReceiptSingleEntryTable");
 ReceiptSingleEntryTable.filter=function(el)
 {
  //   var filtername=document.getElementById("filterName");
-ReceiptSingleEntryTable.table.setFilter("id","like",el.value);
+ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
 }
 
  ReceiptSingleEntryTable.init = function(){
@@ -41,8 +41,10 @@ ReceiptSingleEntryTable.table.setFilter("id","like",el.value);
             paginationSize:10,         //allow 7 rows per page of data
            // movableColumns:true,  
            dataTree:true,
-          // dataTreeStartExpanded:true,
-           dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
+          dataTreeStartExpanded:true,
+           //dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
+           //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
+           dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
               {title:"Account </br> Id", field:"accountId",  sorter:"string" },      
@@ -55,9 +57,16 @@ ReceiptSingleEntryTable.table.setFilter("id","like",el.value);
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
-                      return "";
-                   var p=document.createElement("hr");
-                   return ReceiptSingleEntryTable.getActionField(cell, formatterParams, onRendered); 
+                   {
+                       var p=document.createElement("hr");
+                      return ReceiptSingleEntryTable.getFieldEditDelete(cell, formatterParams, onRendered); 
+                      //return "";
+                   }
+                    else
+                    {
+                      var p=document.createElement("hr");
+                      return ReceiptSingleEntryTable.getActionFieldPrint(cell, formatterParams, onRendered); 
+                    }
                   
                   
                 
@@ -67,28 +76,51 @@ ReceiptSingleEntryTable.table.setFilter("id","like",el.value);
 
      });
   };
-  ReceiptSingleEntryTable.getActionField=function(cell,formatterParams, onRendered){
+  ReceiptSingleEntryTable.getFieldEditDelete=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
      var edit=document.createElement("span");
-     var print=document.createElement("span");
      var del=document.createElement("span");
-       edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
-       print.setAttribute("class","tabulator-cell my-0 py-0 text-success pl-3");
-       edit.setAttribute("title","View/Edit");
-       print.setAttribute("title","Print");
-       del.setAttribute("title","Delete"); 
-       edit.onclick=function(e){
+     edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
+     edit.setAttribute("title","View/Edit");
+     del.setAttribute("title","Delete"); 
+      edit.onclick=function(e)
+      {
         e.stopPropagation();
-              var vno=cell.getRow().getData()["Received Date"];
+            var vno=cell.getRow().getData()["Received Date"];
              DataForm.prototype.queryServer("../functions.php?action=getreceipt&vno="+vno)
-             .then(function(response){
+             .then(function(response)
+             {
                 response=JSON.parse(response);
                 // printReceipt(response);
                  showReceiptSingleEntryForm(response);
              });
-
              
        };
+
+       del.onclick=function(){
+             if(confirm("Delete item?")){
+            ReceiptSingleEntryTable.deleteItem(cell._cell.row.data);
+             this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+             }
+       };
+       del.setAttribute("class","text-danger pl-3");
+       edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
+       del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+       div.appendChild(edit);
+       div.appendChild(del);
+       return div;
+     };
+
+
+     ReceiptSingleEntryTable.getActionFieldPrint=function(cell,formatterParams, onRendered){
+     var div=document.createElement("div");
+     var print=document.createElement("span");
+
+
+       print.setAttribute("class","tabulator-cell my-0 py-0 text-success pl-3");
+       print.setAttribute("title","Print");
+
+
        print.onclick=function(e){
               //e.preventDefault();
              // e.captureEvent();
@@ -103,20 +135,8 @@ ReceiptSingleEntryTable.table.setFilter("id","like",el.value);
              });
           
        };
-
-       del.onclick=function(){
-             if(confirm("Delete item?")){
-            ReceiptSingleEntryTable.deleteItem(cell._cell.row.data);
-             this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-             }
-       };
-       del.setAttribute("class","text-danger pl-3");
-       edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
        print.innerHTML='<i class="fa fa-print fa-fw"></i>';
-       del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
-       div.appendChild(edit);
        div.appendChild(print);
-       div.appendChild(del);
        return div;
      };
 
@@ -129,37 +149,67 @@ ReceiptSingleEntryTable.refresh=function()
       function(response)
       {
           var data=JSON.parse(response);
+          console.log("data ->",data);
           var rowsCount=data.length;
-          var  accountid=null;
+          var accountid=null;
+          var receiptDate=null;
+          var mode=null;
+          var amount=null;
+          var remarks=null;
+          var detail=[];
           var groups=[];
+          var firstChild = {};
           var gno=0;
-          var _data;
+          
+          var detail;
+          
+          
           console.log("I am Here",rowsCount);
           for(var i=0;i<rowsCount;i++)
           {
-            _data=data[i];
-            if(accountid!=_data["accountId"])
+            detail=data[i];
+            if(accountid!=detail["accountId"]) //This is new Account 
             {
-              accountid=_data["accountId"];
-             /* _data["receiptDate "]="";
-              _data["mode "]="";
-              _data["amount"]="";
-              _data["amount"]="remarks";
-            */
-              groups.push(_data);
-            
-              _data.isParent=true;
+              accountid=detail["accountId"];
+             
+              receiptDate = detail["receiptDate"];
+              mode = detail["mode"]; 
+              amount = detail["amount"];
+              remarks = detail["remarks"];
+          
+             detail["receiptDate"]="";
+             detail["mode"]="";
+             detail["amount"]="";
+             detail["remarks"]="";
+              
+              groups.push(detail);
+              
+              firstChild["accountId"] = "";
+              firstChild["Name"] = "";
+              firstChild["receiptDate"] = receiptDate;
+              firstChild["mode"] = mode;
+              firstChild["amount"] = amount;
+              firstChild["remarks"] = remarks;
+
+              groups[ groups.length-1]._children=[];
+              groups[groups.length-1]._children.push(firstChild);
+              detail.isParent=true;
             }
             else
             {
-                _data["accountId"]="";  
-                _data["Name"]="";
+              
+                detail["accountId"]="";  
+                detail["Name"]="";
+              
                 if(! groups[ groups.length-1]._children)
                       groups[ groups.length-1]._children=[];
-                groups[groups.length-1]._children.push(_data);
+               groups[groups.length-1]._children.push(detail);
             }
+            
           }  
           ReceiptSingleEntryTable.table.setData(groups);
+        
+        
       }
   );
 };
