@@ -23,7 +23,7 @@ var ReceiptSingleEntryTable= new DataForm("ReceiptSingleEntryTable");
 ReceiptSingleEntryTable.filter=function(el)
 {
  //   var filtername=document.getElementById("filterName");
-ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
+ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
 }
 
  ReceiptSingleEntryTable.init = function(){
@@ -47,6 +47,7 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
            dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
+              {title:"vchrNo", field:"vchrNo",headerSort:false, width:30, sorter:"string" },      
               {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
               {title:"Name", field:"Name", width:300,sorter:"string" },      
               {title:"Received </br>  On ", field:"receiptDate", width: 95, sorter:"date", hozAlign:"left"},
@@ -88,7 +89,7 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
       edit.onclick=function(e)
       {
         e.stopPropagation();
-            var vno=cell.getRow().getData()["receiptDate"];
+            var vno=cell.getRow().getData()["accou"];
              DataForm.prototype.queryServer("../functions.php?action=getreceipt&vno="+vno)
              .then(function(response)
              {
@@ -100,9 +101,11 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
        };
 
        del.onclick=function(){
-             if(confirm("Delete item?")){
-            ReceiptSingleEntryTable.deleteItem(cell._cell.row.data);
-             this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+             if(confirm("Delete item?"))
+             {
+               console.log ("cell._cell.row.data=",cell._cell.row.data);
+            ReceiptSingleEntryTable.deleteReceipt(cell._cell.row.data,this);
+            
              }
        };
        del.setAttribute("class","text-danger pl-3");
@@ -113,15 +116,12 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
        return div;
      };
 
-
      ReceiptSingleEntryTable.getActionFieldPrint=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
      var print=document.createElement("span");
 
-
        print.setAttribute("class","tabulator-cell my-0 py-0 text-success pl-3");
        print.setAttribute("title","Print");
-
 
        print.onclick=function(e){
               //e.preventDefault();
@@ -132,7 +132,6 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
              // DataForm.q
              DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId="+accountId)
              .then(function(response){
-                 alert(response);
                 response=JSON.parse(response);
                 printReceived(response);
              });
@@ -170,7 +169,11 @@ ReceiptSingleEntryTable.refresh=function()
           console.log("I am Here",rowsCount);
           for(var i=0;i<rowsCount;i++)
           {
+            
             detail=data[i];
+            console.log("detail is ", detail);
+
+            detail._name=detail["Name"];
             if(accountid!=detail["accountId"]) //This is new Account 
             {
               accountid=detail["accountId"];
@@ -186,17 +189,24 @@ ReceiptSingleEntryTable.refresh=function()
              detail["remarks"]="";
               
               groups.push(detail);
-              
+              detail.isParent=true;
+              firstChild["vchrNo"] = detail["vchrNo"]+1;
+              firstChild.id=detail["accountId"];
               firstChild["accountId"] = "";
               firstChild["Name"] = "";
               firstChild["receiptDate"] = receiptDate;
               firstChild["mode"] = mode;
               firstChild["amount"] = amount;
               firstChild["remarks"] = remarks;
+              
+              
 
+              //There is a serious issue in this
+                            
               groups[ groups.length-1]._children=[];
               groups[groups.length-1]._children.push(firstChild);
-              detail.isParent=true;
+              
+              console.log(groups);
             }
             else
             {
@@ -210,6 +220,7 @@ ReceiptSingleEntryTable.refresh=function()
             }
             
           }  
+          console.log("groups:",groups);
           ReceiptSingleEntryTable.table.setData(groups);
         
         
@@ -217,21 +228,31 @@ ReceiptSingleEntryTable.refresh=function()
   );
 };
 
-ReceiptSingleEntryTable.deleteItem=function(row)
+ReceiptSingleEntryTable.deleteReceipt=function(row,d)
 {
-   
-    var xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function() 
-    {
-        if (this.readyState == 4 && this.status == 200) 
-        {
-            var obj=JSON.parse(this.responseText);
-            if(obj.success)
-                  ReceiptSingleEntryTable.table.deleteRow(row.id);
-        };
-    }
-    xhttp.open("GET", "../functions.php?action=deletereceipt&id="+row.id, true);
-    xhttp.send();
+     d.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+     
+
+    ReceiptSingleEntryTable.queryServer("../functions.php?action=deletereceipt&id="+row.vchrNo)
+                        .then(function(response) 
+                        {
+                          
+                          console.log("Fayaz row is :",row);
+                          var obj=JSON.parse(response);
+                          
+                          
+                          if(obj.success)
+                           {  
+                              
+                                alert(obj.message);
+                                ReceiptSingleEntryTable.table.deleteRow(row.vchrNo);
+                           }
+                          else{
+                                  alert(obj.message);
+                                  d.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
+
+                          }
+                        }).catch(function(errorCode) {});
 };
   
 </script>

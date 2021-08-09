@@ -50,7 +50,7 @@
             {
                 
                 ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
-                ReceiptSingleEntryForm.cancel=function() { showReceiptSingleEntryTable() };
+                ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
                 var rows=[];
                     
                 for(var i=1;i<=numberOfRows;i++)
@@ -426,6 +426,7 @@ var validateAmount = function(cell,value)
            
             var obj=
             {
+                vchrNo :"",
                 accountId:row.accountId, //Todo Account Id to be collected Here
                 entryDate: row.receiptDate,
                 receiptDate:  moment(row.receiptDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.receiptDate,
