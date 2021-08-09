@@ -132,11 +132,11 @@ input[type=number] {
            SalesForm.dateTime.value=o.date;
            var rows=[];
        for(var i=1;i<101;i++)
-          rows.push({serialNumber:i, name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+          rows.push({serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
          SalesForm.table.setData(rows);
           var sundryRows=[];
           for(var i=1;i<17;i++)
-          sundryRows.push({serialNumber:i, type: "",sign: "%",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
+          sundryRows.push({serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
            SalesForm.sundryTable.setData(sundryRows);
           
       })
@@ -144,8 +144,13 @@ input[type=number] {
       this.registerAutocomplete(this.account); 
    }
 
+
+
+
    SalesForm.editSale=function(obj){
-   this.save.onclick=function(){};
+
+   this.save.onclick=function(){SalesForm.updateSale()};
+
     this.account.setAttribute("disabled","true");
     this.dateTime.setAttribute("disabled","true");
     var party,sale,salesDetail,salesSundry;
@@ -157,7 +162,7 @@ input[type=number] {
       this.account.value=party.name;
       this.invoice.value=sale.id;
       this.dateTime.value=sale.dateTimestamp.replace(" ","T");
-      console.log(sale);
+     // console.log(sale);
       salesDetail.forEach(function(e){
           e.filled=true;
           e.unit=parseInt(e.unit);
@@ -165,9 +170,14 @@ input[type=number] {
       salesSundry.forEach(function(e){
           e.filled=true;
           e.type=parseInt(e.type);
-          e.sign="%";
+         // e.sign="%";
       });  
-      console.log( salesSundry);
+       for(var i=salesDetail.length;i<100;i++)
+       salesDetail.push({transactionId: sale.id,serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+       for(var i=salesSundry.length;i<16;i++)
+          salesSundry.push({transactionId: sale.id,serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
+          
+     // console.log( salesSundry);
       SalesForm.table.setData(salesDetail);
       SalesForm.sundryTable.setData(salesSundry);
       this.updateSundryTable(); 
@@ -188,6 +198,7 @@ input[type=number] {
   //observer.observe(this.tableContainerParent);
 */
     this.cancel.onclick=function(){showSalesTable();};   
+    
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
                  if(rowData.filled)
@@ -378,11 +389,11 @@ var sundryEditorParams={
                 },
            // movableColumns:true,  
       columns:[ //Define Table Columns
-              {title:"#", field:"serialNumber",width:50,headerSort:false},
+              {title:"#", field:"serialNumber",formatter:"rownum",width:50,headerSort:false},
               {title:"Bill Sundry", field:"type", width:120, editor:"select",cellEdited:function(cell){
                           var rowData= cell.getRow().getData();
                           rowData.filled=true;
-                          this.updateRow(cell.getRow(),{value:0,sign:"%",amount:0});   
+                          this.updateRow(cell.getRow(),{value:0,amount:0});   
                           cell.nav().next();
                           SalesForm.updateUi();
                       
@@ -450,12 +461,14 @@ SalesForm.getFilledSalesTableData=function(){
               if(currentData[i].filled){
                 row={};
                 Object.assign(row, currentData[i]);
-                row.serialNumber=serialNumber++;
+                row.serialNumber=""; //serialNumber++;
                 row.transactionType=1;
                 _data.push(row);
               }
     return _data;     
 }
+
+
 SalesForm.saveSale=function(){
    
        var partyData=SalesForm.account.selectedAutocompleteData;
@@ -479,7 +492,7 @@ SalesForm.saveSale=function(){
      data.forEach(function(row){   
          var obj={
               transactionId: partyData.id,
-              serialNumber: row.serialNumber,     ///name field is skipped
+              serialNumber: "", // row.serialNumber,     ///name field is skipped
               type: 1,
               itemId: row.itemId,
               promoId:1,
@@ -495,10 +508,9 @@ SalesForm.saveSale=function(){
      data.forEach(function(row){
          var obj={
               transactionId: partyData.id,
-              serialNumber: row.serialNumber,
+              serialNumber: "",//row.serialNumber,
               type: row.type,   // type;
               value:row.value
-
          };
          sundryTableData.push(obj);
      });
@@ -530,7 +542,79 @@ SalesForm.saveSale=function(){
       }).
       catch(function(e){console.log(e);});
 
+
    }
+
+
+SalesForm.updateSale= function(){
+var editedCells= SalesForm.table.getEditedCells();
+var rows=[];
+ editedCells.forEach(function(cell){
+      var row=cell.getRow();
+     if(!rows.includes(row)  && row.getData().filled)
+        rows.push(row);
+ });  
+ var salesDetails=[];
+ var sundryDetails=[];
+  rows.forEach(function(r){
+    var d=r.getData();
+   var obj={
+         transactionId: d.transactionId,
+         serialNumber: d.serialNumber,    
+         type: 1,
+         itemId: d.itemId,
+         promoId:1,
+         quantity: d.quantity,
+         price: d.price,
+         overridenAmount:d.price,
+
+    };
+    salesDetails.push(obj); 
+    });
+rows=[];     
+editedCells= SalesForm.sundryTable.getEditedCells();
+editedCells.forEach(function(cell){
+      var row=cell.getRow();
+     if(!rows.includes(row) && row.getData().filled)
+        rows.push(row);
+ }); 
+
+rows.forEach(function(r){
+var d=r.getData();
+ var obj={
+        transactionId: d.transactionId,
+         serialNumber: d.serialNumber,
+         type: d.type,   // type;
+         value:d.value
+    };
+    sundryDetails.push(obj); 
+    });
+
+
+ //console.log(salesDetails);
+
+ var totalData={
+   sales:JSON.stringify({}),
+   salesDetails:JSON.stringify(salesDetails),
+   salesSundry:JSON.stringify(sundryDetails) 
+ };
+ //console.log(totalData); 
+
+SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
+.then(function(res){
+     if(res.success){
+      SalesForm.newSale();  
+     SalesForm.showSuccess(res.message);
+     }
+      else
+      SalesForm.showError(res.message); 
+ }).
+ catch(function(e){console.log(e);});
+ 
+   
+  
+   };
+
 
 SalesForm.autoFillSalesRow=function(cell){
                    var val=cell.getValue();
@@ -565,7 +649,7 @@ SalesForm.getFilledSundryTableData=function(){
               if(currentData[i].filled){
                 row={};
                 Object.assign(row, currentData[i]);
-                row.serialNumber=serialNumber++;
+                row.serialNumber=""; //serialNumber++;
                 //row.transactionType=1;
                 _data.push(row);
               }
