@@ -132,7 +132,7 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
              // DataForm.q
              DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId="+accountId)
              .then(function(response){
-               alert(response);
+                 alert(response);
                 response=JSON.parse(response);
                 printReceived(response);
              });
