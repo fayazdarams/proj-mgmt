@@ -203,7 +203,7 @@ $u=new User();
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        $rs= $u->query("SELECT * from items where name LIKE '$key%';");
+        $rs= $u->query("SELECT * from items where name LIKE '$key%' LIMIT 8;");
         echo '{"values":'. $rs .'}';
       break;
 
@@ -307,7 +307,7 @@ $u=new User();
          from  receipts a  WHERE accountId =$accountId");
             if($receipt )
             {
-               $party=$u->rawQuery("SELECT name FROM accounts WHERE id=$accountId");
+               $party=$u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
                if($party && mysqli_num_rows($party)>0)
                       $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
                echo '{
@@ -320,7 +320,7 @@ $u=new User();
 
         case "receiptsingleentrylist":
          $rs= $u->query("
-         select  a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
+         select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
          case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
          from  receipts a , accounts b 
          where  a.accountid = b.id
@@ -330,11 +330,11 @@ $u=new User();
       break;  
 
       case "deletereceipt":
-         $rs= $u->rawQuery("DELETE FROM receipts WHERE id = ". $_REQUEST["id"] .";");
+         $rs= $u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
          if($rs)
             echo '{"success":true,"message":"Item deleted successfuly!"}';
          else
-            echo '{"success":false,"message":"Error!"}';
+            echo '{"success":false,"message":"' . $u->error().  '"}';
          break;
 
 

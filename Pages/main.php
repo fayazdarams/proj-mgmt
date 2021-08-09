@@ -591,6 +591,7 @@ function printReceipt(obj){
 
         function printReceived(obj)
         {
+         // alert ( obj);
         ReceivedPage.populate(obj);
      var c=document.createElement("DIV");
        c.setAttribute("id","printDialog");
