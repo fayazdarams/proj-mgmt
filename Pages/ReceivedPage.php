@@ -119,24 +119,22 @@
     }
 
     
-    var printReceived=new DataForm("section-to-print");
+    var ReceivedPage=new DataForm("section-to-print");
 
     ReceivedPage.init=function(){};
 
     ReceivedPage.populate=function(obj)
     {
-          var party,sale,
+          var party,received,
           party=obj.party;  
-          received_detail=obj.received_detail;
+          received=obj.received;
                       
                                           
           this.header;
           var total=0;  
                 
           ReceivedPage.partyName.innerText=party.name;
-          ReceivedPage.partyAddress.innerText=party.address;
-          ReceivedPage.partyCell.innerText=party.mobile;
-          var tr=document.createElement("TR");
+         var tr=document.createElement("TR");
           var str="";
           var index=0;
           var length= received_detail.length;

@@ -382,6 +382,7 @@ include "receiptSingleEntryForm.php";
 
 include "SettingsForm.php" ;
 include "ReceiptPage.php";
+include "ReceivedPage.php";
 ?>
 </div>
 
@@ -565,6 +566,7 @@ function printReceipt(obj){
           }
         window.print();
       // alert(response);
+        }
 
 
       
@@ -592,7 +594,6 @@ function printReceipt(obj){
         }
     // alert(response);
 
-}
 
 </script>
 

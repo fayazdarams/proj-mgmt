@@ -134,7 +134,7 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
              .then(function(response){
                alert(response);
                 response=JSON.parse(response);
-                ReceivedPage(response);
+                printReceived(response);
              });
           
        };

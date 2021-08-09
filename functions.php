@@ -197,17 +197,21 @@ $u=new User();
        
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
          // $party=$u->query("SELECT * FROM accounts WHERE ");
+         
+         $party=$u->rawQuery("SELECT name FROM accounts WHERE id=$accountId");
+         if($party && mysqli_num_rows($party)>0)
+         $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
+        
+                
+               
          $receipt=$u->rawQuery(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
          case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
          from  receipts a  WHERE accountId =$accountId");
             if($receipt && $receipt=mysqli_fetch_array($receipt,MYSQLI_ASSOC))
             {
-               $party=$u->rawQuery("SELECT name FROM accounts WHERE id=$accountId");
-               if($party && mysqli_num_rows($party)>0)
-                      $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
-               echo '{
-                      "party": '. json_encode($party) .',
-                      "receipt": '. json_encode($receipt) .',
+              echo '{
+                        "party": '. json_encode($party) .',         
+                        "received": '. json_encode($receipt) .'
                      }';
               
             }
