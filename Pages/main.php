@@ -393,8 +393,8 @@ include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesTable.php";
 include "salesForm.php";
-include "ReceiptFormDoubleEntry.php";
-include "ReceiptFormSingleEntry.php";
+include "receiptSingleEntryTable.php";
+include "receiptSingleEntryForm.php";
 
 include "SettingsForm.php" ;
 include "ReceiptPage.php";
@@ -429,8 +429,8 @@ ReceiptPromotionTable.init();
 AccountsTable.init();
 SalesTable.init();
 SalesForm.init();
-ReceiptFormDoubleEntry.init();
-ReceiptFormSingleEntry.init();
+ReceiptSingleEntryTable.init();
+ReceiptSingleEntryForm.init();
 SettingsForm.init();
 
 
@@ -481,18 +481,23 @@ function showSalesForm(obj){
 }
 
 
-function showReceiptFormSingleEntry(){
+function showReceiptSingleEntryTable(){
    clearMainContainer();
-   mainContainer.appendChild( ReceiptFormSingleEntry.getRoot());
-   ReceiptFormSingleEntry.newReceipt();
+   mainContainer.appendChild( ReceiptSingleEntryTable.getRoot());
+   ReceiptSingleEntryTable.refresh();
   }
 
-function showReceiptFormDoubleEntry(){
-   clearMainContainer();
-   mainContainer.appendChild( ReceiptFormDoubleEntry.getRoot());
-  }
 
-  
+  function showReceiptSingleEntryForm(obj){
+   clearMainContainer();
+   mainContainer.appendChild( ReceiptSingleEntryForm.getRoot());
+   if(obj)
+   ReceiptSingleEntryForm.editSale(obj);
+   else
+   ReceiptSingleEntryForm.newReceipt();
+
+}
+
 
 function showItem(item){
  
@@ -578,7 +583,30 @@ function printReceipt(obj){
       // alert(response);
 
 
-  
+      
+
+        function printReceived(obj)
+        {
+        ReceivedPage.populate(obj);
+     var c=document.createElement("DIV");
+       c.setAttribute("id","printDialog");
+       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+     // c.innerHTML=response;
+     c.appendChild(ReceivedPage.getRoot());
+     ReceivedPage.show();
+      document.body.appendChild(c);
+
+      window.onafterprint= function(){
+        ReceivedPage.hide();
+         document.body.appendChild(ReceivedPage.getRoot());
+          var d=document.getElementById("printDialog");
+            if(d){
+            d.parentNode.removeChild(d);
+            }
+        }
+      window.print();
+        }
+    // alert(response);
 
 }
 

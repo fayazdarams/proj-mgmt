@@ -190,7 +190,66 @@ $u=new User();
     case "getallitems":
          echo $u->getAllItems();
         break;
-      case "getallaccounts":
+        
+        case "getreceipts":
+         $accountId= $_REQUEST["accountId"];  
+         
+       
+         // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+         // $party=$u->query("SELECT * FROM accounts WHERE ");
+         $receipt=$u->rawQuery(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
+         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+         from  receipts a  WHERE accountId =$accountId");
+            if($receipt && $receipt=mysqli_fetch_array($receipt,MYSQLI_ASSOC))
+            {
+               $party=$u->rawQuery("SELECT name FROM accounts WHERE id=$accountId");
+               if($party && mysqli_num_rows($party)>0)
+                      $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
+               echo '{
+                      "party": '. json_encode($party) .',
+                      "receipt": '. json_encode($receipt) .',
+                     }';
+              
+            }
+        break;
+
+        case "receiptsingleentrylist":
+         $rs= $u->query("
+         select  a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
+         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+         from  receipts a , accounts b 
+         where  a.accountid = b.id
+         order by a.accountid ,a.receiptDate;
+        ;");
+        echo  $rs;  // Array of objects
+      break;  
+
+      case "deletereceipt":
+         $rs= $u->rawQuery("DELETE FROM receipts WHERE id = ". $_REQUEST["id"] .";");
+         if($rs)
+            echo '{"success":true,"message":"Item deleted successfuly!"}';
+         else
+            echo '{"success":false,"message":"Error!"}';
+         break;
+
+
+
+      case "accountlistname":
+         $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
+        
+         if(!isSet($_REQUEST["type"]))
+         $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
+         else{
+            $type=$_REQUEST["type"];     
+          $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
+         }
+       
+        echo '{"values":'. $rs .'}';
+      break;
+         
+      
+      
+        case "getallaccounts":
          echo $u->getAllAccounts();
       break;
       case "getallitempromotions":
