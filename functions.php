@@ -51,8 +51,7 @@ $u=new User();
 
         if(! $u->rawQuery("INSERT INTO sales_detail VALUES$str;")){
          $err=true;
-        // echo json_encode('{"status":"false", "message":"' . $u->error() . '"}');
-        // return;
+   
          }
           $str="";  
         foreach ($salesSundry as $row){
@@ -68,6 +67,115 @@ $u=new User();
        //  var_dump( $salesDetails[0]);
 
       break;
+
+
+     case "updatesales":
+      $sales=json_decode($_POST['sales']);
+      $salesDetails= json_decode($_POST['salesDetails']);
+      $salesSundry= json_decode($_POST['salesSundry']);
+      $err=false;
+    
+     
+      $index=0;
+      $str="";
+     foreach ($salesDetails as $row){
+         if($index>0)
+          $str.=",";
+          $str.= getParams($row); 
+          $index++;             
+     }
+     $q= "
+          INSERT into `sales_detail` 
+               VALUES
+               $str
+            ON DUPLICATE KEY UPDATE
+         transactionId= VALUES(transactionId),
+         type = VALUES(type), 
+         itemId = VALUES(itemId),
+         promoId=  VALUES(promoId),
+         quantity =VALUES(quantity),
+         price = VALUES(price),
+         overridenAmount = VALUES(overridenAmount)
+
+         ;
+     ";
+     if($index>0)
+       $res= $u->rawQuery($q);
+      else
+      $res=true;
+
+     if($res){
+      $index=0;
+      $str="";
+     foreach ($salesSundry as $row){
+         if($index>0)
+          $str.=",";
+          $str.= getParams($row); 
+          $index++;             
+            }
+       //  echo $str;
+       //   return;   
+     $q= "
+            INSERT into `sales_sundry` 
+                  VALUES
+                  $str
+            ON DUPLICATE KEY UPDATE
+            transactionId= VALUES(transactionId),
+            type = VALUES(type), 
+            value = VALUES(value)
+            
+            ;
+         ";
+         if($index>0)
+         $res= $u->rawQuery($q);
+        else
+        $res=true;
+        
+
+     }
+        
+     //serialNumber = VALUES(serialNumber), 
+
+     // echo var_dump($salesDetails);
+      if($res)
+        echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
+        else
+        echo '{"success":false,"message":"'.$u->error() . $q . '"}';  
+     /*
+     if(! $u->rawQuery("
+         INSERT INTO sales_detail VALUES$str;
+         
+         
+         ")){
+
+      $err=true;
+
+      }
+       $str="";  
+     foreach ($salesSundry as $row){
+      $str= getParams($row);
+       if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str;")){
+         $err=true;
+       }
+     }
+      if($err)
+         echo json_encode('{"status":"false", "message":"' . $u->error() . $str . '"}');
+       else
+       echo json_encode('{"status":"true", "message":"Done!"}');
+    //  var_dump( $salesDetails[0]);
+   */
+      break;
+
+   case "deletesale":
+      $rs= $u->rawQuery("DELETE FROM sales WHERE id = ". $_REQUEST["id"] .";");
+      if($rs)
+         echo '{"success":true,"message":"Deleted successfuly!"}';
+      else
+         echo '{"success":false,"message":"'. $u->error().'"}';
+      break;
+      
+
+
     case "saveitempromo":
       $str=getParams($_REQUEST);
      

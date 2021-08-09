@@ -93,7 +93,9 @@ body {
   border: 1px solid rgba(34,36,78,0.6);
   box-shadow: 0px 0px 1px black;
 }  
-
+.tabulator .tabulator-tableHolder .tabulator-placeholder span {
+  color: #A0A0FF;
+}
 
 .tabulator-row {
   border-bottom: 1px solid rgba(34,36,38,.3);

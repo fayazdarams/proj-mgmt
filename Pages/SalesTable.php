@@ -28,6 +28,7 @@ SalesTable.filter=function(el)
 
  SalesTable.init = function(){
     SalesTable.table = new Tabulator("#allSalesTableContainer",{
+       placeholder: "No Data",
       //ajaxURL:"../functions.php?action=getallitems",
      // height:120, // set height of table to enable virtual DOM
            // data:tabledata, //load initial data into table
@@ -82,7 +83,6 @@ SalesTable.filter=function(el)
              DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
              .then(function(response){
                 response=JSON.parse(response);
-                // printReceipt(response);
                  showSalesForm(response);
              });
 
@@ -103,10 +103,11 @@ SalesTable.filter=function(el)
           
        };
 
-       del.onclick=function(){
-             if(confirm("Delete item?")){
-             SalesTable.deleteItem(cell._cell.row.data);
-             this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+       del.onclick=function(e){
+             e.stopPropagation();
+             if(confirm("Delete Sale?")){  
+             SalesTable.deleteSale(cell.getRow(),this);
+             
              }
        };
        del.setAttribute("class","text-danger pl-3");
@@ -155,9 +156,22 @@ SalesTable.filter=function(el)
       );
   };
 
+  
 
-  SalesTable.deleteItem=function(row){
-   
+  SalesTable.deleteSale=function(row,el){
+    el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+    var vno=row.getData()["Vch/Bill No"];
+   this.queryServer("../functions.php?action=deletesale&id="+vno)
+   .then(function(response){
+    var obj=JSON.parse(response);
+              if(obj.success)
+              SalesTable.table.deleteRow(row);
+              else {
+              el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
+              }
+   }).
+   catch(function(err){});
+   /*
    var xhttp = new XMLHttpRequest();
           xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
@@ -168,9 +182,9 @@ SalesTable.filter=function(el)
           }
           xhttp.open("GET", "../functions.php?action=deleteitem&id="+row.id, true);
           xhttp.send();
+          */
 
   };
-  
    
       
 
