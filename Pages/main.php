@@ -106,7 +106,12 @@ body {
 .tabulator-edit-select-list{
   border: 1px solid rgba(34,36,38,.5);
   box-shadow: 0px 0px 2px black; 
+  position:fixed;  /* this property prevents the autocomplete list from disappearing */
 }
+
+
+
+
 
 .tabulator .tabulator-header {
   background:#d0d0f0; 
@@ -186,7 +191,13 @@ body {
   ?>  
 
   <script>
-
+  $(document).ready(function(){
+     // alert("P");  
+       $("#sidebar ul li").on("click",function(){
+        $("#sidebar ul li").attr("class","");
+           $(this).attr("class","active");
+       })
+      });
 
 function traceChildren(root,parent,child){
     if(child.nodeType==1){
@@ -359,11 +370,16 @@ function adjustHeight(){
    <div>
    <?php  include "sidebar.php";?>
    </div>
-   <div id="mainContainer" style="width:100%;background-color:#d0d0ff;" class="">
+   <div id="mainContainer" style="width:100%; height:100%;background-color:#d0d0ff;" class="">
      <?php include "dash.php"; ?>
    </div>
 </div>
+
+
 <!--END OF MAIN CONTAINER-->
+
+
+
 
 <div id="hiddenContainer" style="display:none;">
 <?php 
@@ -382,6 +398,7 @@ include "receiptSingleEntryForm.php";
 
 include "SettingsForm.php" ;
 include "ReceiptPage.php";
+include "ReceivedPage.php";
 ?>
 </div>
 
@@ -565,11 +582,34 @@ function printReceipt(obj){
           }
         window.print();
       // alert(response);
+        }
 
 
-  
+      
 
-}
+        function printReceived(obj)
+        {
+        ReceivedPage.populate(obj);
+     var c=document.createElement("DIV");
+       c.setAttribute("id","printDialog");
+       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+     // c.innerHTML=response;
+     c.appendChild(ReceivedPage.getRoot());
+     ReceivedPage.show();
+      document.body.appendChild(c);
+
+      window.onafterprint= function(){
+        ReceivedPage.hide();
+         document.body.appendChild(ReceivedPage.getRoot());
+          var d=document.getElementById("printDialog");
+            if(d){
+            d.parentNode.removeChild(d);
+            }
+        }
+      window.print();
+        }
+    // alert(response);
+
 
 </script>
 

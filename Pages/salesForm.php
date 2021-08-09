@@ -1,9 +1,10 @@
 
-<div id="SalesForm" style="height:100%; min-width:100%; flex-flow: column;" class="container shadow card px-4 pb-2 pt-1 m-0">
+<div id="SalesForm" style="min-height:100%;  min-width:100%; " class="container shadow card px-4 pb-2 pt-1 m-0">
+
+
 
   <div class="row-12">
     
-
    <!-- ITEM DETAILS --> 
     <fieldset class="cardb px-2 py-1 pb-2" style="">
     <legend class="ml-1 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">ADD Sales Voucher </b> </legend>
@@ -45,22 +46,12 @@
   </fieldset>
   </div>
 
-  
-<style type="text/css">
-.tabulator-row {
-  border-bottom: 1px solid rgba(34,36,38,.3);
-}
-.tabulator-row .tabulator-cell {
-  border-right: 1px solid rgba(34,36,38,.3);
-  padding:2px 4px;
-}
-</style>
 
 <!-- TABLE -->
 <div class="row">
-  <div class="col-8"> 
-  <div data-id="tableContainer" class="mx-0 " style=""></div> 
-</div> 
+    <div data-id="tableContainerParent" class="col-8"> 
+      <div  data-id="tableContainer" class="mx-0" style="height:460px; overflow-y:hide;"></div> 
+    </div> 
    <div class="col-4" style="">
    <div data-id="sundryTableContainer" class="" style=""></div>
         <fieldset class="cardb px-3" style="">
@@ -76,36 +67,23 @@
             <div class="row">
               <div class="col-7">Tax</div><div data-id="tax" class="col-5">--</div> 
             </div> 
+            <div class="row">
+              <div class="col-7">Total</div><div data-id="totalAmount" class="col-5">--</div> 
+            </div> 
         </fieldset>
         <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
          Indicates a successful action
        </div>   
-  </div>
-</div>
-
-<div class="row"> 
-  <div class="col-8">
-  
-  </div>
-    <div class="col-4">
-    <div class="text-center m-2">
+       <div class="text-center m-2">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
-      
-   </div> 
-  <div>
-
-
-
-           
-
-    </div>
-
+  </div>
+   
 </div>
 
 
-
+<div  style="display:block;height:10px;"><!-- MUST --></div>
   </div>
 
 
@@ -198,6 +176,17 @@ input[type=number] {
 
    
    SalesForm.init = function(){
+     /*
+    var observer = new ResizeObserver(function(entries) {
+        console.log(entries);
+    entries.forEach(function(entry) {
+     // SalesForm.tableContainer.style.width=(entry.contentRect.width-40)+"px"; 
+     // SalesForm.tableContainer.style.height=(entry.contentRect.height-30)+"px"; 
+     // console.log(entry.target + ': ' + JSON.stringify(entry.contentRect));
+    });
+  });
+  //observer.observe(this.tableContainerParent);
+*/
     this.cancel.onclick=function(){showSalesTable();};   
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
@@ -232,7 +221,7 @@ input[type=number] {
                       return matches;
                   },
                   searchingPlaceholder:"Filtering ...", //set the search placeholder
-                //  emptyPlaceholder:"(Not found)", //set the empty list placeholder
+                // emptyPlaceholder:"(Not found)", //set the empty list placeholder
                  
             values:[]
       };
@@ -240,14 +229,14 @@ input[type=number] {
  
 
     this.table = new Tabulator(this.tableContainer,{
-              // layout:"fitData",
+             //  layout:"fitData",
               layout:"fitColumns",      //fit columns to width of table
            
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
-            //pagination:"local",       //paginate the data
-            height:450,
-            paginationSize:10,         //allow 7 rows per page of data
+          
+           // height:"100%",
+           // paginationSize:16,         //allow 10 rows per page of data
             headerSort:false,
             cellEditCancelled:function(cell){
               // console.log("Cancelled")
@@ -258,28 +247,20 @@ input[type=number] {
                    },       
            // movableColumns:true,  
       columns:[ //Define Table Columns
-              {title:"#", field:"serialNumber",headerSort:false,width:50},
-              {title:"Product Name", field:"name", sorter:"string", editor:"autocomplete",cellEdited:function(cell){
+              {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
+              {title:"Product Name", field:"name", width:250, editor:"autocomplete",cellEdited:function(cell){
                   SalesForm.autoFillSalesRow(cell);
-                 //  cell.getTable().redrawRow(cell); 
-                 //  cell.getRow().getData().filled=true;
-                  // cell.getRow().update({filled:true,quantity:1,ac:""});
-                  // cell.getRow().reformat();
-                   cell.getTable().redrawRow(cell);
-                  // cell.nav().next();
+                   Editors.paintRow(cell.getRow(),cell);
+                   cell.nav().next();
                     }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
-                        // cell.getTable().redrawRow(cell); 
-                        // SalesForm.updateSundryTable();
-                        // SalesForm.updateUi();
-                       cell.getRow().update({amount:rowData.amount});
+                      // cell.getRow().update({amount:rowData.amount});
+                      Editors.paintRow(cell.getRow(),cell); 
                         SalesForm.updateSundryTable();
                          SalesForm.updateUi();
-                  // cell.getRow().reformat();
-                    
-                     Editors.paintRow(cell.getRow(),cell);   /// Paints row
+                      /// Paints row
                  //  cell.getTable().redrawRow(cell);
                   },editorParams:{properties:{type:"number",min:1}}},
               {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
@@ -320,14 +301,18 @@ input[type=number] {
                      SalesForm.updateSundryTable();
                      SalesForm.updateUi();
                     } },
-              {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter , bottomCalc:"sum", bottomCalcParams :{ precision:2}, },
+              {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter , bottomCalc:"sum", bottomCalcParams :{ precision:2} },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
                   
                    var p=document.createElement("span");
                      p.setAttribute("class","text-danger pl-1");
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
-                     p.onclick=function(cell){
-                          alert("de");
+                     p.onclick=function(e){
+                      // cell.getTable()
+                      var data=cell.getRow().getData();
+                       cell.getTable().deleteRow(cell.getRow());
+                       cell.getTable().addRow({filled:false,name:""});
+                        //  alert( );
                      }
                  
                     var  rowData=cell.getRow().getData();
@@ -422,7 +407,8 @@ var sundryEditorParams={
                       var rowData=cell.getRow().getData();
                       var am=SalesForm.getTotalAmountOfSalesTable();
                       rowData.amount=(cell.getValue()*am/100);
-                      SalesForm.sundryTable.redraw(true);
+                      Editors.paintRow(cell.getRow(),cell); 
+                     // SalesForm.sundryTable.redraw(true);
                       SalesForm.updateUi();
                     }, 
                     editorParams:{min:0,max:99},
@@ -614,7 +600,7 @@ SalesForm.getTotalAmountOfSalesTable=function(){
       var data= this.getFilledSundryTableData();
        var discount=0;
         data.forEach(function(row){
-             if(row.typeCode==6)    /// Discount 6 ,  GST 7
+             if(row.type==6)    /// Discount 6 ,  GST 7
             discount+=Number(row.amount);
         });
         return discount;
@@ -624,7 +610,7 @@ SalesForm.getTotalAmountOfSalesTable=function(){
       var data= this.getFilledSundryTableData();
        var tax=0;
         data.forEach(function(row){
-             if(row.typeCode==7)    /// Discount 6 ,  GST 7
+             if(row.type==7)    /// Discount 6 ,  GST 7
             tax+=row.amount;
         });
         return tax;
@@ -632,9 +618,25 @@ SalesForm.getTotalAmountOfSalesTable=function(){
 
 
     SalesForm.updateUi=function(){
-        SalesForm.salesTotal.innerText= this.number(SalesForm.getTotalAmountOfSalesTable());
-        SalesForm.discount.innerText= this.number(SalesForm.getTotalDiscount());
-        SalesForm.tax.innerText= this.number(SalesForm.getTotalTax());
+        var taxP=0,dscP=0;
+        var data= this.getFilledSundryTableData();
+        data.forEach(function(row){
+          if(row.type==6)    /// Discount 6 ,  GST 7
+               dscP+=Number(row.value);
+            else if(row.type==7)    
+               taxP+=Number(row.value);
+        });
+      
+
+        var amount= this.number(SalesForm.getTotalAmountOfSalesTable());
+        var discount=  this.number(amount*dscP/100);
+        var tax=this.number((amount-discount)*taxP/100);
+        SalesForm.salesTotal.innerText= amount;
+        SalesForm.discount.innerText= discount;
+        SalesForm.tax.innerText= tax;
+       // console.log((amount-discount)+Number(tax));
+        SalesForm.totalAmount.innerText=this.number((amount-discount)+Number(tax));
+
     } 
     SalesForm.number=function(num){
        // num=Number(num);
