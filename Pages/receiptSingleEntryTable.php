@@ -47,13 +47,15 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
            dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
-              {title:"Account </br> Id", field:"accountId",  sorter:"string" },      
-              {title:"Account </br> Name", field:"Name", sorter:"string" },      
-              {title:"Received </br>  On ", field:"receiptDate", sorter:"string", hozAlign:"left"},
+              {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
+              {title:"Name", field:"Name", width:300,sorter:"string" },      
+              {title:"Received </br>  On ", field:"receiptDate", width: 95, sorter:"date", hozAlign:"left"},
               
-              {title:"Receipt </br>  Mode", field:"mode", sorter:"string" },
-              {title:"Amount", field:"amount", sorter:"string"},
-              {title:"Remarks", field:"remarks", sorter:"string"},
+              {title:"Mode", field:"mode", width:80 },
+              {title:"Amount", field:"amount", headerSort:false, width:100, formatter:"money", hozAlign:"right", 
+                formatterParams: { decimal:".", thousand:","
+              },               },
+              {title:"Remarks", field:"remarks", headerSort:false },
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
@@ -86,12 +88,12 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
       edit.onclick=function(e)
       {
         e.stopPropagation();
-            var vno=cell.getRow().getData()["Received Date"];
+            var vno=cell.getRow().getData()["receiptDate"];
              DataForm.prototype.queryServer("../functions.php?action=getreceipt&vno="+vno)
              .then(function(response)
              {
                 response=JSON.parse(response);
-                // printReceipt(response);
+                
                  showReceiptSingleEntryForm(response);
              });
              
@@ -125,13 +127,14 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
               //e.preventDefault();
              // e.captureEvent();
               e.stopPropagation();
-              var accountId=cell.getRow().getData()["Account Id"];
+              var accountId=cell.getRow().getData()["accountId"];
+              console.log("accountId",accountId)
              // DataForm.q
              DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId="+accountId)
              .then(function(response){
-              // alert(response);
+               alert(response);
                 response=JSON.parse(response);
-                 printReceipt(response);
+                ReceivedPage(response);
              });
           
        };

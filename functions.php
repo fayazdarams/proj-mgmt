@@ -193,10 +193,13 @@ $u=new User();
         
         case "getreceipts":
          $accountId= $_REQUEST["accountId"];  
-  
+         
+       
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
          // $party=$u->query("SELECT * FROM accounts WHERE ");
-         $receipt=$u->rawQuery("SELECT  DATE_FORMAT(receipts.entryDate, '%d-%m-%Y') as entryDate, DATE_FORMAT(receipts.receiptDate, '%d-%m-%Y') as receiptDate, mode,amount,remarks FROM receipts WHERE accountId =$accountId");
+         $receipt=$u->rawQuery(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
+         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+         from  receipts a  WHERE accountId =$accountId");
             if($receipt && $receipt=mysqli_fetch_array($receipt,MYSQLI_ASSOC))
             {
                $party=$u->rawQuery("SELECT name FROM accounts WHERE id=$accountId");
@@ -212,7 +215,7 @@ $u=new User();
 
         case "receiptsingleentrylist":
          $rs= $u->query("
-         select  a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d-%m-%Y') 'receiptDate',
+         select  a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
          case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
          from  receipts a , accounts b 
          where  a.accountid = b.id

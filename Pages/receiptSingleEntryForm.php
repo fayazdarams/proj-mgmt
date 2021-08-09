@@ -312,9 +312,9 @@ var validateAmount = function(cell,value)
                     },
                     
                     {
-                        title: "Amount", field: "amount",  width:100, editable:editCheck, editor: "number" , 
+                        title: "Amount", field: "amount",  width:100, hozAlign:"right", editable:editCheck, editor: "number" , 
                        //formatter:clearNotFilledFormatter,
-                        /* formatter:"money", formatterParams: { decimal:".", thousand:","},                 */
+                         formatter:"money", formatterParams: { decimal:".", thousand:","},                 
                         bottomCalc:"sum", bottomCalcParams :{ precision:2},
                         validator: [ { type:validateAmount } ],
                         cellEdited:function(cell){ 
@@ -333,7 +333,7 @@ var validateAmount = function(cell,value)
                     },
                     
                     {
-                    title: "short  Narration", field: "remarks",    editor: "input",  editable:editCheck,
+                    title: "Remarks", field: "remarks",    editor: "input",  editable:editCheck,
                         cellEdited:function(cell){ cell.nav().next();},
                         cellEditCancelled:function(cell){  cell.nav().next(); }
                     },

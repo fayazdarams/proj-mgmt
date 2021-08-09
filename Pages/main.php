@@ -567,7 +567,30 @@ function printReceipt(obj){
       // alert(response);
 
 
-  
+      
+
+        function printReceived(obj)
+        {
+        ReceivedPage.populate(obj);
+     var c=document.createElement("DIV");
+       c.setAttribute("id","printDialog");
+       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+     // c.innerHTML=response;
+     c.appendChild(ReceivedPage.getRoot());
+     ReceivedPage.show();
+      document.body.appendChild(c);
+
+      window.onafterprint= function(){
+        ReceivedPage.hide();
+         document.body.appendChild(ReceivedPage.getRoot());
+          var d=document.getElementById("printDialog");
+            if(d){
+            d.parentNode.removeChild(d);
+            }
+        }
+      window.print();
+        }
+    // alert(response);
 
 }
 
