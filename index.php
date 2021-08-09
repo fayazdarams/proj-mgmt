@@ -127,17 +127,22 @@ message.style.visibility="hidden";
 
 }
 
-function login(){
+function login()
+{
 var uname=document.getElementById("uname");
 var pswd=document.getElementById("pswd");
 var message=document.getElementById("message");
 var xhttp = new XMLHttpRequest();
-  xhttp.onreadystatechange = function() {
+  xhttp.onreadystatechange = function()
+   {
     if (this.readyState == 4 && this.status == 200) {
+       console.log(this.responseText);
       var obj=JSON.parse(this.responseText);
        if(obj.verified){
           uname.value="";
           pswd.value="";
+           if(obj.expiryAlert)
+             alert(obj.message);
           window.location=obj.redirect;
        }
        else{

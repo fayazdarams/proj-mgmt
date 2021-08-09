@@ -15,56 +15,85 @@ public $con;
     //  echo hash("sha256","admin");
     $this->con=mysqli_connect("localhost","root","");
     mysqli_select_db( $this->con,"test");
+    date_default_timezone_set("Asia/Kolkata");
   //  if($this->con)
   //  echo  "Connection successful<br>";
   //  else
    //   echo "Failed to connect<br>";
 
   }
-   function loginWithUsernamePassword($u,$p)
-   {
-       $hash = hash("sha256",$p);
-       if( (mysqli_select_db($this->con,"test")) ) 
-       {
-          if( $res= mysqli_query($this->con,"SELECT * from auth WHERE username='".$u."' AND password='". $hash ."';") )
+function loginWithUsernamePassword($u,$p)
+{
+          $hash = hash("sha256",$p);
+          if( (mysqli_select_db($this->con,"test")) ) 
           {
-              if ( $count=mysqli_num_rows($res) )
-              {
-                 $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
-                 setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-                 setcookie("usr_i", $row["id"], time() + (43200), "/");
-                 return 
-                 '{
-                     "verified" : true
-                     ,"message" : "Login successful!"
-                     ,"redirect" : "pages/main.php"
-                  }';
-            
-              }
-              else
-                  return 
-                 '{
-                      "verified" : false
-                      ,"message" : "Invalid credentials!"
-                      ,"redirect" : ""
-                  }';
-          }
-          else
-              return  
-              '{
-                  "verified" : false
-                  ,"message" : "Error Occured! 404!"
-                  ,"redirect" : ""
-              }';
-       }
-       else
-            return  
-            '{
-                 "verified" : false
-                ,"message" : "Error Occured! 405!"
-                ,"redirect" : ""
-            }';  
-   }
+                if( $res= mysqli_query($this->con,"SELECT id,DATE_FORMAT(validUpTo, '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
+                {
+                    
+                        if ( $count=mysqli_num_rows($res) )
+                        {
+                              $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
+                              
+                              $diff= $row['validUpTo'] - date('Ymd') ;
+                              
+                                if($diff<1){
+                               return  '{
+                                  "verified" : false
+                                  ,"expiryAlert" : true
+                                  ,"message" : "Your Licence is expired"
+                                  ,"redirect" : "pages/main.php"
+                                  }'; 
+                                }
+                               else if($diff>0 && $diff<10){
+                                setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                                setcookie("usr_i", $row["id"], time() + (43200), "/");
+                                  return 
+                                  '{
+                                          "verified" : true
+                                          ,"expiryAlert" : true
+                                          ,"message" : "Your Licence is about to expire in ' . $diff . ' days"
+                                          ,"redirect" : "pages/main.php"
+                                    }'; 
+                                }
+
+                                else
+                                {                 
+                                  setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                                  setcookie("usr_i", $row["id"], time() + (43200), "/");
+                                      return 
+                                      '{
+                                      "verified" : true
+                                      ,"message" : "Login successful!"
+                                      ,"redirect" : "pages/main.php"
+                                      }';
+                                }
+                               
+                          }
+                        else
+                              return 
+                              '{
+                                      "verified" : false
+                                      ,"message" : "Invalid credentials!"
+                                      ,"redirect" : ""
+                                }';
+                  }
+                  else
+                          return  
+                         '{
+                               "verified" : false
+                                ,"message" : "Error Occured! 404!"
+                                ,"redirect" : ""
+                          }';
+                }
+                else
+                      return  
+                      '{
+                            "verified" : false
+                            ,"message" : "Error Occured! Database could not be selected."
+                            ,"redirect" : ""
+                      }';  
+         
+}
 
    function authWithCookies()
    {
