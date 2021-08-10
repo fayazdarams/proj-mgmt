@@ -27,7 +27,7 @@ function loginWithUsernamePassword($u,$p)
           $hash = hash("sha256",$p);
           if( (mysqli_select_db($this->con,"test")) ) 
           {
-                if( $res= mysqli_query($this->con,"SELECT id,DATE_FORMAT(validUpTo, '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
+                if( $res= mysqli_query($this->con,"SELECT id, DATE_FORMAT(nvl(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
                 {
                     
                         if ( $count=mysqli_num_rows($res) )
@@ -40,7 +40,7 @@ function loginWithUsernamePassword($u,$p)
                                return  '{
                                   "verified" : false
                                   ,"expiryAlert" : true
-                                  ,"message" : "Your Licence is expired"
+                                  ,"message" : "Your Licence has expired"
                                   ,"redirect" : "pages/main.php"
                                   }'; 
                                 }
