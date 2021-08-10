@@ -16,7 +16,7 @@
                    <a onclick="showSalesTable()"><i class="fas fa-box fa-fw"></i> Sales</a>
                 </li>   
                 <li>
-                   <a onclick="showAllItems()"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
+                   <a onclick="showPurchaseTable()"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
                 </li>
                     
                 </li>

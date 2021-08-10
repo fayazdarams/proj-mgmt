@@ -249,6 +249,20 @@ break;
         echo  $rs;  // Array of objects
       break;  
 
+      case "purchaselist":
+         //  $key= $_REQUEST["key"];
+  
+         // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+          $rs= $u->query("
+          select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
+          accounts a , purchase b , items c, purchase_detail d , units e
+          where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
+          order by b.accountId,d.transactionId,d.serialNumber
+          
+          ;");
+          echo  $rs;  // Array of objects
+        break;  
+
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         

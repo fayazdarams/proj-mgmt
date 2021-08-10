@@ -395,6 +395,9 @@ include "ReceiptPromotion.php";
 include "AccountsTable.php";
 include "salesTable.php";
 include "salesForm.php";
+include "PurchaseTable.php";
+include "PurchaseForm.php";
+
 include "receiptSingleEntryTable.php";
 include "receiptSingleEntryForm.php";
 
@@ -432,6 +435,8 @@ ReceiptPromotionTable.init();
 AccountsTable.init();
 SalesTable.init();
 SalesForm.init();
+PurchaseTable.init();
+PurchaseForm.init();
 ReceiptSingleEntryTable.init();
 ReceiptSingleEntryForm.init();
 SettingsForm.init();
@@ -472,6 +477,11 @@ function showSalesTable(){
    mainContainer.appendChild(SalesTable.getRoot());
    SalesTable.refresh();
 }
+function showPurchaseTable(){
+  clearMainContainer();
+   mainContainer.appendChild(PurchaseTable.getRoot());
+   PurchaseTable.refresh();
+}
 
 function showSalesForm(obj){
    clearMainContainer();
@@ -480,6 +490,16 @@ function showSalesForm(obj){
    SalesForm.editSale(obj);
    else
    SalesForm.newSale();
+
+}
+
+function showPurchaseForm(obj){
+   clearMainContainer();
+   mainContainer.appendChild( PurchaseForm.getRoot());
+   if(obj)
+   PurchaseForm.editPurchase(obj);
+   else
+   PurchaseForm.newPurchase();
 
 }
 
