@@ -148,7 +148,7 @@ input[type=number] {
 
 
    SalesForm.editSale=function(obj){
-
+    this.clear();
    this.save.onclick=function(){SalesForm.updateSale()};
 
     this.account.setAttribute("disabled","true");
@@ -314,19 +314,34 @@ input[type=number] {
                     } },
               {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter , bottomCalc:"sum", bottomCalcParams :{ precision:2} },
               {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
-                  
+                var rowData=cell.getRow().getData();
                    var p=document.createElement("span");
                      p.setAttribute("class","text-danger pl-1");
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                      p.onclick=function(e){
                       // cell.getTable()
-                      var data=cell.getRow().getData();
-                       cell.getTable().deleteRow(cell.getRow());
+                      
+                       if(rowData.serialNumber){
+                         // alert("ser"+rowData.serialNumber);
+                         if(confirm("Delte entry?"))
+                          DataForm.prototype.queryServer("../functions.php?action=deletesaledetail&serialNumber="+rowData.serialNumber)
+                               .then(function(response){
+                                   // console.log(response);
+                                      response=JSON.parse(response);
+                                       if(response.success){
+                                        cell.getTable().deleteRow(cell.getRow());
+                                         cell.getTable().addRow({filled:false,name:""});
+                                       }
+                                      //showSalesForm(response);
+                                    });
+                       }else {
+                        cell.getTable().deleteRow(cell.getRow());
                        cell.getTable().addRow({filled:false,name:""});
-                        //  alert( );
+                       }
+                     
                      }
                  
-                    var  rowData=cell.getRow().getData();
+                   // var  rowData=cell.getRow().getData();
                      if(rowData.filled)
                       return p;
                       else
@@ -521,6 +536,10 @@ SalesForm.saveSale=function(){
         salesSundry:JSON.stringify(sundryTableData) 
       };
 
+  if(salesTableData.length==0){
+      this.showError("Empty Table!");
+      return;
+  }
     // console.log(totalData);
 
     //this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
@@ -528,12 +547,13 @@ SalesForm.saveSale=function(){
 
     SalesForm.sendJSON("../functions.php?action=savesales",totalData)
     .then(function(res){
-      alert(res);
+     // alert(res);
        
         res=JSON.parse(res);
           if(res.status){
+           SalesForm.newSale();              
           SalesForm.showSuccess(res.message);
-          SalesForm.newSale();
+         
           }
            else
            SalesForm.showError(res.message); 
@@ -603,8 +623,17 @@ var d=r.getData();
 SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
 .then(function(res){
      if(res.success){
-      SalesForm.newSale();  
-     SalesForm.showSuccess(res.message);
+     // SalesForm.newSale(); 
+      var vno=SalesForm.invoice.value;
+             DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             .then(function(response){
+                response=JSON.parse(response);
+                showSalesForm(response);
+                SalesForm.showSuccess(res.message);
+                
+                 
+             }); 
+    
      }
       else
       SalesForm.showError(res.message); 

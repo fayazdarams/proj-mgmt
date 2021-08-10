@@ -41,23 +41,47 @@
         
         var ReceiptSingleEntryForm=new DataForm("ReceiptSingleEntryForm"); 
         const numberOfRows=20;
-      
+
+ ReceiptSingleEntryForm.newReceipt=function(){
+    ReceiptSingleEntryForm.mode=0/// new receipt mode           
+     ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
+      ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
+      var colDef= ReceiptSingleEntryForm.table.getColumnDefinitions();
+         colDef[1].editor="autocomplete";
+        ReceiptSingleEntryForm.table.setColumns(colDef);
+        var rows=[];
+        for(var i=1;i<=numberOfRows;i++)
+          rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
+         ReceiptSingleEntryForm.table.setData(rows);
+  }
+
+  ReceiptSingleEntryForm.editReceipt=function(data){
+    ReceiptSingleEntryForm.mode=1; /// edit mode 
+   // ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
+   this.clear();
+    ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
+     var rows=[];
+     //for(var i=1;i<=numberOfRows;i++)
+     // rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
+      var el=data[0];
+        el.mode=parseInt(el.mode);
+        el.filled=true;
+
+        var dt = el.receiptDate.split(" ")[0];
+        dt =moment(dt, "YYYY-MM-DD").format("DD/MM/YYYY");
+        el.receiptDate= dt;
+        var colDef= ReceiptSingleEntryForm.table.getColumnDefinitions();
+        delete colDef[1].editor;
+        ReceiptSingleEntryForm.table.setColumns(colDef);
+
+        console.log(ReceiptSingleEntryForm.table.getColumnDefinitions()[1]);
+
+      ReceiptSingleEntryForm.table.setData(data); 
+ }
+
+
         ReceiptSingleEntryForm.init = function()
         {
-           
-        
-            ReceiptSingleEntryForm.newReceipt=function()
-            {
-                
-                ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
-                ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
-                var rows=[];
-                    
-                for(var i=1;i<=numberOfRows;i++)
-                      rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
-                ReceiptSingleEntryForm.table.setData(rows);
-            }
-        
             
             var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
@@ -70,7 +94,9 @@
     
 
             var editAccountCheck = function(cell)
-            {
+            {       
+                if(ReceiptSingleEntryForm.mode==1)   /// edit mode
+                   return false;
                 if (!cell.getRow().getPosition() ) //If it is the first row the cell is editable
                 {
                     return true;
@@ -169,22 +195,22 @@
     });
   
   function validate(e){
-    enteredDate =   moment(e.target.value, "YYYYMMDD").format("YYYYMMDD");
-        today= moment(new Date(),"YYYYMMDD").format("YYYYMMDD");
+     // console.log(e.target.value);
+    enteredDate =   moment(e.target.value, "YYYY-MM-DD").format("YYYYMMDD");
+    today= moment(new Date()).format("YYYYMMDD");
         
 
         if (enteredDate=="Invalid date")
         {
             ReceiptSingleEntryForm.showError("Please correct date"); 
             editor.focus(); 
+             //  successFunc(e);
+             //  cell.nav().next();
         }
         else  if (enteredDate > today)
-        {
-            
+        { 
             ReceiptSingleEntryForm.showError("Future date not accepted"); 
-            editor.focus(); 
-            console.log("I am Here");
-              
+            editor.focus();       
         }
         else {
               successFunc(e);
@@ -229,17 +255,10 @@ var validateAmount = function(cell,value)
                 {
                         return {serialNo:row.getData().serialNo+1, accountName: "", mode: "",receiptDate: "",amount: "",remarks: "", ac:"",filled:false}; 
                 },
-                // rowFormatter:function(row)
-                // {
-                //         var data = row.getData(); //get data object for row
-                //         if(data.col == "blue")
-                //         {
-                //             row.getElement().style.backgroundColor = "#A6A6DF"; //apply css change to row element
-                //         }
-                // },
+               
                 columns:
                 [
-                    { title: "S# ",field: "serialNo", hozAlign:"right",width:30 },
+                    { title: "S# ",field: "serialNo", formatter:"rownum",hozAlign:"left",width:30 },
                 
                     { title: "Account",field: "accountName",validator:"required", width: 300, editable:editAccountCheck,editor: "autocomplete",
                         cellEdited: function(cell) 
@@ -253,10 +272,16 @@ var validateAmount = function(cell,value)
                                 {
                                     rowData.accountId=a.id;
                                     rowData.filled=true;
-                                    ReceiptSingleEntryForm.table.updateRow(cell.getRow(),{mode:0,receiptDate:moment(new Date(),"DD/MM/YYYY").format("DD/MM/YYYY")});
+                                    rowData.mode=0;
+                                    rowData.receiptDate=moment(new Date()).format("DD/MM/YYYY");
+                                    cell.getRow().getCells()[3].setValue( rowData.receiptDate);
+                                    cell.getRow().getCells()[2].setValue(rowData.mode); 
+                                    cell.getRow().getCells()[6].setValue("---"); 
+                                   // cell.getRow().getCells()[3].getElement().innerHTML= rowData.receiptDate;
+                                    //ReceiptSingleEntryForm.table.updateRow(cell.getRow(),{receiptDate:rowData.receiptDate});
                                     //ReceiptSingleEntryForm.table.redraw(true);
                                    // cell.nav().next();
-                                    Editors.paintRow(cell.getRow(),cell);
+                                   // Editors.paintRow(cell.getRow(),cell);
                                     cell.getRow().getCells()[4].getElement().focus();
                                 }
                                   
@@ -319,10 +344,7 @@ var validateAmount = function(cell,value)
                             cell.getElement().focus();
                             },
                         cellEditCancelled:function(cell){ 
-                            // if(cell.getValue()>0)
-                            // cell.nav().next();
-                            // else
-                            // cell.getElement().focus();
+                           
                         }
                         
                     },
@@ -333,14 +355,13 @@ var validateAmount = function(cell,value)
                         cellEditCancelled:function(cell){  cell.nav().next(); }
                     },
                    
-                    {width:70,
-                    formatter:function(cell, formatterParams, onRendered){
-                  
+                    {field:"ac",width:70, formatter:function(cell, formatterParams, onRendered){
+                           
                     var p=document.createElement("span");
                     p.setAttribute("class","text-danger pl-1");
                     p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                     p.onclick=function(e)
-                         {
+                         {   
                                 rowValues=cell.getRow().getData(); // Get the data of the row to be deleted
                                 var cellValue=rowValues.serialNo;  // Get Serail Number of that row
                                 
@@ -379,7 +400,8 @@ var validateAmount = function(cell,value)
                         };
                 
                    var  rowData=cell.getRow().getData();
-                    if(rowData.filled)
+                   
+                    if(rowData.filled && ReceiptSingleEntryForm.mode==0)
                      return p;
                      else
                      return "";

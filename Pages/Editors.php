@@ -78,13 +78,8 @@ onRendered(function(){
    // console.log(editorParams);
 });
 
-//when the value has been set, trigger the cell to update
-//function successFunc(e){
-//    success(editor.value);   
-//}
 editor.addEventListener("keydown", function(e){  //  change
-    console.log("keydown");
-    
+ 
      if(e.keyCode==13 || e.keyCode==9){ 
     validate(e);
     }
