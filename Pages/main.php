@@ -495,7 +495,7 @@ function showReceiptSingleEntryTable(){
    clearMainContainer();
    mainContainer.appendChild( ReceiptSingleEntryForm.getRoot());
    if(obj)
-   ReceiptSingleEntryForm.editSale(obj);
+   ReceiptSingleEntryForm.editReceipt(obj);
    else
    ReceiptSingleEntryForm.newReceipt();
 

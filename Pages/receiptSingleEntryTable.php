@@ -37,8 +37,9 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
            // tooltips:true,            //show tool tips on cells
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            //  autoColumns:true,
+             placeholder: "No Data....",
             pagination:"local",       //paginate the data
-            paginationSize:10,         //allow 7 rows per page of data
+            paginationSize:20,         //allow 7 rows per page of data
            // movableColumns:true,  
            dataTree:true,
           dataTreeStartExpanded:true,
@@ -47,9 +48,10 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
            dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
-              {title:"vchrNo", field:"vchrNo",headerSort:false, width:30, sorter:"string" },      
-              {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
-              {title:"Name", field:"Name", width:300,sorter:"string" },      
+               {title:"Name", field:"Name", width:250,sorter:"string" },    
+              {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
+              //{title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
+                
               {title:"Received </br>  On ", field:"receiptDate", width: 95, sorter:"date", hozAlign:"left"},
               
               {title:"Mode", field:"mode", width:80 },
@@ -57,7 +59,7 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
                 formatterParams: { decimal:".", thousand:","
               },               },
               {title:"Remarks", field:"remarks", headerSort:false },
-              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+              {title:"Action", field:"id", width:120, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
                    {
@@ -89,13 +91,12 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
       edit.onclick=function(e)
       {
         e.stopPropagation();
-            var vno=cell.getRow().getData()["accou"];
-             DataForm.prototype.queryServer("../functions.php?action=getreceipt&vno="+vno)
+            var vno=cell.getRow().getData().vchrNo;
+             DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo="+vno)
              .then(function(response)
              {
                 response=JSON.parse(response);
-                
-                 showReceiptSingleEntryForm(response);
+               showReceiptSingleEntryForm(response);
              });
              
        };
@@ -103,8 +104,7 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
        del.onclick=function(){
              if(confirm("Delete item?"))
              {
-               console.log ("cell._cell.row.data=",cell._cell.row.data);
-            ReceiptSingleEntryTable.deleteReceipt(cell._cell.row.data,this);
+            ReceiptSingleEntryTable.deleteReceipt(cell.getRow(),this);
             
              }
        };
@@ -151,76 +151,36 @@ ReceiptSingleEntryTable.refresh=function()
       function(response)
       {
           var data=JSON.parse(response);
-          console.log("data ->",data);
+         // console.log("data ->",data);
           var rowsCount=data.length;
           var accountid=null;
-          var receiptDate=null;
-          var mode=null;
-          var amount=null;
-          var remarks=null;
-          var detail=[];
           var groups=[];
-          var firstChild = {};
-          var gno=0;
-          
           var detail;
           
           
-          console.log("I am Here",rowsCount);
+        //  console.log("I am Here",rowsCount);
           for(var i=0;i<rowsCount;i++)
           {
             
             detail=data[i];
-            console.log("detail is ", detail);
-
-            detail._name=detail["Name"];
             if(accountid!=detail["accountId"]) //This is new Account 
             {
               accountid=detail["accountId"];
-             
-              receiptDate = detail["receiptDate"];
-              mode = detail["mode"]; 
-              amount = detail["amount"];
-              remarks = detail["remarks"];
-          
-             detail["receiptDate"]="";
-             detail["mode"]="";
-             detail["amount"]="";
-             detail["remarks"]="";
+              var p={};
+               p.Name=detail.Name;
+               p._name=detail.Name;
+               p.isParent=true; 
+               p._children=[]; 
+              groups.push(p);  
               
-              groups.push(detail);
-              detail.isParent=true;
-              firstChild["vchrNo"] = detail["vchrNo"]+1;
-              firstChild.id=detail["accountId"];
-              firstChild["accountId"] = "";
-              firstChild["Name"] = "";
-              firstChild["receiptDate"] = receiptDate;
-              firstChild["mode"] = mode;
-              firstChild["amount"] = amount;
-              firstChild["remarks"] = remarks;
-              
-              
-
-              //There is a serious issue in this
-                            
-              groups[ groups.length-1]._children=[];
-              groups[groups.length-1]._children.push(firstChild);
-              
-              console.log(groups);
             }
-            else
-            {
-              
-                detail["accountId"]="";  
-                detail["Name"]="";
-              
-                if(! groups[ groups.length-1]._children)
-                      groups[ groups.length-1]._children=[];
+                detail._name=detail.Name;
+                detail.Name="";
                groups[groups.length-1]._children.push(detail);
-            }
             
-          }  
-          console.log("groups:",groups);
+          } 
+
+          //console.log("groups:",groups);
           ReceiptSingleEntryTable.table.setData(groups);
         
         
@@ -233,7 +193,7 @@ ReceiptSingleEntryTable.deleteReceipt=function(row,d)
      d.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
      
 
-    ReceiptSingleEntryTable.queryServer("../functions.php?action=deletereceipt&id="+row.vchrNo)
+    ReceiptSingleEntryTable.queryServer("../functions.php?action=deletereceipt&vchrNo="+row.getData().vchrNo)
                         .then(function(response) 
                         {
                           
@@ -245,7 +205,7 @@ ReceiptSingleEntryTable.deleteReceipt=function(row,d)
                            {  
                               
                                 alert(obj.message);
-                                ReceiptSingleEntryTable.table.deleteRow(row.vchrNo);
+                                ReceiptSingleEntryTable.table.deleteRow(row);
                            }
                           else{
                                   alert(obj.message);

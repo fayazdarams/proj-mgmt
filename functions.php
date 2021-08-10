@@ -134,36 +134,11 @@ $u=new User();
 
      }
         
-     //serialNumber = VALUES(serialNumber), 
-
-     // echo var_dump($salesDetails);
       if($res)
         echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
         else
         echo '{"success":false,"message":"'.$u->error() . $q . '"}';  
-     /*
-     if(! $u->rawQuery("
-         INSERT INTO sales_detail VALUES$str;
-         
-         
-         ")){
-
-      $err=true;
-
-      }
-       $str="";  
-     foreach ($salesSundry as $row){
-      $str= getParams($row);
-       if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str;")){
-         $err=true;
-       }
-     }
-      if($err)
-         echo json_encode('{"status":"false", "message":"' . $u->error() . $str . '"}');
-       else
-       echo json_encode('{"status":"true", "message":"Done!"}');
-    //  var_dump( $salesDetails[0]);
-   */
+    
       break;
 
    case "deletesale":
@@ -173,6 +148,14 @@ $u=new User();
       else
          echo '{"success":false,"message":"'. $u->error().'"}';
       break;
+
+  case "deletesaledetail":
+     $rs= $u->rawQuery("DELETE FROM sales_detail WHERE serialNumber = ". $_REQUEST["serialNumber"] .";");
+    if($rs)
+     echo '{"success":true,"message":"Deleted successfuly!"}';
+      else
+     echo '{"success":false,"message":"'. $u->error().'"}';
+break;  
       
 
 
@@ -328,7 +311,10 @@ $u=new User();
         ;");
         echo  $rs;  // Array of objects
       break;  
-
+      case "getreceipt":
+         //getreceipt&vno
+          echo $u->query("SELECT accounts.name accountName,receipts.* FROM receipts,accounts WHERE accounts.id=receipts.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
+      break;   
       case "deletereceipt":
          $rs= $u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
          if($rs)
@@ -569,6 +555,9 @@ $u=new User();
                }
                $u->closeConnection();  
           break; 
+
+
+
    
           case "savereceipt":
             $receipt=json_decode($_POST['receiptData']);
