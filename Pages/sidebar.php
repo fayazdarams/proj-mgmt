@@ -21,7 +21,7 @@
                     
                 </li>
                 <li>
-                    <a onclick="showAllItems()"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
+                    <a onclick="showPaymentSingleEntryTable()"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
                 </li>
                 <li>
 <a onclick="showReceiptSingleEntryTable()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>

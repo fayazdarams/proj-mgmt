@@ -397,10 +397,13 @@ include "salesTable.php";
 include "salesForm.php";
 include "receiptSingleEntryTable.php";
 include "receiptSingleEntryForm.php";
+include "paymentSingleEntryTable.php";
+include "paymentSingleEntryForm.php";
 
 include "SettingsForm.php" ;
 include "ReceiptPage.php";
 include "ReceivedPage.php";
+include "accountLedger.php";
 ?>
 </div>
 
@@ -434,6 +437,9 @@ SalesTable.init();
 SalesForm.init();
 ReceiptSingleEntryTable.init();
 ReceiptSingleEntryForm.init();
+PaymentSingleEntryTable.init();
+PaymentSingleEntryForm.init();
+
 SettingsForm.init();
 
 
@@ -500,6 +506,25 @@ function showReceiptSingleEntryTable(){
    ReceiptSingleEntryForm.newReceipt();
 
 }
+
+
+function showPaymentSingleEntryTable(){
+   clearMainContainer();
+   mainContainer.appendChild( PaymentSingleEntryTable.getRoot());
+   PaymentSingleEntryTable.refresh();
+  }
+
+
+  function showPaymentSingleEntryForm(obj){
+   clearMainContainer();
+   mainContainer.appendChild( PaymentSingleEntryForm.getRoot());
+   if(obj)
+   PaymentSingleEntryForm.editReceipt(obj);
+   else
+   PaymentSingleEntryForm.newReceipt();
+
+}
+
 
 
 function showItem(item){
@@ -612,6 +637,32 @@ function printReceipt(obj){
       window.print();
         }
     // alert(response);
+
+    function printAccountLedger(obj)
+        {
+         // alert ( obj);
+         accountLedger.populate(obj);
+     var c=document.createElement("DIV");
+       c.setAttribute("id","printDialog");
+       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+     // c.innerHTML=response;
+     c.appendChild(accountLedger.getRoot());
+     accountLedger.show();
+      document.body.appendChild(c);
+
+      window.onafterprint= function(){
+        accountLedger.hide();
+         document.body.appendChild(accountLedger.getRoot());
+          var d=document.getElementById("printDialog");
+            if(d){
+            d.parentNode.removeChild(d);
+            }
+        }
+      window.print();
+        }
+    // alert(response);
+
+
 
 
 </script>
