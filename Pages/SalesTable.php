@@ -43,7 +43,7 @@ SalesTable.filter=function(el)
            // movableColumns:true,  
            dataTree:true,
           // dataTreeStartExpanded:true,
-           dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
+          // dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
               {title:"Date", field:"Date"},   //width:890
@@ -137,18 +137,22 @@ SalesTable.filter=function(el)
              _data.id=_data["Vch/Bill No"];
                if(vno!=_data["Vch/Bill No"]){
                   vno=_data["Vch/Bill No"];
-                  groups.push(_data);
-                  _data.isParent=true;
+                    var p={};
+                    Object.assign(p,_data);
+                    p.isParent=true;
+                    p["Item Name"]="";
+                    p["quantity"]="";
+                    p["unit"]= "";                  
+                    p._children=[];
+                   groups.push(p);
                   }
-             else{
+             
                     _data["Date"]="";
                     _data["Vch/Bill No"]="";
                     _data["Account Name"]="";
-                     if(! groups[ groups.length-1]._children)
-                       groups[ groups.length-1]._children=[];
                      groups[groups.length-1]._children.push(_data);
 
-                  }
+                
                  
            }  
                 SalesTable.table.setData(groups);
@@ -171,18 +175,7 @@ SalesTable.filter=function(el)
               }
    }).
    catch(function(err){});
-   /*
-   var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-             var obj=JSON.parse(this.responseText);
-              if(obj.success)
-              SalesTable.table.deleteRow(row.id);
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=deleteitem&id="+row.id, true);
-          xhttp.send();
-          */
+  
 
   };
    
