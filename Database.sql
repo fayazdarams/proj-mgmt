@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 07, 2021 at 12:52 PM
+-- Generation Time: Aug 10, 2021 at 11:46 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -53,7 +53,7 @@ CREATE TABLE `accounts` (
 --
 
 INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`, `whatsapp`, `email`, `fax`, `aadhar`, `type`, `openingBalanceCr`, `openingBalanceDr`, `gst`, `lst`, `tin`, `pan`, `ward`) VALUES
-(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', 9697311599, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 1250, 250, 123, NULL, NULL, NULL, NULL),
+(51, 'Nadeem Ul Haq Mir', 'Nadeem Ul Haq Mir', NULL, 'S K Colony Lazibal', 8899620585, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 1250, 0, 123, NULL, NULL, NULL, NULL),
 (52, 'Fayaz', 'Fayaz', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 7, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (53, 'Joseph', 'Joseph', NULL, 'S K Colony Lazibal', NULL, NULL, 'nadeemulhaqmir@gmail.com', NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (54, 'ASif', 'ASif', 'n', NULL, NULL, NULL, NULL, NULL, NULL, 6, 100, 0, NULL, NULL, NULL, NULL, NULL),
@@ -62,6 +62,34 @@ INSERT INTO `accounts` (`id`, `name`, `printName`, `alias`, `address`, `mobile`,
 (57, 'Jim', 'Jim', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (58, 'Cash', 'Cash', NULL, 'Col', NULL, NULL, NULL, NULL, NULL, 6, 0, 0, NULL, NULL, NULL, NULL, NULL),
 (59, 'Patanjali', 'Patanjali', 'asca', NULL, NULL, NULL, NULL, NULL, NULL, 6, 9999, 0, NULL, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `accounts_new`
+--
+
+CREATE TABLE `accounts_new` (
+  `id` varchar(11) NOT NULL COMMENT 'FORMATE : STOREID-ACCOUNTID \r\n          10001-00001	',
+  `storeid` int(11) NOT NULL,
+  `name` varchar(255) CHARACTER SET latin1 NOT NULL,
+  `printName` varchar(255) CHARACTER SET latin1 NOT NULL,
+  `alias` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+  `address` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+  `mobile` double UNSIGNED DEFAULT NULL,
+  `whatsapp` double UNSIGNED DEFAULT NULL,
+  `email` varchar(50) CHARACTER SET latin1 DEFAULT NULL,
+  `fax` double UNSIGNED DEFAULT NULL,
+  `aadhar` bigint(20) UNSIGNED DEFAULT NULL,
+  `type` int(11) UNSIGNED NOT NULL,
+  `openingBalanceCr` double UNSIGNED NOT NULL DEFAULT 0,
+  `openingBalanceDr` double UNSIGNED NOT NULL DEFAULT 0,
+  `gst` int(15) UNSIGNED DEFAULT NULL,
+  `lst` int(11) UNSIGNED DEFAULT NULL,
+  `tin` int(11) UNSIGNED DEFAULT NULL,
+  `pan` varchar(12) CHARACTER SET latin1 DEFAULT NULL,
+  `ward` varchar(12) CHARACTER SET latin1 DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -111,15 +139,37 @@ CREATE TABLE `auth` (
   `password` varchar(255) NOT NULL,
   `fullName` varchar(255) NOT NULL,
   `role` int(255) NOT NULL,
-  `dummy` date NOT NULL DEFAULT current_timestamp()
+  `validUpTo` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `auth`
 --
 
-INSERT INTO `auth` (`id`, `username`, `password`, `fullName`, `role`, `dummy`) VALUES
-(1, 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'Admin', 0, '2021-08-07');
+INSERT INTO `auth` (`id`, `username`, `password`, `fullName`, `role`, `validUpTo`) VALUES
+(1001, 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'Admin', 0, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `auth_new`
+--
+
+CREATE TABLE `auth_new` (
+  `storeid` int(11) NOT NULL DEFAULT 0,
+  `username` varchar(255) CHARACTER SET latin1 NOT NULL,
+  `fullName` varchar(255) CHARACTER SET latin1 NOT NULL,
+  `password` varchar(255) CHARACTER SET latin1 NOT NULL,
+  `role` int(255) NOT NULL,
+  `validUpTo` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `auth_new`
+--
+
+INSERT INTO `auth_new` (`storeid`, `username`, `fullName`, `password`, `role`, `validUpTo`) VALUES
+(1001, 'admin', 'Admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -247,20 +297,14 @@ CREATE TABLE `lastpayment` (
 --
 
 CREATE TABLE `payments` (
+  `vchrNo` varchar(255) NOT NULL,
   `accountId` int(11) UNSIGNED NOT NULL,
   `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
   `paymentDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
   `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
   `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
-  `remarks` varchar(255) NOT NULL
+  `remarks` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `payments`
---
-
-INSERT INTO `payments` (`accountId`, `entryDate`, `paymentDate`, `mode`, `amount`, `remarks`) VALUES
-(51, '2021-08-07 15:20:54', '2021-08-07 15:20:54', 0, 800, '');
 
 -- --------------------------------------------------------
 
@@ -374,20 +418,71 @@ CREATE TABLE `purchase_sundry` (
 --
 
 CREATE TABLE `receipts` (
+  `vchrNo` varchar(21) NOT NULL COMMENT 'Formate : YYYYMMDD SHOP ACCID   VCHID\r\nE.G       20210810 00001 0000001 001\r\n          20210810000010000001001',
   `accountId` int(11) UNSIGNED NOT NULL,
   `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
   `receiptDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
   `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
   `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
-  `remarks` varchar(255) NOT NULL
+  `remarks` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `receipts`
 --
 
-INSERT INTO `receipts` (`accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
-(51, '2021-08-07 15:15:27', '2021-08-07 00:00:00', 0, 1000, 'Helllo');
+INSERT INTO `receipts` (`vchrNo`, `accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
+('20210810 00002 00002 ', 55, '2021-08-10 12:09:31', '2021-08-10 12:09:31', 0, 200, NULL),
+('202108100000100001001', 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 2, 10000, NULL),
+('202108100000200002002', 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 1, 15000, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `receipts_new`
+--
+
+CREATE TABLE `receipts_new` (
+  `vchrNo` varchar(21) NOT NULL COMMENT 'Formate : ACCID-VCHID\r\n          10001-00001-001\r\nACCID HAS FIRST PART AS STORE NUMBER AND 2ND ONE AS SEQUENCE NUMBER\r\n          ',
+  `storeid` int(11) NOT NULL,
+  `accountId` int(11) UNSIGNED NOT NULL,
+  `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
+  `receiptDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
+  `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
+  `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
+  `remarks` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `receipts_new`
+--
+
+INSERT INTO `receipts_new` (`vchrNo`, `storeid`, `accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
+('20210810 00002 00002 ', 0, 55, '2021-08-10 12:09:31', '2021-08-10 12:09:31', 0, 200, NULL),
+('202108100000100001001', 0, 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 2, 10000, NULL),
+('202108100000200002002', 0, 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 1, 15000, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `receipts_sequence`
+-- (See below for the actual view)
+--
+CREATE TABLE `receipts_sequence` (
+`accountid` int(11) unsigned
+,`vchrNo` varchar(20)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `receipts_series`
+-- (See below for the actual view)
+--
+CREATE TABLE `receipts_series` (
+`accountid` int(11) unsigned
+,`vchrNo` varchar(20)
+);
 
 -- --------------------------------------------------------
 
@@ -436,7 +531,8 @@ CREATE TABLE `sales` (
 --
 
 INSERT INTO `sales` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUES
-(202108071, 51, 1, 1, '2021-03-31 09:44:02');
+(202108071, 51, 1, 1, '2021-03-31 09:44:02'),
+(202108081, 54, 1, 1, '2021-08-08 08:33:50');
 
 -- --------------------------------------------------------
 
@@ -446,7 +542,7 @@ INSERT INTO `sales` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUE
 
 CREATE TABLE `sales_detail` (
   `transactionId` double UNSIGNED NOT NULL,
-  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `serialNumber` int(11) NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
@@ -460,7 +556,10 @@ CREATE TABLE `sales_detail` (
 --
 
 INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `promoId`, `quantity`, `price`, `overridenAmount`) VALUES
-(202108071, 1, 1, 2, 1, 2, 1200, 1200);
+(202108071, 1, 1, 2, 1, 2, 1200, 1200),
+(202108081, 2, 1, 104, 1, 2, 100, 100),
+(202108081, 3, 1, 100, 1, 1, 3000, 3000),
+(202108081, 4, 1, 2, 1, 7, 1200, 1200);
 
 -- --------------------------------------------------------
 
@@ -544,6 +643,20 @@ CREATE TABLE `settings` (
   `fontSize` int(10) UNSIGNED NOT NULL DEFAULT 30 COMMENT 'CHOOSE FORM FONT SIZE',
   `menuPosition` int(10) UNSIGNED NOT NULL DEFAULT 0 COMMENT '0->LEFT   1->RIGHT  2->TOP'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `stock_summary`
+-- (See below for the actual view)
+--
+CREATE TABLE `stock_summary` (
+`id` int(11) unsigned
+,`openingStockQuantity` int(11) unsigned
+,`quantityIn` decimal(33,0)
+,`quantityOut` decimal(33,0)
+,`inStock` decimal(35,0)
+);
 
 -- --------------------------------------------------------
 
@@ -668,6 +781,24 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- --------------------------------------------------------
 
 --
+-- Structure for view `receipts_sequence`
+--
+DROP TABLE IF EXISTS `receipts_sequence`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `receipts_sequence`  AS SELECT `a`.`accountId` AS `accountid`, concat(date_format(curdate(),'%Y%m%d'),lpad(`b`.`id`,5,0),lpad(`a`.`accountId`,5,0),lpad(max(substr(`a`.`vchrNo`,19)) + 1,2,0)) AS `vchrNo` FROM (`receipts` `a` join `auth` `b`) WHERE date_format(`a`.`entryDate`,'%Y%m%d') = curdate() GROUP BY `a`.`accountId` ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `receipts_series`
+--
+DROP TABLE IF EXISTS `receipts_series`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `receipts_series`  AS SELECT `a`.`accountId` AS `accountid`, concat(date_format(curdate(),'%Y%m%d'),lpad(`b`.`id`,5,0),lpad(`a`.`accountId`,5,0),lpad(max(substr(`a`.`vchrNo`,19)) + 1,2,0)) AS `vchrNo` FROM (`receipts` `a` join `auth` `b`) WHERE date_format(`a`.`entryDate`,'%Y%m%d') = curdate() GROUP BY `a`.`accountId` ;
+
+-- --------------------------------------------------------
+
+--
 -- Structure for view `sales_discount`
 --
 DROP TABLE IF EXISTS `sales_discount`;
@@ -701,6 +832,15 @@ DROP TABLE IF EXISTS `sales_summary`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sales_summary`  AS SELECT `a`.`transactioniD` AS `transactionID`, `a`.`subtotal` AS `subtotal`, ifnull(`b`.`discount`,0) AS `discount`, ifnull(`c`.`gst`,0) AS `gst`, `a`.`subtotal`- ifnull(`b`.`discount`,0) + ifnull(`c`.`gst`,0) AS `netAmount` FROM ((`sales_subtotal` `a` left join `sales_discount` `b` on(`a`.`transactioniD` = `b`.`transactionId`)) left join `sales_gst` `c` on(`a`.`transactioniD` = `c`.`transactionId`)) ;
 
+-- --------------------------------------------------------
+
+--
+-- Structure for view `stock_summary`
+--
+DROP TABLE IF EXISTS `stock_summary`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `stock_summary`  AS SELECT `a`.`id` AS `id`, `a`.`openingStockQuantity` AS `openingStockQuantity`, sum(ifnull(`b`.`quantity`,0)) AS `quantityIn`, sum(ifnull(`c`.`quantity`,0)) AS `quantityOut`, ifnull(`a`.`openingStockQuantity`,0) + sum(ifnull(`b`.`quantity`,0)) - sum(ifnull(`c`.`quantity`,0)) AS `inStock` FROM ((`items` `a` left join `purchase_detail` `b` on(`a`.`id` = `b`.`itemId`)) left join `sales_detail` `c` on(`a`.`id` = `c`.`itemId`)) GROUP BY `a`.`id` ORDER BY `a`.`id` ASC ;
+
 --
 -- Indexes for dumped tables
 --
@@ -714,6 +854,12 @@ ALTER TABLE `accounts`
   ADD KEY `type` (`type`);
 
 --
+-- Indexes for table `accounts_new`
+--
+ALTER TABLE `accounts_new`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `account_types`
 --
 ALTER TABLE `account_types`
@@ -724,6 +870,12 @@ ALTER TABLE `account_types`
 --
 ALTER TABLE `auth`
   ADD PRIMARY KEY (`id`,`username`);
+
+--
+-- Indexes for table `auth_new`
+--
+ALTER TABLE `auth_new`
+  ADD PRIMARY KEY (`storeid`,`username`) USING BTREE;
 
 --
 -- Indexes for table `club_registration`
@@ -765,7 +917,8 @@ ALTER TABLE `item_promotion`
 -- Indexes for table `payments`
 --
 ALTER TABLE `payments`
-  ADD KEY `payment_accounts_accountId` (`accountId`);
+  ADD PRIMARY KEY (`vchrNo`),
+  ADD KEY `payments_accounts_accountId` (`accountId`);
 
 --
 -- Indexes for table `purchase`
@@ -778,6 +931,7 @@ ALTER TABLE `purchase`
 -- Indexes for table `purchase_detail`
 --
 ALTER TABLE `purchase_detail`
+  ADD PRIMARY KEY (`serialNumber`),
   ADD KEY `PURCHASE_TABLE_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `PURCHASE_detail_tran_types_type` (`type`);
 
@@ -785,6 +939,7 @@ ALTER TABLE `purchase_detail`
 -- Indexes for table `purchase_sundry`
 --
 ALTER TABLE `purchase_sundry`
+  ADD PRIMARY KEY (`serialNumber`),
   ADD KEY `PURCHASE_SUNDRY_TYPE_TRAN_TYPE` (`type`),
   ADD KEY `PURCHASE_SUNDRY_SALES_TRANSACTION_ID` (`transactionId`);
 
@@ -792,7 +947,14 @@ ALTER TABLE `purchase_sundry`
 -- Indexes for table `receipts`
 --
 ALTER TABLE `receipts`
+  ADD PRIMARY KEY (`vchrNo`),
   ADD KEY `receipt_accounts_accountId` (`accountId`);
+
+--
+-- Indexes for table `receipts_new`
+--
+ALTER TABLE `receipts_new`
+  ADD PRIMARY KEY (`vchrNo`);
 
 --
 -- Indexes for table `receipt_promotion`
@@ -812,6 +974,7 @@ ALTER TABLE `sales`
 -- Indexes for table `sales_detail`
 --
 ALTER TABLE `sales_detail`
+  ADD PRIMARY KEY (`serialNumber`),
   ADD KEY `SALES_TABLE_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `sales_detail_tran_types_type` (`type`);
 
@@ -861,7 +1024,7 @@ ALTER TABLE `account_types`
 -- AUTO_INCREMENT for table `auth`
 --
 ALTER TABLE `auth`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1002;
 
 --
 -- AUTO_INCREMENT for table `group_articles`
@@ -882,10 +1045,28 @@ ALTER TABLE `item_promotion`
   MODIFY `promoId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
+-- AUTO_INCREMENT for table `purchase_detail`
+--
+ALTER TABLE `purchase_detail`
+  MODIFY `serialNumber` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `purchase_sundry`
+--
+ALTER TABLE `purchase_sundry`
+  MODIFY `serialNumber` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `receipt_promotion`
 --
 ALTER TABLE `receipt_promotion`
   MODIFY `promoId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY', AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `sales_detail`
+--
+ALTER TABLE `sales_detail`
+  MODIFY `serialNumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `tax`
@@ -937,7 +1118,7 @@ ALTER TABLE `item_promotion`
 -- Constraints for table `payments`
 --
 ALTER TABLE `payments`
-  ADD CONSTRAINT `payment_accounts_accountId` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
+  ADD CONSTRAINT `payments_accounts_accountId` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`id`);
 
 --
 -- Constraints for table `purchase`
