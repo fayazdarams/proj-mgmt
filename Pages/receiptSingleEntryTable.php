@@ -48,9 +48,10 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
            dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
-               {title:"Name", field:"Name", width:250,sorter:"string" },    
+        {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" , visible:false},            
+        {title:"Name", field:"Name", width:250,sorter:"string" },    
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
-              {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
+              
                 
               {title:"Received </br>  On ", field:"receiptDate", width: 95, sorter:"date", hozAlign:"left"},
               
@@ -165,9 +166,10 @@ ReceiptSingleEntryTable.refresh=function()
             {
               accountid=detail["accountId"];
               var p={};
+               p.accountId=detail.accountId;
                p.Name=detail.Name;
                p._name=detail.Name;
-               p.accountId= accountid;
+                            
                p.isParent=true; 
                p._children=[]; 
               groups.push(p);  
