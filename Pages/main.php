@@ -355,6 +355,14 @@ $(document).ready(function(){
 function adjustHeight(){
   //$("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
 }
+
+
+  function toggleSidebar(){
+     if(sidebar.style.marginLeft)
+     sidebar.style.marginLeft="";
+     else
+     sidebar.style.marginLeft="0px";
+  }
 </script>
 
 
@@ -367,7 +375,9 @@ function adjustHeight(){
 <span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class=" fa expand-arrows-alt fa-awtext-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
 
 
-
+<div class="mobileHeader">
+<div class="menu" onclick="toggleSidebar()" style=""><i class="fas fa-bars fa-fw"></i></div>
+</div>
 <div id="mainWrapper" class="wrapper" style="height:100%;">
    <div>
    <?php  include "sidebar.php";?>
