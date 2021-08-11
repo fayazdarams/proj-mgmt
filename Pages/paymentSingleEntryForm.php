@@ -58,10 +58,12 @@
   PaymentSingleEntryForm.editPayment=function(data){
     this.save.innerHTML="Update";          
     this.title.innerHTML="Update Payment Voucher";
+
     PaymentSingleEntryForm.mode=1; /// edit mode 
    // PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
    this.clear();
-    PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
+   this.save.onclick=function(){PaymentSingleEntryForm.updatePayment()}; 
+   PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
      var rows=[];
      //for(var i=1;i<=numberOfRows;i++)
      // rows.push( {serialNo: i,accountName: "", mode: 0,paymentDate: "",amount: "",remarks: "", ac:"",filled:false,} );
@@ -77,10 +79,7 @@
         var colDef= PaymentSingleEntryForm.table.getColumnDefinitions();
         delete colDef[1].editor;
         PaymentSingleEntryForm.table.setColumns(colDef);
-
-        console.log(PaymentSingleEntryForm.table.getColumnDefinitions()[1]);
-
-      PaymentSingleEntryForm.table.setData(data); 
+        PaymentSingleEntryForm.table.setData(data); 
  }
 
 
@@ -472,17 +471,71 @@ var validateAmount = function(cell,value)
         
         console.log(totalData.paymentData);
         PaymentSingleEntryForm.sendJSON("../functions.php?action=savepayment",totalData)
-        .done(function(res)
+        .then(function(res)
         {
-            res=JSON.parse(res);
-            if(res.success)
-            {
-                PaymentSingleEntryForm.showSuccess(res.message);
-                PaymentSingleEntryForm.newPayment();
-            }
-            else
-            PaymentSingleEntryForm.showError(res.message); 
-        } );
+               res=JSON.parse(res);
+                if(res.success)
+                {
+                    PaymentSingleEntryForm.showSuccess(res.message);   
+                }
+                else
+                    PaymentSingleEntryForm.showError(res.message); 
+        }).
+        catch(function(e){console.log(e);});
     }
+
+
+
+    PaymentSingleEntryForm.updatePayment= function()
+    {
+            var editedCells= PaymentSingleEntryForm.table.getEditedCells();
+            var rows=[];
+            var row=[];
+            editedCells.forEach(function(cell)
+            {
+                var row=cell.getRow();
+                if(!rows.includes(row)  && row.getData().filled)
+                rows.push(row);
+            });  
+            var paymentTableData=[];
+            var obj;
+         //   rows.forEach(function(r){
+            var d=PaymentSingleEntryForm.table.getData()[0];
+             obj=
+            {
+                vchrNo :d.vchrNo,
+                accountId:d.accountId, //Todo Account Id to be collected Here
+                entryDate: d.entryDate,
+                paymentDate:  moment(d.paymentDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.paymentDate,
+                mode: d.mode,
+                amount: d.amount,
+                remarks:d.remarks
+             };
+            // paymentTableData.push(obj);
+             
+       // });
+
+        var totalData=
+        {
+            paymentData:JSON.stringify(obj)
+        };
+        console.log("totalData:",totalData);
+        PaymentSingleEntryForm.sendJSON("../functions.php?action=updatepayment",totalData)
+        .then(function(res)
+        {
+               // console.log(res);
+                res=JSON.parse(res);
+               // console.log(res);
+                if(res.success)
+                {
+                    PaymentSingleEntryForm.showSuccess(res.message);   
+                }
+                else
+                    PaymentSingleEntryForm.showError(res.message); 
+        }).
+        catch(function(e){console.log(e);});
+   };
+
+
      
 </script>
