@@ -17,13 +17,13 @@
                   <div  class="col" >Promotion Name</div>
                   <div class="col-9 "> 
                   <input type="hidden" data-field="_1">    
-                  <input data-id="name" type="text" data-field="_2" autofocus="true" required="required" data-error="Please enter your full name." data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope"  class="form-control form-control-sm" placeholder="Promotion Name"></div>  
+                  <input data-id="name" type="text" data-field="_2" autofocus="true" required="required" data-error="Please enter your full name." data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="google-stop-doing-this"  class="form-control form-control-sm" placeholder="Promotion Name"></div>  
               </div>
 
               <div 
                   class="row m-1">
                   <div  class="col">Item Name</div>
-                  <div class="col-9"> <input autocomplete="off" data-field="_3" id="pttt" data-id="itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
+                  <div class="col-9"> <input autocomplete="google-stop-doing-this" data-field="_3" id="pttt" data-id="itemname" type="text" class="autocomplete form-control form-control-sm" placeholder=""></div>  
               </div>
               
               <div class="row m-1">

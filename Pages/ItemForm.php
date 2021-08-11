@@ -17,21 +17,21 @@
               </div>
               <div class="col-8">
                <input data-field="id" type="hidden"> 
-              <input data-field="name" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="nope" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
+              <input data-field="name" data-trigger="manual" data-toggle="tooltip" data-placement="top" title="Tooltip on left"  autocomplete="google-stop-doing-this" data-id="name" type="text" class="form-control form-control-sm" placeholder="Product Name">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Print Name</div>
               <div class="col-8">
-              <input data-field="printName" data-id="printName" autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="Print Name">
+              <input data-field="printName" data-id="printName" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="Print Name">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input data-field="alias" data-id="alias" autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-field="alias" data-id="alias" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   

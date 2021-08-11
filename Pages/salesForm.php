@@ -13,7 +13,7 @@
                     <div class="row">
                       <div class="col">Party</div>
                         <div class="col-8">
-                        <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                        <input  data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                       </div>
               </div>
@@ -23,7 +23,7 @@
                         <div class="col">Invoice No</div>
                         <div class="col-7"> 
                         <input type="hidden" data-id="id" data-field="_1"  >  
-                        <input disabled="true" autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                  </div>
                    
@@ -34,7 +34,7 @@
                  <div class="row">
                       <div class="col">Date & Time</div>
                       <div class="col-6">
-                        <input autocomplete="off" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
+                        <input autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
                       </div>  
                   </div>
             </div>   
