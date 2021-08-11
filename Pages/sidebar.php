@@ -1,5 +1,5 @@
 <!--Menu-->
-<nav id="sidebar" style="height:100%">
+<nav onclick="sidebar.style.marginLeft='';" id="sidebar" style="height:100%">
           
             <ul class="list-unstyled components">
                 <li class="active">
@@ -27,7 +27,7 @@
 <a onclick="showReceiptSingleEntryTable()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
                 <li>
-                <a href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
+                <a  href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
                              <li><a onclick="showItemPromotionTable()">Account Ledger</a></li>
                              <li><a onclick="showGroupPromotionTable()">Account Summary</a></li>
