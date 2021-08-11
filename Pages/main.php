@@ -519,9 +519,9 @@ function showPaymentSingleEntryTable(){
    clearMainContainer();
    mainContainer.appendChild( PaymentSingleEntryForm.getRoot());
    if(obj)
-   PaymentSingleEntryForm.editReceipt(obj);
+   PaymentSingleEntryForm.editPayment(obj);
    else
-   PaymentSingleEntryForm.newReceipt();
+   PaymentSingleEntryForm.newPayment();
 
 }
 

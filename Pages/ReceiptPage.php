@@ -202,9 +202,10 @@ ReceiptPage.populate=function(obj){
     var length= salesDetail.length;
     var row;
     var sno;
+    var ln=Math.max(35,length);
    $(".invoice-item_temp").remove();
-    for(;index<35;index++){
-            if(index>length-1){
+    for(;index<ln;index++){
+            if(index>ln-1){
                  row={};
                 row.name=" "
                 row.quantity=" ";

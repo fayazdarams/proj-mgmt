@@ -1,10 +1,10 @@
 <div id="PaymentSingleEntryTable" class="container shadow card  pb-4 pt-0 m-0 ">
     <div class="row mb-1" style="">
-        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>RECEIPT </b> </div>
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PAYMENT </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-0">
-<button onclick="showpaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success mr-3"><i class="fas fa-box fa-fw"></i> New Receipt</button>
+<button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success mr-3"><i class="fas fa-box fa-fw"></i> New Payment</button>
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
@@ -92,11 +92,11 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
       {
         e.stopPropagation();
             var vno=cell.getRow().getData().vchrNo;
-             DataForm.prototype.queryServer("../functions.php?action=getpayments&vchrNo="+vno)
+             DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo="+vno)
              .then(function(response)
              {
                 response=JSON.parse(response);
-               showpaymentSingleEntryForm(response);
+               showPaymentSingleEntryForm(response);
              });
              
        };

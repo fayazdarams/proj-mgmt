@@ -56,6 +56,8 @@
   }
 
   PaymentSingleEntryForm.editPayment=function(data){
+    this.save.innerHTML="Update";          
+    this.title.innerHTML="Update Payment Voucher";
     PaymentSingleEntryForm.mode=1; /// edit mode 
    // PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
    this.clear();
@@ -66,8 +68,10 @@
       var el=data[0];
         el.mode=parseInt(el.mode);
         el.filled=true;
+       
+        console.log("el = " ,el);
 
-        var dt = el.paymentDate.split(" ")[0];
+        var dt  = el.paymentDate.split(" ")[0];
         dt =moment(dt, "YYYY-MM-DD").format("DD/MM/YYYY");
         el.paymentDate= dt;
         var colDef= PaymentSingleEntryForm.table.getColumnDefinitions();
@@ -457,7 +461,7 @@ var validateAmount = function(cell,value)
                 remarks:row.remarks,
              };
              paymentTableData.push(obj);
-             console.log(obj);
+             
         });
                 
         var totalData=
@@ -465,7 +469,7 @@ var validateAmount = function(cell,value)
             paymentData:JSON.stringify(paymentTableData)
         };
         
-        console.log(paymentTableData);
+        
         console.log(totalData.paymentData);
         PaymentSingleEntryForm.sendJSON("../functions.php?action=savepayment",totalData)
         .done(function(res)

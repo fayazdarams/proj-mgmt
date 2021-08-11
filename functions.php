@@ -31,6 +31,7 @@ $u=new User();
         
       break;
     case "savesales":
+      
          $sales=json_decode($_POST['sales']);
          $salesDetails= json_decode($_POST['salesDetails']);
          $salesSundry= json_decode($_POST['salesSundry']);
@@ -54,7 +55,9 @@ $u=new User();
    
          }
           $str="";  
-        foreach ($salesSundry as $row){
+        
+        //dar This is not Bulk Insert
+          foreach ($salesSundry as $row){
          $str= getParams($row);
           if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str;")){
             $err=true;
@@ -282,6 +285,13 @@ break;
          echo $u->getAllItems();
         break;
         
+        case "getreceipt":
+         //getreceipt&vno
+          echo $u->query("SELECT accounts.name accountName,receipts.* FROM receipts,accounts WHERE accounts.id=receipts.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
+      break;   
+
+
+
         case "getreceipts":
          $accountId= $_REQUEST["accountId"];  
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
@@ -311,10 +321,9 @@ break;
         ;");
         echo  $rs;  // Array of objects
       break;  
-      case "getreceipt":
-         //getreceipt&vno
-          echo $u->query("SELECT accounts.name accountName,receipts.* FROM receipts,accounts WHERE accounts.id=receipts.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
-      break;   
+      
+
+      
       case "deletereceipt":
          $rs= $u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
          if($rs)
@@ -322,6 +331,59 @@ break;
          else
             echo '{"success":false,"message":"' . $u->error().  '"}';
          break;
+
+
+         case "getpayment":
+            //getreceipt&vno
+             echo $u->query("SELECT accounts.name accountName,payments.* FROM payments,accounts WHERE accounts.id=payments.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
+         break;  
+
+
+         case "getpayments":
+            $accountId= $_REQUEST["accountId"];  
+            // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+            $receipt=$u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.paymentdate, '%d/%m/%Y') 'paymentDate',
+            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+            from  payments a  WHERE accountId =$accountId");
+               if($receipt )
+               {
+                  $party=$u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
+                  if($party && mysqli_num_rows($party)>0)
+                         $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
+                  echo '{
+                         "party": '. json_encode($party) .',
+                         "receipt": '. $receipt .'
+                        }';
+                 
+               }
+           break;
+   
+           case "paymentsingleentrylist":
+            $rs= $u->query("
+            select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.paymentDate, '%d/%m/%Y') 'paymentDate',
+            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+            from  payments a , accounts b 
+            where  a.accountid = b.id
+            order by a.accountid ,a.paymentDate;
+           ;");
+           echo  $rs;  // Array of objects
+         break;  
+         
+   
+         
+         case "deletepayment":
+            $rs= $u->rawQuery("DELETE FROM payments WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
+            if($rs)
+               echo '{"success":true,"message":"Item deleted successfuly!"}';
+            else
+               echo '{"success":false,"message":"' . $u->error().  '"}';
+            break;
+   
+
+
+
+
+
 
 
 
@@ -557,12 +619,14 @@ break;
           break; 
 
 
-
+               //dar This is not Bulk Insert
    
           case "savereceipt":
             $receipt=json_decode($_POST['receiptData']);
             // echo  $salesDetails[0]->;
             $err=false;
+          
+
            foreach ($receipt as $row)
            {
               $row->entryDate= date("Y-m-d H:i:s");
@@ -573,6 +637,32 @@ break;
               }
                  
            }
+           if($err)
+               echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
+             else
+                echo json_encode('{"success":true, "message":"Done!"}');
+        
+         break;
+
+         case "savepayment":
+            $payment=json_decode($_POST['paymentData']);
+            // echo  $salesDetails[0]->;
+                     
+            $err=false;
+            $index=0;
+            $str="";
+           
+           
+            foreach ($payment as $row)
+            {
+               if($index>0)
+                $str.=",";
+                $str.= getParams($row); 
+                $index++;             
+           }
+   
+           if(! $u->rawQuery("INSERT INTO payments VALUES$str;"))      {   $err=true;    }
+
            if($err)
                echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
              else
