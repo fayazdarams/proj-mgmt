@@ -393,8 +393,8 @@ include "ItemPromotionTable.php";
 include "ReceiptPromotionTable.php";
 include "ReceiptPromotion.php";
 include "AccountsTable.php";
-include "salesTable.php";
-include "salesForm.php";
+include "SalesTable.php";
+include "SalesForm.php";
 include "PurchaseTable.php";
 include "PurchaseForm.php";
 

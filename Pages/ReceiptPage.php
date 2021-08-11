@@ -199,12 +199,14 @@ ReceiptPage.populate=function(obj){
     var tr=document.createElement("TR");
     var str="";
     var index=0;
-    var length= salesDetail.length;
+    var length= Math.max(35,salesDetail.length);
+    var actualLength=salesDetail.length;
     var row;
     var sno;
+    
    $(".invoice-item_temp").remove();
-    for(;index<35;index++){
-            if(index>length-1){
+    for(;index<length;index++){
+            if(index>actualLength-1){
                  row={};
                 row.name=" "
                 row.quantity=" ";

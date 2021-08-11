@@ -13,7 +13,7 @@
                   <div class="row">
                     <div class="col">Party</div>
                       <div class="col-8">
-                      <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="off" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                      <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                       </div>  
                     </div>
             </div>
@@ -23,7 +23,7 @@
                       <div class="col">Invoice No</div>
                       <div class="col-7"> 
                       <input type="hidden" data-id="id" data-field="_1"  >  
-                      <input disabled="true" autocomplete="off" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+                      <input disabled="true" autocomplete="google-stop-doing-this" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
                       </div>  
                </div>
                  
@@ -34,7 +34,7 @@
                <div class="row">
                     <div class="col">Date & Time</div>
                     <div class="col-6">
-                      <input autocomplete="off" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
+                      <input autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
                     </div>  
                 </div>
           </div>   
@@ -122,9 +122,9 @@ input[type=number] {
      if(this.dateTime.hasAttribute("disabled"))
      this.dateTime.removeAttribute("disabled");
 
-  PurchaseForm.save.onclick=function(){PurchaseForm.saveSale()};
-  PurchaseForm.cancel=function(){showSalesTable()};
-  this.queryServer("../functions.php?action=newsaledetails")
+  PurchaseForm.save.onclick=function(){PurchaseForm.savePurchase()};
+  PurchaseForm.cancel=function(){showPurchaseTable()};
+  this.queryServer("../functions.php?action=newpurchasedetails")    /// ToDo
     .then(function(response){
         // console.log(response);
          var o=JSON.parse(response); 
@@ -466,7 +466,7 @@ var sundryEditorParams={
 
 
 
-PurchaseForm.getFilledSalesTableData=function(){
+PurchaseForm.getFilledPurchaseTableData=function(){ 
 var _data=[];
     var row;
     var currentData=PurchaseForm.table.getData();
@@ -484,7 +484,7 @@ var _data=[];
 }
 
 
-PurchaseForm.saveSale=function(){
+PurchaseForm.savePurchase=function(){ 
  
      var partyData=PurchaseForm.account.selectedAutocompleteData;
    if(!partyData){
@@ -501,9 +501,9 @@ PurchaseForm.saveSale=function(){
        
    };  
 
-   var salesTableData=[];
+   var purchaseTableData=[];
    var sundryTableData=[];
-   var data=PurchaseForm.getFilledSalesTableData();
+   var data=PurchaseForm.getFilledPurchaseTableData();
    data.forEach(function(row){   
        var obj={
             transactionId: partyData.id,
@@ -516,7 +516,7 @@ PurchaseForm.saveSale=function(){
             overridenAmount:row.price,
 
        };
-       salesTableData.push(obj);
+       purchaseTableData.push(obj);
    });
 
    var data=PurchaseForm.getFilledSundryTableData();
@@ -531,34 +531,31 @@ PurchaseForm.saveSale=function(){
    });
 
     var totalData={
-      sales:JSON.stringify(partyData),
-      salesDetails:JSON.stringify(salesTableData),
-      salesSundry:JSON.stringify(sundryTableData) 
+      purchase:JSON.stringify(partyData),   // Purchase Data
+      purchaseDetails:JSON.stringify(purchaseTableData),
+      purchaseSundry:JSON.stringify(sundryTableData) 
     };
+console.log(totalData);
+return;
 
-if(salesTableData.length==0){
+if(purchaseTableData.length==0){
     this.showError("Empty Table!");
     return;
 }
   // console.log(totalData);
 
-  //this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(PurchaseForm.table.getData())})
+  //this.sendJSON("../functions.php?action=savePurchases",{data:JSON.stringify(PurchaseForm.table.getData())})
   //.done(function(res){alert(res)});
 
-  PurchaseForm.sendJSON("../functions.php?action=savesales",totalData)
+  PurchaseForm.sendJSON("../functions.php?action=savepurchase",totalData)
   .then(function(res){
-   // alert(res);
-     
       res=JSON.parse(res);
         if(res.status){
          PurchaseForm.newSale();              
         PurchaseForm.showSuccess(res.message);
-       
         }
          else
          PurchaseForm.showError(res.message); 
-     
-
     }).
     catch(function(e){console.log(e);});
 
@@ -701,7 +698,7 @@ PurchaseForm.updateSundryTable=function(){
       // PurchaseForm.sundryTable.redraw(true);
      }
 PurchaseForm.getTotalAmountOfSalesTable=function(){
-    var data= this.getFilledSalesTableData();
+    var data= this.getFilledPurchaseTableData();
      var amount=0;
       data.forEach(function(row){
           amount+=Number(row.amount);

@@ -6,7 +6,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="filterItemPromotion(this)" type="text" class="form-control" placeholder="Search Here">
+    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="filterItemPromotion(this)" type="text" class="form-control" placeholder="Search Here">
     <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Item Promotion</button>
   
   </div>

@@ -60,17 +60,17 @@
                 <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Set Password </legend>     
                 <div class="row m-1">
                       <div class="col">Old Password</div>
-                      <div class="col-9"><input data-id="oldPswd" autocomplete="off" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                      <div class="col-9"><input data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
                 </div>
 
                 <div class="row m-1">
                     <div class="col">New Password</div>
-                    <div class="col-9"><input data-id="newPswd" autocomplete="off" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="New Password"></div> 
+                    <div class="col-9"><input data-id="newPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="New Password"></div> 
               </div>
 
               <div class="row m-1">
                     <div class="col">Confirm Password</div>
-                    <div class="col-9"><input data-id="confirmPswd" autocomplete="off" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
+                    <div class="col-9"><input data-id="confirmPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
               </div>
             
             </fieldset>

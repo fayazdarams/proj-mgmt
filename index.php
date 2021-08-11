@@ -59,7 +59,7 @@ include "user.php";
                   </div>
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
-                        <input id="uname" autocomplete="off" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
+                        <input id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
                     </div>
                     <div class="form-group">
                         <input  disabled="true" id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">

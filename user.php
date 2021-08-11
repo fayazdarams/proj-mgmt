@@ -25,8 +25,7 @@ public $con;
 function loginWithUsernamePassword($u,$p)
 {
           $hash = hash("sha256",$p);
-          if( (mysqli_select_db($this->con,"test")) ) 
-          {
+         
                 if( $res= mysqli_query($this->con,"SELECT id, DATE_FORMAT(nvl(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
                 {
                     
@@ -81,17 +80,10 @@ function loginWithUsernamePassword($u,$p)
                           return  
                          '{
                                "verified" : false
-                                ,"message" : "Error Occured! 404!"
+                                ,"message" : "'. $this->error().'"
                                 ,"redirect" : ""
                           }';
-                }
-                else
-                      return  
-                      '{
-                            "verified" : false
-                            ,"message" : "Error Occured! Database could not be selected."
-                            ,"redirect" : ""
-                      }';  
+               
          
 }
 
@@ -102,8 +94,8 @@ function loginWithUsernamePassword($u,$p)
 
      $u=$_COOKIE["usr_i"];
      $p=$_COOKIE["usr_h"];
-     if( mysqli_select_db($this->con,"test"))
-     {
+    // if( mysqli_select_db($this->con,"test"))
+    // {
           if ( $res= mysqli_query($this->con,"SELECT 1 from auth WHERE id='".$u."' AND password='". $p ."';"))
           {
               $count=mysqli_num_rows($res);
@@ -111,9 +103,9 @@ function loginWithUsernamePassword($u,$p)
           }
           else
             return  FALSE;
-     }
-     else
-          return  FALSE;
+    // }
+   //  else
+     //     return  FALSE;
    }
 
    function userNameExists($u){
