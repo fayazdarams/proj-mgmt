@@ -43,6 +43,8 @@
         const numberOfRows=20;
 
  ReceiptSingleEntryForm.newReceipt=function(){
+    this.save.innerHTML="Save";          
+    this.title.innerHTML="New Receipt Voucher";
     ReceiptSingleEntryForm.mode=0/// new receipt mode           
      ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
       ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
@@ -56,9 +58,12 @@
   }
 
   ReceiptSingleEntryForm.editReceipt=function(data){
+    this.save.innerHTML="Update";          
+    this.title.innerHTML="Update Receipt Voucher";
     ReceiptSingleEntryForm.mode=1; /// edit mode 
    // ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
    this.clear();
+   this.save.onclick=function(){ReceiptSingleEntryForm.updateReceipt()}; 
     ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
      var rows=[];
      //for(var i=1;i<=numberOfRows;i++)
@@ -480,5 +485,57 @@ var validateAmount = function(cell,value)
             ReceiptSingleEntryForm.showError(res.message); 
         } );
     }
+
+
+    
+    ReceiptSingleEntryForm.updateReceipt= function()
+    {
+            var editedCells= ReceiptSingleEntryForm.table.getEditedCells();
+            var rows=[];
+            var row=[];
+            editedCells.forEach(function(cell)
+            {
+                var row=cell.getRow();
+                if(!rows.includes(row)  && row.getData().filled)
+                rows.push(row);
+            });  
+            var receiptTableData=[];
+            var obj;
+         //   rows.forEach(function(r){
+            var d=ReceiptSingleEntryForm.table.getData()[0];
+             obj=
+            {
+                vchrNo :d.vchrNo,
+                accountId:d.accountId, //Todo Account Id to be collected Here
+                entryDate: d.entryDate,
+                receiptDate:  moment(d.receiptDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.receiptDate,
+                mode: d.mode,
+                amount: d.amount,
+                remarks:d.remarks
+             };
+            // receiptTableData.push(obj);
+             
+       // });
+
+        var totalData=
+        {
+            receiptData:JSON.stringify(obj)
+        };
+        console.log("totalData:",totalData);
+        ReceiptSingleEntryForm.sendJSON("../functions.php?action=updatereceipt",totalData)
+        .then(function(res)
+        {
+               // console.log(res);
+                res=JSON.parse(res);
+               // console.log(res);
+                if(res.success)
+                {
+                    ReceiptSingleEntryForm.showSuccess(res.message);   
+                }
+                else
+                    ReceiptSingleEntryForm.showError(res.message); 
+        }).
+        catch(function(e){console.log(e);});
+   };
      
 </script>

@@ -50,7 +50,7 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
       columns:[ //Define Table Columns
                {title:"Name", field:"Name", width:250,sorter:"string" },    
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
-              //{title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
+              {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
                 
               {title:"Received </br>  On ", field:"receiptDate", width: 95, sorter:"date", hozAlign:"left"},
               

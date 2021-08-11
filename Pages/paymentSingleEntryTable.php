@@ -48,10 +48,10 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
            dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
-               {title:"Name", field:"Name", width:250,sorter:"string" },    
+        {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string", visible:false },            
+        {title:"Name", field:"Name", width:250,sorter:"string" },    
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
-              //{title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" },      
-                
+                             
               {title:"Paid </br>  On ", field:"paymentDate", width: 95, sorter:"date", hozAlign:"left"},
               
               {title:"Mode", field:"mode", width:80 },
@@ -133,7 +133,8 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
              DataForm.prototype.queryServer("../functions.php?action=getpayments&accountId="+accountId)
              .then(function(response){
                 response=JSON.parse(response);
-                printReceived(response);
+                console.log(response);
+                printPayments(response);
              });
           
        };
@@ -167,6 +168,7 @@ PaymentSingleEntryTable.refresh=function()
             {
               accountid=detail["accountId"];
               var p={};
+              p.accountId=detail.accountId;
                p.Name=detail.Name;
                p._name=detail.Name;
                p.isParent=true; 

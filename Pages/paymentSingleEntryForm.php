@@ -43,6 +43,8 @@
         PaymentSingleEntryForm.numberOfRows=20;
 
  PaymentSingleEntryForm.newPayment=function(){
+    this.save.innerHTML="Save";          
+    this.title.innerHTML="New Payment Voucher";
     PaymentSingleEntryForm.mode=0/// new payment mode           
      PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
       PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
