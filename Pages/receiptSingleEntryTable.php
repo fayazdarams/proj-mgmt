@@ -8,7 +8,7 @@
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input style="max-width:300px;" onkeyup="ReceiptSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="ReceiptSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
        
    </div>
 
@@ -127,9 +127,7 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
               //e.preventDefault();
              // e.captureEvent();
               e.stopPropagation();
-              var accountId=cell.getRow().getData()["accountId"];
-              console.log("accountId",accountId)
-             // DataForm.q
+              var accountId=cell.getRow().getData().accountId;
              DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId="+accountId)
              .then(function(response){
                 response=JSON.parse(response);
@@ -169,6 +167,7 @@ ReceiptSingleEntryTable.refresh=function()
               var p={};
                p.Name=detail.Name;
                p._name=detail.Name;
+               p.accountId= accountid;
                p.isParent=true; 
                p._children=[]; 
               groups.push(p);  

@@ -32,7 +32,7 @@ include "user.php";
   <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
   <!-- Custom styles for this template-->
-  <link href="../busy/sb-admin-2.min.css" rel="stylesheet">
+  <link href="sb-admin-2.min.css" rel="stylesheet">
 
 </head>
 
@@ -59,7 +59,7 @@ include "user.php";
                   </div>
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
-                        <input id="uname" autocomplete="off" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
+                        <input id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
                     </div>
                     <div class="form-group">
                         <input  disabled="true" id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
@@ -139,8 +139,8 @@ var xhttp = new XMLHttpRequest();
        console.log(this.responseText);
       var obj=JSON.parse(this.responseText);
        if(obj.verified){
-          uname.value="";
-          pswd.value="";
+         // uname.value="";
+         // pswd.value="";
            if(obj.expiryAlert)
              alert(obj.message);
           window.location=obj.redirect;
@@ -156,30 +156,7 @@ var xhttp = new XMLHttpRequest();
 
 }
 
-/*
-function verifyUsername(){
-var uname=document.getElementById("uname");
-var xhttp = new XMLHttpRequest();
-  xhttp.onreadystatechange = function() {
-    if (this.readyState == 4 && this.status == 200) {
-     
-      var obj=JSON.parse(this.responseText);
-      console.log(obj);
-      var pswd=document.getElementById("pswd");
-        if(obj.exists){
-            pswd.removeAttribute("disabled");
-        }
-        else{
-          pswd.setAttribute("disabled","true");
-        }
-    // document.getElementById("demo").innerHTML = this.responseText;
-    }
-  };
-  xhttp.open("GET", "functions.php?action=verifyusername&uname="+uname.value, true);
-  xhttp.send();
 
-}
-*/
 
 
 </script>

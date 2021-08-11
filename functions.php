@@ -23,13 +23,35 @@ $u=new User();
          }
    
         if(!isSet($vno))
-         $vno=date("Ymd",time()) . "1";
+          $vno=date("Ymd",time()) . "1";
          else 
          $vno=date("Ymd",time()) . $vno;
-         echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
+          echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
         //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
         
       break;
+      case "newpurchasedetails":
+         // $u->initConnection();
+           $rs=$u->rawQuery("select MAX(id) from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+             if($rs && mysqli_num_rows($rs)>0){
+                $row = mysqli_fetch_array($rs);
+                 if($row && $row[0]>0){
+                    $vno=$row[0];
+                    $vno=substr($vno,8);
+                    $vno++;  
+                 }
+             }
+       
+            if(!isSet($vno))
+              $vno=date("Ymd",time()) . "1";
+             else 
+             $vno=date("Ymd",time()) . $vno;
+              echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
+            //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
+            
+          break;
+
+
     case "savesales":
       
          $sales=json_decode($_POST['sales']);
@@ -252,6 +274,20 @@ break;
         echo  $rs;  // Array of objects
       break;  
 
+      case "purchaselist":
+         //  $key= $_REQUEST["key"];
+  
+         // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
+          $rs= $u->query("
+          select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
+          accounts a , purchase b , items c, purchase_detail d , units e
+          where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
+          order by b.accountId,d.transactionId,d.serialNumber
+          
+          ;");
+          echo  $rs;  // Array of objects
+        break;  
+
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
@@ -389,18 +425,15 @@ break;
 
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
-        
          if(!isSet($_REQUEST["type"]))
          $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
          else{
             $type=$_REQUEST["type"];     
           $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
          }
-       
         echo '{"values":'. $rs .'}';
       break;
          
-      
       
         case "getallaccounts":
          echo $u->getAllAccounts();

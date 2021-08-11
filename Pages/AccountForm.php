@@ -16,14 +16,14 @@
             <div class="col">Name</div>
               <div class="col-8"> 
               <input   data-id="id" data-field="id"type="hidden"  >  
-              <input  data-id="name" data-field="name"autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="name" data-field="name"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Print Name </div>
               <div class="col-8">
-              <input  data-id="printName" data-field="printName"autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="printName" data-field="printName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
@@ -31,7 +31,7 @@
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input   data-id="alias" data-field="alias"autocomplete="off" type="text" class="form-control form-control-sm" placeholder="">
+              <input   data-id="alias" data-field="alias"autocomplete="google-stop-doing-this" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     
@@ -39,7 +39,7 @@
     <div class="row m-1">
             <div class="col">Address</div>
               <div class="col-8">
-              <input  data-id="address" data-field="address"autocomplete="off"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="address" data-field="address"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -77,7 +77,7 @@
     <div class="row m-1">
             <div class="col"> Aadhaar No</div>
               <div class="col-8">
-              <input  data-id="aadhar" data-field="aadhar"autocomplete="off" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input  data-id="aadhar" data-field="aadhar"autocomplete="google-stop-doing-this" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
    
@@ -136,7 +136,7 @@ input[type=number] {
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
        
-       <div class="col-4"> <input  data-id="openingBalance" autocomplete="off"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col-4"> <input  data-id="openingBalance" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
           <select class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
@@ -237,12 +237,17 @@ input[type=number] {
        
 
        AccountForm.newAccount = function(){
+        
         this.save.onclick=function(){AccountForm.saveAccount();};
         this.clear(); 
+         
         AccountForm.openingBalance.value="";
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
-           this.cancel.onclick=showAccountsTable;
+         this.cancel.onclick=showAccountsTable;
+          //this.name.onload
+         // AccountForm.name.focus();
+         setTimeout(function(){  AccountForm.name.focus();},100);    
        }
        AccountForm.editAccount=function(obj){
             AccountForm.clear();
@@ -282,8 +287,11 @@ input[type=number] {
     .then(function(res){
 
       var obj=JSON.parse(res);
-              if(obj.success)
+              if(obj.success){
                 AccountForm.showSuccess(obj.message);
+                AccountForm.clear(); 
+              }
+               
               else
               AccountForm.showError(obj.message);  
 
