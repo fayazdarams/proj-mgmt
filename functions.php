@@ -702,7 +702,20 @@ break;
                 echo json_encode('{"success":true, "message":"Done!"}');
         
          break;
-  
+      
+         case "updatepayment":
+                  $payment=json_decode($_POST['paymentData']);
+                  $vchrNo = $payment->vchrNo;     
+                  $q=  getUpdateQuery("payments",(array)$payment,array("vchrNo","accountId"),"vchrNo=$vchrNo");
+                 
+                  $rs=$u->rawQuery("$q");
+                  if(!$rs)
+                     echo json_encode('{"success":false, "message":"' . $u->error() . '"}');
+                  else 
+                        echo json_encode('{"success":true, "message":"Done!"}');
+ 
+   break;
+
       }
 
 }

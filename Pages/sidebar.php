@@ -1,5 +1,5 @@
 <!--Menu-->
-<nav id="sidebar" style="height:100%">
+<nav onclick="sidebar.style.marginLeft='';" id="sidebar" style="height:100%">
           
             <ul class="list-unstyled components">
                 <li class="active">
@@ -26,6 +26,15 @@
                 <li>
 <a onclick="showReceiptSingleEntryTable()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
+                <li>
+                <a  href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
+                    <ul class="collapse list-unstyled" id="homeSubmenuReports">
+                             <li><a onclick="showItemPromotionTable()">Account Ledger</a></li>
+                             <li><a onclick="showGroupPromotionTable()">Account Summary</a></li>
+                             <li><a onclick="showReceiptPromotionTable()">Item Ledger</a></li>
+                             <li><a onclick="showReceiptPromotionTable()">Item Summary</a></li>
+                    </ul>
+                </li> 
           
                 <li>
                     <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
@@ -35,6 +44,7 @@
                              <li><a onclick="showReceiptPromotionTable()">Receipt Promotion</a></li>
                     </ul>
                 </li> 
+               
                 <li> 
 		            <a onclick="showSettings()" style="color: greenyellow;font-family:verdana;font-size:15px;color: greenyellow;";><i class="fas fa-wrench fa-fw"></i> Settings</a>     
                     
