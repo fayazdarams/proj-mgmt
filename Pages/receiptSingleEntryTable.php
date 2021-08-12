@@ -169,7 +169,7 @@ ReceiptSingleEntryTable.refresh=function()
                p.accountId=detail.accountId;
                p.Name=detail.Name;
                p._name=detail.Name;
-                            
+              d              
                p.isParent=true; 
                p._children=[]; 
               groups.push(p);  
