@@ -80,21 +80,19 @@ PurchaseTable.filter=function(el)
        edit.onclick=function(e){
         e.stopPropagation();
               var vno=cell.getRow().getData()["Vch/Bill No"];
-             DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+vno)
              .then(function(response){
                 response=JSON.parse(response);
-                 showSalesForm(response);
+                // console.log(response)
+                 showPurchaseForm(response);
              });
 
              
        };
        print.onclick=function(e){
-              //e.preventDefault();
-             // e.captureEvent();
               e.stopPropagation();
               var vno=cell.getRow().getData()["Vch/Bill No"];
-             // DataForm.q
-             DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+vno)
              .then(function(response){
               // alert(response);
                 response=JSON.parse(response);
@@ -105,8 +103,8 @@ PurchaseTable.filter=function(el)
 
        del.onclick=function(e){
              e.stopPropagation();
-             if(confirm("Delete Sale?")){  
-             PurchaseTable.deleteSale(cell.getRow(),this);
+             if(confirm("Delete Purchase?")){  
+             PurchaseTable.deletePurchase(cell.getRow(),this);
              
              }
        };
@@ -162,10 +160,10 @@ PurchaseTable.filter=function(el)
 
   
 
-  PurchaseTable.deleteSale=function(row,el){
+  PurchaseTable.deletePurchase=function(row,el){
     el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
     var vno=row.getData()["Vch/Bill No"];
-   this.queryServer("../functions.php?action=deletesale&id="+vno)
+   this.queryServer("../functions.php?action=deletepurchase&id="+vno)
    .then(function(response){
     var obj=JSON.parse(response);
               if(obj.success)
