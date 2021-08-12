@@ -532,9 +532,9 @@ PurchaseForm.savePurchase=function(){
     var totalData={
       purchase:JSON.stringify(partyData),   // Purchase Data
       purchaseDetails:JSON.stringify(purchaseTableData),
-      purchaseundry:JSON.stringify(sundryTableData) 
+      purchaseSundry:JSON.stringify(sundryTableData) 
     };
-console.log(totalData);
+//console.log(totalData);
 //return;
 
 if(purchaseTableData.length==0){

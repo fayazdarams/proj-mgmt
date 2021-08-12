@@ -112,9 +112,6 @@ body {
 }
 
 
-
-
-
 .tabulator .tabulator-header {
   background:#d0d0f0; 
 }
@@ -127,7 +124,12 @@ body {
     .tabulator-footer .tabulator-paginator .tabulator-page {
       background-color:#a0a0f0!;
     }
-
+.tabulator .tabulator-loader {
+ background-color:  rgba(255,255,2555,.7);
+}
+.tabulator .tabulator-loader .tabulator-loader-msg.tabulator-loading {
+  border : 1px solid #D0D0FF;
+}
    
 
  fieldset {
@@ -602,7 +604,7 @@ function showAccountsTable(){
 function showDashboard(){
   clearMainContainer();
   Dashboard.refresh();
-  mainContainer.appendChild(Dashboard);
+  mainContainer.appendChild(Dashboard.getRoot());
 }
 
 function showAllItems(){

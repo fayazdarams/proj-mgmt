@@ -94,7 +94,6 @@ PurchaseTable.filter=function(el)
               var vno=cell.getRow().getData()["Vch/Bill No"];
              DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+vno)
              .then(function(response){
-              // alert(response);
                 response=JSON.parse(response);
                  printReceipt(response);
              });

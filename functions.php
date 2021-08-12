@@ -3,7 +3,7 @@ include "user.php";
 date_default_timezone_set("Asia/Kolkata");
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
-//sleep(2);
+//sleep(30);
 $u=new User();
  switch($action){
     case "test":
@@ -482,14 +482,50 @@ case "getpurchase":
          echo $u->getAllItems();
         break;
         
-        case "getreceipt":
-         //getreceipt&vno
-          echo $u->query("SELECT accounts.name accountName,receipts.* FROM receipts,accounts WHERE accounts.id=receipts.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
-      break;   
+        
 
 
+///////////////////////////////////////////////// R E C E I P T /////////////////////////////////////////////////////
+       
+case "savereceipt":
+   $receipt=json_decode($_POST['receiptData']);
+   // echo  $salesDetails[0]->;
+   $err=false;
+ foreach ($receipt as $row) {
+     $row->entryDate= date("Y-m-d H:i:s");
+     $str= getParams($row);
+     if(! $u->rawQuery("INSERT INTO receipts VALUES$str"))
+     {
+        $err=true;
+     }
+        
+  }
+  if($err)
+      echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
+    else
+       echo json_encode('{"success":true, "message":"Done!"}');
 
-        case "getreceipts":
+break;
+
+case "getreceipt":
+   //getreceipt&vno
+    echo $u->query("SELECT accounts.name accountName,receipts.* FROM receipts,accounts WHERE accounts.id=receipts.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
+break;  
+
+case "updatereceipt":
+   $receipt=json_decode($_POST['receiptData']);
+   $vchrNo = $receipt->vchrNo;     
+   $q=  getUpdateQuery("receipts",(array)$receipt,array("vchrNo","accountId"),"vchrNo=$vchrNo");
+  
+   $rs=$u->rawQuery("$q");
+   if(!$rs)
+      echo json_encode('{"success":false, "message":"' . $u->error() . '"}');
+   else 
+         echo json_encode('{"success":true, "message":"Done!"}');
+
+   break;
+
+      case "getreceipts":
          $accountId= $_REQUEST["accountId"];  
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
          $receipt=$u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
@@ -508,6 +544,14 @@ case "getpurchase":
             }
         break;
 
+        case "deletereceipt":
+         $rs= $u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
+         if($rs)
+            echo '{"success":true,"message":"Receipt deleted successfuly!"}';
+         else
+            echo '{"success":false,"message":"' . $u->error().  '"}';
+         break;
+
         case "receiptsingleentrylist":
          $rs= $u->query("
          select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
@@ -520,18 +564,13 @@ case "getpurchase":
       break;  
       
 
-      
-      case "deletereceipt":
-         $rs= $u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
-         if($rs)
-            echo '{"success":true,"message":"Item deleted successfuly!"}';
-         else
-            echo '{"success":false,"message":"' . $u->error().  '"}';
-         break;
 
 
+
+
+
+///////////////////////////////////////// P A Y M E N T S //////////////////////////////////////////////         
          case "getpayment":
-            //getreceipt&vno
              echo $u->query("SELECT accounts.name accountName,payments.* FROM payments,accounts WHERE accounts.id=payments.accountId AND  vchrNo=". $_REQUEST["vchrNo"]);
          break;  
 
@@ -539,17 +578,17 @@ case "getpurchase":
          case "getpayments":
             $accountId= $_REQUEST["accountId"];  
             // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-            $receipt=$u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.paymentdate, '%d/%m/%Y') 'paymentDate',
+            $payment=$u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.paymentdate, '%d/%m/%Y') 'paymentDate',
             case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
             from  payments a  WHERE accountId =$accountId");
-               if($receipt )
+               if($payment )
                {
                   $party=$u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
                   if($party && mysqli_num_rows($party)>0)
                          $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
                   echo '{
                          "party": '. json_encode($party) .',
-                         "payment": '. $receipt .'
+                         "payment": '. $payment .'
                         }';
                  
                }
@@ -576,8 +615,46 @@ case "getpurchase":
                echo '{"success":false,"message":"' . $u->error().  '"}';
             break;
    
-
-
+/////////////////////////////////// A C C O U N T //////////////////////////////////////////////////////////
+            case "saveaccount":
+               $str=getParams($_REQUEST);
+              $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
+               if($rs)
+               echo '{"success":true,"message":"Account added successfully!"}'; 
+                else
+              echo '{"success":false,"message":"' . mysqli_error($u->getConnection()) . '"}'; 
+            break;
+              
+                 case "deleteaccount":
+                    $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
+                    if($rs)
+                       echo '{"success":true,"message":"Account deleted successfuly!"}';
+                    else
+                       echo '{"success":false,"message":"'. $u->error().'"}';
+                    break;
+        
+                 case "updateaccount":
+        
+                    $id = $_REQUEST["id"];     
+                    $name = $_REQUEST["name"]; 
+                    $q=  getUpdateQuery("accounts",$_REQUEST,array("action","id"),"id=$id");
+              
+                    $rs=$u->rawQuery("SELECT 1 FROM accounts WHERE name LIKE '$name' AND id != $id;");
+                    if(mysqli_num_rows($rs)>0){
+                       echo '{"success":false,"message":"An Account with the same name already exists!"}';
+                    }
+                    else{
+                       $rs=$u->rawQuery("$q");
+                       if($rs)
+                        echo '{"success":true,"message":"Account updated successfuly!"}';
+                       else {
+                          $err=mysqli_error($u->getConnection());
+                       echo "{'success':false,'message':'$err'}";
+                        }
+                      }
+        
+        
+                  break; 
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
          if(!isSet($_REQUEST["type"]))
@@ -593,6 +670,9 @@ case "getpurchase":
         case "getallaccounts":
          echo $u->getAllAccounts();
       break;
+
+
+
       case "getallitempromotions":
          echo $u->getAllItemPromotions();
          break;
@@ -654,64 +734,6 @@ case "getpurchase":
       //  echo "Qr: "  . $q;    
       break;
 
-/*
-    case "updateitem":
-
-         $id = $_REQUEST["id"];     
-         $itemName = $_REQUEST["name"]; 
-         $alias = $_REQUEST["alias"];
-         $printName = $_REQUEST["printName"];
-         $description = $_REQUEST["description"];
-         $unit = $_REQUEST["unit"];
-         $openingStockQuantity = $_REQUEST["openingStockQuantity"];
-         $openingStockValue = $_REQUEST["openingStockValue"];
-         $salesPrice = $_REQUEST["salesPrice"];
-         $purchasePrice = $_REQUEST["purchasePrice"];
-         $mrp = $_REQUEST["mrp"];
-         $minSalesPrice = $_REQUEST["minSalesPrice"];
-         $selfValuePrice = $_REQUEST["selfValuePrice"];
-         $minStockLevel = $_REQUEST["minStockLevel"];
-         $minReorderLevel = $_REQUEST["minReorderLevel"];
-
-         $q="UPDATE items SET 
-            name= '$itemName' 
-            , alias= '$alias' 
-            , printName= '$printName' 
-            , description= '$description'
-            , unitId = '$unit' 
-            , openingStockQuantity= '$openingStockQuantity' 
-            , openingStockValue= '$openingStockValue'
-            , salesPrice= '$salesPrice'
-            , purchasePrice= '$purchasePrice'
-            , mrp = '$mrp' 
-            , minSalesPrice= '$minSalesPrice'
-            , selfValuePrice= '$selfValuePrice'
-            , minStockLevel= '$minStockLevel'
-            , minReorderLevel = '$minReorderLevel'
-                 WHERE id =  $id";
-           // $u=new User();
-          //  $u->initConnection();
-           // $con=$u->getConnection();
-           // mysqli_select_db($con,"test");  
-            $rs=$u->rawQuery("SELECT 1 FROM items WHERE name LIKE '$itemName' AND id != $id;");
-            if(mysqli_num_rows($rs)>0){
-               echo '{"success":false,"message":"An item with the same name already exists!"}';
-            }
-            else{
-               $rs=$u->rawQuery("$q");
-               if($rs)
-                echo '{"success":true,"message":"Item updated successfuly!"}';
-               else {
-                  $err=mysqli_error($u->getConnection());
-               echo "{'success':false,'message':'$err'}";
-                }
-         }
-          
-          // $u->closeConnection();  
-
-       break; 
-
- */       
        case "updatesettings":
          $id = $_REQUEST["id"];     
          $gst = $_REQUEST["gst"]; 
@@ -742,47 +764,7 @@ case "getpurchase":
             $u->closeConnection();  
        break; 
 
-       case "saveaccount":
-        
-       $str=getParams($_REQUEST);
-      $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
-       if($rs)
-       echo '{"success":true,"message":"Account added successfully!"}'; 
-        else
-      echo '{"success":false,"message":"' . mysqli_error($u->getConnection()) . '"}'; 
-   
-    break;
-      
-         case "deleteaccount":
-            $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
-            if($rs)
-               echo '{"success":true,"message":"Account deleted successfuly!"}';
-            else
-               echo '{"success":false,"message":"'. $u->error().'"}';
-            break;
-
-         case "updateaccount":
-
-            $id = $_REQUEST["id"];     
-            $name = $_REQUEST["name"]; 
-            $q=  getUpdateQuery("accounts",$_REQUEST,array("action","id"),"id=$id");
-      
-            $rs=$u->rawQuery("SELECT 1 FROM accounts WHERE name LIKE '$name' AND id != $id;");
-            if(mysqli_num_rows($rs)>0){
-               echo '{"success":false,"message":"An Account with the same name already exists!"}';
-            }
-            else{
-               $rs=$u->rawQuery("$q");
-               if($rs)
-                echo '{"success":true,"message":"Account updated successfuly!"}';
-               else {
-                  $err=mysqli_error($u->getConnection());
-               echo "{'success':false,'message':'$err'}";
-                }
-              }
-
-
-          break; 
+    
           
           case "updatesettings":
    
@@ -809,44 +791,7 @@ case "getpurchase":
 
                //dar This is not Bulk Insert
    
-          case "savereceipt":
-            $receipt=json_decode($_POST['receiptData']);
-            // echo  $salesDetails[0]->;
-            $err=false;
-          
-
-           foreach ($receipt as $row)
-           {
-              $row->entryDate= date("Y-m-d H:i:s");
-              $str= getParams($row);
-              if(! $u->rawQuery("INSERT INTO receipts VALUES$str"))
-              {
-                 $err=true;
-              }
-                 
-           }
-           if($err)
-               echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
-             else
-                echo json_encode('{"success":true, "message":"Done!"}');
-        
-         break;
-
-         case "updatereceipt":
-            $receipt=json_decode($_POST['receiptData']);
-            $vchrNo = $receipt->vchrNo;     
-            $q=  getUpdateQuery("receipts",(array)$receipt,array("vchrNo","accountId"),"vchrNo=$vchrNo");
-           
-            $rs=$u->rawQuery("$q");
-            if(!$rs)
-               echo json_encode('{"success":false, "message":"' . $u->error() . '"}');
-            else 
-                  echo json_encode('{"success":true, "message":"Done!"}');
-
-break;
-
-
-
+ 
          case "savepayment":
             $payment=json_decode($_POST['paymentData']);
             // echo  $salesDetails[0]->;

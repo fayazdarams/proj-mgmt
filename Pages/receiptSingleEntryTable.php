@@ -169,8 +169,7 @@ ReceiptSingleEntryTable.refresh=function()
               var p={};
                p.accountId=detail.accountId;
                p.Name=detail.Name;
-               p._name=detail.Name;
-              d              
+               p._name=detail.Name;            
                p.isParent=true; 
                p._children=[]; 
               groups.push(p);  
@@ -196,17 +195,10 @@ ReceiptSingleEntryTable.deleteReceipt=function(row,d)
      
 
     ReceiptSingleEntryTable.queryServer("../functions.php?action=deletereceipt&vchrNo="+row.getData().vchrNo)
-                        .then(function(response) 
-                        {
-                          
-                          console.log("Fayaz row is :",row);
+                        .then(function(response) {
                           var obj=JSON.parse(response);
-                          
-                          
                           if(obj.success)
-                           {  
-                              
-                                alert(obj.message);
+                           {   alert(obj.message);
                                 ReceiptSingleEntryTable.table.deleteRow(row);
                            }
                           else{
