@@ -51,7 +51,7 @@ PurchaseTable.filter=function(el)
               {title:"Account", field:"Account Name", sorter:"string" },
               {title:"Item", field:"Item Name", sorter:"string" },
               {title:"Quantity", field:"quantity", sorter:"string"},
-              {title:"Unit", field:"unit", sorter:"string"},
+              {title:"Price", field:"price", sorter:"string"},
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
@@ -139,7 +139,7 @@ PurchaseTable.filter=function(el)
                     p.isParent=true;
                     p["Item Name"]="";
                     p["quantity"]="";
-                    p["unit"]= "";                  
+                    p["price"]= "";                  
                     p._children=[];
                    groups.push(p);
                   }

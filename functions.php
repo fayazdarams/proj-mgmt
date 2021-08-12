@@ -255,7 +255,7 @@ break;
         select  
         c.name 'Account Name',
         DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
-        b.transactionId 'Vch/Bill No', 
+        a.Id 'Vch/Bill No', 
         b.quantity, b.overridenAmount,
         ifnull(d.name,'...Deleted...')'Item Name'
         from 
@@ -266,7 +266,7 @@ break;
         on a.accountId=c.id
         LEFT JOIN  items d
         on b.itemid=d.id
-        order by c.id,date,b.serialNumber
+        order by c.name,b.transactionId,b.serialNumber
         ;");
         echo  $rs;  // Array of objects
       break;  
@@ -449,11 +449,27 @@ case "getpurchase":
    case "purchaselist":
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
         $rs= $u->query("
-         select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
-         accounts a , purchase b , items c, purchase_detail d , units e
-         where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
-         order by b.accountId,d.transactionId,d.serialNumber
+        select  
+        c.name 'Account Name',
+        DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
+        a.Id 'Vch/Bill No', 
+        b.quantity, b.price,
+        ifnull(d.name,'...Deleted...')'Item Name'
+        from 
+        purchase a 
+        LEFT JOIN  purchase_detail b
+        on a.id = b.transactionId
+        LEFT JOIN  accounts c 
+        on a.accountId=c.id
+        LEFT JOIN  items d
+        on b.itemid=d.id
+        order by c.name,b.transactionId,b.serialNumber
          ;");
+
+
+
+
+
        echo  $rs;  // Array of objects
       break;  
 
