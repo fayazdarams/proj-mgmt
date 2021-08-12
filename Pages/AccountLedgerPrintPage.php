@@ -64,10 +64,10 @@
                                     <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Type</strong></td>
                                     <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Vch No.</strong></td>
                                     <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Particulars</strong></td>
-                                    <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Narration</strong></td>
-                                    <td width="30%" class="AccountLedgerPrintPage-heading"><strong>Debit (₹)</strong></td>
-                                    <td width="30%" class="AccountLedgerPrintPage-heading"><strong>Credit (₹)</strong></td>
-                                    <td width="30%" class="AccountLedgerPrintPage-heading"><strong>Balance (₹)</strong></td>
+                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Narration</strong></td>
+                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Debit (₹)</strong></td>
+                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Credit (₹)</strong></td>
+                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Balance (₹)</strong></td>
                               </tr>
 
                               <tr data-id="footer" height="35">
@@ -102,7 +102,7 @@
         console.log(obj);
         var party;
         var ledger;    
-          party=obj.party;  
+          party=obj.party[0];  
           ledger= obj.accountLedger;        
         //  AccountLedgerPrintPage=obj.AccountLedgerPrintPage;
                 
@@ -122,8 +122,10 @@
           var row, debitTotal, creditTotal;
           
           $(".AccountLedgerPrintPage_temp").remove();
-          for(;index<length;index++)
+          for(index=0;index<length;index++)
           {
+            row=ledger[index];
+                /*
                       if(index>length-1)
                       {
                                 row={};
@@ -143,9 +145,11 @@
                                 debitTotal+=Number(row.debit); 
                                 creditTotal+=Number(row.credit); 
                       }
+                      */
+                      str="";
                       var tr=document.createElement("TR");
                       tr.setAttribute("class","AccountLedgerPrintPage_temp");
-                      str+='<td align="center" class="AccountLedgerPrintPage">'+ row.date+"</td>";
+                      str+='<td align="center" class="AccountLedgerPrintPage">'+ row.date.split(" ")[0]+"</td>";
                       str+='<td align="center" class="AccountLedgerPrintPage">'+ row.type+"</td>";
                       str+='<td align="center" class="AccountLedgerPrintPage">'+ row.vchrNo+"</td>";
                       str+='<td align="right" class="AccountLedgerPrintPage">'+ row.particulars+"</td>"; 
@@ -155,7 +159,7 @@
                       str+='<td align="right" class="AccountLedgerPrintPage">'+ row.balance+"</td>"; 
                       //str+='<td cell-padding="10" class="AccountLedgerPrintPage"> &nbsp;&nbsp;'+ row.remarks+"</td>"; 
                       tr.innerHTML=str;
-                      AccountLedgerPrintPage.header.parentNode.insertBefore(tr,AccountLedgerPrintPage.footer);
+                      AccountLedgerPrintPage.footer.parentNode.insertBefore(tr,AccountLedgerPrintPage.footer);
           }
           AccountLedgerPrintPage.debitTotal.innerText=debitTotal;   
           AccountLedgerPrintPage.creditTotal.innerText=creditTotal;   
