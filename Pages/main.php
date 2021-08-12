@@ -658,77 +658,7 @@ function printPage(page){
      window.print();
 }
 
-/*
-function printReceipt(obj){
-  SalesPrintPage.populate(obj); 
-       var c=document.createElement("DIV");
-         c.setAttribute("id","printDialog");
-         c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-       // c.innerHTML=response;
-       c.appendChild(SalesPrintPage.getRoot());
-       SalesPrintPage.show();
-        document.body.appendChild(c);
 
-        window.onafterprint= function(){
-          SalesPrintPage.hide();
-           document.body.appendChild(SalesPrintPage.getRoot());
-            var d=document.getElementById("printDialog");
-              if(d){
-              d.parentNode.removeChild(d);
-              }
-          }
-        window.print();
-}
-
-
-      
-
-function printReceived(obj)
-        {
-         // alert ( obj);
-        ReceiptPrintPage.populate(obj); 
-     var c=document.createElement("DIV");
-       c.setAttribute("id","printDialog");
-       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-     // c.innerHTML=response;
-     c.appendChild(ReceiptPrintPage.getRoot());
-     ReceiptPrintPage.show();
-      document.body.appendChild(c);
-
-      window.onafterprint= function(){
-        ReceiptPrintPage.hide();
-         document.body.appendChild(ReceiptPrintPage.getRoot());
-          var d=document.getElementById("printDialog");
-            if(d){
-            d.parentNode.removeChild(d);
-            }
-        }
-      window.print();
-        }
-
-
-function printPayments(obj)
-        {
-         PrintPayments.populate(obj);
-     var c=document.createElement("DIV");
-       c.setAttribute("id","printDialog");
-       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-     c.appendChild(PrintPayments.getRoot());
-     PrintPayments.show();
-      document.body.appendChild(c);
-      window.onafterprint= function(){
-        PrintPayments.hide();
-         document.body.appendChild(PrintPayments.getRoot());
-          var d=document.getElementById("printDialog");
-            if(d){
-            d.parentNode.removeChild(d);
-            }
-        }
-      window.print();
- }
-
-
-*/
 
 function printAccountLedger(obj)
 {
