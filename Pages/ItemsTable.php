@@ -52,7 +52,7 @@ function filterItems(){
            // movableColumns:true,  
 
       columns:[ //Define Table Columns
-              {title:"Product Name", field:"name", sorter:"string",editor:"input"},   //width:890
+              {title:"Product Name", field:"name", sorter:"string"},   //width:890
               {title:"Alias", field:"alias", sorter:"string", hozAlign:"left"},
               {title:"Opening Stock Quantity", field:"openingStockQuantity", sorter:"string" },
               {title:"Unit", field:"unitId", sorter:"string", formatter:function(cell, formatterParams, onRendered){

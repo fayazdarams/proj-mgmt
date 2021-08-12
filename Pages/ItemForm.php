@@ -236,12 +236,7 @@ ItemForm.init = function(){
             ItemForm.showError("Empty Item Name");  
             this.name.focus();
          }
-        else if(this.alias.value.length==0){
-          rval=false;
-           // alert("Empty Alias Name");
-            ItemForm.showError("Empty Alias Name");
-            this.alias.focus(); 
-         }
+       
          else if(this.openingStockQuantity.value.length==0){
            // alert("Empty opening Stock Quantity");
             rval=false;
