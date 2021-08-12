@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 12, 2021 at 06:48 AM
+-- Generation Time: Aug 12, 2021 at 08:34 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -289,6 +289,42 @@ CREATE TABLE `lastpayment` (
 ,`receiptdate` datetime
 ,`amount` decimal(32,0)
 );
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `menu_roll`
+--
+
+CREATE TABLE `menu_roll` (
+  `MENUNAME` varchar(40) NOT NULL,
+  `BITPOSITION` smallint(5) UNSIGNED NOT NULL,
+  `menuid` int(10) UNSIGNED NOT NULL,
+  `parentid` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `menu_roll`
+--
+
+INSERT INTO `menu_roll` (`MENUNAME`, `BITPOSITION`, `menuid`, `parentid`) VALUES
+('Account', 2, 2, 0),
+('accountLedger', 9, 9, 8),
+('accountsummary', 10, 10, 8),
+('Dashboard', 1, 1, 0),
+('groupPromotion', 15, 15, 13),
+('itemLedger', 11, 11, 8),
+('ItemPromotion', 14, 14, 13),
+('Items', 3, 3, 0),
+('itemsummary', 12, 12, 8),
+('Payment', 6, 6, 0),
+('Promotions', 13, 13, 0),
+('Purchase', 5, 5, 0),
+('Receipt', 7, 7, 0),
+('ReceiptPromotion', 16, 16, 13),
+('Reports', 8, 8, 0),
+('Sales', 4, 4, 0),
+('Settings', 32, 32, 13);
 
 -- --------------------------------------------------------
 
@@ -1000,6 +1036,12 @@ ALTER TABLE `item_promotion`
   ADD KEY `ITEM_ID` (`itemId`) USING BTREE;
 
 --
+-- Indexes for table `menu_roll`
+--
+ALTER TABLE `menu_roll`
+  ADD PRIMARY KEY (`MENUNAME`);
+
+--
 -- Indexes for table `payments`
 --
 ALTER TABLE `payments`
@@ -1235,7 +1277,7 @@ ALTER TABLE `purchase_detail`
 -- Constraints for table `purchase_sundry`
 --
 ALTER TABLE `purchase_sundry`
-  ADD CONSTRAINT `PURCHASE_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `purchase` (`id`),
+  ADD CONSTRAINT `PURCHASE_SUNDRY_SALES_TRANSACTION_ID` FOREIGN KEY (`transactionId`) REFERENCES `purchase` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `PURCHASE_SUNDRY_TYPE_TRAN_TYPE` FOREIGN KEY (`type`) REFERENCES `tran_types` (`id`) ON DELETE CASCADE;
 
 --
