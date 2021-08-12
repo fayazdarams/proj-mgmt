@@ -38,7 +38,7 @@ var AccountsTable= new DataForm("AccountsTable");
            // movableColumns:true,  
            maxHeight:"100%",
       columns:[ //Define Table Columns
-              {title:"Name", field:"name", sorter:"string",editor:"input"},   //width:890
+              {title:"Name", field:"name", sorter:"string"},   //width:890
               {title:"Print Name", field:"printName", sorter:"string", hozAlign:"left"},
               {title:"Alias", field:"alias", sorter:"string" },
               {title:"Address", field:"address", sorter:"string"},
@@ -63,6 +63,8 @@ var AccountsTable= new DataForm("AccountsTable");
      var edit=document.createElement("span");
      var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
+       var ledger=document.createElement("span");
+       ledger.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");  
        edit.onclick=function(){
              // console.log(cell);
              showAccount(cell._cell.row.data);
@@ -74,10 +76,23 @@ var AccountsTable= new DataForm("AccountsTable");
              this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
              }
        };
+       ledger.onclick=function(){
+         var rowData=cell.getRow().getData();
+        AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+rowData.id)
+                        .then(function(response) {
+                          console.log(response);
+                          response=JSON.parse(response);
+                          showAccountLedgerPrintPage(response);
+                        });
+
+           
+       };
        del.setAttribute("class","text-danger pl-3");
        edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
        del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+       ledger.innerHTML='<i class="fa fa-print fa-fw"></i>';
        div.appendChild(edit);
+       div.appendChild(ledger);
        div.appendChild(del);
        return div;
      };
