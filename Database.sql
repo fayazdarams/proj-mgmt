@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 10, 2021 at 11:46 AM
+-- Generation Time: Aug 12, 2021 at 06:48 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -101,7 +101,7 @@ CREATE TABLE `account_ledger` (
 `accountid` int(11) unsigned
 ,`DATE` datetime
 ,`Typ` varchar(4)
-,`TransactionId` varchar(22)
+,`vchrNo` varchar(22)
 ,`Particulars` varchar(8)
 ,`Narration` varchar(255)
 ,`Debit` varchar(67)
@@ -229,13 +229,13 @@ CREATE TABLE `items` (
   `alias` varchar(255) DEFAULT NULL,
   `description` varchar(500) DEFAULT NULL,
   `unitId` int(11) UNSIGNED NOT NULL,
+  `openingStockQuantity` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `openingStockValue` decimal(10,2) UNSIGNED NOT NULL,
   `purchasePrice` decimal(10,2) UNSIGNED NOT NULL,
   `salesPrice` decimal(10,2) UNSIGNED NOT NULL,
   `mrp` decimal(10,2) UNSIGNED DEFAULT NULL,
   `minSalesprice` decimal(10,2) UNSIGNED DEFAULT NULL,
   `selfValuePrice` decimal(10,2) UNSIGNED DEFAULT NULL,
-  `openingStockQuantity` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `openingStockValue` decimal(10,2) UNSIGNED NOT NULL,
   `minStockLevel` int(11) UNSIGNED DEFAULT NULL,
   `minReorderLevel` int(11) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -244,12 +244,12 @@ CREATE TABLE `items` (
 -- Dumping data for table `items`
 --
 
-INSERT INTO `items` (`id`, `name`, `printName`, `alias`, `description`, `unitId`, `purchasePrice`, `salesPrice`, `mrp`, `minSalesprice`, `selfValuePrice`, `openingStockQuantity`, `openingStockValue`, `minStockLevel`, `minReorderLevel`) VALUES
-(2, 'Oppo', '', 'Op', '', 1, '0.00', '1200.00', '1300.00', '0.00', '0.00', 20, '0.00', 0, 0),
-(84, 'Or', 'Or', 'cs', '', 2, '1.00', '1.00', '1.00', '1.00', '1.00', 0, '0.00', 0, 0),
-(100, 'HTC', 'HTC', 'dd', '', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(104, 'sony2', 'sony2', 'njh', 'fygfhgf', 4, '0.00', '0.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0),
-(106, 'Oppo3', 'Oppo3', 'Sam', NULL, 4, '0.00', '9300.00', '0.00', '0.00', '0.00', 0, '0.00', 0, 0);
+INSERT INTO `items` (`id`, `name`, `printName`, `alias`, `description`, `unitId`, `openingStockQuantity`, `openingStockValue`, `purchasePrice`, `salesPrice`, `mrp`, `minSalesprice`, `selfValuePrice`, `minStockLevel`, `minReorderLevel`) VALUES
+(2, 'Oppo', '', 'Op', '', 1, 20, '0.00', '0.00', '1200.00', '1300.00', '0.00', '0.00', 0, 0),
+(84, 'Or', 'Or', 'cs', '', 2, 0, '0.00', '1.00', '1.00', '1.00', '1.00', '1.00', 0, 0),
+(100, 'HTC', 'HTC', 'dd', '', 4, 0, '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', 0, 0),
+(104, 'sony2', 'sony2', 'njh', 'fygfhgf', 4, 0, '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', 0, 0),
+(106, 'Oppo3', 'Oppo3', 'Sam', NULL, 4, 0, '0.00', '0.00', '9300.00', '0.00', '0.00', '0.00', 0, 0);
 
 -- --------------------------------------------------------
 
@@ -297,7 +297,7 @@ CREATE TABLE `lastpayment` (
 --
 
 CREATE TABLE `payments` (
-  `vchrNo` varchar(255) NOT NULL,
+  `vchrNo` int(10) UNSIGNED NOT NULL,
   `accountId` int(11) UNSIGNED NOT NULL,
   `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
   `paymentDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
@@ -305,6 +305,19 @@ CREATE TABLE `payments` (
   `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
   `remarks` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `payments`
+--
+
+INSERT INTO `payments` (`vchrNo`, `accountId`, `entryDate`, `paymentDate`, `mode`, `amount`, `remarks`) VALUES
+(6, 52, '0000-00-00 00:00:00', '2021-08-11 00:00:00', 0, 1000, 'oooooooooooo'),
+(7, 52, '0000-00-00 00:00:00', '2021-08-01 00:00:00', 1, 5000, 'new data'),
+(8, 51, '2021-08-11 00:00:00', '2021-08-11 00:00:00', 0, 1000, 'TEst'),
+(9, 51, '2021-08-11 00:00:00', '2021-08-11 00:00:00', 0, 1000, 'TEst'),
+(10, 51, '2021-08-11 00:00:00', '2021-08-11 00:00:00', 0, 1000, 'TEst'),
+(11, 51, '2021-08-11 00:00:00', '2021-08-11 00:00:00', 0, 1000, 'Test5'),
+(12, 51, '0000-00-00 00:00:00', '2021-08-11 00:00:00', 0, 8, 'zzzzzzz');
 
 -- --------------------------------------------------------
 
@@ -418,7 +431,7 @@ CREATE TABLE `purchase_sundry` (
 --
 
 CREATE TABLE `receipts` (
-  `vchrNo` varchar(21) NOT NULL COMMENT 'Formate : YYYYMMDD SHOP ACCID   VCHID\r\nE.G       20210810 00001 0000001 001\r\n          20210810000010000001001',
+  `vchrNo` int(10) UNSIGNED NOT NULL,
   `accountId` int(11) UNSIGNED NOT NULL,
   `entryDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Date on which this entry was made',
   `receiptDate` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'date on which payment was received',
@@ -432,9 +445,20 @@ CREATE TABLE `receipts` (
 --
 
 INSERT INTO `receipts` (`vchrNo`, `accountId`, `entryDate`, `receiptDate`, `mode`, `amount`, `remarks`) VALUES
-('20210810 00002 00002 ', 55, '2021-08-10 12:09:31', '2021-08-10 12:09:31', 0, 200, NULL),
-('202108100000100001001', 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 2, 10000, NULL),
-('202108100000200002002', 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 1, 15000, NULL);
+(1, 55, '2021-08-10 12:09:31', '2021-08-10 12:09:31', 0, 200, NULL),
+(2, 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 2, 10000, NULL),
+(3, 55, '2021-08-10 11:56:47', '2021-08-10 11:56:47', 1, 15000, NULL),
+(4, 52, '2021-08-11 10:01:15', '2021-08-11 00:00:00', 0, 1000, NULL),
+(5, 51, '2021-08-11 10:01:15', '2021-08-11 00:00:00', 0, 2000, 'aaaa'),
+(6, 52, '2021-08-11 10:01:15', '2021-08-11 00:00:00', 0, 3000, NULL),
+(7, 51, '2021-08-11 10:01:15', '2021-08-11 00:00:00', 0, 4000, NULL),
+(8, 52, '2021-08-11 10:17:58', '2021-08-11 00:00:00', 0, 2000, NULL),
+(9, 51, '2021-08-11 10:18:14', '2021-08-11 00:00:00', 0, 300000, NULL),
+(10, 52, '2021-08-11 12:50:20', '2021-08-11 00:00:00', 0, 1000, NULL),
+(11, 51, '2021-08-11 12:50:30', '2021-08-11 00:00:00', 0, 1000, NULL),
+(12, 52, '2021-08-11 12:50:36', '2021-08-11 00:00:00', 0, 1000, NULL),
+(13, 51, '2021-08-11 16:01:34', '2021-08-11 00:00:00', 0, 333, NULL),
+(14, 51, '2021-08-11 16:01:55', '2021-08-11 00:00:00', 0, 2000, NULL);
 
 -- --------------------------------------------------------
 
@@ -532,7 +556,8 @@ CREATE TABLE `sales` (
 
 INSERT INTO `sales` (`id`, `accountId`, `mode`, `status`, `dateTimestamp`) VALUES
 (202108071, 51, 1, 1, '2021-03-31 09:44:02'),
-(202108081, 54, 1, 1, '2021-08-08 08:33:50');
+(202108081, 54, 1, 1, '2021-08-08 08:33:50'),
+(202108111, 52, 1, 1, '2021-08-11 06:03:06');
 
 -- --------------------------------------------------------
 
@@ -559,7 +584,68 @@ INSERT INTO `sales_detail` (`transactionId`, `serialNumber`, `type`, `itemId`, `
 (202108071, 1, 1, 2, 1, 2, 1200, 1200),
 (202108081, 2, 1, 104, 1, 2, 100, 100),
 (202108081, 3, 1, 100, 1, 1, 3000, 3000),
-(202108081, 4, 1, 2, 1, 7, 1200, 1200);
+(202108081, 4, 1, 2, 1, 7, 1200, 1200),
+(202108111, 5, 1, 2, 1, 1, 1200, 1200),
+(202108111, 6, 1, 2, 1, 1, 1200, 1200),
+(202108111, 7, 1, 2, 1, 1, 1200, 1200),
+(202108111, 8, 1, 84, 1, 1, 1, 1),
+(202108111, 9, 1, 84, 1, 1, 1, 1),
+(202108111, 10, 1, 100, 1, 1, 0, 0),
+(202108111, 11, 1, 100, 1, 1, 0, 0),
+(202108111, 12, 1, 104, 1, 1, 0, 0),
+(202108111, 13, 1, 106, 1, 1, 9300, 9300),
+(202108111, 14, 1, 100, 1, 1, 0, 0),
+(202108111, 15, 1, 84, 1, 1, 1, 1),
+(202108111, 16, 1, 2, 1, 1, 1200, 1200),
+(202108111, 17, 1, 2, 1, 1, 1200, 1200),
+(202108111, 18, 1, 2, 1, 1, 1200, 1200),
+(202108111, 19, 1, 2, 1, 1, 1200, 1200),
+(202108111, 20, 1, 2, 1, 1, 1200, 1200),
+(202108111, 21, 1, 2, 1, 1, 1200, 1200),
+(202108111, 22, 1, 2, 1, 1, 1200, 1200),
+(202108111, 23, 1, 2, 1, 1, 1200, 1200),
+(202108111, 24, 1, 2, 1, 1, 1200, 1200),
+(202108111, 25, 1, 2, 1, 1, 1200, 1200),
+(202108111, 26, 1, 2, 1, 1, 1200, 1200),
+(202108111, 27, 1, 2, 1, 1, 1200, 1200),
+(202108111, 28, 1, 2, 1, 1, 1200, 1200),
+(202108111, 29, 1, 2, 1, 1, 1200, 1200),
+(202108111, 30, 1, 2, 1, 1, 1200, 1200),
+(202108111, 31, 1, 2, 1, 1, 1200, 1200),
+(202108111, 32, 1, 2, 1, 1, 1200, 1200),
+(202108111, 33, 1, 2, 1, 1, 1200, 1200),
+(202108111, 34, 1, 2, 1, 1, 1200, 1200),
+(202108111, 35, 1, 2, 1, 1, 1200, 1200),
+(202108111, 36, 1, 2, 1, 1, 1200, 1200),
+(202108111, 37, 1, 2, 1, 1, 1200, 1200),
+(202108111, 38, 1, 2, 1, 1, 1200, 1200),
+(202108111, 39, 1, 2, 1, 1, 1200, 1200),
+(202108111, 40, 1, 2, 1, 1, 1200, 1200),
+(202108111, 41, 1, 2, 1, 1, 1200, 1200),
+(202108111, 42, 1, 2, 1, 1, 1200, 1200),
+(202108111, 43, 1, 2, 1, 1, 1200, 1200),
+(202108111, 44, 1, 2, 1, 1, 1200, 1200),
+(202108111, 45, 1, 2, 1, 1, 1200, 1200),
+(202108111, 46, 1, 2, 1, 1, 1200, 1200),
+(202108111, 47, 1, 2, 1, 1, 1200, 1200),
+(202108111, 48, 1, 2, 1, 1, 1200, 1200),
+(202108111, 49, 1, 106, 1, 1, 9300, 9300),
+(202108111, 50, 1, 84, 1, 1, 1, 1),
+(202108111, 51, 1, 2, 1, 1, 1200, 1200),
+(202108111, 52, 1, 100, 1, 1, 0, 0),
+(202108111, 53, 1, 100, 1, 1, 0, 0),
+(202108111, 54, 1, 2, 1, 1, 1200, 1200),
+(202108111, 55, 1, 84, 1, 1, 1, 1),
+(202108111, 56, 1, 2, 1, 1, 1200, 1200),
+(202108111, 57, 1, 104, 1, 1, 0, 0),
+(202108111, 58, 1, 104, 1, 1, 0, 0),
+(202108111, 59, 1, 104, 1, 1, 0, 0),
+(202108111, 60, 1, 84, 1, 1, 1, 1),
+(202108111, 61, 1, 84, 1, 1, 1, 1),
+(202108111, 62, 1, 84, 1, 1, 1, 1),
+(202108111, 63, 1, 84, 1, 1, 1, 1),
+(202108111, 64, 1, 100, 1, 1, 0, 0),
+(202108111, 65, 1, 100, 1, 1, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -731,7 +817,7 @@ INSERT INTO `units` (`id`, `unit`) VALUES
 --
 DROP TABLE IF EXISTS `account_ledger`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `account_ledger`  AS SELECT `a`.`accountId` AS `accountid`, `a`.`dateTimestamp` AS `DATE`, 'Sale' AS `Typ`, `a`.`id` AS `TransactionId`, 'Sales' AS `Particulars`, ' ' AS `Narration`, `b`.`netAmount` AS `Debit`, ' ' AS `credit` FROM (`sales` `a` join `sales_summary` `b`) WHERE `a`.`id` = `b`.`transactionID` ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `account_ledger`  AS SELECT `a`.`accountId` AS `accountid`, `a`.`dateTimestamp` AS `DATE`, 'Sale' AS `Typ`, `a`.`id` AS `vchrNo`, 'Sales' AS `Particulars`, ' ' AS `Narration`, `b`.`netAmount` AS `Debit`, ' ' AS `credit` FROM (`sales` `a` join `sales_summary` `b`) WHERE `a`.`id` = `b`.`transactionID` ;
 
 -- --------------------------------------------------------
 
@@ -1024,7 +1110,7 @@ ALTER TABLE `account_types`
 -- AUTO_INCREMENT for table `auth`
 --
 ALTER TABLE `auth`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1002;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1003;
 
 --
 -- AUTO_INCREMENT for table `group_articles`
@@ -1045,6 +1131,12 @@ ALTER TABLE `item_promotion`
   MODIFY `promoId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
+-- AUTO_INCREMENT for table `payments`
+--
+ALTER TABLE `payments`
+  MODIFY `vchrNo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
 -- AUTO_INCREMENT for table `purchase_detail`
 --
 ALTER TABLE `purchase_detail`
@@ -1057,6 +1149,12 @@ ALTER TABLE `purchase_sundry`
   MODIFY `serialNumber` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `receipts`
+--
+ALTER TABLE `receipts`
+  MODIFY `vchrNo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
 -- AUTO_INCREMENT for table `receipt_promotion`
 --
 ALTER TABLE `receipt_promotion`
@@ -1066,7 +1164,7 @@ ALTER TABLE `receipt_promotion`
 -- AUTO_INCREMENT for table `sales_detail`
 --
 ALTER TABLE `sales_detail`
-  MODIFY `serialNumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `serialNumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
 
 --
 -- AUTO_INCREMENT for table `tax`

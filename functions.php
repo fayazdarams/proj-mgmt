@@ -388,7 +388,7 @@ break;
                          $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
                   echo '{
                          "party": '. json_encode($party) .',
-                         "receipt": '. $receipt .'
+                         "payment": '. $receipt .'
                         }';
                  
                }
@@ -676,6 +676,21 @@ break;
                 echo json_encode('{"success":true, "message":"Done!"}');
         
          break;
+
+         case "updatereceipt":
+            $receipt=json_decode($_POST['receiptData']);
+            $vchrNo = $receipt->vchrNo;     
+            $q=  getUpdateQuery("receipts",(array)$receipt,array("vchrNo","accountId"),"vchrNo=$vchrNo");
+           
+            $rs=$u->rawQuery("$q");
+            if(!$rs)
+               echo json_encode('{"success":false, "message":"' . $u->error() . '"}');
+            else 
+                  echo json_encode('{"success":true, "message":"Done!"}');
+
+break;
+
+
 
          case "savepayment":
             $payment=json_decode($_POST['paymentData']);
