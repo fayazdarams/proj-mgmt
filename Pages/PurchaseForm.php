@@ -59,7 +59,7 @@
           <span class="text-center  text-primary ">Purchase Info</span> 
         </legend>
           <div class="row">
-            <div class="col-7">Amount</div><div data-id="salesTotal" class="col-5">--</div> 
+            <div class="col-7">Amount</div><div data-id="purchaseTotal" class="col-5">--</div> 
           </div> 
           <div class="row">
             <div class="col-7">Discount</div><div data-id="discount" class="col-5">--</div> 
@@ -149,37 +149,36 @@ input[type=number] {
 
  PurchaseForm.editPurchase=function(obj){
   this.clear();
- this.save.onclick=function(){PurchaseForm.updateSale()};
+ this.save.onclick=function(){PurchaseForm.updatepurchase()};
 
   this.account.setAttribute("disabled","true");
   this.dateTime.setAttribute("disabled","true");
-  var party,sale,salesDetail,salesSundry;
+  var party,purchase,purchaseDetail,purchaseSundry; 
     party=obj.party;  
-    sale=obj.sale;
-    salesDetail=obj.salesDetail;
-    salesSundry=obj.salesSundry; 
+    purchase=obj.purchase;
+    purchaseDetail=obj.purchaseDetail;
+    purchaseSundry=obj.purchaseSundry; 
     PurchaseForm.account.selectedAutocompleteData=party;
     this.account.value=party.name;
-    this.invoice.value=sale.id;
-    this.dateTime.value=sale.dateTimestamp.replace(" ","T");
-   // console.log(sale);
-    salesDetail.forEach(function(e){
+    this.invoice.value=purchase.id;
+    this.dateTime.value=purchase.dateTimestamp.replace(" ","T");
+   // console.log(purchase);
+    purchaseDetail.forEach(function(e){
         e.filled=true;
         e.unit=parseInt(e.unit);
     }); 
-    salesSundry.forEach(function(e){
+    purchaseSundry.forEach(function(e){
         e.filled=true;
         e.type=parseInt(e.type);
-       // e.sign="%";
     });  
-     for(var i=salesDetail.length;i<100;i++)
-     salesDetail.push({transactionId: sale.id,serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
-     for(var i=salesSundry.length;i<16;i++)
-        salesSundry.push({transactionId: sale.id,serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
+     for(var i=purchaseDetail.length;i<100;i++)
+     purchaseDetail.push({transactionId: purchase.id,serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+     for(var i=purchaseSundry.length;i<16;i++)
+        purchaseSundry.push({transactionId: purchase.id,serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
         
-   // console.log( salesSundry);
-    PurchaseForm.table.setData(salesDetail);
-    PurchaseForm.sundryTable.setData(salesSundry);
+   // console.log( purchaseSundry);
+    PurchaseForm.table.setData(purchaseDetail);
+    PurchaseForm.sundryTable.setData(purchaseSundry);
     this.updateSundryTable(); 
     this.updateUi();
  }
@@ -197,7 +196,7 @@ input[type=number] {
 });
 //observer.observe(this.tableContainerParent);
 */
-  this.cancel.onclick=function(){showSalesTable();};   
+  this.cancel.onclick=function(){showPurchaseTable();};   
   
 var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                var  rowData=cell.getRow().getData();
@@ -260,7 +259,7 @@ var nameEditorParams={
     columns:[ //Define Table Columns
             {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
             {title:"Product Name", field:"name", width:250, editor:"autocomplete",cellEdited:function(cell){
-                PurchaseForm.autoFillSalesRow(cell);
+                PurchaseForm.autoFillpurchaseRow(cell);
                  Editors.paintRow(cell.getRow(),cell);
                  cell.nav().next();
                   }, editorParams:nameEditorParams},   
@@ -324,7 +323,7 @@ var nameEditorParams={
                      if(rowData.serialNumber){
                        // alert("ser"+rowData.serialNumber);
                        if(confirm("Delte entry?"))
-                        DataForm.prototype.queryServer("../functions.php?action=deletesaledetail&serialNumber="+rowData.serialNumber)
+                        DataForm.prototype.queryServer("../functions.php?action=deletepurchasedetail&serialNumber="+rowData.serialNumber)
                              .then(function(response){
                                  // console.log(response);
                                     response=JSON.parse(response);
@@ -431,7 +430,7 @@ var sundryEditorParams={
             {title:"@", field:"value",  headerSort:false, editor:"number", width:70,
                    cellEdited:function(cell){
                     var rowData=cell.getRow().getData();
-                    var am=PurchaseForm.getTotalAmountOfSalesTable();
+                    var am=PurchaseForm.getTotalAmountOfpurchaseTable();
                     rowData.amount=(cell.getValue()*am/100);
                     Editors.paintRow(cell.getRow(),cell); 
                    // PurchaseForm.sundryTable.redraw(true);
@@ -533,7 +532,7 @@ PurchaseForm.savePurchase=function(){
     var totalData={
       purchase:JSON.stringify(partyData),   // Purchase Data
       purchaseDetails:JSON.stringify(purchaseTableData),
-      purchaseSundry:JSON.stringify(sundryTableData) 
+      purchaseundry:JSON.stringify(sundryTableData) 
     };
 console.log(totalData);
 //return;
@@ -544,14 +543,14 @@ if(purchaseTableData.length==0){
 }
   // console.log(totalData);
 
-  //this.sendJSON("../functions.php?action=savePurchases",{data:JSON.stringify(PurchaseForm.table.getData())})
+  //this.sendJSON("../functions.php?action=savePurchase",{data:JSON.stringify(PurchaseForm.table.getData())})
   //.done(function(res){alert(res)});
 
   PurchaseForm.sendJSON("../functions.php?action=savepurchase",totalData)
   .then(function(res){
       res=JSON.parse(res);
         if(res.status){
-        // PurchaseForm.newSale();              
+        // PurchaseForm.newpurchase();              
         PurchaseForm.showSuccess(res.message);
         }
          else
@@ -563,7 +562,7 @@ if(purchaseTableData.length==0){
  }
 
 
-PurchaseForm.updateSale= function(){
+PurchaseForm.updatepurchase= function(){
 var editedCells= PurchaseForm.table.getEditedCells();
 var rows=[];
 editedCells.forEach(function(cell){
@@ -571,7 +570,7 @@ editedCells.forEach(function(cell){
    if(!rows.includes(row)  && row.getData().filled)
       rows.push(row);
 });  
-var salesDetails=[];
+var purchaseDetails=[];
 var sundryDetails=[];
 rows.forEach(function(r){
   var d=r.getData();
@@ -586,7 +585,7 @@ rows.forEach(function(r){
        overridenAmount:d.price,
 
   };
-  salesDetails.push(obj); 
+  purchaseDetails.push(obj); 
   });
 rows=[];     
 editedCells= PurchaseForm.sundryTable.getEditedCells();
@@ -608,21 +607,21 @@ var obj={
   });
 
 
-//console.log(salesDetails);
+//console.log(purchaseDetails);
 
 var totalData={
- sales:JSON.stringify({}),
- salesDetails:JSON.stringify(salesDetails),
- salesSundry:JSON.stringify(sundryDetails) 
+ purchase:JSON.stringify({}),
+ purchaseDetails:JSON.stringify(purchaseDetails),
+ purchaseSundry:JSON.stringify(sundryDetails) 
 };
 //console.log(totalData); 
 
-PurchaseForm.sendJSON("../functions.php?action=updatesales",totalData)
+PurchaseForm.sendJSON("../functions.php?action=updatepurchase",totalData)
 .then(function(res){
    if(res.success){
-   // PurchaseForm.newSale(); 
+   // PurchaseForm.newpurchase(); 
     var vno=PurchaseForm.invoice.value;
-           DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+           DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+vno)
            .then(function(response){
               response=JSON.parse(response);
               showPurchaseForm(response);
@@ -642,7 +641,7 @@ catch(function(e){console.log(e);});
  };
 
 
-PurchaseForm.autoFillSalesRow=function(cell){
+PurchaseForm.autoFillpurchaseRow=function(cell){
                  var val=cell.getValue();
                   var rowData=cell.getRow().getData();
                   var cells=cell.getRow().getCells();
@@ -652,7 +651,7 @@ PurchaseForm.autoFillSalesRow=function(cell){
                          if(k.name==val){  /// K represents Item table Row
                           rowData.quantity=1;  
                           rowData.unit=parseInt(k.unitId);
-                          rowData.price=k.salesPrice;
+                          rowData.price=k.purchasePrice;
                           rowData.filled=true;
                           rowData.amount=rowData.price*rowData.quantity;
                           rowData.itemId=k.id;
@@ -684,7 +683,7 @@ var _data=[];
 
 PurchaseForm.updateSundryTable=function(){
      var data= this.sundryTable.getData();
-     var amount= this.getTotalAmountOfSalesTable();
+     var amount= this.getTotalAmountOfpurchaseTable();
        for(var i=0;i<data.length;i++)
           {
             row=data[i];
@@ -697,7 +696,7 @@ PurchaseForm.updateSundryTable=function(){
        PurchaseForm.sundryTable.replaceData(data);
       // PurchaseForm.sundryTable.redraw(true);
      }
-PurchaseForm.getTotalAmountOfSalesTable=function(){
+PurchaseForm.getTotalAmountOfpurchaseTable=function(){
     var data= this.getFilledPurchaseTableData();
      var amount=0;
       data.forEach(function(row){
@@ -738,10 +737,10 @@ PurchaseForm.getTotalAmountOfSalesTable=function(){
       });
     
 
-      var amount= this.number(PurchaseForm.getTotalAmountOfSalesTable());
+      var amount= this.number(PurchaseForm.getTotalAmountOfpurchaseTable());
       var discount=  this.number(amount*dscP/100);
       var tax=this.number((amount-discount)*taxP/100);
-      PurchaseForm.salesTotal.innerText= amount;
+      PurchaseForm.purchaseTotal.innerText= amount;
       PurchaseForm.discount.innerText= discount;
       PurchaseForm.tax.innerText= tax;
      // console.log((amount-discount)+Number(tax));
