@@ -200,7 +200,7 @@ body {
            $(this).attr("class","active");
        })
       });
-
+/*
 function traceChildren(root,parent,child){
     if(child.nodeType==1){
         if(child.hasAttribute("data-id") && root!=child)
@@ -260,7 +260,7 @@ function traceChildren(root,parent,child){
     }
     
   var currentFocus;
-  /*execute a function when someone writes in the text field:*/
+  /*execute a function when someone writes in the text field:
     function populateList (e) {
    // alert("inv");
       var a, b, i, val = inp.value;
@@ -272,15 +272,15 @@ function traceChildren(root,parent,child){
       a.setAttribute("class", "autocomplete-items");
       inp.parentNode.appendChild(a);
       for (i = 0; i < arr.length; i++) {
-        /*check if the item starts with the same letters as the text field value:*/
+        /*check if the item starts with the same letters as the text field value:
         if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
           b = document.createElement("DIV");
-          /*make the matching letters bold:*/
+          /*make the matching letters bold:
           b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
           b.innerHTML += arr[i].substr(val.length);
           b.setAttribute("data-itemid",arrObj[i]["id"]);
           b.setAttribute("data-itemvalue",arrObj[i]["name"]);
-          /*insert a input field that will hold the current array item's value:*/
+          /*insert a input field that will hold the current array item's value:
          // b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
           b.addEventListener("click", function(e) {
              // alert("clicked");
@@ -294,7 +294,7 @@ function traceChildren(root,parent,child){
   }
  // inp.addEventListener("input",function(){populateList();});
   populateList();
-  /*execute a function presses a key on the keyboard:*/
+  /*execute a function presses a key on the keyboard:
   inp.addEventListener("keydown", function(e) {
       var x = document.getElementById(this.id + "autocomplete-list");
      // console.log("as  "+x);
@@ -308,7 +308,7 @@ function traceChildren(root,parent,child){
       } else if (e.keyCode == 13) {
         e.preventDefault();
         if (currentFocus > -1) {
-          /*and simulate a click on the "active" item:*/
+          /*and simulate a click on the "active" item:
           if (x) x[currentFocus].click();
         }
       }
@@ -319,7 +319,7 @@ function traceChildren(root,parent,child){
     removeActive(x);
     if (currentFocus >= x.length) currentFocus = 0;
     if (currentFocus < 0) currentFocus = (x.length - 1);
-    /*add class "autocomplete-active":*/
+    /*add class "autocomplete-active":
       if( x[currentFocus])
      x[currentFocus].classList.add("autocomplete-active");
   }
@@ -340,11 +340,12 @@ function traceChildren(root,parent,child){
   }
 
 
-  /*execute a function when someone clicks in the document:*/
+  /*execute a function when someone clicks in the document:
   document.addEventListener("click", function (e) {
       closeAllLists(e.target);
   });
 }
+*/
 
 $(document).ready(function(){
  // console.log(this);
@@ -414,9 +415,10 @@ include "paymentSingleEntryTable.php";
 include "paymentSingleEntryForm.php";
 
 include "SettingsForm.php" ;
-include "ReceiptPage.php";
-include "ReceivedPage.php";
+include "SalesPrintPage.php";
+
 include "PaymentPrintPage.php";
+include "ReceiptPrintPage.php";
 include "accountLedger.php";
 ?>
 </div>
@@ -442,7 +444,6 @@ Dashboard.refresh();
 
 ItemPromotion.init();
 ItemPromotionTable.init();
-//getData("mainContainer","../functions.php?action=getallitems",null);
 ReceiptPromotion.init();
 ReceiptPromotionTable.init();
 
@@ -612,54 +613,84 @@ function showAllItems(){
 function clearMainContainer(){
   while(mainContainer.hasChildNodes()){
     hiddenContainer.appendChild(mainContainer.firstChild);
-   
   }
   
 }
 
+function showSalesPrintPage(data){
+  SalesPrintPage.populate(data);
+  printPage(SalesPrintPage); 
+}
+
+function showPaymentPrintPage(data){
+  PaymentPrintPage.populate(data);
+  printPage(PaymentPrintPage); 
+}
+function showReceiptPrintPage(data){
+  ReceiptPrintPage.populate(data);
+  printPage(ReceiptPrintPage); 
+}
 
 
+function printPage(page){
+     // page.populate(data); 
+       var c=document.createElement("DIV");
+         c.setAttribute("id","printDialog");
+         c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+       c.appendChild(page.getRoot());
+       page.show();
+        document.body.appendChild(c);
+        window.onafterprint= function(){
+        page.hide();
+        document.body.appendChild(page.getRoot());
+        var d=document.getElementById("printDialog");
+          if(d){
+              d.parentNode.removeChild(d);
+           }
+        }
+     window.print();
+}
+
+/*
 function printReceipt(obj){
-
-  ReceiptPage.populate(obj);
+  SalesPrintPage.populate(obj); 
        var c=document.createElement("DIV");
          c.setAttribute("id","printDialog");
          c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
        // c.innerHTML=response;
-       c.appendChild(ReceiptPage.getRoot());
-       ReceiptPage.show();
+       c.appendChild(SalesPrintPage.getRoot());
+       SalesPrintPage.show();
         document.body.appendChild(c);
 
         window.onafterprint= function(){
-          ReceiptPage.hide();
-           document.body.appendChild(ReceiptPage.getRoot());
+          SalesPrintPage.hide();
+           document.body.appendChild(SalesPrintPage.getRoot());
             var d=document.getElementById("printDialog");
               if(d){
               d.parentNode.removeChild(d);
               }
           }
         window.print();
-      // alert(response);
-        }
+}
 
 
       
 
-        function printReceived(obj)
+function printReceived(obj)
         {
          // alert ( obj);
-        ReceivedPage.populate(obj);
+        ReceiptPrintPage.populate(obj); 
      var c=document.createElement("DIV");
        c.setAttribute("id","printDialog");
        c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
      // c.innerHTML=response;
-     c.appendChild(ReceivedPage.getRoot());
-     ReceivedPage.show();
+     c.appendChild(ReceiptPrintPage.getRoot());
+     ReceiptPrintPage.show();
       document.body.appendChild(c);
 
       window.onafterprint= function(){
-        ReceivedPage.hide();
-         document.body.appendChild(ReceivedPage.getRoot());
+        ReceiptPrintPage.hide();
+         document.body.appendChild(ReceiptPrintPage.getRoot());
           var d=document.getElementById("printDialog");
             if(d){
             d.parentNode.removeChild(d);
@@ -669,18 +700,15 @@ function printReceipt(obj){
         }
 
 
-        function printPayments(obj)
+function printPayments(obj)
         {
-         // alert ( obj);
          PrintPayments.populate(obj);
      var c=document.createElement("DIV");
        c.setAttribute("id","printDialog");
        c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-     // c.innerHTML=response;
      c.appendChild(PrintPayments.getRoot());
      PrintPayments.show();
       document.body.appendChild(c);
-
       window.onafterprint= function(){
         PrintPayments.hide();
          document.body.appendChild(PrintPayments.getRoot());
@@ -690,15 +718,13 @@ function printReceipt(obj){
             }
         }
       window.print();
-        }
+ }
 
 
+*/
 
-    // alert(response);
-
-    function printAccountLedger(obj)
-        {
-         // alert ( obj);
+function printAccountLedger(obj)
+{
          accountLedger.populate(obj);
      var c=document.createElement("DIV");
        c.setAttribute("id","printDialog");

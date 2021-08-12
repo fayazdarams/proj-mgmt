@@ -128,13 +128,11 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
              // e.captureEvent();
               e.stopPropagation();
               var accountId=cell.getRow().getData()["accountId"];
-              console.log("accountId",accountId)
-             // DataForm.q
              DataForm.prototype.queryServer("../functions.php?action=getpayments&accountId="+accountId)
              .then(function(response){
                 response=JSON.parse(response);
-                console.log(response);
-                printPayments(response);
+               // console.log(response);
+                showPaymentPrintPage(response);
              });
           
        };

@@ -167,8 +167,14 @@ function getAllReceiptPromotions(){
  function rawQuery($q){
     return  mysqli_query($this->con,$q);
  }
+ function rawMultiQuery($q){
+  return  mysqli_multi_query($this->con,$q);
+}
 function autocommit($v){
   mysqli_autocommit($this->con, $v);
+}
+function beginTransaction(){
+  mysqli_begin_transaction($this->con);
 }
 function commit(){
   mysqli_commit($this->con);

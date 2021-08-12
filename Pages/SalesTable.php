@@ -98,7 +98,7 @@ SalesTable.filter=function(el)
              .then(function(response){
               // alert(response);
                 response=JSON.parse(response);
-                 printReceipt(response);
+                 showSalesPrintPage(response);
              });
           
        };

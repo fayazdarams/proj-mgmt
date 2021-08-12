@@ -137,9 +137,7 @@ $u=new User();
           $str.=",";
           $str.= getParams($row); 
           $index++;             
-            }
-       //  echo $str;
-       //   return;   
+            }  
      $q= "
             INSERT into `sales_sundry` 
                   VALUES
@@ -217,7 +215,6 @@ break;
 
       case "getsale":
            $vno= $_REQUEST["vno"];  
-  
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
          // $party=$u->query("SELECT * FROM accounts WHERE ");
          $sale=$u->rawQuery("SELECT  DATE_FORMAT(sales.dateTimestamp, '%d-%m-%Y') as date, sales.* FROM sales WHERE id=$vno");
@@ -249,20 +246,10 @@ break;
                   }';
               // echo  var_dump($party);
             }
-        /*  $rs= $u->query("
-          select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
-          accounts a , sales b , items c, sales_detail d , units e
-          where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
-          order by b.accountId,d.transactionId,d.serialNumber
-          
-          ;");
-          echo  $rs;  // Array of objects
-          */
+     
         break;
 
       case "saleslist":
-       //  $key= $_REQUEST["key"];
-
        // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
         $rs= $u->query("
         select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
@@ -274,20 +261,147 @@ break;
         echo  $rs;  // Array of objects
       break;  
 
-      case "purchaselist":
-         //  $key= $_REQUEST["key"];
+
+
+/////////////////////////////////////////////////// P U R C H A S E //////////////////////////////////////////////////  
+
+case "savepurchase":
+      
+   $purchase=json_decode($_POST['purchase']);
+   $purchaseDetails= json_decode($_POST['purchaseDetails']);
+   $purchaseSundry= json_decode($_POST['purchaseSundry']);
+   $purchase->dateTimestamp= date("Y-m-d H:i:s");;
+   $err=false;
+   $q="INSERT INTO purchase VALUES";
+   $q.=getParams($purchase);
+   $q.=";";
+   $q.="INSERT INTO purchase_detail VALUES";
+   $index=0;
+   $str="";
+  foreach ($purchaseDetails as $row){
+      if($index>0)
+       $str.=",";
+       $str.= getParams($row); 
+       $index++;             
+  }
+  $q.=$str . "; ";
+
+$str="INSERT INTO purchase_sundry VALUES";
+   $index=0;
+  foreach ($purchaseSundry  as $row){
+      if($index>0)
+       $str.=",";
+       $str.= getParams($row); 
+       $index++;             
+  }
+  if($index>0)
+   $q.=$str . "; ";
+ 
+    $u->autocommit(FALSE); 
+    try{
+      $u->beginTransaction(); 
+      $u->rawMultiQuery($q);
+      $u->commit();
+      echo json_encode('{"status":"true", "message":"Done!"}');
+    }
+    catch(mysqli_sql_exception $exception){
+      $u->rollback();
+      echo json_encode('{"status":"false", "message":"' . $u->error() . '"}'); 
+    }
+   // $u->rawMultiQuery($q);
+   //if(!$u->commit()){
+    //    echo json_encode('{"status":"false", "message":"' . $u->error() . '"}'); 
+  // }
+  // else{
+   //   $u->rollback();
+   //  echo json_encode('{"status":"true", "message":"Done!"}');
+  // }
+ 
+
+break;
+
+
+case "updatesales":
+$sales=json_decode($_POST['sales']);
+$salesDetails= json_decode($_POST['salesDetails']);
+$salesSundry= json_decode($_POST['salesSundry']);
+$err=false;
+
+
+$index=0;
+$str="";
+foreach ($salesDetails as $row){
+   if($index>0)
+    $str.=",";
+    $str.= getParams($row); 
+    $index++;             
+}
+$q= "
+    INSERT into `sales_detail` 
+         VALUES
+         $str
+      ON DUPLICATE KEY UPDATE
+   transactionId= VALUES(transactionId),
+   type = VALUES(type), 
+   itemId = VALUES(itemId),
+   promoId=  VALUES(promoId),
+   quantity =VALUES(quantity),
+   price = VALUES(price),
+   overridenAmount = VALUES(overridenAmount)
+
+   ;
+";
+if($index>0)
+ $res= $u->rawQuery($q);
+else
+$res=true;
+
+if($res){
+$index=0;
+$str="";
+foreach ($salesSundry as $row){
+   if($index>0)
+    $str.=",";
+    $str.= getParams($row); 
+    $index++;             
+      }  
+$q= "
+      INSERT into `sales_sundry` 
+            VALUES
+            $str
+      ON DUPLICATE KEY UPDATE
+      transactionId= VALUES(transactionId),
+      type = VALUES(type), 
+      value = VALUES(value)
+      
+      ;
+   ";
+   if($index>0)
+   $res= $u->rawQuery($q);
+  else
+  $res=true;
   
+
+}
+  
+if($res)
+  echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
+  else
+  echo '{"success":false,"message":"'.$u->error() . $q . '"}';  
+
+break;
+
+      case "purchaselist":
          // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
           $rs= $u->query("
           select  DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y') Date, b.Id 'Vch/Bill No', a.name 'Account Name', c.name 'Item Name', d.quantity,e.unit from 
           accounts a , purchase b , items c, purchase_detail d , units e
           where  a.id=b.accountid and b.id=d.transactionId and d.itemid=c.id and c.unitid=e.id 
           order by b.accountId,d.transactionId,d.serialNumber
-          
           ;");
           echo  $rs;  // Array of objects
         break;  
-
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
@@ -415,12 +529,6 @@ break;
                echo '{"success":false,"message":"' . $u->error().  '"}';
             break;
    
-
-
-
-
-
-
 
 
       case "accountlistname":

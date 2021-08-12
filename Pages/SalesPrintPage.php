@@ -1,6 +1,4 @@
-
-
-<div id="section-to-print" style="text-size:1.2em;" class="container bootdey bg-white">
+<div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 <style type="text/css">
 .invoice-item { 
@@ -76,20 +74,7 @@
                     <td height="25" align="left" ><strong>GR/RR No  : </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
-       <!--       
-           </tr>
-                    <td height="25" align="left" ><strong>Transport: </strong></td>
-                    <td height="25" align="left" ></td>
-                </tr>
-                </tr>
-                    <td height="25" align="left" ><strong>Vehicle No: </strong></td>
-                    <td height="25" align="left" ></td>
-                </tr>
-                </tr>
-                    <td height="25" align="left" ><strong>Station: </strong></td>
-                    <td height="25" align="left" ></td>
-                </tr>
-         -->
+      
     </table>
 </td>
   </tr>
@@ -170,14 +155,11 @@
 </div>
 
 <script type="text/javascript">
-    function myFunction() {
-   window.print();
-}
+   
+var SalesPrintPage=new DataForm("SalesPrintPage");
+SalesPrintPage.init=function(){};
 
-    
-var ReceiptPage=new DataForm("section-to-print");
-ReceiptPage.init=function(){};
-ReceiptPage.populate=function(obj){
+SalesPrintPage.populate=function(obj){
 
   var party,sale,salesDetail,salesSundry;
       party=obj.party;  
@@ -189,11 +171,11 @@ ReceiptPage.populate=function(obj){
  var total=0;  
  var grandTotal=0;
  var itemsCount=0;    
-   ReceiptPage.partyName.innerText=party.name;
-   ReceiptPage.partyAddress.innerText=party.address;
-   ReceiptPage.partyCell.innerText=party.mobile;
-   ReceiptPage.invoiceNumber.innerText=sale.id;
-   ReceiptPage.invoiceDate.innerText=sale.date;
+   SalesPrintPage.partyName.innerText=party.name;
+   SalesPrintPage.partyAddress.innerText=party.address;
+   SalesPrintPage.partyCell.innerText=party.mobile;
+   SalesPrintPage.invoiceNumber.innerText=sale.id;
+   SalesPrintPage.invoiceDate.innerText=sale.date;
 
 
     var tr=document.createElement("TR");
@@ -230,13 +212,13 @@ ReceiptPage.populate=function(obj){
          str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
          str+='<td class="invoice-item">'+ row.amount+"</td>"; 
          tr.innerHTML=str;
-         ReceiptPage.header.parentNode.insertBefore(tr,ReceiptPage.footer);
+         SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
        }
 
 
    // Total Quantity    
-   ReceiptPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
-   ReceiptPage.total.innerText="Total Amount: "+total;   ///
+   SalesPrintPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
+   SalesPrintPage.total.innerText="Total Amount: "+total;   ///
   
   var tax=0;
   var discount=0;
@@ -255,20 +237,20 @@ ReceiptPage.populate=function(obj){
    //grandTotal-= (discount*total/100);  // apply discount
    
 
-   ReceiptPage.discount.innerText=Number(discountAmount).toFixed(2)+" ("+discount+"%)";
-   ReceiptPage.netAmount.innerText=Number(netAmount).toFixed(2);   //netAmount
-   ReceiptPage.gst.innerText=Number(taxableAmount).toFixed(2)+" ("+tax+"%)";
+   SalesPrintPage.discount.innerText=Number(discountAmount).toFixed(2)+" ("+discount+"%)";
+   SalesPrintPage.netAmount.innerText=Number(netAmount).toFixed(2);   //netAmount
+   SalesPrintPage.gst.innerText=Number(taxableAmount).toFixed(2)+" ("+tax+"%)";
    
-   ReceiptPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
-   ReceiptPage.amountInFigures.innerHTML="<b>" + numToString(Math.round(grandTotal))+"</b>";
+   SalesPrintPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
+   SalesPrintPage.amountInFigures.innerHTML="<b>" + numToString(Math.round(grandTotal))+"</b>";
    
    // console.log("T: "+tax+ "   D: "+discount);
 
 };
-    ReceiptPage.show=function(){
+    SalesPrintPage.show=function(){
     this.getRoot().style.display="block";
     }      
-    ReceiptPage.hide=function(){
+    SalesPrintPage.hide=function(){
     this.getRoot().style.display="none";
     };
 

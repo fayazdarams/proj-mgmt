@@ -1,6 +1,6 @@
 
 
-<div id="payment-print" style="text-size:1.2em;" class="container bootdey bg-white">
+<div id="PaymentPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
       <style type="text/css">
             .payment { 
@@ -83,17 +83,12 @@
 
 
 <script type="text/javascript">
-    function myFunction() 
-    {
-            window.print();
-    }
+  
+    var PaymentPrintPage=new DataForm("PaymentPrintPage"); 
 
-    
-    var PrintPayments=new DataForm("payment-print");
+    PaymentPrintPage.init=function(){};
 
-    PrintPayments.init=function(){};
-
-    PrintPayments.populate=function(obj)
+    PaymentPrintPage.populate=function(obj)
     {
         
       console.log(obj)
@@ -106,9 +101,9 @@
           this.header;
           var total=0;  
                 
-          PrintPayments.partyName.innerText=party.printName;
-          PrintPayments.address.innerText=party.address;
-          PrintPayments.mobile.innerText=party.mobile;
+          PaymentPrintPage.partyName.innerText=party.printName;
+          PaymentPrintPage.address.innerText=party.address;
+          PaymentPrintPage.mobile.innerText=party.mobile;
           
          var tr=document.createElement("TR");
           var str="";
@@ -131,6 +126,8 @@
                                 row.amount=" ";
                                 row.remarks=" "
                                 sno="&nbsp;";
+                                if(row.remarks==null || row.remarks=="null")
+                                row.remarks="";
                       } 
                       else
                       {
@@ -147,17 +144,17 @@
                       str+='<td align="right" class="payment">'+ row.amount+"</td>"; 
                       str+='<td cell-padding="10" class="payment"> &nbsp;&nbsp;'+ row.remarks+"</td>"; 
                       tr.innerHTML=str;
-                      PrintPayments.header.parentNode.insertBefore(tr,PrintPayments.footer);
+                      PaymentPrintPage.header.parentNode.insertBefore(tr,PaymentPrintPage.footer);
           }
-          PrintPayments.total.innerText=total;   
+          PaymentPrintPage.total.innerText=total;   
     };
 
-    PrintPayments.show=function()
+    PaymentPrintPage.show=function()
     {
           this.getRoot().style.display="block";
     }      
 
-    PrintPayments.hide=function()
+    PaymentPrintPage.hide=function()
     {
           this.getRoot().style.display="none";
     };

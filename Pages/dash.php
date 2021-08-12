@@ -96,28 +96,15 @@
 
 
           </div>
-          <!-- PRODUCTS ROW -->
-
-
-   
-          
-          
-          
-                      
-                
+    
                     </div></div></div></div></div></div>
          
             <script>
-             var Dashboard=document.getElementById("Dashboard");
-          traceChildren(Dashboard,Dashboard,Dashboard);
-
+             var Dashboard=new DataForm("Dashboard");
             Dashboard.init=function(){
-                // alert();
+               
             };
-
-            Dashboard.refresh=function(){
-             // alert("refers");
-                // productsCount
+    Dashboard.refresh=function(){
                 this.productsCount.innerHTML='<i class="fa fa-spinner fa-pulse"></i>';
                 var xhttp = new XMLHttpRequest();
                   xhttp.onreadystatechange = function() {
@@ -135,10 +122,6 @@
 
           </div>
           
-  <!-- Custom styles for this template abbbbbb-->
-
   
-
-  <!-- Custom styles for this page -->
   
          

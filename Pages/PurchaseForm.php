@@ -536,7 +536,7 @@ PurchaseForm.savePurchase=function(){
       purchaseSundry:JSON.stringify(sundryTableData) 
     };
 console.log(totalData);
-return;
+//return;
 
 if(purchaseTableData.length==0){
     this.showError("Empty Table!");
@@ -551,7 +551,7 @@ if(purchaseTableData.length==0){
   .then(function(res){
       res=JSON.parse(res);
         if(res.status){
-         PurchaseForm.newSale();              
+        // PurchaseForm.newSale();              
         PurchaseForm.showSuccess(res.message);
         }
          else

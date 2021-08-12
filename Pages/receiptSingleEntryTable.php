@@ -103,7 +103,7 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
        };
 
        del.onclick=function(){
-             if(confirm("Delete item?"))
+             if(confirm("Delete Receipt?"))
              {
             ReceiptSingleEntryTable.deleteReceipt(cell.getRow(),this);
             
@@ -132,7 +132,8 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
              DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId="+accountId)
              .then(function(response){
                 response=JSON.parse(response);
-                printReceived(response);
+               // console.log(response);
+                showReceiptPrintPage(response);
              });
           
        };

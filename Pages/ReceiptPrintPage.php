@@ -1,6 +1,4 @@
-
-
-<div id="receipt-print" style="text-size:1.2em;" class="container bootdey bg-white">
+<div id="ReceiptPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
       <style type="text/css">
             .receipt { 
@@ -83,17 +81,13 @@
 
 
 <script type="text/javascript">
-    function myFunction() 
-    {
-            window.print();
-    }
-
     
-    var ReceivedPage=new DataForm("receipt-print");
+    
+    var ReceiptPrintPage=new DataForm("ReceiptPrintPage"); 
 
-    ReceivedPage.init=function(){};
+    ReceiptPrintPage.init=function(){};
 
-    ReceivedPage.populate=function(obj)
+    ReceiptPrintPage.populate=function(obj)
     {
         
         var party,receipt;
@@ -105,22 +99,21 @@
           this.header;
           var total=0;  
                 
-          ReceivedPage.partyName.innerText=party.printName;
-          ReceivedPage.address.innerText=party.address;
-          ReceivedPage.mobile.innerText=party.mobile;
+          ReceiptPrintPage.partyName.innerText=party.printName;
+          ReceiptPrintPage.address.innerText=party.address;
+          ReceiptPrintPage.mobile.innerText=party.mobile;
           
          var tr=document.createElement("TR");
           var str="";
           var index=0;
          // var length= receipt.length;
-          //var length= Math.max(35,receipt.length);
+          var length= Math.max(35,receipt.length);
             var actualLength=receipt.length;
           var row;
           var sno;
           $(".receipt_temp").remove();
-          for(;index<50;index++)
-          {
-                      if(index>length-1)
+          for(;index<length;index++){
+                      if(index>actualLength-1)
                       {
                                 row={};
                                 row.name=" "
@@ -136,6 +129,8 @@
                                 row=receipt[index];
                                 sno=(index+1)+".";
                                 total+=Number(row.amount); 
+                                if(row.remarks==null ||  row.remarks=="null")
+                                row.remarks="";
                       }
                       var tr=document.createElement("TR");
                       tr.setAttribute("class","receipt_temp");
@@ -146,17 +141,17 @@
                       str+='<td align="right" class="receipt">'+ row.amount+"</td>"; 
                       str+='<td cell-padding="10" class="receipt"> &nbsp;&nbsp;'+ row.remarks+"</td>"; 
                       tr.innerHTML=str;
-                      ReceivedPage.header.parentNode.insertBefore(tr,ReceivedPage.footer);
+                      ReceiptPrintPage.header.parentNode.insertBefore(tr,ReceiptPrintPage.footer);
           }
-          ReceivedPage.total.innerText=total;   
+          ReceiptPrintPage.total.innerText=total;   
     };
 
-    ReceivedPage.show=function()
+    ReceiptPrintPage.show=function()
     {
           this.getRoot().style.display="block";
     }      
 
-    ReceivedPage.hide=function()
+    ReceiptPrintPage.hide=function()
     {
           this.getRoot().style.display="none";
     };
