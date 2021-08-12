@@ -51,7 +51,7 @@ SalesTable.filter=function(el)
               {title:"Account", field:"Account Name", sorter:"string" },
               {title:"Item", field:"Item Name", sorter:"string" },
               {title:"Quantity", field:"quantity", sorter:"string"},
-              {title:"Unit", field:"unit", sorter:"string"},
+              {title:"SalePrice", field:"overridenAmount", sorter:"string"},
               {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
@@ -142,7 +142,7 @@ SalesTable.filter=function(el)
                     p.isParent=true;
                     p["Item Name"]="";
                     p["quantity"]="";
-                    p["unit"]= "";                  
+                    p["overridenAmount"]= "";                  
                     p._children=[];
                    groups.push(p);
                   }

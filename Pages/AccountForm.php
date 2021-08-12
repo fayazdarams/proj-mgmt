@@ -48,7 +48,7 @@
     <div class="row m-1">
             <div class="col-4">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-field="mobile" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-field="mobile" autocomplete="google-stop-doing-this" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div> 
                
     </div>
@@ -227,10 +227,17 @@ input[type=number] {
       AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
       } ;
     this.name.onkeyup=function(e){
-           AccountForm
-          .printName.value=AccountForm
-          .name.value; console.log(e);
+           AccountForm.printName.value=AccountForm.name.value;
+           console.log(e);
             };
+
+
+          this.mobile.onkeyup=function(e){
+           AccountForm.whatsapp.value=AccountForm.mobile.value; 
+           console.log(e);
+            };
+
+           
        // $('#name').tooltip({trigger:"manual",placement:"top"});
         
        };
@@ -277,6 +284,10 @@ input[type=number] {
            return rval;
           
        }
+
+
+
+       
 
  AccountForm.saveAccount= function(){
     if(!this.validate())

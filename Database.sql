@@ -853,7 +853,8 @@ INSERT INTO `units` (`id`, `unit`) VALUES
 --
 DROP TABLE IF EXISTS `account_ledger`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `account_ledger`  AS SELECT `a`.`accountId` AS `accountid`, `a`.`dateTimestamp` AS `DATE`, 'Sale' AS `Typ`, `a`.`id` AS `vchrNo`, 'Sales' AS `Particulars`, ' ' AS `Narration`, `b`.`netAmount` AS `Debit`, ' ' AS `credit` FROM (`sales` `a` join `sales_summary` `b`) WHERE `a`.`id` = `b`.`transactionID` ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `account_ledger`  
+AS SELECT `a`.`accountId` AS `accountid`, `a`.`dateTimestamp` AS `DATE`, 'Sale' AS `Typ`, `a`.`id` AS `vchrNo`, 'Sales' AS `Particulars`, ' ' AS `Narration`, `b`.`netAmount` AS `Debit`, ' ' AS `credit` FROM (`sales` `a` join `sales_summary` `b`) WHERE `a`.`id` = `b`.`transactionID` ;
 
 -- --------------------------------------------------------
 
