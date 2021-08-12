@@ -140,7 +140,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
                       node.value=val;    
                 break;
                 case "select":
-                    console.log()
+                   node.value=val;
                 break;
 
              }

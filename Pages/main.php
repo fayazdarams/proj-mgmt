@@ -421,7 +421,7 @@ include "SalesPrintPage.php";
 
 include "PaymentPrintPage.php";
 include "ReceiptPrintPage.php";
-include "accountLedger.php";
+include "AccountLedgerPrintPage.php";
 ?>
 </div>
 
@@ -633,7 +633,11 @@ function showReceiptPrintPage(data){
   ReceiptPrintPage.populate(data);
   printPage(ReceiptPrintPage); 
 }
-
+// AccountLedgerPrintPage
+function showAccountLedgerPrintPage(data){
+  AccountLedgerPrintPage.populate(data);
+  printPage(AccountLedgerPrintPage); 
+}
 
 function printPage(page){
      // page.populate(data); 

@@ -681,8 +681,23 @@ case "updatereceipt":
             echo $u->getAllReceiptPromotions();
             break;
 
-   
+ ///////////////////////////////////////// A C C O U N T    L E D G E R //////////////////////////////////
+ 
+ 
+ case "accountledger":
+     $accountId=$_REQUEST["accountId"];
+     $party=$u->query("SELECT * FROM accounts WHERE id=". $accountId);
+     $accountLedger=$u->query("SELECT * FROM account_ledger WHERE accountId=". $accountId);
 
+     echo '{
+         "party": ' . $party. ',
+         "accountLedger":  '.$accountLedger.' 
+            }';
+
+   break;
+
+
+//////////////////////////////////////////////////////////////////////   
      case "dashboardinfo":
             $rs=$u->rawQuery("SELECT 1 from items");
              if($rs){
