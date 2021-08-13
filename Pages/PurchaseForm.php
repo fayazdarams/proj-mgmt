@@ -141,7 +141,7 @@ input[type=number] {
         
     })
     .catch(function(e){console.log("Quey server err "+e)});
-    this.registerAutocomplete(this.account); 
+   // this.registerAutocomplete(this.account); 
  }
 
 
