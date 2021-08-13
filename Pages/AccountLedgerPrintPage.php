@@ -176,6 +176,43 @@
          
     };
 
+AccountLedgerPrintPage.modify=function(data){
+var ledger=data.accountLedger;
+var party=data.party[0]; 
+  ledger.insert(0,{
+                 date: "",
+                 type: "",
+                 vchrNo: "",
+                 particulars:"Op. Balance",
+                 narration:"",
+                 debit:party.openingBalanceDr,
+                 credit:party.openingBalanceCr,
+                 balance:""
+           });
+   var length= ledger.length;
+var modifiedData={
+    data:[],
+    metadata:{}
+};
+var  debitTotal=0, creditTotal=0;
+for(var i=0;i<length;i++){
+         var  row=ledger[i];
+               if(row.date && row.date.indexOf(" ")>4)
+                  row.date= row.date.split(" ")[0];
+                  debitTotal+=Number(row.debit);
+                  creditTotal+=Number(row.credit);
+                  if( debitTotal- creditTotal>0)
+                       row.balance= (debitTotal- creditTotal)+" Dr ";
+                   else 
+                   row.balance= (creditTotal - debitTotal)+" Cr ";
+             modifiedData.data.push(row);      
+      }
+      modifiedData.metadata.debitTotal= debitTotal;
+      modifiedData.metadata.creditTotal= creditTotal;
+    return modifiedData;     
+
+}
+
     AccountLedgerPrintPage.show=function()
     {
           this.getRoot().style.display="block";

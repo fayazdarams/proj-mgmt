@@ -28,12 +28,16 @@ function filterItemPromotion(el){
 
 AccountLedger.init = function(){
     this.partyName.onselect=function(p){
-        console.log(p)
+                if(p && p!="undefined")
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
                         .then(function(response) {
-                          console.log(response);
+                         // console.log(response);
+                        // console.log(response);
+                         
                           response=JSON.parse(response);
-                          showAccountLedgerPrintPage(response);
+                          response=AccountLedgerPrintPage.modify(response);
+                          AccountLedger.table.setData(response.data);
+                         // showAccountLedgerPrintPage(response);
                         });
 
         };
@@ -54,11 +58,11 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
               {title:"type", field:"type", sorter:"string", hozAlign:"left"},
-              {title:"Vch No.", field:"vchNo", sorter:"string"},   //width:890
+              {title:"Vch No.", field:"vchrNo", sorter:"string"},   //width:890
               {title:"Particulars", field:"particulars", sorter:"string"},   //width:890
               {title:"Narration", field:"narration", sorter:"string" },
-              {title:"Debit", field:"debit", sorter:"string" },
-              {title:"Credit", field:"credit", sorter:"string" },
+              {title:"Debit", field:"debit", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2} },
+              {title:"Credit", field:"credit", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2} },
               {title:"Balance", field:"balance" }
               
               
