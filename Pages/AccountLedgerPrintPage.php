@@ -1,5 +1,4 @@
-
-<div id="AccountLedgerPrintPagePrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
+<div id="AccountLedgerPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
     <style type="text/css">
             .AccountLedgerPrintPage { 
@@ -92,7 +91,7 @@
 
 <script type="text/javascript">
   
-    var AccountLedgerPrintPage=new DataForm("AccountLedgerPrintPagePrintPage");
+    var AccountLedgerPrintPage=new DataForm("AccountLedgerPrintPage");
 
     AccountLedgerPrintPage.init=function(){};
 
