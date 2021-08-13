@@ -15,15 +15,15 @@
     <div class="row m-1">
             <div class="col">Name</div>
               <div class="col-8"> 
-              <input   data-id="id" data-field="id"type="hidden"  >  
-              <input  data-id="name" data-focus=" " data-field="name"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input   data-id="id" data-field="id" type="hidden"  >  
+              <input  data-id="name" data-focus=" " data-first-focus=" " data-field="name"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Print Name </div>
               <div class="col-8">
-              <input data-focus="2" data-id="printName" data-field="printName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-focus="2" data-id="printName" data-focus="2" data-field="printName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
@@ -31,7 +31,7 @@
     <div class="row m-1">
             <div class="col">Alias  </div>
               <div class="col-8">
-              <input   data-id="alias" data-field="alias"autocomplete="google-stop-doing-this" type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-focus="3" data-id="alias"  data-field="alias" autocomplete="google-stop-doing-this" type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     
@@ -39,7 +39,7 @@
     <div class="row m-1">
             <div class="col">Address</div>
               <div class="col-8">
-              <input  data-id="address" data-field="address"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-focus="4" data-id="address"  data-field="address"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -48,7 +48,7 @@
     <div class="row m-1">
             <div class="col-4">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-field="mobile" autocomplete="google-stop-doing-this" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input data-focus="5" data-id="mobile"  data-field="mobile" autocomplete="google-stop-doing-this" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div> 
                
     </div>
@@ -56,7 +56,7 @@
     <div class="row m-1">
     <div class="col-4">WhatsApp</div>
          <div class="col-8">
-          <input data-id="whatsapp" data-field="whatsapp" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+          <input data-focus="6" data-id="whatsapp"  data-field="whatsapp" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
            </div> 
      </div>
 
@@ -64,20 +64,20 @@
      <div class="row m-1">
             <div class="col"> Email</div>
               <div class="col-8">
-              <input data-id="email" data-field="email" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
+              <input data-focus="7" data-id="email"  data-field="email" style="max-width:200px" type="email" class="form-control form-control-sm" placeholder="">
                </div>   
     </div>
     <div class="row m-1">
     <div class="col">Fax</div>
               <div class="col-8">
-              <input data-id="fax" data-field="fax" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
+              <input data-focus="8" data-id="fax"  data-field="fax" style="max-width:200px" type="fax" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>        
 
     <div class="row m-1">
             <div class="col"> Aadhaar No</div>
               <div class="col-8">
-              <input  data-id="aadhar" data-field="aadhar"autocomplete="google-stop-doing-this" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
+              <input data-focus="9"  data-id="aadhar" data-field="aadhar"autocomplete="google-stop-doing-this" style="max-width:200px" type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
    
