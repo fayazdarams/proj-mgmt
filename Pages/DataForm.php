@@ -19,10 +19,14 @@ class DataForm{
     });
     var len=this.focusFields.length-1;
      for(var i=0;i<len;i++){
-       var next= this.focusFields[i+1];
+     
+      this.focusFields[i].nextFocusField= this.focusFields[i+1];
       this.focusFields[i].addEventListener("keyup",function(e){
-        if(!e.shiftKey && !e.ctrlKey && e.which==13)
-          next.focus();
+        if(!e.shiftKey && !e.ctrlKey && e.which==13){
+         // var next= _this.focusFields[i+1];
+          e.target.nextFocusField.focus();
+        }
+         
       });
      }
     
