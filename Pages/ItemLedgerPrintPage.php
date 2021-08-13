@@ -40,7 +40,7 @@
 
   <tr>
           <td height="" style="text-align:center;" >
-                <strong  style="text-align:center;font-size:1.3em; font-family:Verdana, Geneva, sans-serif;">Account :<span data-id="partyName"></span> </strong>
+                <strong  style="text-align:center;font-size:1.3em; font-family:Verdana, Geneva, sans-serif;">Item :<span data-id="partyName"></span> </strong>
           </td>
   </tr>
   
