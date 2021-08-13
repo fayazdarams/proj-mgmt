@@ -3,7 +3,7 @@
 
     <style type="text/css">
             .AccountLedgerPrintPage { 
-                border-right:1px solid #c8c8c8;
+               // border-right:1px solid #c8c8c8;
                 padding-left:4px;
               }
               .AccountLedgerPrintPage:first-child{
@@ -29,7 +29,7 @@
               }
     </style>
 
-    <table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
+    <table style="box-sizing:border-box; border:1px dashed #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
       <tr style="text-align:center;" >
               <td width="100%">
                     <strong  style="text-align:center;color:tomato; font-size:2em; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
@@ -70,16 +70,19 @@
                                     <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Balance (₹)</strong></td>
                               </tr>
 
-                              <tr data-id="footer" height="35">
-                                    <td colspan="5" class="AccountLedgerPrintPage-heading"><strong >Total</strong></td>
-                                    <td align="right" colspan="1" class="AccountLedgerPrintPage-heading"><strong data-id="debitTotal">0</strong></td>
-                                    <td align="right" colspan="1" class="AccountLedgerPrintPage-heading"><strong data-id="creditTotal">0</strong></td>
-                                    <td colspan="1" class="AccountLedgerPrintPage-heading"></td>
+                              <tr data-id="footer" height="35" style="border-top: #c8c8c8 1px solid;">
+                                    <td colspan="4" class="AccountLedgerPrintPage"></td>
+                                    <td colspan="1" align="center" class="AccountLedgerPrintPage"><strong>Total</strong></td>
+                                    <td align="right" colspan="1" class="AccountLedgerPrintPage"><strong data-id="debitTotal">0</strong></td>
+                                    <td align="right" colspan="1" class="AccountLedgerPrintPage"><strong data-id="creditTotal">0</strong></td>
+                                    <td colspan="1" class="AccountLedgerPrintPage"></td>
                               </tr> 
 
                               <tr height="35">
-                                    <td colspan="0" class="AccountLedgerPrintPage-heading"><strong >Debit Balance</strong></td>
-                                    <td colspan="6" class="AccountLedgerPrintPage-heading"><strong data-id="Balance">0</strong></td>
+                              <td colspan="3" class="AccountLedgerPrintPage"><strong ></strong></td>
+                                    <td colspan="2" align="right" class="AccountLedgerPrintPage"><strong data-id="crDr"></strong></td>
+                                    <td colspan="2" align="center" class="AccountLedgerPrintPage"><strong data-id="balance">0</strong></td>
+                                    <td colspan="1" class="AccountLedgerPrintPage"><strong></strong></td>
                               </tr> 
                     </table>
             </td>
@@ -162,7 +165,20 @@
                       AccountLedgerPrintPage.footer.parentNode.insertBefore(tr,AccountLedgerPrintPage.footer);
           }
           AccountLedgerPrintPage.debitTotal.innerText=debitTotal;   
-          AccountLedgerPrintPage.creditTotal.innerText=creditTotal;   
+          AccountLedgerPrintPage.creditTotal.innerText=creditTotal; 
+                  if( debitTotal- creditTotal>0){
+                      AccountLedgerPrintPage.crDr.innerText="Debit Balance: ";     
+                       AccountLedgerPrintPage.balance.innerText= (debitTotal- creditTotal);
+                     }
+                else  if( creditTotal - debitTotal >0) { 
+                   AccountLedgerPrintPage.crDr.innerText="Credit Balance: ";     
+                   AccountLedgerPrintPage.balance.innerText= (creditTotal-debitTotal);
+                  }
+                  else {  /// 0
+                  AccountLedgerPrintPage.crDr.innerText="Balance: ";     
+                   AccountLedgerPrintPage.balance.innerText= "0";
+                  }
+         
     };
 
     AccountLedgerPrintPage.show=function()

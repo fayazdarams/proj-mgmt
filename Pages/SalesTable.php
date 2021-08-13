@@ -1,4 +1,4 @@
-<div id="SalesTable" class="container shadow card  pb-4 pt-0 m-0 ">
+<div id="SalesTable" class="container shadow card  pb-4 pt-3 my-4">
     <div class="row mb-1" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>SALES </b> </div>
     </div>  
