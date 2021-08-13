@@ -53,7 +53,54 @@ $u=new User();
 
 
     case "savesales":
-      
+
+      $sales=json_decode($_POST['sales']);
+      $salesDetails= json_decode($_POST['salesDetails']);
+      $salesSundry= json_decode($_POST['salesSundry']);
+      $sales->dateTimestamp= date("Y-m-d H:i:s");;
+      $err=false;
+      $q1="INSERT INTO sales VALUES";
+      $q1.=getParams( $sales) . ";";
+     // $q.=";";
+      $q2="INSERT INTO sales_detail VALUES";
+      $index=0;
+      $str="";
+     foreach ($salesDetails as $row){
+         if($index>0)
+          $str.=",";
+          $str.= getParams($row); 
+          $index++;             
+     }
+     $q2.=$str . ";";
+   
+   $str="INSERT INTO sales_sundry VALUES";
+      $index=0;
+     foreach ($salesSundry  as $row){
+         if($index>0)
+          $str.=",";
+          $str.= getParams($row); 
+          $index++;             
+     }
+     if($index>0)
+      $q3=$str . "; ";
+    
+       $u->autocommit(FALSE); 
+       try{
+         $u->beginTransaction(); 
+         $u->rawQuery($q1);
+         $u->rawQuery($q2);
+           if(isset($q3))
+           $u->rawQuery($q3);
+         $u->commit();
+         echo json_encode('{"status":"true", "message":"Done!"}');
+       }
+       catch(mysqli_sql_exception $exception){
+         $u->rollback();
+         echo json_encode('{"status":"false", "message":"' . $u->error() . '"}'); 
+       }
+
+       break;
+      /*
          $sales=json_decode($_POST['sales']);
          $salesDetails= json_decode($_POST['salesDetails']);
          $salesSundry= json_decode($_POST['salesSundry']);
@@ -93,7 +140,7 @@ $u=new User();
 
       break;
 
-
+*/
      case "updatesales":
       $sales=json_decode($_POST['sales']);
       $salesDetails= json_decode($_POST['salesDetails']);

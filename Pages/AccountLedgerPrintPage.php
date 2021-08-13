@@ -30,11 +30,7 @@
     </style>
 
     <table style="box-sizing:border-box; border:1px dashed #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
-      <tr style="text-align:center;" >
-              <td width="100%">
-                    <strong  style="text-align:center;color:tomato; font-size:2em; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
-              </td>
-      </tr>
+      
         
       <tr>
               <td height="" style="text-align:center;" >

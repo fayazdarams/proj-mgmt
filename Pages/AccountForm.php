@@ -16,14 +16,14 @@
             <div class="col">Name</div>
               <div class="col-8"> 
               <input   data-id="id" data-field="id"type="hidden"  >  
-              <input  data-id="name" data-field="name"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="name" data-focus=" " data-field="name"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Print Name </div>
               <div class="col-8">
-              <input  data-id="printName" data-field="printName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-focus="2" data-id="printName" data-field="printName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   

@@ -13,11 +13,23 @@ class DataForm{
   this.root=root;
   this.children=root.querySelectorAll("[data-id]");
   this.dataFields=root.querySelectorAll("[data-field]"); 
+  this.focusFields=root.querySelectorAll("[data-focus]"); 
   this.children.forEach(function(el){
     Object.defineProperty(ref,el.getAttribute("data-id"),{value:el,writable:false});
     });
+    var len=this.focusFields.length-1;
+     for(var i=0;i<len;i++){
+       var next= this.focusFields[i+1];
+      this.focusFields[i].addEventListener("keyup",function(e){
+        if(!e.shiftKey && !e.ctrlKey && e.which==13)
+          next.focus();
+      });
+     }
+    
+
     
   }
+  
   
 }
 DataForm.prototype.getRoot=function(){
