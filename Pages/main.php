@@ -434,6 +434,7 @@ include "SalesPrintPage.php";
 include "PaymentPrintPage.php";
 include "ReceiptPrintPage.php";
 include "AccountLedgerPrintPage.php";
+include "ItemLedgerPrintPage.php";
 ?>
 </div>
 
