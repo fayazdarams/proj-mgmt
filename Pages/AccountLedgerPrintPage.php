@@ -63,17 +63,18 @@
                                     <td width="10%" height="28" class="AccountLedgerPrintPage-heading"><strong>Date</strong></td>
                                     <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Type</strong></td>
                                     <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Vch No.</strong></td>
-                                    <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Particulars</strong></td>
-                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Narration</strong></td>
-                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Debit (₹)</strong></td>
-                                    <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Credit (₹)</strong></td>
+                                    <td width="13%" class="AccountLedgerPrintPage-heading"><strong>Particulars</strong></td>
+                                    <td width="22%" class="AccountLedgerPrintPage-heading"><strong>Narration</strong></td>
+                                    <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Debit (₹)</strong></td>
+                                    <td width="10%" class="AccountLedgerPrintPage-heading"><strong>Credit (₹)</strong></td>
                                     <td width="15%" class="AccountLedgerPrintPage-heading"><strong>Balance (₹)</strong></td>
                               </tr>
 
                               <tr data-id="footer" height="35">
-                                    <td colspan="0" class="AccountLedgerPrintPage-heading"><strong >Total</strong></td>
-                                    <td colspan="6" class="AccountLedgerPrintPage-heading"><strong data-id="debitTotal">0</strong></td>
-                                    <td colspan="8" class="AccountLedgerPrintPage-heading"><strong data-id="creditTotal">0</strong></td>
+                                    <td colspan="5" class="AccountLedgerPrintPage-heading"><strong >Total</strong></td>
+                                    <td align="right" colspan="1" class="AccountLedgerPrintPage-heading"><strong data-id="debitTotal">0</strong></td>
+                                    <td align="right" colspan="1" class="AccountLedgerPrintPage-heading"><strong data-id="creditTotal">0</strong></td>
+                                    <td colspan="1" class="AccountLedgerPrintPage-heading"></td>
                               </tr> 
 
                               <tr height="35">
@@ -117,43 +118,42 @@
          var tr=document.createElement("TR");
           var str="";
           var index=0;
+           ledger.insert(0,{
+                 date: "",
+                 type: "",
+                 vchrNo: "",
+                 particulars:"Op. Balance",
+                 narration:"",
+                 debit:party.openingBalanceDr,
+                 credit:party.openingBalanceCr,
+                 balance:""
+           });
           var length= ledger.length;
 
-          var row, debitTotal, creditTotal;
+          var row, debitTotal=0, creditTotal=0;
           
           $(".AccountLedgerPrintPage_temp").remove();
           for(index=0;index<length;index++)
           {
             row=ledger[index];
-                /*
-                      if(index>length-1)
-                      {
-                                row={};
-                               
-                                row.date=""
-                                row.type=" "
-                                row.vchrNo =" ";
-                                row.particulars=" ";
-                                row.narration=" ";
-                                row.debit=" ";
-                                row.credit=" "
-                                row.balance=" "
-                     } 
-                      else
-                      {
-                                row=ledger[index];
-                                debitTotal+=Number(row.debit); 
-                                creditTotal+=Number(row.credit); 
-                      }
-                      */
+              
                       str="";
+                       if(row.date && row.date.indexOf(" ")>4)
+                          row.date= row.date.split(" ")[0];
+                          debitTotal+=Number(row.debit);
+                          creditTotal+=Number(row.credit);
+                          if( debitTotal- creditTotal>0)
+                               row.balance= (debitTotal- creditTotal)+" Dr ";
+                           else 
+                           row.balance= (creditTotal - debitTotal)+" Cr ";
+
                       var tr=document.createElement("TR");
                       tr.setAttribute("class","AccountLedgerPrintPage_temp");
-                      str+='<td align="center" class="AccountLedgerPrintPage">'+ row.date.split(" ")[0]+"</td>";
+                      str+='<td align="left" class="AccountLedgerPrintPage">'+ row.date+"</td>";
                       str+='<td align="center" class="AccountLedgerPrintPage">'+ row.type+"</td>";
-                      str+='<td align="center" class="AccountLedgerPrintPage">'+ row.vchrNo+"</td>";
-                      str+='<td align="right" class="AccountLedgerPrintPage">'+ row.particulars+"</td>"; 
-                      str+='<td align="right" class="AccountLedgerPrintPage">'+ row.narration+"</td>"; 
+                      str+='<td align="left" class="AccountLedgerPrintPage">'+ row.vchrNo+"</td>";
+                      str+='<td align="left" class="AccountLedgerPrintPage">'+ row.particulars+"</td>"; 
+                      str+='<td align="center" class="AccountLedgerPrintPage">'+ row.narration+"</td>"; 
                       str+='<td align="right" class="AccountLedgerPrintPage">'+ row.debit+"</td>"; 
                       str+='<td align="right" class="AccountLedgerPrintPage">'+ row.credit+"</td>"; 
                       str+='<td align="right" class="AccountLedgerPrintPage">'+ row.balance+"</td>"; 

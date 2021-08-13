@@ -195,6 +195,10 @@ body {
   ?>  
 
   <script>
+    Array.prototype.insert = function ( index, item ) {
+    this.splice( index, 0, item );
+};
+
   $(document).ready(function(){
      // alert("P");  
        $("#sidebar ul li").on("click",function(){
@@ -202,6 +206,14 @@ body {
            $(this).attr("class","active");
        })
       });
+
+ // var source = new EventSource("EventStream.php");
+ // source.onmessage = function(event) {
+ //    console.log(event);
+   // document.getElementById("myDIV").innerHTML = event.origin;
+ // };
+
+
 /*
 function traceChildren(root,parent,child){
     if(child.nodeType==1){
