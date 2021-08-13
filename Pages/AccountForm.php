@@ -119,7 +119,7 @@ input[type=number] {
     <div class="row m-1">
             <div class="col"> Type of Account </div>
               <div class="col-7">
-              <select data-id="group" data-field="type" style="max-width:150px;" class="form-control form-control-sm" >
+              <select data-focus="10" data-id="group" data-field="type" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
             $rs=$u->rawQuery("SELECT * FROM account_types");
              while($row = mysqli_fetch_row($rs)){
@@ -136,9 +136,9 @@ input[type=number] {
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
        
-       <div class="col-4"> <input  data-id="openingBalance" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col-4"> <input  data-focus="16" data-id="openingBalance" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
-          <select class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
+          <select data-focus="11" class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
               <option value="2">Dr.</option>
           </select>
@@ -158,14 +158,14 @@ input[type=number] {
     <div class="row m-1">
               <div class="col">LST Number</div>
               <div class="col-7">
-              <input data-id="lst" data-field="lst" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+              <input data-focus="12" data-id="lst" data-field="lst" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
               <div class="col">TIN/CST/VAT Number</div>
               <div class="col-7">
-              <input data-id="tin" data-field="tin" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
+              <input data-focus="13" data-id="tin" data-field="tin" style="max-width: 150px;" type="number"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
@@ -174,14 +174,14 @@ input[type=number] {
     <div class="row m-1">
               <div class="col">PAN Number</div>
               <div class="col-7">
-              <input data-id="pan" data-field="pan" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
+              <input data-focus="14" data-id="pan" data-field="pan" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Ward</div>
               <div class="col-7">
-              <input data-id="ward"  data-field="ward" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
+              <input data-focus="15" data-id="ward"  data-field="ward" style="max-width: 150px;" type="text"  class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
       
