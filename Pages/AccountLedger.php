@@ -42,16 +42,15 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
            // movableColumns:true,  
 
       columns:[ //Define Table Columns
-              {title:"Promotion Name", field:"description", sorter:"string"},   //width:890
-              {title:"Item ID", field:"itemId", sorter:"string", hozAlign:"left"},
-              {title:"Fixed Discount", field:"fixedDiscount", sorter:"string"},   //width:890
-              {title:"Percent Discount", field:"percentDiscount", sorter:"string"},   //width:890
-              {title:"VALID_FROM", field:"validFrom", sorter:"string" },
-              {title:"VALddID_TO", field:"validTo", sorter:"string", formatter:function(cell, formatterParams, onRendered){
-                   // console.log(cell._cell.row.data.id);
-                  return  "";
-              } },
-              {title:"Action", field:"promoId", formatter:function(cell, formatterParams, onRendered){
+              {title:"Date", field:"date", sorter:"string"},   //width:890
+              {title:"type", field:"type", sorter:"string", hozAlign:"left"},
+              {title:"Vch No.", field:"vchNo", sorter:"string"},   //width:890
+              {title:"Particulars", field:"particulars", sorter:"string"},   //width:890
+              {title:"Narration", field:"narration", sorter:"string" },
+              {title:"Debit", field:"debit", sorter:"string" },
+              {title:"Credit", field:"credit", sorter:"string" },
+              {title:"Balance", field:"balance", sorter:"string" },
+              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                   var p=document.createElement("hr");
                    return AccountLedger.getActionField(cell, formatterParams, onRendered); 
