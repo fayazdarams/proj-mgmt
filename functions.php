@@ -770,7 +770,22 @@ case "updatereceipt":
    break;
 
 
-//////////////////////////////////////////////////////////////////////   
+////////////////////////////////////////////// I T E M    L E D G E R ////////////////////////////////////   
+
+
+case "itemledger":
+   $accountId=$_REQUEST["itemId"];
+   $party=$u->query("SELECT * FROM accounts WHERE id=". $accountId);
+   $accountLedger=$u->query("SELECT * FROM item_ledger WHERE accountId=". $accountId);
+
+   echo '{
+       "party": ' . $party. ',
+       "itemLedger":  '.$accountLedger.' 
+          }';
+
+ break;
+
+
      case "dashboardinfo":
             $rs=$u->rawQuery("SELECT 1 from items");
              if($rs){
