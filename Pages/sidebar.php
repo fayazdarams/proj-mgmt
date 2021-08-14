@@ -29,10 +29,10 @@
                 <li>
                 <a  href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
-                             <li><a onclick="showAccountLedger()"><i class="fas fa-chevron-right"></i> Account  Ledger</a></li>
-                             <li><a onclick="showGroupPromotionTable()"><i class="fas fa-chevron-right"></i> Account  Summary</a></li>
-                             <li><a onclick="showReceiptPromotionTable()"><i class="fas fa-chevron-right"></i> Item Ledger</a></li>
-                             <li><a onclick="showReceiptPromotionTable()"><i class="fas fa-chevron-right"></i> Item Summary</a></li>
+                             <li><a onclick="showAccountLedger()"> Account  Ledger</a></li>
+                             <li><a onclick="showGroupPromotionTable()"> Account  Summary</a></li>
+                             <li><a onclick="showItemLedger()"> Item Ledger</a></li>
+                             <li><a onclick="showReceiptPromotionTable()"> Item Summary</a></li>
                     </ul>
                 </li> 
           

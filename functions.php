@@ -774,12 +774,12 @@ case "updatereceipt":
 
 
 case "itemledger":
-   $accountId=$_REQUEST["itemId"];
-   $party=$u->query("SELECT * FROM accounts WHERE id=". $accountId);
-   $accountLedger=$u->query("SELECT * FROM item_ledger WHERE accountId=". $accountId);
+   $itemId=$_REQUEST["itemId"];
+  $item=$u->query("SELECT * FROM items WHERE id=". $itemId);
+   $accountLedger=$u->query("SELECT accounts.name AS party, item_ledger.* FROM item_ledger,accounts  WHERE accounts.id=item_ledger.accountId AND item_ledger.itemId=". $itemId);
 
    echo '{
-       "party": ' . $party. ',
+       "item": ' . $item. ',
        "itemLedger":  '.$accountLedger.' 
           }';
 

@@ -45,15 +45,15 @@ ItemLedger.init = function(){
 
     this.itemName.onselect=function(p){
                 if(p && p!="undefined")
-        AccountsTable.queryServer("../functions.php?action=Itemledger&accountId="+p.id)
+       ItemLedger.queryServer("../functions.php?action=itemledger&itemId="+p.id)
                         .then(function(response) {
-                         // console.log(response);
+                          console.log(response);
                         // console.log(response);
                          
                           response=JSON.parse(response);
                           ItemLedger.print.printData=response;
                           //response=ItemLedgerPrintPage.modify(response);
-                          //ItemLedger.table.setData(response.data);
+                          ItemLedger.table.setData(response.itemLedger);
                          // var debitTotal=response.metadata. debitTotal;
                          // var creditTotal=response.metadata. creditTotal;
                          //    if()
@@ -80,8 +80,8 @@ ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
               {title:"Date", field:"date", sorter:"string"},   //width:890
               {title:"Vch No.", field:"vchrNo", sorter:"string"},   //width:890
               {title:"Party", field:"party", sorter:"string"},   //width:890
-              {title:"Quantity In", field:"quantityIn", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2}  },
-              {title:"Quantity Out", field:"quantityOut", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2} },
+              {title:"Quantity In", field:"quantityIn", sorter:"string", bottomCalc:"sum" },
+              {title:"Quantity Out", field:"quantityOut", sorter:"string", bottomCalc:"sum" },
                          
             ]
 

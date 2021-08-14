@@ -43,13 +43,11 @@
               </td>
       </tr>
       
-    
-
-
+  <!--
       <tr> 
             <td align="center"  height="25"><strong>(From: To:)</strong></td>         
       </tr>
-
+            -->
 
       <tr>
             <td style="padding:0px;" >
@@ -129,16 +127,6 @@
             row=ledger[index];
               
                       str="";
-                      /*
-                       if(row.date && row.date.indexOf(" ")>4)
-                          row.date= row.date.split(" ")[0];
-                          debitTotal+=Number(row.debit);
-                          creditTotal+=Number(row.credit);
-                          if( debitTotal- creditTotal>0)
-                               row.balance= (debitTotal- creditTotal)+" Dr ";
-                           else 
-                           row.balance= (creditTotal - debitTotal)+" Cr ";
-                              */
 
                       var tr=document.createElement("TR");
                       tr.setAttribute("class","AccountLedgerPrintPage_temp");
@@ -154,20 +142,10 @@
                       tr.innerHTML=str;
                       AccountLedgerPrintPage.footer.parentNode.insertBefore(tr,AccountLedgerPrintPage.footer);
           }
-          AccountLedgerPrintPage.debitTotal.innerText=debitTotal;   
-          AccountLedgerPrintPage.creditTotal.innerText=creditTotal; 
-                  if( debitTotal- creditTotal>0){
-                      AccountLedgerPrintPage.crDr.innerText="Debit Balance: ";     
-                       AccountLedgerPrintPage.balance.innerText= (debitTotal- creditTotal);
-                     }
-                else  if( creditTotal - debitTotal >0) { 
-                   AccountLedgerPrintPage.crDr.innerText="Credit Balance: ";     
-                   AccountLedgerPrintPage.balance.innerText= (creditTotal-debitTotal);
-                  }
-                  else {  /// 0
-                  AccountLedgerPrintPage.crDr.innerText="Balance: ";     
-                   AccountLedgerPrintPage.balance.innerText= "0";
-                  }
+          AccountLedgerPrintPage.debitTotal.innerText=modifiedData.metadata.debitTotal;   
+          AccountLedgerPrintPage.creditTotal.innerText=modifiedData.metadata.creditTotal; 
+          AccountLedgerPrintPage.crDr.innerText= modifiedData.metadata.balanceText;    
+          AccountLedgerPrintPage.balance.innerText=  modifiedData.metadata.balance;       
          
     };
 
@@ -187,12 +165,12 @@ ledger.forEach(function(el){
 });
 modifiedData.data.insert(0,{
                  date: "",
-                 type: "",
+                 type: "OP",
                  vchrNo: "",
                  particulars:"Op. Balance",
                  narration:"",
-                 debit:party.openingBalanceDr,
-                 credit:party.openingBalanceCr,
+                 debit:party.openingBalanceDr==0?"":party.openingBalanceDr,
+                 credit:party.openingBalanceCr==0?"":party.openingBalanceCr,
                  balance:""
            });
 
@@ -203,16 +181,33 @@ modifiedData.data.forEach(function(row){
                   row.date= row.date.split(" ")[0];
                   debitTotal+=Number(row.debit);
                   creditTotal+=Number(row.credit);
+                  if(row.debit !=0)
+                  row.debit=NumberFormat(row.debit);
+                  if( row.credit !=0)
+                  row.credit=NumberFormat(row.credit);
                   if( debitTotal- creditTotal>0)
-                       row.balance= (debitTotal- creditTotal)+" Dr ";
+                       row.balance= NumberFormat(debitTotal- creditTotal)+" Dr ";
                    else 
-                   row.balance= (creditTotal - debitTotal)+" Cr ";
+                   row.balance= NumberFormat(creditTotal - debitTotal)+" Cr ";
             // modifiedData.data.push(row);      
       });
 
+      if( debitTotal- creditTotal>0){
+                    modifiedData.metadata.balanceText="Debit Balance: ";     
+                      modifiedData.metadata.balance= NumberFormat(debitTotal- creditTotal);
+                     }
+                else  if( creditTotal - debitTotal >0) { 
+                  modifiedData.metadata.balanceText="Credit Balance: ";     
+                   modifiedData.metadata.balance= NumberFormat(creditTotal-debitTotal);
+                  }
+                  else {  /// 0
+                    modifiedData.metadata.balanceText="Balance: ";     
+                  modifiedData.metadata.balance= 0.00;
+                  }
 
-      modifiedData.metadata.debitTotal= debitTotal;
-      modifiedData.metadata.creditTotal= creditTotal;
+
+      modifiedData.metadata.debitTotal= NumberFormat(debitTotal);
+      modifiedData.metadata.creditTotal= NumberFormat(creditTotal);
     return modifiedData;     
 
 }

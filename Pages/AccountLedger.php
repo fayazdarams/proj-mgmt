@@ -9,7 +9,7 @@
     <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
     </div>
     <div style="display:inline-block; width:250px; position:relative;">
-    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&type=6&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
+    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
     </div>
     <button  data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
   
@@ -17,7 +17,11 @@
 </div>
 <div id="AccountLedgerContainer" class="" style="">
 </div>
+<div class="row">
+  <div class="col-8"></div> 
+  <div data-id="total" class="col-4"></div> 
 
+</div> 
 
 
 
@@ -35,7 +39,7 @@ function filterItemPromotion(el){
 AccountLedger.init = function(){
 
     this.print.onclick=function(e){
-          if(this.printData)
+          if(AccountLedger.partyName.selectedAutocompleteData)
          showAccountLedgerPrintPage(this.printData);
     };
 
@@ -50,6 +54,10 @@ AccountLedger.init = function(){
                           AccountLedger.print.printData=response;
                           response=AccountLedgerPrintPage.modify(response);
                           AccountLedger.table.setData(response.data);
+                         // var debitTotal=response.metadata. debitTotal;
+                         // var creditTotal=response.metadata. creditTotal;
+                         //    if()
+                          AccountLedger.total.innerHTML="<b>"+response.metadata.balanceText+"&nbsp;&nbsp; "+response.metadata.balance+"</b>";
                          // showAccountLedgerPrintPage(response);
                         });
 
@@ -65,7 +73,7 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
-            paginationSize:10,         //allow 7 rows per page of data
+            paginationSize:15,         //allow 7 rows per page of data
             placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns
@@ -85,21 +93,12 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
   };
 
 AccountLedger.refresh=function(){
+  AccountLedger.table.clearData();
+  AccountLedger.partyName.selectedAutocompleteData=null;
+  AccountLedger.partyName.value="";
+ // this.table.s
     return ;
-  var x= AccountLedger.getElementsByClassName("tabulator-table")[0];
-  x.style.height="";
-      this.table.setData("../functions.php?action=getallitempromotions")
-      .then(function(e){
-        //alert("ld") 
-         // var x=document.getElementById("AccountLedgerContainer");
-          var x= AccountLedger.getElementsByClassName("tabulator-table")[0];
-          var pheight=x.getBoundingClientRect().height;
-
-       // console.log(AccountLedger)
-      
-        x.style.height=pheight+"px";
-        
-        })
+ 
   };
 
   
