@@ -259,7 +259,7 @@ input[type=number] {
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
-              {title:"Product Name", field:"name", width:250, editor:"autocomplete",cellEdited:function(cell){
+              {title:"Product Name", field:"name", editor:"autocomplete",cellEdited:function(cell){
                   SalesForm.autoFillSalesRow(cell);
                    Editors.paintRow(cell.getRow(),cell);
                    cell.nav().next();

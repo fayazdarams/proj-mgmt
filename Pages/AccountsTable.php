@@ -25,8 +25,6 @@ var AccountsTable= new DataForm("AccountsTable");
  AccountsTable.init = function(){
     AccountsTable.table = new Tabulator("#allAccountsTableContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
-     // height:120, // set height of table to enable virtual DOM
-           // data:tabledata, //load initial data into table
           //  layout:"fitData", //fit columns to width of table (optional)
               layout:"fitColumns",      //fit columns to width of table
             //responsiveLayout:"hide",  //hide columns that dont fit on the table
@@ -35,8 +33,10 @@ var AccountsTable= new DataForm("AccountsTable");
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true,  
+           // movableColumns:true, 
+           placeholder:"No Data!..", 
            maxHeight:"100%",
+          
       columns:[ //Define Table Columns
               {title:"Name", field:"name", sorter:"string"},   //width:890
               {title:"Print Name", field:"printName", sorter:"string", hozAlign:"left"},

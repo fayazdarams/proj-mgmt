@@ -1,11 +1,17 @@
 <div id="AccountLedger" class="container shadow card  pb-4 pt-3 my-4">
+<div class="row mb-2 mt-0" style="">
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNT LEDGER </b> </div>
+    </div>
+
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-1">
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
     </div>
+    <div style="display:inline-block; width:250px; position:relative;">
     <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&type=6&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">....</button>
+    </div>
+    <button  data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
   
   </div>
 </div>
@@ -27,6 +33,12 @@ function filterItemPromotion(el){
 //traceChildren(AccountLedger,AccountLedger,AccountLedger);
 
 AccountLedger.init = function(){
+
+    this.print.onclick=function(e){
+          if(this.printData)
+         showAccountLedgerPrintPage(this.printData);
+    };
+
     this.partyName.onselect=function(p){
                 if(p && p!="undefined")
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
@@ -35,6 +47,7 @@ AccountLedger.init = function(){
                         // console.log(response);
                          
                           response=JSON.parse(response);
+                          AccountLedger.print.printData=response;
                           response=AccountLedgerPrintPage.modify(response);
                           AccountLedger.table.setData(response.data);
                          // showAccountLedgerPrintPage(response);
@@ -53,7 +66,7 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true,  
+            placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
