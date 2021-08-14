@@ -35,7 +35,7 @@
                              <li><a onclick="showReceiptPromotionTable()"> Item Summary</a></li>
                     </ul>
                 </li> 
-          
+               <!--
                 <li>
                     <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
@@ -49,6 +49,7 @@
 		            <a onclick="showSettings()" style="color: greenyellow;font-family:verdana;font-size:15px;color: greenyellow;";><i class="fas fa-wrench fa-fw"></i> Settings</a>     
                     
                 </li> 
+                    -->
                 
               </ul>
               <a href="../" class="btn btn-info m-2" style="diplay:block; width:80%;">

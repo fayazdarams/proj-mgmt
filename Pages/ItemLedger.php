@@ -78,6 +78,7 @@ ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
            headerSort:false,
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
+              {title:"Type", field:"type", sorter:"string"},
               {title:"Vch No.", field:"vchrNo", sorter:"string"},   //width:890
               {title:"Party", field:"party", sorter:"string"},   //width:890
               {title:"Quantity In", field:"quantityIn", sorter:"string", bottomCalc:"sum" },
