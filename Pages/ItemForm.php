@@ -39,7 +39,7 @@
   
   <fieldset class="card px-0 pb-2" style="">
     <legend class="ml-0 p-1  text-left card" style="color:#495057; display:inline-block; font-size:0.9em; width:inherit; background-color:#e9ecef"> Item Description </legend>
-    <textarea data-field="description" data-id="description" style="border-width:0px;" rows=4></textarea>
+    <textarea data-focus=" " data-field="description" data-id="description" style="border-width:0px;" rows=4></textarea>
 
    </fieldset>
 
@@ -61,7 +61,7 @@
     <div class="row m-1">
             <div class="col-7">  Unit </div>
               <div class="col">
-              <select data-field="unitId" data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
+              <select  data-field="unitId" data-focus=" " data-id="unit" style="max-width:150px;" class="form-control form-control-sm" >
               <?php
             $rs=$u->rawQuery("SELECT * FROM units ORDER BY id");
              while($row = mysqli_fetch_row($rs)){
@@ -146,12 +146,12 @@
 
 <!-- THRESHOLD  -->
 <fieldset class="card px-2  pb-2" style="">
-    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input data-id="enableCriticalLevel" type="checkbox" /> </legend>
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">Enable Critical Level&nbsp;<input data-focus=" " data-id="enableCriticalLevel" type="checkbox" /> </legend>
     
     <div class="row m-1">
          <div class="col-8">Minimum Stock Level(Qty)</div>
               <div class="col">
-              <input data-focus=" " data-field="minStockLevel" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
+              <input  data-focus=" " data-field="minStockLevel" data-id="minStockLevel" disabled="true" style="max-width:80px;" type="number" value="0" class="form-control form-control-sm" placeholder="">
     </div>  
     </div>
 
@@ -169,7 +169,7 @@
 <!--  THRESHOLD  END -->
 
     <div class="text-center pt-4 pr-4">
-      <button data-id="save" type="button" class="btn btn-success">Save</button>
+      <button  data-id="save" data-focus=" " type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
      <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">

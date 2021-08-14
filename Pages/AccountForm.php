@@ -196,7 +196,7 @@ input[type=number] {
 
 
     <div class="text-center pt-4 pr-4">
-      <button data-id="save" type="button" class="btn btn-success">Save</button>
+      <button data-focus=" " data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
     </div>
      <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
@@ -279,6 +279,11 @@ input[type=number] {
             rval=false;
             AccountForm.showError("Empty Account Name");
             this.name.focus();
+         }
+        else if(this.openingBalance.value.length==0){
+            rval=false;
+            AccountForm.showError("Opening balance is empty");
+            this.openingBalance.focus();
          }
          
            return rval;
