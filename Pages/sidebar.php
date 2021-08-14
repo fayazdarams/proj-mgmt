@@ -49,6 +49,8 @@
 		            <a onclick="showSettings()" style="color: greenyellow;font-family:verdana;font-size:15px;color: greenyellow;";><i class="fas fa-wrench fa-fw"></i> Settings</a>     
                     
                 </li> 
-    
+                
               </ul>
+              <a href="../" class="btn btn-info m-2" style="diplay:block; width:80%;">
+          <span class="glyphicon glyphicon-log-out"></span> Log out</a>
 </nav>
