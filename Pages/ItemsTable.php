@@ -89,6 +89,8 @@ function filterItems(){
      var edit=document.createElement("span");
      var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
+       edit.setAttribute("title","View/Edit");
+       del.setAttribute("title","Delete");  
        edit.onclick=function(){
              // console.log(cell);
              showItem(cell._cell.row.data);

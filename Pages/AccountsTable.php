@@ -64,7 +64,10 @@ var AccountsTable= new DataForm("AccountsTable");
      var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        var ledger=document.createElement("span");
-       ledger.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");  
+       ledger.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3"); 
+       edit.setAttribute("title","View/Edit");
+       ledger.setAttribute("title","Print Account Ledger" );
+       del.setAttribute("title","Delete");  
        edit.onclick=function(){
              // console.log(cell);
              showAccount(cell._cell.row.data);
