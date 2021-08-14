@@ -422,6 +422,8 @@ include "SalesTable.php";
 include "SalesForm.php";
 include "PurchaseTable.php";
 include "PurchaseForm.php";
+include "AccountLedger.php";
+
 
 include "receiptSingleEntryTable.php";
 include "receiptSingleEntryForm.php";
@@ -434,6 +436,7 @@ include "SalesPrintPage.php";
 include "PaymentPrintPage.php";
 include "ReceiptPrintPage.php";
 include "AccountLedgerPrintPage.php";
+include "ItemLedgerPrintPage.php";
 ?>
 </div>
 
@@ -470,7 +473,7 @@ ReceiptSingleEntryTable.init();
 ReceiptSingleEntryForm.init();
 PaymentSingleEntryTable.init();
 PaymentSingleEntryForm.init();
-
+AccountLedger.init();
 SettingsForm.init();
 
 
@@ -645,6 +648,14 @@ function showReceiptPrintPage(data){
   ReceiptPrintPage.populate(data);
   printPage(ReceiptPrintPage); 
 }
+
+function showAccountLedger(){
+ clearMainContainer();
+   mainContainer.appendChild(AccountLedger.getRoot());
+   AccountLedger.refresh();  
+
+}
+
 // AccountLedgerPrintPage
 function showAccountLedgerPrintPage(data){
   AccountLedgerPrintPage.populate(data);

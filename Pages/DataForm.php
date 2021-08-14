@@ -30,7 +30,12 @@ class DataForm{
       });
      }
     
-
+    // registerAutocomplete
+    var _this=this;
+    root.querySelectorAll("[data-autocomplete-url]").forEach(function(el){
+        _this.registerAutocomplete(el);
+        
+    }); 
     
   }
   
@@ -303,8 +308,11 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
   populateList();
 
   function setFinalData(){
-    if(inp.selectedAutocompleteData)
+    if(inp.selectedAutocompleteData){
          inp.value=inp.selectedAutocompleteData[k];
+         if(inp.onselect)
+            inp.onselect(inp.selectedAutocompleteData);
+         }
      else 
      inp.value="";   
   }

@@ -80,7 +80,7 @@ var AccountsTable= new DataForm("AccountsTable");
          var rowData=cell.getRow().getData();
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+rowData.id)
                         .then(function(response) {
-                          console.log(response);
+                         // console.log(response);
                           response=JSON.parse(response);
                           showAccountLedgerPrintPage(response);
                         });
