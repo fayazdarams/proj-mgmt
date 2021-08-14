@@ -62,7 +62,7 @@
                                 <td width="20%" class="ItemLedgerPrintPage-heading"><strong>Quantity In</strong></td>
                                 <td width="20%" class="ItemLedgerPrintPage-heading"><strong>Quantity Out</strong></td>
                           </tr>
-
+                                    calsc
                           <tr data-id="footer" height="35" style="border-top: #c8c8c8 1px solid;">
                                 <td colspan="4" class="ItemLedgerPrintPage"></td>
                                 <td colspan="1" align="center" class="ItemLedgerPrintPage"><strong>Total</strong></td>
