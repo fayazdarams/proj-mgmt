@@ -43,7 +43,6 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
            // movableColumns:true,  
            dataTree:true,
           dataTreeStartExpanded:true,
-           //dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
            //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
            dataTreeChildIndent:75, //indent child rows by 15 px
            rowClick:function(e,row){ row.treeToggle();}, 

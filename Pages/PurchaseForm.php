@@ -258,7 +258,7 @@ var nameEditorParams={
          // movableColumns:true,  
     columns:[ //Define Table Columns
             {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
-            {title:"Product Name", field:"name", width:250, editor:"autocomplete",cellEdited:function(cell){
+            {title:"Product Name", field:"name",  editor:"autocomplete",cellEdited:function(cell){
                 PurchaseForm.autoFillpurchaseRow(cell);
                  Editors.paintRow(cell.getRow(),cell);
                  cell.nav().next();
@@ -318,8 +318,6 @@ var nameEditorParams={
                    p.setAttribute("class","text-danger pl-1");
                    p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                    p.onclick=function(e){
-                    // cell.getTable()
-                    
                      if(rowData.serialNumber){
                        // alert("ser"+rowData.serialNumber);
                        if(confirm("Delte entry?"))
@@ -384,9 +382,7 @@ var sundryEditorParams={
                     values:[
                         {label:"Discount",value:6},
                         {label:"IGST",value:7}
-                        
                         ]
-                   
                    // searchingPlaceholder:"Filtering ...", //set the search placeholder
                    // emptyPlaceholder:"(Not found)", //set the empty list placeholder
                     };

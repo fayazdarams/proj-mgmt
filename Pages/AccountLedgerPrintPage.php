@@ -100,9 +100,11 @@
         
         console.log(obj);
         var party;
-        var ledger;    
+        var ledger;  
+
+        var modifiedData= AccountLedgerPrintPage.modify(obj); 
           party=obj.party[0];  
-          ledger= obj.accountLedger;        
+          ledger= modifiedData.data;        
         //  AccountLedgerPrintPage=obj.AccountLedgerPrintPage;
                 
                                           
@@ -116,19 +118,10 @@
          var tr=document.createElement("TR");
           var str="";
           var index=0;
-           ledger.insert(0,{
-                 date: "",
-                 type: "",
-                 vchrNo: "",
-                 particulars:"Op. Balance",
-                 narration:"",
-                 debit:party.openingBalanceDr,
-                 credit:party.openingBalanceCr,
-                 balance:""
-           });
+         
           var length= ledger.length;
 
-          var row, debitTotal=0, creditTotal=0;
+          var row, debitTotal= modifiedData.metadata.debitTotal, creditTotal= modifiedData.metadata.creditTotal;
           
           $(".AccountLedgerPrintPage_temp").remove();
           for(index=0;index<length;index++)
@@ -136,6 +129,7 @@
             row=ledger[index];
               
                       str="";
+                      /*
                        if(row.date && row.date.indexOf(" ")>4)
                           row.date= row.date.split(" ")[0];
                           debitTotal+=Number(row.debit);
@@ -144,6 +138,7 @@
                                row.balance= (debitTotal- creditTotal)+" Dr ";
                            else 
                            row.balance= (creditTotal - debitTotal)+" Cr ";
+                              */
 
                       var tr=document.createElement("TR");
                       tr.setAttribute("class","AccountLedgerPrintPage_temp");
@@ -179,7 +174,18 @@
 AccountLedgerPrintPage.modify=function(data){
 var ledger=data.accountLedger;
 var party=data.party[0]; 
-  ledger.insert(0,{
+  
+   var length= ledger.length;
+var modifiedData={
+    data:[],
+    metadata:{}
+};
+ledger.forEach(function(el){
+  var o={};
+  Object.assign(o,el);
+  modifiedData.data.push(o);  
+});
+modifiedData.data.insert(0,{
                  date: "",
                  type: "",
                  vchrNo: "",
@@ -189,14 +195,10 @@ var party=data.party[0];
                  credit:party.openingBalanceCr,
                  balance:""
            });
-   var length= ledger.length;
-var modifiedData={
-    data:[],
-    metadata:{}
-};
+
 var  debitTotal=0, creditTotal=0;
-for(var i=0;i<length;i++){
-         var  row=ledger[i];
+modifiedData.data.forEach(function(row){
+        // var  row=ledger[i];
                if(row.date && row.date.indexOf(" ")>4)
                   row.date= row.date.split(" ")[0];
                   debitTotal+=Number(row.debit);
@@ -205,8 +207,10 @@ for(var i=0;i<length;i++){
                        row.balance= (debitTotal- creditTotal)+" Dr ";
                    else 
                    row.balance= (creditTotal - debitTotal)+" Cr ";
-             modifiedData.data.push(row);      
-      }
+            // modifiedData.data.push(row);      
+      });
+
+
       modifiedData.metadata.debitTotal= debitTotal;
       modifiedData.metadata.creditTotal= creditTotal;
     return modifiedData;     

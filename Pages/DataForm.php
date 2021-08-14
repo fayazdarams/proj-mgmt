@@ -14,6 +14,7 @@ class DataForm{
   this.children=root.querySelectorAll("[data-id]");
   this.dataFields=root.querySelectorAll("[data-field]"); 
   this.focusFields=root.querySelectorAll("[data-focus]"); 
+  this.firstFocus=root.querySelectorAll("[data-first-focus]"); 
   this.children.forEach(function(el){
     Object.defineProperty(ref,el.getAttribute("data-id"),{value:el,writable:false});
     });
@@ -21,7 +22,8 @@ class DataForm{
      for(var i=0;i<len;i++){
      
       this.focusFields[i].nextFocusField= this.focusFields[i+1];
-      this.focusFields[i].addEventListener("keyup",function(e){
+      this.focusFields[i].addEventListener("keydown",function(e){
+        console.log("down");
         if(!e.shiftKey && !e.ctrlKey && e.which==13){
          // var next= _this.focusFields[i+1];
           e.target.nextFocusField.focus();
@@ -45,9 +47,21 @@ DataForm.prototype.getRoot=function(){
     return this.root;
 }
 
+DataForm.prototype.focus=function(){
+  var _this=this;
+  setTimeout(function(){
+    //console.log(_this.firstFocus);
+    if(_this.firstFocus.length>0)
+       _this.firstFocus[0].focus();
+     else if(_this.focusFields.length>0)
+       _this.focusFields[0].focus();
+  },100);
+   
+}
+
 DataForm.prototype.clear=function(){
-      if(this.messageBox)
-      this.messageBox.style.visibility="hidden";
+     // if(this.messageBox)
+     // this.messageBox.style.visibility="hidden";
      this.dataFields.forEach(function(tag){
                 switch(tag.nodeName.toLowerCase()){
                   case "input":

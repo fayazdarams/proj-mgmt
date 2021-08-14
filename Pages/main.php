@@ -152,14 +152,15 @@ body {
   display: inline-block;
 }
 
-.autocomplete-items {
+.autocomplete-items {  /*  Set Parent node's position to relative */
   position: absolute;
   border: 1px solid #d4d4d4;
   border-bottom: none;
   border-top: none;
   z-index: 99;
+  width:inherit;
   /*position the autocomplete items to be the same width as the container:*/
-  top: 100%;
+ 
   left: 0;
   right: 0;
 }
@@ -203,6 +204,8 @@ body {
      // alert("P");  
        $("#sidebar ul li").on("click",function(){
         $("#sidebar ul li").attr("class","");
+       // $("#sidebar ul li ul").attr("class","list-unstyled collapse");
+        
            $(this).attr("class","active");
        })
       });
