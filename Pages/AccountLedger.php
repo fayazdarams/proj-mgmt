@@ -1,17 +1,27 @@
 <div id="AccountLedger" class="container shadow card  pb-4 pt-3 my-4">
+<div class="row mb-2 mt-0" style="">
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNT LEDGER </b> </div>
+    </div>
+
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-1">
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
     </div>
-    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&type=6&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">....</button>
+    <div style="display:inline-block; width:250px; position:relative;">
+    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
+    </div>
+    <button  data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
   
   </div>
 </div>
 <div id="AccountLedgerContainer" class="" style="">
 </div>
+<div class="row">
+  <div class="col-8"></div> 
+  <div data-id="total" class="col-4"></div> 
 
+</div> 
 
 
 
@@ -27,6 +37,12 @@ function filterItemPromotion(el){
 //traceChildren(AccountLedger,AccountLedger,AccountLedger);
 
 AccountLedger.init = function(){
+
+    this.print.onclick=function(e){
+          if(AccountLedger.partyName.selectedAutocompleteData)
+         showAccountLedgerPrintPage(this.printData);
+    };
+
     this.partyName.onselect=function(p){
                 if(p && p!="undefined")
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
@@ -35,8 +51,13 @@ AccountLedger.init = function(){
                         // console.log(response);
                          
                           response=JSON.parse(response);
+                          AccountLedger.print.printData=response;
                           response=AccountLedgerPrintPage.modify(response);
                           AccountLedger.table.setData(response.data);
+                         // var debitTotal=response.metadata. debitTotal;
+                         // var creditTotal=response.metadata. creditTotal;
+                         //    if()
+                          AccountLedger.total.innerHTML="<b>"+response.metadata.balanceText+"&nbsp;&nbsp; "+response.metadata.balance+"</b>";
                          // showAccountLedgerPrintPage(response);
                         });
 
@@ -52,8 +73,8 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
-            paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true,  
+            paginationSize:15,         //allow 7 rows per page of data
+            placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
@@ -72,21 +93,12 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
   };
 
 AccountLedger.refresh=function(){
+  AccountLedger.table.clearData();
+  AccountLedger.partyName.selectedAutocompleteData=null;
+  AccountLedger.partyName.value="";
+ // this.table.s
     return ;
-  var x= AccountLedger.getElementsByClassName("tabulator-table")[0];
-  x.style.height="";
-      this.table.setData("../functions.php?action=getallitempromotions")
-      .then(function(e){
-        //alert("ld") 
-         // var x=document.getElementById("AccountLedgerContainer");
-          var x= AccountLedger.getElementsByClassName("tabulator-table")[0];
-          var pheight=x.getBoundingClientRect().height;
-
-       // console.log(AccountLedger)
-      
-        x.style.height=pheight+"px";
-        
-        })
+ 
   };
 
   

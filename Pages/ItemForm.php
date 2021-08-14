@@ -211,6 +211,7 @@ ItemForm.init = function(){
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save"; 
         this.cancel.onclick=showAllItems;
+        this.focus();   
        }
        ItemForm.editItem=function(obj){
             this.clear();
@@ -221,7 +222,8 @@ ItemForm.init = function(){
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
-            this.cancel.onclick= showAllItems;         
+            this.cancel.onclick= showAllItems;   
+            this.focus();      
        }
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
@@ -271,7 +273,7 @@ ItemForm.init = function(){
    ItemForm.sendData("../functions.php?action=updateitem&")
      .then(function(res){
           res=JSON.parse(res);
-          console.log(res);
+         // console.log(res);
            if(res.success)
             ItemForm.showSuccess(res.message);
             else
@@ -288,8 +290,10 @@ ItemForm.init = function(){
           .then(
             function(response){
               var obj=JSON.parse(response);
-              if(obj.success)
+              if(obj.success){
                 ItemForm.showSuccess(obj.message);
+                ItemForm.clear();
+              }
               else
                 ItemForm.showError(obj.message);  
             },

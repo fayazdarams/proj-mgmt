@@ -138,7 +138,7 @@ input[type=number] {
        
        <div class="col-4"> <input  data-focus="11" data-id="openingBalance" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
-          <select class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
+          <select data-focus=" " class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
               <option value="2">Dr.</option>
           </select>
@@ -228,13 +228,13 @@ input[type=number] {
       } ;
     this.name.onkeyup=function(e){
            AccountForm.printName.value=AccountForm.name.value;
-           console.log(e);
+          // console.log(e);
             };
 
 
           this.mobile.onkeyup=function(e){
            AccountForm.whatsapp.value=AccountForm.mobile.value; 
-           console.log(e);
+          // console.log(e);
             };
 
            
@@ -244,17 +244,13 @@ input[type=number] {
        
 
        AccountForm.newAccount = function(){
-        
         this.save.onclick=function(){AccountForm.saveAccount();};
         this.clear(); 
-         
         AccountForm.openingBalance.value="";
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
          this.cancel.onclick=showAccountsTable;
-          //this.name.onload
-         // AccountForm.name.focus();
-         setTimeout(function(){  AccountForm.name.focus();},100);    
+        this.focus();
        }
        AccountForm.editAccount=function(obj){
             AccountForm.clear();
@@ -268,7 +264,8 @@ input[type=number] {
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Account");  
-            this.cancel.onclick= showAccountsTable;         
+            this.cancel.onclick= showAccountsTable;   
+            this.focus();      
        }
  AccountForm.setTitle= function(t){
            this.title.innerHTML=t;

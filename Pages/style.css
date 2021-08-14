@@ -96,8 +96,9 @@ a:focus {
     cursor:default;
 }
 
-#sidebar ul li.active>a,
-a[aria-expanded="true"] {
+#sidebar ul li.active>a
+/*,
+a[aria-expanded="true"] */ {
     color: #7386D5;
     background: #fff;
 }
@@ -115,9 +116,9 @@ a[data-toggle="collapse"] {
 }
 
 ul ul a {
-    font-size: 0.9em !important;
-    padding-left: 30px !important;
-    background: #6d7fcc;
+    font-size: 0.8em !important;
+    padding-left: 10px !important;
+   
 }
 
 ul.CTAs {

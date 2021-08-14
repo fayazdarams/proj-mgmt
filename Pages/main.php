@@ -152,14 +152,15 @@ body {
   display: inline-block;
 }
 
-.autocomplete-items {
+.autocomplete-items {  /*  Set Parent node's position to relative */
   position: absolute;
   border: 1px solid #d4d4d4;
   border-bottom: none;
   border-top: none;
   z-index: 99;
+  width:inherit;
   /*position the autocomplete items to be the same width as the container:*/
-  top: 100%;
+ 
   left: 0;
   right: 0;
 }
@@ -203,6 +204,8 @@ body {
      // alert("P");  
        $("#sidebar ul li").on("click",function(){
         $("#sidebar ul li").attr("class","");
+       // $("#sidebar ul li ul").attr("class","list-unstyled collapse");
+        
            $(this).attr("class","active");
        })
       });
@@ -370,7 +373,9 @@ $(document).ready(function(){
 function adjustHeight(){
   //$("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
 }
-
+function NumberFormat(n){
+ return Number(n).toFixed(2);
+}
 
   function toggleSidebar(){
      if(sidebar.style.marginLeft)
@@ -423,7 +428,7 @@ include "SalesForm.php";
 include "PurchaseTable.php";
 include "PurchaseForm.php";
 include "AccountLedger.php";
-
+include "ItemLedger.php";
 
 include "receiptSingleEntryTable.php";
 include "receiptSingleEntryForm.php";
@@ -474,6 +479,7 @@ ReceiptSingleEntryForm.init();
 PaymentSingleEntryTable.init();
 PaymentSingleEntryForm.init();
 AccountLedger.init();
+ItemLedger.init();
 SettingsForm.init();
 
 
@@ -656,11 +662,21 @@ function showAccountLedger(){
 
 }
 
+function showItemLedger(){
+ clearMainContainer();
+   mainContainer.appendChild(ItemLedger.getRoot());
+   ItemLedger.refresh();  
+
+}
+
 // AccountLedgerPrintPage
 function showAccountLedgerPrintPage(data){
   AccountLedgerPrintPage.populate(data);
   printPage(AccountLedgerPrintPage); 
 }
+
+
+
 
 function printPage(page){
      // page.populate(data); 
@@ -683,28 +699,6 @@ function printPage(page){
 
 
 
-function printAccountLedger(obj)
-{
-         accountLedger.populate(obj);
-     var c=document.createElement("DIV");
-       c.setAttribute("id","printDialog");
-       c.setAttribute("style"," width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-     // c.innerHTML=response;
-     c.appendChild(accountLedger.getRoot());
-     accountLedger.show();
-      document.body.appendChild(c);
-
-      window.onafterprint= function(){
-        accountLedger.hide();
-         document.body.appendChild(accountLedger.getRoot());
-          var d=document.getElementById("printDialog");
-            if(d){
-            d.parentNode.removeChild(d);
-            }
-        }
-      window.print();
-        }
-    // alert(response);
 
 
 

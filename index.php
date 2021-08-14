@@ -36,7 +36,7 @@ include "user.php";
 
 </head>
 
-<body class="bg-gradient-primary">
+<body id="Login" class="bg-gradient-primary">
 
   <div class="container">
 
@@ -59,13 +59,13 @@ include "user.php";
                   </div>
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
-                        <input id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
+                        <input data-first-focus=" " data-focus=" " id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
                     </div>
                     <div class="form-group">
-                        <input  disabled="true" id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
+                        <input  disabled="true" data-focus=" " id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
                     </div>
                     
-                    <button disabled="true" id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
+                    <button disabled="true" data-focus=" " id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
                     <hr>
                    <div class="text-center">
                     <div id="message" style="visibility:hidden;color:red;" class="medium"></div>
@@ -82,8 +82,14 @@ include "user.php";
     </div>
 
   </div>
+  <?php
+
+include "pages/DataForm.php";
+?>
 
 <script>
+
+var Login=new DataForm("Login");
 
 (function(){
 
@@ -97,7 +103,6 @@ uname.onkeyup=function(){
 pswd.onkeyup=function(){
  adjustLogin();
 }
-
 
 
 
@@ -132,15 +137,10 @@ function login()
 var uname=document.getElementById("uname");
 var pswd=document.getElementById("pswd");
 var message=document.getElementById("message");
-var xhttp = new XMLHttpRequest();
-  xhttp.onreadystatechange = function()
-   {
-    if (this.readyState == 4 && this.status == 200) {
-       console.log(this.responseText);
-      var obj=JSON.parse(this.responseText);
+Login.queryServer( "functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value)
+.then(function(response){
+  var obj=JSON.parse(response);
        if(obj.verified){
-         // uname.value="";
-         // pswd.value="";
            if(obj.expiryAlert)
              alert(obj.message);
           window.location=obj.redirect;
@@ -149,10 +149,8 @@ var xhttp = new XMLHttpRequest();
          message.style.visibility="visible";
          message.innerHTML=obj.message;
        }
-    }
-  };
-  xhttp.open("GET", "functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value, true);
-  xhttp.send();
+
+});
 
 }
 

@@ -29,13 +29,13 @@
                 <li>
                 <a  href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
-                             <li><a onclick="showAccountLedger()"><i class="fas fa-chevron-right"></i> Account  Ledger</a></li>
-                             <li><a onclick="showGroupPromotionTable()"><i class="fas fa-chevron-right"></i> Account  Summary</a></li>
-                             <li><a onclick="showReceiptPromotionTable()"><i class="fas fa-chevron-right"></i> Item Ledger</a></li>
-                             <li><a onclick="showReceiptPromotionTable()"><i class="fas fa-chevron-right"></i> Item Summary</a></li>
+                             <li><a onclick="showAccountLedger()"> Account  Ledger</a></li>
+                             <li><a onclick="showGroupPromotionTable()"> Account  Summary</a></li>
+                             <li><a onclick="showItemLedger()"> Item Ledger</a></li>
+                             <li><a onclick="showReceiptPromotionTable()"> Item Summary</a></li>
                     </ul>
                 </li> 
-          
+               <!--
                 <li>
                     <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
@@ -49,6 +49,9 @@
 		            <a onclick="showSettings()" style="color: greenyellow;font-family:verdana;font-size:15px;color: greenyellow;";><i class="fas fa-wrench fa-fw"></i> Settings</a>     
                     
                 </li> 
-    
+                    -->
+                
               </ul>
+              <a href="../" class="btn btn-info m-2" style="diplay:block; width:80%;">
+          <span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</a>
 </nav>

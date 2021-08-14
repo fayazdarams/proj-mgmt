@@ -42,7 +42,7 @@ PurchaseTable.filter=function(el)
             paginationSize:10,         //allow 7 rows per page of data
            // movableColumns:true,  
            dataTree:true,
-          // dataTreeStartExpanded:true,
+           dataTreeStartExpanded:true,
           // dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
