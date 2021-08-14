@@ -116,7 +116,8 @@ input[type=number] {
    SalesForm.newSale=function(){
        this.clear();
        SalesForm.account.selectedAutocompleteData=null;
-
+       this.save.innerHTML="save";
+        this.title.innerHTML="New Sale Vochure";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
        if(this.dateTime.hasAttribute("disabled"))
@@ -149,6 +150,8 @@ input[type=number] {
 
    SalesForm.editSale=function(obj){
     this.clear();
+    this.save.innerHTML="update";
+    this.title.innerHTML="UPDATE Sale Vochure";
    this.save.onclick=function(){SalesForm.updateSale()};
 
     this.account.setAttribute("disabled","true");
