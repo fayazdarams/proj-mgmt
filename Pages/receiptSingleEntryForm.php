@@ -242,6 +242,7 @@ var validateAmount = function(cell,value)
     if (Number(value) < 1 )  
     { 
         ReceiptSingleEntryForm.showError("Amount can not be empty or zero");  
+       // cell.getElement().focus();
         return false;
     }
    
@@ -355,9 +356,12 @@ var validateAmount = function(cell,value)
                     },
                     
                     {
-                    title: "Remarks", field: "remarks",    editor: "input",  editable:editCheck,
-                        cellEdited:function(cell){ cell.nav().next();},
-                        cellEditCancelled:function(cell){  cell.nav().next(); }
+                    title: "Remarks", field: "remarks", editor: Editors.input,editorParams:{
+
+                        properties:{type:"text"}
+                    },  editable:editCheck,
+                       // cellEdited:function(cell){ cell.nav().next();},
+                       // cellEditCancelled:function(cell){  cell.nav().next();  }
                     },
                    
                     {field:"ac",width:70, formatter:function(cell, formatterParams, onRendered){
