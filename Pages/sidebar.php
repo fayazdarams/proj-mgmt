@@ -53,5 +53,5 @@
                 
               </ul>
               <a href="../" class="btn btn-info m-2" style="diplay:block; width:80%;">
-          <span class="glyphicon glyphicon-log-out"></span> Log out</a>
+          <span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</a>
 </nav>

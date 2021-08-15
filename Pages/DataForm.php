@@ -74,6 +74,10 @@ DataForm.prototype.clear=function(){
                  //   tag.value="";
                   break;
 
+                  default: 
+                  //  tag.innerHTML="";
+                  break;
+
                  
                 }
        
