@@ -691,6 +691,7 @@ function printPage(page){
        page.show();
         document.body.appendChild(c);
         window.onafterprint= function(){
+          
         page.hide();
         document.body.appendChild(page.getRoot());
         var d=document.getElementById("printDialog");

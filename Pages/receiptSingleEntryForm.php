@@ -473,8 +473,8 @@ var validateAmount = function(cell,value)
             receiptData:JSON.stringify(receiptTableData)
         };
         
-        console.log(receiptTableData);
-        console.log(totalData.receiptData);
+       // console.log(receiptTableData);
+       // console.log(totalData.receiptData);
         ReceiptSingleEntryForm.sendJSON("../functions.php?action=savereceipt",totalData)
         .done(function(res)
         {

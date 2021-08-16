@@ -1,4 +1,4 @@
-<div id="AccountLedger" class="container shadow card  pb-4 pt-3 my-4">
+<div id="AccountLedger" class="container shadow card  pb-1 pt-1 my-1">
 <div class="row mb-2 mt-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNT LEDGER </b> </div>
     </div>
