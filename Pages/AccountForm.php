@@ -136,7 +136,7 @@ input[type=number] {
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
        
-       <div class="col-4"> <input  data-focus="11" data-id="openingBalance" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col-4"> <input  data-focus="11" data-id="openingBalance" min="0" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
           <select data-focus=" " class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
@@ -282,7 +282,12 @@ input[type=number] {
             AccountForm.showError("Opening balance is empty");
             this.openingBalance.focus();
          }
-         
+         else if(this.openingBalance.value< 0){
+            rval=false;
+            AccountForm.showError("Opening balance can't be -ve");
+            this.openingBalance.focus();
+         }
+
            return rval;
           
        }
@@ -303,6 +308,7 @@ input[type=number] {
               if(obj.success){
                 AccountForm.showSuccess(obj.message);
                 AccountForm.clear(); 
+                AccountForm.openingBalance.value="";
               }
                
               else
@@ -336,10 +342,10 @@ AccountForm.updateAccount=function(){
        
 AccountForm.adjustCrDr=function(obj){
     if(obj){
-       if(obj.openingBalanceCr>0){
+       if(obj.openingBalanceCr>=0){
         AccountForm.openingBalance.value=obj.openingBalanceCr;
         AccountForm.openingBalanceCrDr.value=1;
-       }else if(obj.openingBalanceDr>0){
+       }else if(obj.openingBalanceDr>=0){
         AccountForm.openingBalance.value=obj.openingBalanceDr;
         AccountForm.openingBalanceCrDr.value=2;
        } 
