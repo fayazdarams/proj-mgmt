@@ -136,7 +136,7 @@ input[type=number] {
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
        
-       <div class="col-4"> <input  data-focus="11" data-id="openingBalance" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col-4"> <input  data-focus="11" data-id="openingBalance" min="0" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
           <select data-focus=" " class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
@@ -197,7 +197,7 @@ input[type=number] {
 
     <div class="text-center pt-4 pr-4">
       <button data-focus=" " data-id="save" type="button" class="btn btn-success">Save</button>
-      <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+      <button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
     </div>
      <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
        Indicates a successful action
@@ -263,9 +263,9 @@ input[type=number] {
                       
                       };
             this.save.innerHTML="Update";          
-            this.setTitle("Update Account");  
-            this.cancel.onclick= showAccountsTable;   
-            this.focus();      
+            this.setTitle("Update Account"); 
+            this.cancel.onclick= showAccountsTable;
+             this.focus();      
        }
  AccountForm.setTitle= function(t){
            this.title.innerHTML=t;
@@ -277,12 +277,22 @@ input[type=number] {
             AccountForm.showError("Empty Account Name");
             this.name.focus();
          }
+         else if(this.printName.value.length==0){
+           rval=false;
+           AccountForm.showError("Empty print name");
+           this.printName.focus();
+         }
         else if(this.openingBalance.value.length==0){
             rval=false;
             AccountForm.showError("Opening balance is empty");
             this.openingBalance.focus();
          }
-         
+         else if(this.openingBalance.value< 0){
+            rval=false;
+            AccountForm.showError("Opening balance can't be -ve");
+            this.openingBalance.focus();
+         }
+
            return rval;
           
        }
@@ -303,6 +313,7 @@ input[type=number] {
               if(obj.success){
                 AccountForm.showSuccess(obj.message);
                 AccountForm.clear(); 
+                AccountForm.openingBalance.value="";
               }
                
               else
@@ -336,10 +347,10 @@ AccountForm.updateAccount=function(){
        
 AccountForm.adjustCrDr=function(obj){
     if(obj){
-       if(obj.openingBalanceCr>0){
+       if(obj.openingBalanceCr>=0){
         AccountForm.openingBalance.value=obj.openingBalanceCr;
         AccountForm.openingBalanceCrDr.value=1;
-       }else if(obj.openingBalanceDr>0){
+       }else if(obj.openingBalanceDr>=0){
         AccountForm.openingBalance.value=obj.openingBalanceDr;
         AccountForm.openingBalanceCrDr.value=2;
        } 

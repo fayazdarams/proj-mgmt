@@ -5,11 +5,12 @@
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 
 <div class="input-group input-group mb-1">
+<button onclick="showItem()" data-id="vbvbvb" type="button" class="btn btn-success mr-3">Add new Item</button>
+
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
     <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="filterItems()" id="filterName" type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showItem()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Item</button>
   </div>
 
 		</div>

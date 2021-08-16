@@ -560,25 +560,34 @@ case "getpurchase":
 
 ///////////////////////////////////////////////// R E C E I P T /////////////////////////////////////////////////////
        
+
 case "savereceipt":
    $receipt=json_decode($_POST['receiptData']);
    // echo  $salesDetails[0]->;
+            
    $err=false;
- foreach ($receipt as $row) {
-     $row->entryDate= date("Y-m-d H:i:s");
-     $str= getParams($row);
-     if(! $u->rawQuery("INSERT INTO receipts VALUES$str"))
-     {
-        $err=true;
-     }
-        
+   $index=0;
+   $str="";
+  
+  
+   foreach ($receipt as $row)
+   {
+      if($index>0)
+       $str.=",";
+       $str.= getParams($row); 
+       $index++;             
   }
+  if(! $u->rawQuery("INSERT INTO receipts VALUES$str;"))      {   $err=true;    }
+
   if($err)
       echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
     else
        echo json_encode('{"success":true, "message":"Done!"}');
 
 break;
+
+
+
 
 case "getreceipt":
    //getreceipt&vno
@@ -970,7 +979,8 @@ case "itemledger":
    $ct=0;
    foreach($arr as $key => $val){
       if($key!="action"){   //  $key!="action"
-           if($val=='')
+         
+           if(gettype($val) != 'integer' && $val=="")
              $val='NULL';
              else
              $val="'$val'"; 

@@ -691,7 +691,11 @@ function printPage(page){
        page.show();
         document.body.appendChild(c);
         window.onafterprint= function(){
+<<<<<<< HEAD
           
+=======
+          console.log("After");
+>>>>>>> 31d972ded0fda6924664b9b7681bae717700d40d
         page.hide();
         document.body.appendChild(page.getRoot());
         var d=document.getElementById("printDialog");

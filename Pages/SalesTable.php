@@ -4,7 +4,7 @@
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-0">
-<button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success mr-3"><i class="fas fa-box fa-fw"></i> New Sale</button>
+<button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success mr-3"> New Sale</button>
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
