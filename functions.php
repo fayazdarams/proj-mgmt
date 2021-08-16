@@ -577,7 +577,6 @@ case "savereceipt":
        $str.= getParams($row); 
        $index++;             
   }
-
   if(! $u->rawQuery("INSERT INTO receipts VALUES$str;"))      {   $err=true;    }
 
   if($err)
@@ -980,7 +979,8 @@ case "itemledger":
    $ct=0;
    foreach($arr as $key => $val){
       if($key!="action"){   //  $key!="action"
-           if($val=='')
+         
+           if(gettype($val) != 'integer' && $val=="")
              $val='NULL';
              else
              $val="'$val'"; 
