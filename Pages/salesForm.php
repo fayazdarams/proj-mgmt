@@ -308,7 +308,7 @@ input[type=number] {
                            return rval;
                        
                       }},
-              {title:"Price(Rs)", field:"price",width:120, editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}}, headerSort:false,formatter:clearNotFilledFormatter,cellEdited:function(cell){
+              {title:"Price(Rs)", field:"price",width:120, headerSort:false,formatter:clearNotFilledFormatter,cellEdited:function(cell){
                    var  rowData=cell.getRow().getData();
                    if(!rowData.filled)
                       return "";

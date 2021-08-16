@@ -170,7 +170,7 @@
 
     <div class="text-center pt-4 pr-4">
       <button  data-id="save" data-focus=" " type="button" class="btn btn-success">Save</button>
-      <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+      <button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
     </div>
      <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
        Indicates a successful action
@@ -237,6 +237,11 @@ ItemForm.init = function(){
            // alert("Empty Item Name");
             ItemForm.showError("Empty Item Name");  
             this.name.focus();
+         }
+         else if(this.printName.value.length==0){
+            rval=false;
+            ItemForm.showError("Empty printName");
+            this.printName.focus(); 
          }
        
          else if(this.openingStockQuantity.value.length==0){
