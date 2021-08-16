@@ -1,5 +1,5 @@
 <?php
-
+ date_default_timezone_set("Asia/Kolkata");
 class User{
 
 public $con;
@@ -13,12 +13,17 @@ public $con;
   
   function initConnection(){
     //  echo hash("sha256","admin");
-    //$this->con=mysqli_connect("localhost","cqjkgznz_bill","SjoFIguauVj*");
+
+   // $this->con=mysqli_connect("localhost","cqjkgznz_bill","SjoFIguauVj*"); // 144.76.97.27
     $this->con=mysqli_connect("localhost","root","");
-    mysqli_select_db( $this->con,"cqjkgznz_bill");
-    date_default_timezone_set("Asia/Kolkata");
-    if(!$this->con)
-     echo "Failed to connect: " .mysqli_error($this->con);
+  
+    if($this->con){
+     // echo "connected";
+      mysqli_select_db($this->con,"cqjkgznz_bill");
+
+    }
+    else
+     echo "Failed to connect: " .mysqli_connect_errno();
 
   }
 function loginWithUsernamePassword($u,$p)
