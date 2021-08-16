@@ -1,4 +1,4 @@
-<div id="PurchaseTable" class="container shadow card  pb-4 pt-3 my-4 ">
+<div id="PurchaseTable" class="container shadow card  pb-1 pt-1 my-1 ">
     <div class="row mb-1" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PURCHASE </b> </div>
     </div>  
@@ -39,7 +39,7 @@ PurchaseTable.filter=function(el)
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            //  autoColumns:true,
             pagination:"local",       //paginate the data
-            paginationSize:10,         //allow 7 rows per page of data
+            paginationSize:15,         //allow 7 rows per page of data
            // movableColumns:true,  
            dataTree:true,
            dataTreeStartExpanded:true,
