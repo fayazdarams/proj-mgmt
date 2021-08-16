@@ -47,11 +47,11 @@ ItemLedger.init = function(){
                 if(p && p!="undefined")
        ItemLedger.queryServer("../functions.php?action=itemledger&itemId="+p.id)
                         .then(function(response) {
-                          console.log(response);
-                        // console.log(response);
+                        
                          
                           response=JSON.parse(response);
                           ItemLedger.print.printData=response;
+                          console.log(response);
                           //response=ItemLedgerPrintPage.modify(response);
                           ItemLedger.table.setData(response.itemLedger);
                          // var debitTotal=response.metadata. debitTotal;

@@ -674,6 +674,10 @@ function showAccountLedgerPrintPage(data){
   AccountLedgerPrintPage.populate(data);
   printPage(AccountLedgerPrintPage); 
 }
+function showItemLedgerPrintPage(data){
+  ItemLedgerPrintPage.populate(data);
+  printPage(ItemLedgerPrintPage); 
+}
 
 
 

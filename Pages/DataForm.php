@@ -14,18 +14,16 @@ class DataForm{
   this.children=root.querySelectorAll("[data-id]");
   this.dataFields=root.querySelectorAll("[data-field]"); 
   this.focusFields=root.querySelectorAll("[data-focus]"); 
+  this.clearableFields=root.querySelectorAll("[data-clear]"); 
   this.firstFocus=root.querySelectorAll("[data-first-focus]"); 
   this.children.forEach(function(el){
     Object.defineProperty(ref,el.getAttribute("data-id"),{value:el,writable:false});
     });
     var len=this.focusFields.length-1;
      for(var i=0;i<len;i++){
-     
       this.focusFields[i].nextFocusField= this.focusFields[i+1];
       this.focusFields[i].addEventListener("keydown",function(e){
-        console.log("down");
         if(!e.shiftKey && !e.ctrlKey && e.which==13){
-         // var next= _this.focusFields[i+1];
           e.target.nextFocusField.focus();
         }
          
@@ -60,18 +58,11 @@ DataForm.prototype.focus=function(){
 }
 
 DataForm.prototype.clear=function(){
-     // if(this.messageBox)
-     // this.messageBox.style.visibility="hidden";
      this.dataFields.forEach(function(tag){
                 switch(tag.nodeName.toLowerCase()){
                   case "input":
-                     // if(tag.getAttribute("type"))
                   case "textarea":
                     tag.value="";
-                 // case "email":
-                 // case "address":
-                 // case "number":
-                 //   tag.value="";
                   break;
 
                   default: 
@@ -222,7 +213,9 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
   }
 
 
-  DataForm.prototype.queryServer=function(url){
+  DataForm.prototype.queryServer=function(url,async){
+    if(arguments.length==1)
+       async=true;
     var ref=this;
     var promise=new Promise(function(resolve,reject){
          var xhttp = new XMLHttpRequest();
@@ -235,7 +228,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
                 
                   }
               };
-          xhttp.open("GET", url, true);
+          xhttp.open("GET", url, async);
           xhttp.send();
 
 

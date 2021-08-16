@@ -237,7 +237,6 @@
 //Validate Amount
 var validateAmount = function(cell,value)
 {
-   // console.log ( "Validation on amount",cell.getValue()+" "+cell.getOldValue()+" "+value);
     
     if (Number(value) < 1 )  
     { 

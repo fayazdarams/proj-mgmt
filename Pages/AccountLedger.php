@@ -96,6 +96,7 @@ AccountLedger.refresh=function(){
   AccountLedger.table.clearData();
   AccountLedger.partyName.selectedAutocompleteData=null;
   AccountLedger.partyName.value="";
+  AccountLedger.total.innerHTML="";
  // this.table.s
     return ;
  
