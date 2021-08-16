@@ -19,7 +19,8 @@ public $con;
   
     if($this->con){
      // echo "connected";
-      mysqli_select_db($this->con,"cqjkgznz_bill");
+     // mysqli_select_db($this->con,"cqjkgznz_bill");
+      mysqli_select_db($this->con,"test");
 
     }
     else

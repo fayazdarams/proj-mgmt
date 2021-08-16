@@ -458,7 +458,7 @@ var validateAmount = function(cell,value)
             {
                 vchrNo :"",
                 accountId:row.accountId, //Todo Account Id to be collected Here
-                entryDate: row.receiptDate,
+                entryDate: "",
                 receiptDate:  moment(row.receiptDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.receiptDate,
                 mode: row.mode,
                 amount: row.amount,
