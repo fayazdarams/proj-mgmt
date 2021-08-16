@@ -242,7 +242,7 @@ var validateAmount = function(cell,value)
     if (Number(value) < 1 )  
     { 
         PaymentSingleEntryForm.showError("Amount can not be empty or zero");  
-        cell.getElement().focus();
+       // cell.getElement().focus();
         return false;
     }
    
@@ -357,8 +357,7 @@ var validateAmount = function(cell,value)
                     
                     {
                     title: "Remarks", field: "remarks", editor: Editors.input,editorParams:{
-                    properties:{type:"text"}
-}                   editable:editCheck,
+                    properties:{type:"text"}}, editable:editCheck,
                         cellEdited:function(cell){ cell.nav().next();},
                         cellEditCancelled:function(cell){  cell.nav().next(); }
                     },

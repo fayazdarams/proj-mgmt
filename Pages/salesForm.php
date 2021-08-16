@@ -226,8 +226,10 @@ input[type=number] {
                           SalesForm.queryServer("../functions.php?action=itemlistname&key="+ term)
                            .then(function(response){
                                var obj=JSON.parse(response);  
-                                  if(obj.values.length>0)
-                                  _this.values=obj.values
+                                  if(obj.values.length>0){
+                                  _this.values=obj.values;
+                                 // SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
+                                  }
                                       
                            } 
                              ).catch(function(errorCode){});
@@ -750,7 +752,6 @@ SalesForm.getTotalAmountOfSalesTable=function(){
         SalesForm.salesTotal.innerText= amount;
         SalesForm.discount.innerText= discount;
         SalesForm.tax.innerText= tax;
-       // console.log((amount-discount)+Number(tax));
         SalesForm.totalAmount.innerText=this.number((amount-discount)+Number(tax));
 
     } 
