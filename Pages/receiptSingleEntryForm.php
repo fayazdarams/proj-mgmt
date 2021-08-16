@@ -460,12 +460,12 @@ var validateAmount = function(cell,value)
                 accountId:row.accountId, //Todo Account Id to be collected Here
                 entryDate: "",
                 receiptDate:  moment(row.receiptDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.receiptDate,
-                mode: row.mode,
+                "mode": row.mode,
                 amount: row.amount,
                 remarks:row.remarks,
              };
              receiptTableData.push(obj);
-             console.log(obj);
+           
         });
                 
         var totalData=
@@ -473,10 +473,9 @@ var validateAmount = function(cell,value)
             receiptData:JSON.stringify(receiptTableData)
         };
         
-        console.log(receiptTableData);
-        console.log(totalData.receiptData);
+      
         ReceiptSingleEntryForm.sendJSON("../functions.php?action=savereceipt",totalData)
-        .done(function(res)
+        .then(function(res)
         {
             res=JSON.parse(res);
             if(res.success)
@@ -486,7 +485,8 @@ var validateAmount = function(cell,value)
             }
             else
             ReceiptSingleEntryForm.showError(res.message); 
-        } );
+        } )
+        .catch(function(e){console.log(e)});
     }
 
 
