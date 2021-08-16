@@ -28,7 +28,7 @@ include "user.php";
   <title></title>
 
   <!-- Custom fonts for this template-->
-  <link href="../busy/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
   <!-- Custom styles for this template-->
@@ -36,7 +36,7 @@ include "user.php";
 
 </head>
 
-<body id="Login" class="bg-gradient-primary">
+<body id="LoginPage" class="bg-gradient-primary">
 
   <div class="container">
 
@@ -89,7 +89,7 @@ include "pages/DataForm.php";
 
 <script>
 
-var Login=new DataForm("Login");
+var LoginPage=new DataForm("LoginPage");
 
 (function(){
 
@@ -137,8 +137,9 @@ function login()
 var uname=document.getElementById("uname");
 var pswd=document.getElementById("pswd");
 var message=document.getElementById("message");
-Login.queryServer( "functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value)
+LoginPage.queryServer( "../functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value)
 .then(function(response){
+    console.log(response);
   var obj=JSON.parse(response);
        if(obj.verified){
            if(obj.expiryAlert)
@@ -150,6 +151,9 @@ Login.queryServer( "functions.php?action=login&uname="+uname.value+"&pswd="+pswd
          message.innerHTML=obj.message;
        }
 
+})
+.catch(function(ex){
+    console.log(ex);
 });
 
 }

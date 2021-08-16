@@ -13,20 +13,19 @@ public $con;
   
   function initConnection(){
     //  echo hash("sha256","admin");
+    //$this->con=mysqli_connect("localhost","cqjkgznz_bill","SjoFIguauVj*");
     $this->con=mysqli_connect("localhost","root","");
-    mysqli_select_db( $this->con,"test");
+    mysqli_select_db( $this->con,"cqjkgznz_bill");
     date_default_timezone_set("Asia/Kolkata");
-  //  if($this->con)
-  //  echo  "Connection successful<br>";
-  //  else
-   //   echo "Failed to connect<br>";
+    if(!$this->con)
+     echo "Failed to connect: " .mysqli_error($this->con);
 
   }
 function loginWithUsernamePassword($u,$p)
 {
           $hash = hash("sha256",$p);
          
-                if( $res= mysqli_query($this->con,"SELECT id, DATE_FORMAT(nvl(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
+                if( $res= mysqli_query($this->con,"SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
                 {
                     
                         if ( $count=mysqli_num_rows($res) )
