@@ -13,7 +13,7 @@
                   <div class="row">
                     <div class="col">Party</div>
                       <div class="col-8">
-                      <input data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                      <input data-first-focus=" " data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                       </div>  
                     </div>
             </div>
@@ -115,6 +115,7 @@ input[type=number] {
 
  PurchaseForm.newPurchase=function(){
      this.clear();
+     this.focus();
      PurchaseForm.account.selectedAutocompleteData=null;
 
     if(this.account.hasAttribute("disabled"))
