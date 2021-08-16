@@ -115,6 +115,7 @@ input[type=number] {
 
    SalesForm.newSale=function(){
        this.clear();
+       this.focus();
        SalesForm.account.selectedAutocompleteData=null;
        this.save.innerHTML="save";
         this.title.innerHTML="New Sale Vochure";
