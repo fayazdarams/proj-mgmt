@@ -1,12 +1,12 @@
 <div id="AccountsTable" class="container shadow card  pb-4 pt-3 my-4">
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-1">
-    <div class="input-group-prepend">
+<button onclick="showAccount()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Account </button>
+<div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
     <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="AccountsTable.filterAccounts(this)"  type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showAccount()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Account</button>
-  </div>
+     </div>
 
 		</div>
 

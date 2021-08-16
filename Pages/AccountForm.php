@@ -197,7 +197,7 @@ input[type=number] {
 
     <div class="text-center pt-4 pr-4">
       <button data-focus=" " data-id="save" type="button" class="btn btn-success">Save</button>
-      <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+      <button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
     </div>
      <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
        Indicates a successful action
@@ -263,9 +263,9 @@ input[type=number] {
                       
                       };
             this.save.innerHTML="Update";          
-            this.setTitle("Update Account");  
-            this.cancel.onclick= showAccountsTable;   
-            this.focus();      
+            this.setTitle("Update Account"); 
+            this.cancel.onclick= showAccountsTable;
+             this.focus();      
        }
  AccountForm.setTitle= function(t){
            this.title.innerHTML=t;
@@ -276,6 +276,11 @@ input[type=number] {
             rval=false;
             AccountForm.showError("Empty Account Name");
             this.name.focus();
+         }
+         else if(this.printName.value.length==0){
+           rval=false;
+           AccountForm.showError("Empty print name");
+           this.printName.focus();
          }
         else if(this.openingBalance.value.length==0){
             rval=false;
