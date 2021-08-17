@@ -24,6 +24,10 @@ class DataForm{
       this.focusFields[i].nextFocusField= this.focusFields[i+1];
       this.focusFields[i].addEventListener("keydown",function(e){
         if(!e.shiftKey && !e.ctrlKey && e.which==13){
+           var nxt=e.target.nextFocusField;
+          if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
+             ref.focusOnTable(nxt);
+          else   
           e.target.nextFocusField.focus();
         }
          
@@ -41,6 +45,12 @@ class DataForm{
   
   
 }
+
+DataForm.prototype.focusOnTable=function(table){
+  //table.querySelectorAll("[role='gridcell']")[1].focus();
+  setTimeout(function(){table.querySelectorAll("[role='gridcell']")[1].focus()},200);
+}
+
 DataForm.prototype.getRoot=function(){
     return this.root;
 }

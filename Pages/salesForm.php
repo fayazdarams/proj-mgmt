@@ -13,7 +13,7 @@
                     <div class="row">
                       <div class="col">Party</div>
                         <div class="col-8">
-                        <input data-first-focus=" " data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
+                        <input data-first-focus=" " data-focus=" " data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                       </div>
               </div>
@@ -50,7 +50,7 @@
 <!-- TABLE -->
 <div class="row">
     <div data-id="tableContainerParent" class="col-8"> 
-      <div  data-id="tableContainer" class="mx-0" style="height:460px; overflow-y:hide;"></div> 
+      <div data-focus=" " data-focus-name="table" data-id="tableContainer" class="mx-0" style="height:460px; overflow-y:hide;"></div> 
     </div> 
    <div class="col-4" style="">
    <div data-id="sundryTableContainer" class="" style=""></div>
@@ -338,7 +338,7 @@ this.cancel.onclick=function(){showSalesTable();};
                            return rval;
                        
                       }},
-              {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,formatter:clearNotFilledFormatter,
+              {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,editorParams:{properties:{type:"number"}},formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
