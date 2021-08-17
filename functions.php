@@ -88,9 +88,9 @@ $u=new User();
        try{
          $u->beginTransaction(); 
          if (! $u->rawQuery($q1) ) 
-               throw new Exception("Failed " . $u->error());
+               throw new Exception("Failed" . $u->error);
          if ( ! $u->rawQuery($q2) ) 
-               throw new Exception("Failed ". $u->error());
+               throw new Exception("Failed" . $u->error);
            if(isset($q3))
            $u->rawQuery($q3);
          $u->commit();
@@ -355,22 +355,23 @@ $str="INSERT INTO purchase_sundry VALUES";
   if($index>0)
    $q3=$str . "; ";
  
-      $u->autocommit(FALSE); 
-       try{
-         $u->beginTransaction(); 
-         if (! $u->rawQuery($q1) ) 
-               throw new Exception("Failed " . $u->error());
-         if ( ! $u->rawQuery($q2) ) 
-               throw new Exception("Failed ". $u->error());
-           if(isset($q3))
-           $u->rawQuery($q3);
-         $u->commit();
-         echo json_encode('{"status":"true", "message":"Done!"}');
-       }
-       catch(Exception $exception){
-         $u->rollback();
-         echo json_encode('{"status":false, "message":"' . $exception->getMessage(). '"}'); 
-       }
+   $u->autocommit(FALSE); 
+   try{
+     $u->beginTransaction(); 
+     if (! $u->rawQuery($q1) ) 
+           throw new Exception("Failed" . $u->error);
+     if ( ! $u->rawQuery($q2) ) 
+           throw new Exception("Failed" . $u->error);
+       if(isset($q3))
+       $u->rawQuery($q3);
+     $u->commit();
+     echo json_encode('{"status":"true", "message":"Done!"}');
+   }
+   catch(Exception $exception){
+     $u->rollback();
+     echo json_encode('{"status":false, "message":"' . $exception->getMessage(). '"}'); 
+   }
+
   
 
 break;
