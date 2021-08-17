@@ -116,6 +116,8 @@ input[type=number] {
  PurchaseForm.newPurchase=function(){
      this.clear();
      this.focus();
+     this.save.innerHTML="save";
+        this.title.innerHTML="New Purchase Vochure";
      PurchaseForm.account.selectedAutocompleteData=null;
 
     if(this.account.hasAttribute("disabled"))
@@ -150,6 +152,8 @@ input[type=number] {
 
  PurchaseForm.editPurchase=function(obj){
   this.clear();
+  this.save.innerHTML="update";
+    this.title.innerHTML="UPDATE Purchase voucher";
  this.save.onclick=function(){PurchaseForm.updatepurchase()};
 
   this.account.setAttribute("disabled","true");
