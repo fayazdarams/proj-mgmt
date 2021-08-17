@@ -197,6 +197,23 @@ input[type=number] {
 });
 //observer.observe(this.tableContainerParent);
 */
+
+var validate = function(cell,value)
+{
+    
+    if (Number(value) < 1 )  
+    { 
+      var field = cell.getField();
+      
+      str= field + " can not be empty or zero";
+        PurchaseForm.showError(str);  
+       // cell.getElement().focus();
+        return false;
+    }
+   
+    return true;
+          
+}
   this.cancel.onclick=function(){showPurchaseTable();};   
   
 var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
@@ -264,16 +281,22 @@ var nameEditorParams={
                  Editors.paintRow(cell.getRow(),cell);
                  cell.nav().next();
                   }, editorParams:nameEditorParams},   
-            {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,cellEdited:function(cell){
-                  var  rowData=cell.getRow().getData();
-                       rowData.amount=rowData.price*rowData.quantity;
-                    // cell.getRow().update({amount:rowData.amount});
-                    Editors.paintRow(cell.getRow(),cell); 
+            {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
+                validator: [ { type:validate } ],
+                cellEdited:function(cell){
+                    var  rowData=cell.getRow().getData();
+                         rowData.amount=rowData.price*rowData.quantity;
+                      // cell.getRow().update({amount:rowData.amount});
+                      Editors.paintRow(cell.getRow(),cell); 
+                      if (cell.getValue()> 0 )        cell.nav().next();
+                      else cell.getElement().focus();
+
                       PurchaseForm.updateSundryTable();
-                       PurchaseForm.updateUi();
-                    /// Paints row
-               //  cell.getTable().redrawRow(cell);
-                },editorParams:{properties:{type:"number",min:1}}},
+                     PurchaseForm.updateUi();
+                      /// Paints row
+                 //  cell.getTable().redrawRow(cell);
+                  },editorParams:{properties:{type:"number",min:1}}},
+
             {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
                    editorParams:{      
                       values:[
@@ -302,16 +325,22 @@ var nameEditorParams={
                          return rval;
                      
                     }},
-            {title:"Price(Rs)", field:"price",width:120, editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}}, headerSort:false,formatter:clearNotFilledFormatter,cellEdited:function(cell){
-                 var  rowData=cell.getRow().getData();
-                 if(!rowData.filled)
-                    return "";
-                   rowData.amount=rowData.price*rowData.quantity;  
-                 //   cell.getTable().redrawRow(cell); 
-                    Editors.paintRow(cell.getRow(),cell);   /// Paints row
-                   PurchaseForm.updateSundryTable();
-                   PurchaseForm.updateUi();
-                  } },
+            {title:"Price(Rs)", field:"price",width:120, editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}}, headerSort:false,formatter:clearNotFilledFormatter,
+               validator: [ { type:validate } ],
+                cellEdited:function(cell){
+                    var  rowData=cell.getRow().getData();
+                    if(!rowData.filled)
+                      return "";
+                      rowData.amount=rowData.price*rowData.quantity;
+                      // cell.getRow().update({amount:rowData.amount});
+                      Editors.paintRow(cell.getRow(),cell); 
+                      if (cell.getValue()> 0 )        cell.nav().next();
+                      else cell.getElement().focus();
+                
+                     PurchaseForm.updateSundryTable();
+                     PurchaseForm.updateUi();
+                    } },
+                    
             {title:"Amount(Rs)", field:"amount", width:120, headerSort:false,sorter:"string",formatter:clearNotFilledFormatter , bottomCalc:"sum", bottomCalcParams :{ precision:2} },
             {title:"", field:"ac", width:50,headerSort:false,formatter:function(cell, formatterParams, onRendered){
               var rowData=cell.getRow().getData();
@@ -549,6 +578,7 @@ if(purchaseTableData.length==0){
         if(res.status){
         // PurchaseForm.newpurchase();              
         PurchaseForm.showSuccess(res.message);
+        PurchaseForm.newPurchase(); 
         }
          else
          PurchaseForm.showError(res.message); 
