@@ -50,7 +50,8 @@ function filterItems(){
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true,  
+           // movableColumns:true, 
+             placeholder:"No Data!..", 
 
       columns:[ //Define Table Columns
               {title:"Product Name", field:"name", sorter:"string"},   //width:890

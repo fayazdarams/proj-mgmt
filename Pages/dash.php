@@ -117,7 +117,7 @@
                   
                   
                   var obj=JSON.parse(response); 
-                  console.log(obj);
+                //  console.log(obj);
                   var val=obj.accountCount.length>0?obj.accountCount[0]["accountCount"]:0;
                   Dashboard.accountsCount.innerHTML=val;
                   val=obj.productCount.length>0?obj.productCount[0]["productCount"]:0;

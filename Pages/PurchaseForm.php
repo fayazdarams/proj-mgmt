@@ -117,7 +117,7 @@ input[type=number] {
      this.clear();
      this.focus();
      PurchaseForm.account.selectedAutocompleteData=null;
-
+     this.nameEditorParams.values=[];
     if(this.account.hasAttribute("disabled"))
      this.account.removeAttribute("disabled");
      if(this.dateTime.hasAttribute("disabled"))
@@ -151,7 +151,7 @@ input[type=number] {
  PurchaseForm.editPurchase=function(obj){
   this.clear();
  this.save.onclick=function(){PurchaseForm.updatepurchase()};
-
+ this.nameEditorParams.values=[];
   this.account.setAttribute("disabled","true");
   this.dateTime.setAttribute("disabled","true");
   var party,purchase,purchaseDetail,purchaseSundry; 
@@ -254,7 +254,7 @@ var nameEditorParams={
           values:[]
     };
  
-
+PurchaseForm.nameEditorParams=nameEditorParams;
 
   this.table = new Tabulator(this.tableContainer,{
            //  layout:"fitData",

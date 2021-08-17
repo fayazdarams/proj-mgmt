@@ -73,7 +73,7 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
-            paginationSize:15,         //allow 7 rows per page of data
+            paginationSize:14,         //allow 7 rows per page of data
             placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns

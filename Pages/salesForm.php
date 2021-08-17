@@ -116,6 +116,7 @@ input[type=number] {
    SalesForm.newSale=function(){
        this.clear();
        this.focus();
+       SalesForm.nameEditorParams.values=[];
        SalesForm.account.selectedAutocompleteData=null;
        this.save.innerHTML="save";
         this.title.innerHTML="New Sale Vochure";
@@ -154,7 +155,7 @@ input[type=number] {
     this.save.innerHTML="update";
     this.title.innerHTML="UPDATE Sale Vochure";
    this.save.onclick=function(){SalesForm.updateSale()};
-
+   this.nameEditorParams.values=[];
     this.account.setAttribute("disabled","true");
     this.dateTime.setAttribute("disabled","true");
     var party,sale,salesDetail,salesSundry;
@@ -234,7 +235,8 @@ this.cancel.onclick=function(){showSalesTable();};
                       else
                       return "";
                  }; 
-  var nameEditorParams={
+  var nameEditorParams;
+  nameEditorParams={
                 showListOnEmpty:true, //show all values when the list is empty,
                  freetext:false, //allow the user to set the value of the cell to a free text entry
                   allowEmpty:true, //allow empty string values
@@ -267,7 +269,7 @@ this.cancel.onclick=function(){showSalesTable();};
             values:[]
       };
    
- 
+ SalesForm.nameEditorParams= nameEditorParams;
 
     this.table = new Tabulator(this.tableContainer,{
              //  layout:"fitData",
@@ -592,8 +594,16 @@ SalesForm.saveSale=function(){
        
         res=JSON.parse(res);
           if(res.status){
-                     SalesForm.showSuccess(res.message);
-                     SalesForm.newSale(); 
+              SalesForm.showSuccess(res.message);
+              var vno= SalesForm.invoice.value;
+          if(confirm("Print voucher?")){
+            DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             .then(function(response){
+                response=JSON.parse(response);
+                 showSalesPrintPage(response);
+             });
+             }
+              SalesForm.newSale(); 
          
           }
            else

@@ -27,11 +27,12 @@ public $con;
      echo "Failed to connect: " .mysqli_connect_errno();
 
   }
-function loginWithUsernamePassword($u,$p)
+function loginWithUsernamePassword($uname,$pswd)
 {
-          $hash = hash("sha256",$p);
-         
-                if( $res= mysqli_query($this->con,"SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='".$u."' AND password='". $hash ."';") )
+          $hash = hash("sha256",$pswd);
+           $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
+
+                if( $res= mysqli_query($this->con,$q) )
                 {
                     
                         if ( $count=mysqli_num_rows($res) )

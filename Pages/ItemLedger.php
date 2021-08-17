@@ -50,15 +50,31 @@ ItemLedger.init = function(){
                         
                          
                           response=JSON.parse(response);
+                          var newObj={};
+                          Object.assign(newObj,response);
                           ItemLedger.print.printData=response;
-                          console.log(response);
-                          //response=ItemLedgerPrintPage.modify(response);
-                          ItemLedger.table.setData(response.itemLedger);
-                         // var debitTotal=response.metadata. debitTotal;
-                         // var creditTotal=response.metadata. creditTotal;
-                         //    if()
-                         // ItemLedger.total.innerHTML="<b>"+response.metadata.balanceText+"&nbsp;&nbsp; "+response.metadata.balance+"</b>";
-                         // showItemLedgerPrintPage(response);
+                          response=newObj;
+                          var item=response.item[0];
+                         
+                          var qIn=0,qOut=0;
+                          var ledger=[];
+                          ledger.insert(0,{
+                              type:"Opening Quantity",
+                              quantityIn: item.openingStockQuantity,
+                              quantityOut:""
+                          });
+                          response.itemLedger.forEach(function(row){
+                             ledger.push(Object.assign({},row));
+                          });
+                          ledger.forEach(function(row){ 
+                              qIn+=Number(row.quantityIn);
+                             qOut+=Number(row.quantityOut);
+                          });
+                         
+
+                          ItemLedger.total.innerHTML="<b>Available Quantity:&nbsp;&nbsp; "+(qIn-qOut)+"</b>";
+                         
+                          ItemLedger.table.setData(ledger);
                         });
 
         };
@@ -73,7 +89,7 @@ ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
             pagination:"local",       //paginate the data
-            paginationSize:15,         //allow 7 rows per page of data
+            paginationSize:14,         //allow 7 rows per page of data
             placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns
@@ -93,6 +109,7 @@ ItemLedger.refresh=function(){
   ItemLedger.table.clearData();
   ItemLedger.itemName.selectedAutocompleteData=null;
   ItemLedger.itemName.value="";
+  ItemLedger.total.innerHTML="";
  // this.table.s
     return ;
  

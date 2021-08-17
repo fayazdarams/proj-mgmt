@@ -413,7 +413,7 @@ var validateAmount = function(cell,value)
                      return p;
                      else
                      return "";
-             }, align:"center", title:"", headerSort:false,
+             },  title:"", headerSort:false,
                         
                     }
                 ]
