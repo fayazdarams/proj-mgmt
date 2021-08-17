@@ -179,9 +179,12 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
                       else
                       node.value=val;    
                 break;
+                case "textarea":
                 case "select":
-                   node.value=val;
+                   node.value=val;   
                 break;
+               
+
 
              }
            // node.value=obj[attr];

@@ -218,8 +218,8 @@ ItemForm.init = function(){
           //  ItemForm.item=obj;
             this.populateWith(obj);
             this.save.onclick=function(){
-                      ItemForm.updateItem();
-                      };
+               ItemForm.updateItem();
+              };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
             this.cancel.onclick= showAllItems;   
@@ -275,26 +275,32 @@ ItemForm.init = function(){
  ItemForm.updateItem= function(){
        if(!this.validate())
           return;
-   ItemForm.sendData("../functions.php?action=updateitem&")
+   var obj={
+     data:ItemForm.getDataFieldsAsObject()
+  };        
+   ItemForm.sendJSON("../functions.php?action=updateitem",obj)
      .then(function(res){
-          res=JSON.parse(res);
+          //res=JSON.parse(res);
          // console.log(res);
            if(res.success)
             ItemForm.showSuccess(res.message);
             else
             ItemForm.showError(res.message);
-     });
+     })
+     .catch(function(e){console.log(e)});
 
  
        };
  ItemForm.saveItem= function(){  //ToDo Fix
     if(!this.validate())
           return;
-
-          this.sendData("../functions.php?action=saveitem")
+   var obj={
+     data:ItemForm.getDataFieldsAsObject()
+  };
+          this.sendJSON("../functions.php?action=saveitem",obj)
           .then(
             function(response){
-              var obj=JSON.parse(response);
+              var obj=response; //JSON.parse(response);
               if(obj.success){
                 ItemForm.showSuccess(obj.message);
                 ItemForm.clear();

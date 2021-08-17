@@ -303,13 +303,15 @@ input[type=number] {
 
  AccountForm.saveAccount= function(){
     if(!this.validate())
-          return;
-          this.adjustCrDr();
+        return;
+      this.adjustCrDr();
+  var obj={
+    data:AccountForm.getDataFieldsAsObject()
+  };
 
-    AccountForm.sendData("../functions.php?action=saveaccount&")
+ AccountForm.sendJSON("../functions.php?action=saveaccount",obj)
     .then(function(res){
-
-      var obj=JSON.parse(res);
+      var obj=res;//JSON.parse(res);  // receives parsed   
               if(obj.success){
                 AccountForm.showSuccess(obj.message);
                 AccountForm.clear(); 
@@ -320,7 +322,11 @@ input[type=number] {
               AccountForm.showError(obj.message);  
 
     })
-    .catch(function(e){ AccountForm.showError(e); });
+    .catch(function(e){ 
+      console.log(e);
+    //AccountForm.showError(e);
+     });
+
 
 
     return;
@@ -332,11 +338,13 @@ AccountForm.updateAccount=function(){
   if(!this.validate())
           return;
           this.adjustCrDr();
-
-    AccountForm.sendData("../functions.php?action=updateaccount&")
+   var obj={
+    data:AccountForm.getDataFieldsAsObject()
+  };
+    AccountForm.sendJSON("../functions.php?action=updateaccount",obj)
      .then(function(res){
-      console.log(res);
-          res=JSON.parse(res);
+     // console.log(res);
+       //   res=JSON.parse(res);
            if(res.success)
            AccountForm.showSuccess(res.message);
             else

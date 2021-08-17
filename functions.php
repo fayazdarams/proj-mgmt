@@ -702,16 +702,17 @@ case "updatereceipt":
             break;
    
 /////////////////////////////////// A C C O U N T //////////////////////////////////////////////////////////
-            case "saveaccount":
-               $str=getParams($_REQUEST);
-              $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
+        case "saveaccount":
+            $data=$_REQUEST['data'];
+             $str=getParams($data); 
+             $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
                if($rs)
                echo '{"success":true,"message":"Account added successfully!"}'; 
                 else
-              echo '{"success":false,"message":"' . mysqli_error($u->getConnection()) . '"}'; 
-            break;
+              echo '{"success":false,"message":"' . $u->error() . '"}'; 
+        break;
               
-                 case "deleteaccount":
+            case "deleteaccount":
                     $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
                     if($rs)
                        echo '{"success":true,"message":"Account deleted successfuly!"}';
@@ -719,11 +720,11 @@ case "updatereceipt":
                        echo '{"success":false,"message":"'. $u->error().'"}';
                     break;
         
-                 case "updateaccount":
-        
-                    $id = $_REQUEST["id"];     
-                    $name = $_REQUEST["name"]; 
-                    $q=  getUpdateQuery("accounts",$_REQUEST,array("action","id"),"id=$id");
+           case "updateaccount":
+               $data=$_REQUEST['data'];
+               $id = $data["id"];     
+                $name = $data["name"]; 
+               $q=  getUpdateQuery("accounts",$data,array("action","id"),"id=$id");
               
                     $rs=$u->rawQuery("SELECT 1 FROM accounts WHERE name LIKE '$name' AND id != $id;");
                     if(mysqli_num_rows($rs)>0){
@@ -837,7 +838,11 @@ case "itemledger":
         break;
 
         case "saveitem":
-         $vals=getParams($_REQUEST);
+         $data=$_REQUEST['data'];
+            // $str=getParams($data); 
+            // $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
+             
+         $vals=getParams($data);
          $rs=$u->rawQuery("INSERT INTO items values $vals");
         if($rs)
          echo '{"success":true,"message":"Data entered successfuly!"}';
@@ -856,9 +861,10 @@ case "itemledger":
          break;
 
     case "updateitem":
-      $id=$_REQUEST["id"];
-      $name=$_REQUEST["name"];
-      $q=  getUpdateQuery("items",$_REQUEST,array("action","id"),"id=$id");
+      $data=$_REQUEST['data'];
+      $id=$data["id"];
+      $name=$data["name"];
+      $q=  getUpdateQuery("items",$data,array("action","id"),"id=$id");
 
       $rs=$u->rawQuery("SELECT 1 FROM items WHERE name LIKE '$name' AND id != $id;");
       if(mysqli_num_rows($rs)>0){
