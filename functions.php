@@ -88,9 +88,9 @@ $u=new User();
        try{
          $u->beginTransaction(); 
          if (! $u->rawQuery($q1) ) 
-               throw new Exception("Failed" . $u->error);
+               throw new Exception("Failed" . $u->error());
          if ( ! $u->rawQuery($q2) ) 
-               throw new Exception("Failed" . $u->error);
+               throw new Exception("Failed" . $u->error());
            if(isset($q3))
            $u->rawQuery($q3);
          $u->commit();
@@ -306,7 +306,7 @@ break;
         DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
         a.Id 'Vch/Bill No', 
         b.quantity, b.overridenAmount,
-        ifnull(d.name,'...Deleted...')'Item Name'
+        ifnull(d.name,'?')'Item Name'
         from 
         sales a 
         LEFT JOIN  sales_detail b
@@ -359,9 +359,9 @@ $str="INSERT INTO purchase_sundry VALUES";
    try{
      $u->beginTransaction(); 
      if (! $u->rawQuery($q1) ) 
-           throw new Exception("Failed" . $u->error);
+           throw new Exception("Failed" . $u->error());
      if ( ! $u->rawQuery($q2) ) 
-           throw new Exception("Failed" . $u->error);
+           throw new Exception("Failed" . $u->error());
        if(isset($q3))
        $u->rawQuery($q3);
      $u->commit();
@@ -506,7 +506,7 @@ case "getpurchase":
         DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
         a.Id 'Vch/Bill No', 
         b.quantity, b.price,
-        ifnull(d.name,'...Deleted...')'Item Name'
+        ifnull(d.name,'?')'Item Name'
         from 
         purchase a 
         LEFT JOIN  purchase_detail b
