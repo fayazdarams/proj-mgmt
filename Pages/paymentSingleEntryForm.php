@@ -43,18 +43,23 @@
         PaymentSingleEntryForm.numberOfRows=20;
 
  PaymentSingleEntryForm.newPayment=function(){
-    this.save.innerHTML="Save";          
+    this.save.innerHTML="Save"; 
+    this.clear();       
     this.title.innerHTML="New Payment Voucher";
-    PaymentSingleEntryForm.mode=0/// new payment mode           
+    PaymentSingleEntryForm.mode=0/// new payment mode 
+             
      PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
       PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
       var colDef= PaymentSingleEntryForm.table.getColumnDefinitions();
          colDef[1].editor="autocomplete";
         PaymentSingleEntryForm.table.setColumns(colDef);
         var rows=[];
-        for(var i=1;i<=PaymentSingleEntryForm.numberOfRows;i++)
+       for(var i=1;i<=PaymentSingleEntryForm.numberOfRows;i++)
+      
           rows.push( {serialNo: i,accountName: "", mode: 0,paymentDate: "",amount: "",remarks: "", ac:"",filled:false,} );
+         
          PaymentSingleEntryForm.table.setData(rows);
+         
   }
 
   PaymentSingleEntryForm.editPayment=function(data){
@@ -481,6 +486,7 @@ var validateAmount = function(cell,value)
                 if(res.success)
                 {
                     PaymentSingleEntryForm.showSuccess(res.message);   
+                    PaymentSingleEntryForm.newPayment();
                 }
                 else
                     PaymentSingleEntryForm.showError(res.message); 
