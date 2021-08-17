@@ -87,16 +87,18 @@ $u=new User();
        $u->autocommit(FALSE); 
        try{
          $u->beginTransaction(); 
-         $u->rawQuery($q1);
-         $u->rawQuery($q2);
+         if (! $u->rawQuery($q1) ) 
+               throw new Exception("Failed " . $u->error());
+         if ( ! $u->rawQuery($q2) ) 
+               throw new Exception("Failed ". $u->error());
            if(isset($q3))
            $u->rawQuery($q3);
          $u->commit();
          echo json_encode('{"status":"true", "message":"Done!"}');
        }
-       catch(mysqli_sql_exception $exception){
+       catch(Exception $exception){
          $u->rollback();
-         echo json_encode('{"status":"false", "message":"' . $u->error() . '"}'); 
+         echo json_encode('{"status":false, "message":"' . $exception->getMessage(). '"}'); 
        }
 
        break;
@@ -353,20 +355,22 @@ $str="INSERT INTO purchase_sundry VALUES";
   if($index>0)
    $q3=$str . "; ";
  
-    $u->autocommit(FALSE); 
-    try{
-      $u->beginTransaction(); 
-      $u->rawQuery($q1);
-      $u->rawQuery($q2);
-        if(isset($q3))
-        $u->rawQuery($q3);
-      $u->commit();
-      echo json_encode('{"status":"true", "message":"Done!"}');
-    }
-    catch(mysqli_sql_exception $exception){
-      $u->rollback();
-      echo json_encode('{"status":"false", "message":"' . $u->error() . '"}'); 
-    }
+      $u->autocommit(FALSE); 
+       try{
+         $u->beginTransaction(); 
+         if (! $u->rawQuery($q1) ) 
+               throw new Exception("Failed " . $u->error());
+         if ( ! $u->rawQuery($q2) ) 
+               throw new Exception("Failed ". $u->error());
+           if(isset($q3))
+           $u->rawQuery($q3);
+         $u->commit();
+         echo json_encode('{"status":"true", "message":"Done!"}');
+       }
+       catch(Exception $exception){
+         $u->rollback();
+         echo json_encode('{"status":false, "message":"' . $exception->getMessage(). '"}'); 
+       }
   
 
 break;
@@ -525,12 +529,12 @@ case "getpurchase":
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
-         if(!isSet($_REQUEST["type"]))
+       //  if(!isSet($_REQUEST["type"]))
          $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
-         else{
-            $type=$_REQUEST["type"];     
-          $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
-         }
+       //  else{
+       //     $type=$_REQUEST["type"];     
+       //   $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
+       //  }
        
         echo '{"values":'. $rs .'}';
       break;
