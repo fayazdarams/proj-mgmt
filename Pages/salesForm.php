@@ -606,7 +606,7 @@ SalesForm.saveSale=function(){
                  showSalesPrintPage(response);
              });
              }
-              this.clear();
+             SalesForm.clear();
               SalesForm.newSale(); 
               
          
