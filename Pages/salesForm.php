@@ -23,7 +23,7 @@
                         <div class="col">Invoice No</div>
                         <div class="col-7"> 
                         <input type="hidden" data-id="id" data-field="_1"  >  
-                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
+                        <input  disabled="true" autocomplete="google-stop-doing-this" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
                         </div>  
                  </div>
                    
@@ -34,7 +34,8 @@
                  <div class="row">
                       <div class="col">Date & Time</div>
                       <div class="col-6">
-                        <input autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
+                       
+                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="text" class="form-control form-control-sm" placeholder="" value="">
                       </div>  
                   </div>
             </div>   
@@ -114,7 +115,7 @@ input[type=number] {
   // traceChildren(SalesForm,SalesForm,SalesForm);
 
    SalesForm.newSale=function(){
-       this.clear();
+      // this.clear();
        this.focus();
        SalesForm.nameEditorParams.values=[];
        SalesForm.account.selectedAutocompleteData=null;
@@ -129,7 +130,7 @@ input[type=number] {
     SalesForm.cancel=function(){showSalesTable()};
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
-          // console.log(response);
+          console.log(response);
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
            SalesForm.dateTime.value=o.date;
@@ -603,7 +604,9 @@ SalesForm.saveSale=function(){
                  showSalesPrintPage(response);
              });
              }
+              this.clear();
               SalesForm.newSale(); 
+              
          
           }
            else
@@ -684,7 +687,6 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
                 
                  
              }); 
-    
      }
       else
       SalesForm.showError(res.message); 
