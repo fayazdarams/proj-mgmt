@@ -258,7 +258,7 @@ break;
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        $rs= $u->query("SELECT * from items where name LIKE '$key%' LIMIT 8;");
+        $rs= $u->query("SELECT * from items where name LIKE '%$key%' LIMIT 8;");
         echo '{"values":'. $rs .'}';
       break;
 

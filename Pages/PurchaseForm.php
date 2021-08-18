@@ -236,7 +236,7 @@ var nameEditorParams={
                     var matches = [];
                     values
                        .forEach(function(o){
-                        if(o.name.toLowerCase().indexOf(term.toLowerCase())==0){
+                        if(o.name.toLowerCase().indexOf(term.toLowerCase())>=0){
                             matches.push(o.name);
                         }
                     });
@@ -244,8 +244,10 @@ var nameEditorParams={
                         PurchaseForm.queryServer("../functions.php?action=itemlistname&key="+ term)
                          .then(function(response){
                              var obj=JSON.parse(response);  
-                                if(obj.values.length>0)
-                                _this.values=obj.values
+                                if(obj.values.length>0){
+                                _this.values=obj.values;
+                                _this.refreshList();
+                              }
                                     
                          } 
                            ).catch(function(errorCode){});

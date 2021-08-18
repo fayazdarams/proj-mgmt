@@ -151,8 +151,10 @@
                         .then(function(response) 
                         {
                                 var obj = JSON.parse(response);
-                                if(obj.values.length>0)
-                                    _this.values=obj.values
+                                if(obj.values.length>0){
+                                    _this.values=obj.values;
+                                    _this.refreshList();
+                                }
                         }).catch(function(errorCode) {});
                     }
                     return matches;

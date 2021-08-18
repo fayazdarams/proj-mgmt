@@ -16443,7 +16443,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		//autocomplete
 		autocomplete: function autocomplete(cell, onRendered, success, cancel, editorParams) {
 			var _this54 = this;
-
+			
 			var self = this,
 			    cellEl = cell.getElement(),
 			    initialValue = cell.getValue(),
@@ -16843,6 +16843,30 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				}
 			});
 
+			editorParams.refreshList=function(){   /// CUSTOM
+				
+				filterList(input.value);
+				autoSelect();
+			}	
+			var autoSelect=function(){
+				var index = displayItems.indexOf(currentItem);
+
+				if (vertNav == "editor" || vertNav == "hybrid" && index < displayItems.length - 1) {
+
+					//e.stopImmediatePropagation();
+					//e.stopPropagation();
+				//	e.preventDefault();
+
+					if (index < displayItems.length - 1) {
+						if (index == -1) {
+							setCurrentItem(displayItems[0]);
+						} else {
+						//	setCurrentItem(displayItems[index + 1]);
+						}
+					}
+				}
+			};
+
 			input.addEventListener("keyup", function (e) {
 
 				switch (e.keyCode) {
@@ -16858,22 +16882,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 					default:
 						filterList(input.value);
 						////////////////////////////////////
-						var index = displayItems.indexOf(currentItem);
-
-						if (vertNav == "editor" || vertNav == "hybrid" && index < displayItems.length - 1) {
-
-							e.stopImmediatePropagation();
-							e.stopPropagation();
-							e.preventDefault();
-
-							if (index < displayItems.length - 1) {
-								if (index == -1) {
-									setCurrentItem(displayItems[0]);
-								} else {
-								//	setCurrentItem(displayItems[index + 1]);
-								}
-							}
-						}
+						autoSelect();
 						///////////////////////////////////
 
 

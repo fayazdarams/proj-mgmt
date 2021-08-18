@@ -34,7 +34,7 @@
                  <div class="row">
                       <div class="col">Date & Time</div>
                       <div class="col-6">
-                        <input autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
+                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
                       </div>  
                   </div>
             </div>   
@@ -122,8 +122,8 @@ input[type=number] {
         this.title.innerHTML="New Sale Vochure";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
-       if(this.dateTime.hasAttribute("disabled"))
-       this.dateTime.removeAttribute("disabled");
+      // if(this.dateTime.hasAttribute("disabled"))
+      // this.dateTime.removeAttribute("disabled");
 
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     SalesForm.cancel=function(){showSalesTable()};
@@ -246,7 +246,7 @@ this.cancel.onclick=function(){showSalesTable();};
                       var matches = [];
                       values
                          .forEach(function(o){
-                          if(o.name.toLowerCase().indexOf(term.toLowerCase())==0){
+                          if(o.name.toLowerCase().indexOf(term.toLowerCase())>=0){  /// FIX
                               matches.push(o.name);
                           }
                       });
@@ -256,6 +256,7 @@ this.cancel.onclick=function(){showSalesTable();};
                                var obj=JSON.parse(response);  
                                   if(obj.values.length>0){
                                   _this.values=obj.values;
+                                  _this.refreshList();
                                  // SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
                                   }
                                       
