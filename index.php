@@ -138,7 +138,7 @@ var uname=document.getElementById("uname");
 var pswd=document.getElementById("pswd");
 var message=document.getElementById("message");
 
-LoginPage.queryServer( "../functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value)
+LoginPage.queryServer( "../busy/functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value)
 .then(function(response){
     console.log(response);
   var obj=JSON.parse(response);

@@ -4,7 +4,7 @@
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-0">
-<button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success mr-3"> New Payment</button>
+<button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success mr-3"><i class="fas fa-box fa-fw"></i> New Payment</button>
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
@@ -52,14 +52,14 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
         {title:"Name", field:"Name", width:250,sorter:"string" },    
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
                              
-              {title:"Paid </br>  On ", field:"paymentDate", width: 95, sorter:"date", hozAlign:"left"},
+              {title:"Paid On", field:"paymentDate", width: 120, sorter:"date", hozAlign:"left"},
               
-              {title:"Mode", field:"mode", width:80 },
+              {title:"Mode", field:"mode", width:100 },
               {title:"Amount", field:"amount", headerSort:false, width:100, formatter:"money", hozAlign:"right", 
                 formatterParams: { decimal:".", thousand:","
               },               },
               {title:"Remarks", field:"remarks", headerSort:false },
-              {title:"Action", field:"id", width:120, formatter:function(cell, formatterParams, onRendered){
+              {title:"Action", field:"id", width:120,headerSort:false, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
                    {
@@ -197,7 +197,7 @@ PaymentSingleEntryTable.deleteReceipt=function(row,d)
                         .then(function(response) 
                         {
                           
-                          console.log("Fayaz row is :",row);
+                         // console.log("Fayaz row is :",row);
                           var obj=JSON.parse(response);
                           
                           

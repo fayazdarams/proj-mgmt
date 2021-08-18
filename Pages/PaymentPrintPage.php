@@ -126,14 +126,15 @@
                                 row.amount=" ";
                                 row.remarks=" "
                                 sno="&nbsp;";
-                                if(row.remarks==null || row.remarks=="null")
-                                row.remarks="";
+                                
                       } 
                       else
                       {
                                 row=payment[index];
                                 sno=(index+1)+".";
                                 total+=Number(row.amount); 
+                                if(row.remarks==null || row.remarks=="null")
+                                row.remarks="";
                       }
                       var tr=document.createElement("TR");
                       tr.setAttribute("class","payment_temp");

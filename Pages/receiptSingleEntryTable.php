@@ -52,14 +52,14 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
               
                 
-              {title:"Received </br>  On ", field:"receiptDate", width: 95, sorter:"date", hozAlign:"left"},
+              {title:"Received On", field:"receiptDate", width:150,sorter:"date", hozAlign:"left"},
               
-              {title:"Mode", field:"mode", width:80 },
+              {title:"Mode", field:"mode", width:100 },
               {title:"Amount", field:"amount", headerSort:false, width:100, formatter:"money", hozAlign:"right", 
                 formatterParams: { decimal:".", thousand:","
               },               },
               {title:"Remarks", field:"remarks", headerSort:false },
-              {title:"Action", field:"id", width:120, formatter:function(cell, formatterParams, onRendered){
+              {title:"Action", field:"id", width:120,headerSort:false, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    if(!cell.getRow().getData().isParent)
                    {

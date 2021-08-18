@@ -24,11 +24,14 @@ class DataForm{
       this.focusFields[i].nextFocusField= this.focusFields[i+1];
       this.focusFields[i].addEventListener("keydown",function(e){
         if(!e.shiftKey && !e.ctrlKey && e.which==13){
+          
            var nxt=e.target.nextFocusField;
+           while(nxt.hasAttribute("disabled") && nxt.nextFocusField)
+                nxt=nxt.nextFocusField;
           if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
              ref.focusOnTable(nxt);
           else   
-          e.target.nextFocusField.focus();
+          nxt.focus();
         }
          
       });
