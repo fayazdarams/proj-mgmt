@@ -136,7 +136,7 @@ input[type=number] {
     <div class="row m-2">
        <div class="col-5" >Opening Balance</div>
        
-       <div class="col-4"> <input  data-focus="11" data-id="openingBalance" min="0" autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
+       <div class="col-4"> <input  data-focus="11" data-id="openingBalance" min="0"  autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
           <select data-focus=" " class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
               <option value="1">Cr.</option>
@@ -240,13 +240,20 @@ input[type=number] {
            
        // $('#name').tooltip({trigger:"manual",placement:"top"});
         
+       this.openingBalance.onfocus=function(e)
+       {
+        
+        if (this.value == 0 )  this.select();
+                    
        };
+
+   };
        
 
        AccountForm.newAccount = function(){
         this.save.onclick=function(){AccountForm.saveAccount();};
         this.clear(); 
-        AccountForm.openingBalance.value="";
+        AccountForm.openingBalance.value=0;
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
          this.cancel.onclick=showAccountsTable;
@@ -315,7 +322,8 @@ input[type=number] {
               if(obj.success){
                 AccountForm.showSuccess(obj.message);
                 AccountForm.clear(); 
-                AccountForm.openingBalance.value="";
+                AccountForm.openingBalance.value=0;
+                AccountForm.name.focus();
               }
                
               else
@@ -346,7 +354,10 @@ AccountForm.updateAccount=function(){
      // console.log(res);
        //   res=JSON.parse(res);
            if(res.success)
-           AccountForm.showSuccess(res.message);
+           {
+                AccountForm.showSuccess(res.message);
+                AccountForm.name.focus();
+           }
             else
             AccountForm.showError(res.message);
      });

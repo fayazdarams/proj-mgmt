@@ -28,7 +28,11 @@ date_default_timezone_set("Asia/Kolkata");
     <script type="text/javascript"  src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/5.0.0-alpha.0/js/tabulator.min.js"></script>
 
   --> 
+ <!-- 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
+  -->
+  
+<script type="text/javascript" src="tabulator.js"></script>
   
 	
 
@@ -45,7 +49,8 @@ date_default_timezone_set("Asia/Kolkata");
   
       <script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
   <link rel="stylesheet" href="style.css">
-
+  
+ 
 <style type="text/css">
 
 
