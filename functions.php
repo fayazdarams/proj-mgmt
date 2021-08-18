@@ -12,26 +12,42 @@ $u=new User();
 
     case "newsaledetails":
      // $u->initConnection();
-       $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+       $rs=$u->rawQuery("SELECT concat(date_format(CURRENT_DATE,'%Y%m%d'),IFNULL(MAX(SUBSTR(id,9)),0)+1) from sales  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
          if($rs && mysqli_num_rows($rs)>0){
             $row = mysqli_fetch_array($rs);
-             if($row && $row[0]>0){
+             
                 $vno=$row[0];
-                $vno=substr($vno,8);
-                $vno++;  
-             }
+               
          }
-   
-        if(!isSet($vno))
-          $vno=date("Ymd",time()) . "1";
-         else 
-         $vno=date("Ymd",time()) . $vno;
-          echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
+         $rs=$u->rawQuery("SELECT DATE_FORMAT(CURRENT_TIMESTAMP,'%d/%m/%Y %h:%i') from dual");
+         if($rs && mysqli_num_rows($rs)>0){
+            $row = mysqli_fetch_array($rs);
+             
+                $currentTime=$row[0];
+         }
+          echo '{"voucherNo":"' . $vno . '","date":"' . $currentTime . '"}';
         //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
         
       break;
       case "newpurchasedetails":
          // $u->initConnection();
+           // $u->initConnection();
+       $rs=$u->rawQuery("SELECT concat(date_format(CURRENT_DATE,'%Y%m%d'),IFNULL(MAX(SUBSTR(id,9)),0)+1) from purchase  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+       if($rs && mysqli_num_rows($rs)>0){
+          $row = mysqli_fetch_array($rs);
+           
+              $vno=$row[0];
+             
+       }
+       $rs=$u->rawQuery("SELECT DATE_FORMAT(CURRENT_TIMESTAMP,'%d/%m/%Y %h:%i') from dual");
+       if($rs && mysqli_num_rows($rs)>0){
+          $row = mysqli_fetch_array($rs);
+           
+              $currentTime=$row[0];
+       }
+        echo '{"voucherNo":"' . $vno . '","date":"' . $currentTime . '"}';
+
+/*
            $rs=$u->rawQuery("select MAX(id) from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
              if($rs && mysqli_num_rows($rs)>0){
                 $row = mysqli_fetch_array($rs);
@@ -48,7 +64,7 @@ $u=new User();
              $vno=date("Ymd",time()) . $vno;
               echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
             //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
-            
+            */
           break;
 
 
