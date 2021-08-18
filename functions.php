@@ -274,7 +274,7 @@ break;
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        $rs= $u->query("SELECT * from items where name LIKE '%$key%' LIMIT 8;");
+        $rs= $u->query("SELECT * from items where name LIKE '%$key%' ORDER BY name LIMIT 10;");
         echo '{"values":'. $rs .'}';
       break;
 
@@ -547,7 +547,7 @@ case "getpurchase":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
        //  if(!isSet($_REQUEST["type"]))
-         $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
+         $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;");
        //  else{
        //     $type=$_REQUEST["type"];     
        //   $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");

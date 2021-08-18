@@ -34,7 +34,7 @@
                <div class="row">
                     <div class="col">Date & Time</div>
                     <div class="col-6">
-                      <input autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
+                      <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime" class="form-control form-control-sm" placeholder="" value="">
                     </div>  
                 </div>
           </div>   
@@ -122,8 +122,8 @@ input[type=number] {
      this.nameEditorParams.values=[];
     if(this.account.hasAttribute("disabled"))
      this.account.removeAttribute("disabled");
-     if(this.dateTime.hasAttribute("disabled"))
-     this.dateTime.removeAttribute("disabled");
+    // if(this.dateTime.hasAttribute("disabled"))
+    // this.dateTime.removeAttribute("disabled");
 
   PurchaseForm.save.onclick=function(){PurchaseForm.savePurchase()};
   PurchaseForm.cancel=function(){showPurchaseTable()};
@@ -166,7 +166,7 @@ input[type=number] {
     PurchaseForm.account.selectedAutocompleteData=party;
     this.account.value=party.name;
     this.invoice.value=purchase.id;
-    this.dateTime.value=purchase.dateTimestamp.replace(" ","T");
+    this.dateTime.value=purchase.dateTimestamp; //.replace(" ","T");
    // console.log(purchase);
     purchaseDetail.forEach(function(e){
         e.filled=true;

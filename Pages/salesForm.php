@@ -34,12 +34,7 @@
                  <div class="row">
                       <div class="col">Date & Time</div>
                       <div class="col-6">
-<<<<<<< HEAD
-                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime-local" class="form-control form-control-sm" placeholder="" value="">
-=======
-                       
-                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="text" class="form-control form-control-sm" placeholder="" >
->>>>>>> 0a8809f04e6e85fe662f44e359c800c6b632bc2b
+                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime" class="form-control form-control-sm" placeholder="" value="">
                       </div>  
                   </div>
             </div>   
@@ -127,13 +122,8 @@ input[type=number] {
         this.title.innerHTML="New Sale Vochure";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
-<<<<<<< HEAD
       // if(this.dateTime.hasAttribute("disabled"))
       // this.dateTime.removeAttribute("disabled");
-=======
-       //if(this.dateTime.hasAttribute("disabled"))
-       //this.dateTime.removeAttribute("disabled");
->>>>>>> 0a8809f04e6e85fe662f44e359c800c6b632bc2b
 
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     SalesForm.cancel=function(){showSalesTable()};
@@ -176,7 +166,7 @@ input[type=number] {
       SalesForm.account.selectedAutocompleteData=party;
       this.account.value=party.name;
       this.invoice.value=sale.id;
-      this.dateTime.value=sale.dateTimestamp.replace(" ","T");
+      this.dateTime.value=sale.dateTimestamp; //.replace(" ","T");
      // console.log(sale);
       salesDetail.forEach(function(e){
           e.filled=true;
