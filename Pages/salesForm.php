@@ -189,7 +189,7 @@ input[type=number] {
       this.updateUi();
    }
 
-   
+   SalesForm.post=function(e){console.log("s")};
    SalesForm.init = function(){
      /*
     var observer = new ResizeObserver(function(entries) {
@@ -235,6 +235,7 @@ this.cancel.onclick=function(){showSalesTable();};
                       else
                       return "";
                  }; 
+  var myEvent=function(e){alert();} 
   var nameEditorParams;
   nameEditorParams={
                 showListOnEmpty:true, //show all values when the list is empty,
@@ -263,12 +264,13 @@ this.cancel.onclick=function(){showSalesTable();};
                       }
                       return matches;
                   },
-                  searchingPlaceholder:"Filtering ...", //set the search placeholder
+                  searchingPlaceholder:"Filtering ..." //set the search placeholder
                 // emptyPlaceholder:"(Not found)", //set the empty list placeholder
-                 
-            values:[]
+            // ,elementAttributes :{onkeyup:SalesForm.post}    
+            ,values:[]
+            ,highlightFirst:true
       };
-   
+  
  SalesForm.nameEditorParams= nameEditorParams;
 
     this.table = new Tabulator(this.tableContainer,{
