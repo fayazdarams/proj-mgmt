@@ -35,7 +35,7 @@
                       <div class="col">Date & Time</div>
                       <div class="col-6">
                        
-                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="text" class="form-control form-control-sm" placeholder="" value="">
+                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="text" class="form-control form-control-sm" placeholder="" >
                       </div>  
                   </div>
             </div>   
@@ -123,14 +123,14 @@ input[type=number] {
         this.title.innerHTML="New Sale Vochure";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
-       if(this.dateTime.hasAttribute("disabled"))
-       this.dateTime.removeAttribute("disabled");
+       //if(this.dateTime.hasAttribute("disabled"))
+       //this.dateTime.removeAttribute("disabled");
 
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     SalesForm.cancel=function(){showSalesTable()};
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
-          console.log(response);
+          //console.log(response);
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
            SalesForm.dateTime.value=o.date;
