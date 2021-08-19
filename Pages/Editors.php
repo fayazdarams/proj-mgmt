@@ -18,8 +18,10 @@ if(editorParams.properties){
 
 
 onRendered(function(){
-    editor.focus();
+   
     editor.style.css = "100%";
+    editor.focus();
+    editor.select();
    // console.log(editorParams);
 });
 
@@ -73,8 +75,9 @@ if(editorParams.properties){
 
 
 onRendered(function(){
-    editor.focus();
     editor.style.css = "100%";
+    editor.focus();
+    editor.select();
    // console.log(editorParams);
 });
 

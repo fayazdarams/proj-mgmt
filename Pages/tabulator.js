@@ -15718,7 +15718,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 				input.focus({ preventScroll: true });
 				input.style.height = "100%";
-
+				input.select();
 				//submit new value on blur
 				input.addEventListener("blur", blurFunc);
 			});
