@@ -73,12 +73,12 @@ SalesTable.filter=function(el)
      var div=document.createElement("div");
      var edit=document.createElement("span");
      var print=document.createElement("span");
-     var del=document.createElement("span");
+    // var del=document.createElement("span");
        edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
        print.setAttribute("class","tabulator-cell my-0 py-0 text-success pl-3");
        edit.setAttribute("title","View/Edit");
        print.setAttribute("title","Print");
-       del.setAttribute("title","Delete"); 
+      // del.setAttribute("title","Delete"); 
        edit.onclick=function(e){
         e.stopPropagation();
               var vno=cell.getRow().getData()["Vch/Bill No"];
@@ -105,20 +105,20 @@ SalesTable.filter=function(el)
           
        };
 
-       del.onclick=function(e){
+     /*  del.onclick=function(e){
              e.stopPropagation();
              if(confirm("Delete Sale?")){  
              SalesTable.deleteSale(cell.getRow(),this);
              
              }
-       };
-       del.setAttribute("class","text-danger pl-3");
+       };*/
+      // del.setAttribute("class","text-danger pl-3");
        edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
        print.innerHTML='<i class="fa fa-print fa-fw"></i>';
-       del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+       //del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
        div.appendChild(edit);
        div.appendChild(print);
-       div.appendChild(del);
+      // div.appendChild(del);
        return div;
      };
 
@@ -164,7 +164,7 @@ SalesTable.filter=function(el)
 
   
 
-  SalesTable.deleteSale=function(row,el){
+ /* SalesTable.deleteSale=function(row,el){
     el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
     var vno=row.getData()["Vch/Bill No"];
    this.queryServer("../functions.php?action=deletesale&id="+vno)
@@ -179,7 +179,7 @@ SalesTable.filter=function(el)
    catch(function(err){});
   
 
-  };
+  };*/
    
       
 

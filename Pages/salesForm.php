@@ -698,7 +698,14 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
                 response=JSON.parse(response);
                 showSalesForm(response);
                 SalesForm.showSuccess(res.message);
-                
+                if(confirm("Print voucher?")){
+            DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+             .then(function(response){
+                response=JSON.parse(response);
+                 showSalesPrintPage(response);
+             });
+             }
+
                  
              }); 
      }
