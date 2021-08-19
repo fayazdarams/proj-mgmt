@@ -84,10 +84,10 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
   ReceiptSingleEntryTable.getFieldEditDelete=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
      var edit=document.createElement("span");
-     var del=document.createElement("span");
+     //var del=document.createElement("span");
      edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
      edit.setAttribute("title","View/Edit");
-     del.setAttribute("title","Delete"); 
+    // del.setAttribute("title","Delete"); 
       edit.onclick=function(e)
       {
         e.stopPropagation();
@@ -101,18 +101,18 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
              
        };
 
-       del.onclick=function(){
+      /* del.onclick=function(){
              if(confirm("Delete Receipt?"))
              {
             ReceiptSingleEntryTable.deleteReceipt(cell.getRow(),this);
             
              }
-       };
-       del.setAttribute("class","text-danger pl-3");
+       };*/
+      // del.setAttribute("class","text-danger pl-3");
        edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
-       del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
+      // del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
        div.appendChild(edit);
-       div.appendChild(del);
+      // div.appendChild(del);
        return div;
      };
 
@@ -188,7 +188,7 @@ ReceiptSingleEntryTable.refresh=function()
   );
 };
 
-ReceiptSingleEntryTable.deleteReceipt=function(row,d)
+/*ReceiptSingleEntryTable.deleteReceipt=function(row,d)
 {
      d.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
      
@@ -206,7 +206,7 @@ ReceiptSingleEntryTable.deleteReceipt=function(row,d)
 
                           }
                         }).catch(function(errorCode) {});
-};
+};*/
   
 </script>
 </div>
