@@ -388,18 +388,23 @@ AccountForm.updateAccount=function(){
        
 AccountForm.adjustCrDr=function(obj){
     if(obj){
-       if(Number(obj.openingBalanceCr)>0){
-        AccountForm.openingBalance.value=obj.openingBalanceCr;
-        AccountForm.openingBalanceCrDr.value=1;
-       }
-       else if(Number(obj.openingBalanceDr)>0){
-        AccountForm.openingBalance.value=obj.openingBalanceDr;
-        AccountForm.openingBalanceCrDr.value=2;
-       } 
-       else
-       AccountForm.openingBalance.value=0;
+      var _cr=Number(obj.openingBalanceCr);
+      var _dr=Number(obj.openingBalanceDr);
+      AccountForm.openingBalance.value=Math.max(_cr,_dr);
+
+       if(Number(obj.type)==6)   // sale
+          AccountForm.openingBalanceCrDr.value=2; // Dr
+       else if(Number(obj.type)==7)   // purchase
+         AccountForm.openingBalanceCrDr.value=1; // Cr
+        
+       if(_cr>0)
+        AccountForm.openingBalanceCrDr.value=1;  // CR
+       else if(_dr>0)
+        AccountForm.openingBalanceCrDr.value=2;  // DR
+             
     }
     else{  
+         
           AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
           if( AccountForm.openingBalanceCrDr.value==1 || AccountForm.openingBalanceCrDr.value=="1"){
               AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
@@ -407,6 +412,7 @@ AccountForm.adjustCrDr=function(obj){
               else{
               AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
               }
+             
     }  
 } 
 

@@ -10,6 +10,54 @@ $u=new User();
        //  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
       break;
 
+///////////////////////////////////////////////////////
+
+case "newsaledetails":
+   // $u->initConnection();
+     $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+       if($rs && mysqli_num_rows($rs)>0){
+          $row = mysqli_fetch_array($rs);
+           if($row && $row[0]>0){
+              $vno=$row[0];
+              $vno=substr($vno,8);
+              $vno++;  
+           }
+       }
+ 
+      if(!isSet($vno))
+        $vno=date("Ymd",time()) . "1";
+       else 
+       $vno=date("Ymd",time()) . $vno;
+        echo '{"voucherNo":"' . $vno . '","date":"'. date("d/m/Y",time()).' '.date("H:i",time()).'"}';
+      //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
+      
+    break;
+    case "newpurchasedetails":
+       // $u->initConnection();
+         $rs=$u->rawQuery("select MAX(id) from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+           if($rs && mysqli_num_rows($rs)>0){
+              $row = mysqli_fetch_array($rs);
+               if($row && $row[0]>0){
+                  $vno=$row[0];
+                  $vno=substr($vno,8);
+                  $vno++;  
+               }
+           }
+     
+          if(!isSet($vno))
+            $vno=date("Ymd",time()) . "1";
+           else 
+           $vno=date("Ymd",time()) . $vno;
+            echo '{"voucherNo":"' . $vno . '","date":"'. date("d/m/Y",time()).' '.date("H:i",time()).'"}';
+          //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
+          
+        break;
+
+
+
+//////////////////////////////////////////////
+
+/*
     case "newsaledetails":
      // $u->initConnection();
        $rs=$u->rawQuery("SELECT concat(date_format(CURRENT_DATE,'%Y%m%d'),IFNULL(MAX(SUBSTR(id,9)),0)+1) from sales  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
@@ -22,7 +70,6 @@ $u=new User();
          $rs=$u->rawQuery("SELECT DATE_FORMAT(CURRENT_TIMESTAMP,'%d/%m/%Y %h:%i') from dual");
          if($rs && mysqli_num_rows($rs)>0){
             $row = mysqli_fetch_array($rs);
-             
                 $currentTime=$row[0];
          }
           echo '{"voucherNo":"' . $vno . '","date":"' . $currentTime . '"}';
@@ -46,7 +93,7 @@ $u=new User();
               $currentTime=$row[0];
        }
         echo '{"voucherNo":"' . $vno . '","date":"' . $currentTime . '"}';
-
+*/
 /*
            $rs=$u->rawQuery("select MAX(id) from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
              if($rs && mysqli_num_rows($rs)>0){
@@ -823,11 +870,11 @@ case "itemledger":
       $productCount=$u->query("SELECT count(*) productCount from items");
       
       $salesCount=$u->query("SELECT count(*) salesCount from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-      $salesAmount=$u->query("select ceil(a.netamount) salesAmount from sales_summary a LEFT JOIN  sales b   on a.transactionId=b.id 
+      $salesAmount=$u->query("select IFNULL(ceil(SUM(a.netamount)),0) salesAmount from sales_summary a LEFT JOIN  sales b   on a.transactionId=b.id 
       where DATE_FORMAT(b.dateTimestamp, '%Y%m%d') = DATE_FORMAT(CURRENT_DATE, '%Y%m%d')");
       
       $purchaseCount=$u->query("SELECT count(*)  purchaseCount from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-      $purchaseAmount=$u->query("select ceil(a.netamount) purchaseAmount from purchase_summary a LEFT JOIN  purchase b   on a.transactionId=b.id 
+      $purchaseAmount=$u->query("select  IFNULL(ceil(SUM(a.netamount)),0) purchaseAmount from purchase_summary a LEFT JOIN  purchase b   on a.transactionId=b.id 
       where DATE_FORMAT(b.dateTimestamp, '%Y%m%d') = CURRENT_DATE");
       
       $receiptCount=$u->query("SELECT count(*) receiptCount from receipts where DATE_FORMAT(receiptDate, '%Y%m%d') = CURRENT_DATE");

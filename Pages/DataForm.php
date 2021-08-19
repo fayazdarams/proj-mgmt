@@ -30,8 +30,12 @@ class DataForm{
                 nxt=nxt.nextFocusField;
           if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
              ref.focusOnTable(nxt);
-          else   
-          nxt.focus();
+          else{
+            nxt.focus();
+            if(nxt.nodeName.toLowerCase()=="input")
+            nxt.select();
+          }   
+         
         }
          
       });
@@ -62,8 +66,11 @@ DataForm.prototype.focus=function(){
   var _this=this;
   setTimeout(function(){
     //console.log(_this.firstFocus);
-    if(_this.firstFocus.length>0)
+    if(_this.firstFocus.length>0){
        _this.firstFocus[0].focus();
+       if(_this.firstFocus[0].nodeName.toLowerCase()=="input")
+       _this.firstFocus[0].select();
+       }
      else if(_this.focusFields.length>0)
        _this.focusFields[0].focus();
   },100);
@@ -183,8 +190,10 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
                       node.value=val;    
                 break;
                 case "textarea":
+                  node.value=val;
+                  break;
                 case "select":
-                   node.value=val;   
+                   node.value=Number(val);   
                 break;
                
 
