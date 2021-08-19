@@ -870,11 +870,11 @@ case "itemledger":
       $productCount=$u->query("SELECT count(*) productCount from items");
       
       $salesCount=$u->query("SELECT count(*) salesCount from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-      $salesAmount=$u->query("select ceil(a.netamount) salesAmount from sales_summary a LEFT JOIN  sales b   on a.transactionId=b.id 
+      $salesAmount=$u->query("select IFNULL(ceil(SUM(a.netamount)),0) salesAmount from sales_summary a LEFT JOIN  sales b   on a.transactionId=b.id 
       where DATE_FORMAT(b.dateTimestamp, '%Y%m%d') = DATE_FORMAT(CURRENT_DATE, '%Y%m%d')");
       
       $purchaseCount=$u->query("SELECT count(*)  purchaseCount from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-      $purchaseAmount=$u->query("select ceil(a.netamount) purchaseAmount from purchase_summary a LEFT JOIN  purchase b   on a.transactionId=b.id 
+      $purchaseAmount=$u->query("select  IFNULL(ceil(SUM(a.netamount)),0) purchaseAmount from purchase_summary a LEFT JOIN  purchase b   on a.transactionId=b.id 
       where DATE_FORMAT(b.dateTimestamp, '%Y%m%d') = CURRENT_DATE");
       
       $receiptCount=$u->query("SELECT count(*) receiptCount from receipts where DATE_FORMAT(receiptDate, '%Y%m%d') = CURRENT_DATE");

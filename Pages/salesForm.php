@@ -74,9 +74,10 @@
         <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
          Indicates a successful action
        </div>   
-       <div class="text-center m-2">
+       <div class="text-center m-0">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+      <button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
     </div>
   </div>
    
@@ -120,11 +121,12 @@ input[type=number] {
       // SalesForm.account.selectedAutocompleteData=null;
        this.save.innerHTML="save";
         this.title.innerHTML="New Sale Vochure";
+        SalesForm.delete_.style.display="none";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
       // if(this.dateTime.hasAttribute("disabled"))
       // this.dateTime.removeAttribute("disabled");
-
+   
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     SalesForm.cancel=function(){
       SalesForm.clearForm();
@@ -169,6 +171,7 @@ input[type=number] {
     this.clear();
     this.save.innerHTML="update";
     this.title.innerHTML="UPDATE Sale Vochure";
+    SalesForm.delete_.style.display="inline-block";
    this.save.onclick=function(){SalesForm.updateSale()};
    this.nameEditorParams.values=[];
     this.account.setAttribute("disabled","true");
@@ -829,5 +832,21 @@ SalesForm.getTotalAmountOfSalesTable=function(){
       return  Number(num).toFixed(2);
     }  
 
+  SalesForm.deleteSale=function(vno){
+   // el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+    //var vno=row.getData()["Vch/Bill No"];
+    if(confirm())
+   this.queryServer("../functions.php?action=deletesale&id="+vno)
+   .then(function(response){
+    var obj=JSON.parse(response);
+              if(obj.success)
+             // SalesTable.table.deleteRow(row);
+              else {
+             // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
+              }
+   }).
+   catch(function(err){console.log(err)});
+  
 
+  };
 </script>
