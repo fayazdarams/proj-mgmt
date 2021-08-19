@@ -1,9 +1,14 @@
 <div id="PaymentSingleEntryTable" class="container shadow card  pb-1 pt-1 my-1 ">
       <div  class="row mb-1" style="">
-            <div  class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PAYMENT </b> </div>
-            <div  id="tabulator-controls" class="table-controls  hidden-xs">
-                  <div  class="input-group input-group mb-0">
-                        <button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success ml-2"><i class="fas fa-box fa-fw"></i> New Payment</button>
+            <div  class="col-12 text-center  text-primary" style="font-size:1.2em; ">  
+                <b>PAYMENT </b> 
+            </div>
+            
+      </div>
+
+      <div  id="tabulator-controls" class="table-controls  hidden-xs">
+                  <div  class="input-group input-group-sm  btn-group-sm mb-0">
+                        <button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"><i class="fas fa-box fa-fw"></i> New Payment</button>
                         <div  class="input-group-prepend ml-2">
                               <span class="input-group-text">From</span>
                         </div>
@@ -18,13 +23,9 @@
                               <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
                          </div>
                          <input data-focus="" style="max-width:300px;" onkeyup="PaymentSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search by Name">
-                         
-                        
-                
-                               
+                              
                    </div>
             </div>
-      </div>
 
       <div id="allPaymentSingleEntryTableContainer" class="" style="">  </div>
 

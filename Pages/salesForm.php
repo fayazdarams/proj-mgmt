@@ -753,7 +753,6 @@ SalesForm.autoFillSalesRow=function(cell){
                               {
                                 quantity:1,
                                 unit:parseInt(k.unitId),
-                                amount:rowData.amount,
                                 price:k.salesPrice,
                                 filled:true,
                                 amount:k.salesPrice*1,

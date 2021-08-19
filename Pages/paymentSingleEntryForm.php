@@ -480,7 +480,7 @@ var validateAmount = function(cell,value)
         };
         
         
-        console.log(totalData.paymentData);
+       // console.log(totalData.paymentData);
         PaymentSingleEntryForm.sendJSON("../functions.php?action=savepayment",totalData)
         .then(function(res)
         {

@@ -722,7 +722,6 @@ PurchaseForm.autoFillpurchaseRow=function(cell){
                               {
                                 quantity:1,
                                 unit:parseInt(k.unitId),
-                                amount:rowData.amount,
                                 price:k.purchasePrice,
                                 filled:true,
                                 amount:k.purchasePrice*1,

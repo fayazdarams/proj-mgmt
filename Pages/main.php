@@ -32,7 +32,7 @@ date_default_timezone_set("Asia/Kolkata");
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
   -->
   
-<script type="text/javascript" src="tabulator.js?a=5"></script>
+<script type="text/javascript" src="tabulator.js?a=7"></script>
   
 	
 
