@@ -16321,7 +16321,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			// }else{
 			// 	parseItems(editorParams.values || [], initialValue);
 			// }
-
+			
 			input.addEventListener("search", function (e) {
 				if (!input.value) {
 					unsetItems();
@@ -16419,9 +16419,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			});
 
 			input.addEventListener("focus", function (e) {
+				
 				if (!blockListShow) {
 					showList();
 				}
+				
 			});
 
 			//style list element
@@ -16431,6 +16433,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			onRendered(function () {
 				input.style.height = "100%";
 				input.focus({ preventScroll: true });
+				
 			});
 
 			setTimeout(function () {
@@ -16903,8 +16906,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			});
 
 			onRendered(function () {
+				
 				input.style.height = "100%";
 				input.focus({ preventScroll: true });
+				input.select();	
 			});
 
 			if (editorParams.mask) {
