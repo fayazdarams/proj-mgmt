@@ -16910,7 +16910,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				input.style.height = "100%";
 				input.focus({ preventScroll: true });
 				input.select();	
-				//console.log("Focus");
 			});
 
 			if (editorParams.mask) {
