@@ -362,7 +362,7 @@ this.cancel.onclick=function(){
                            return rval;
                        
                       }},
-              {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,formatter:clearNotFilledFormatter,
+              {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}},formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
