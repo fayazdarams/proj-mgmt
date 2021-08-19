@@ -117,7 +117,7 @@ input[type=number] {
       // this.clear();
        this.focus();
        SalesForm.nameEditorParams.values=[];
-       SalesForm.account.selectedAutocompleteData=null;
+      // SalesForm.account.selectedAutocompleteData=null;
        this.save.innerHTML="save";
         this.title.innerHTML="New Sale Vochure";
       if(this.account.hasAttribute("disabled"))
@@ -126,14 +126,35 @@ input[type=number] {
       // this.dateTime.removeAttribute("disabled");
 
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
-    SalesForm.cancel=function(){showSalesTable()};
+    SalesForm.cancel=function(){
+      SalesForm.clearForm();
+      showSalesTable();
+      };
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
           //console.log(response);
            var o=JSON.parse(response); 
            SalesForm.invoice.value=o.voucherNo;
            SalesForm.dateTime.value=o.date;
-           var rows=[];
+      })
+      .catch(function(e){console.log("Quey server err "+e)});
+     // this.registerAutocomplete(this.account); 
+   }
+
+  SalesForm.clearForm=function(){
+    SalesForm.account.selectedAutocompleteData=null;
+    SalesForm.account.value="";
+    SalesForm.salesTotal.innerHTML="--";
+    SalesForm.discount.innerHTML="--";
+    SalesForm.tax.innerHTML="--";
+    SalesForm.totalAmount.innerHTML="--";
+    SalesForm.nameEditorParams.values=[];
+    this.fillDummyData();
+  };
+
+   SalesForm.fillDummyData=function(){
+   
+    var rows=[];
        for(var i=1;i<101;i++)
           rows.push({serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
          SalesForm.table.setData(rows);
@@ -141,14 +162,8 @@ input[type=number] {
           for(var i=1;i<17;i++)
           sundryRows.push({serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
            SalesForm.sundryTable.setData(sundryRows);
-          
-      })
-      .catch(function(e){console.log("Quey server err "+e)});
-     // this.registerAutocomplete(this.account); 
+          // SalesForm.updateUi();   
    }
-
-
-
 
    SalesForm.editSale=function(obj){
     this.clear();
@@ -207,11 +222,11 @@ input[type=number] {
 var validate = function(cell,value)
 {
     
-    if (Number(value) < 1 )  
+    if (cell.getRow().getData().filled && Number(value) < 1 )  
     { 
       var field = cell.getField();
       
-      str= field + " can not be empty or zero";
+      str= field + " can't be empty or zero";
         SalesForm.showError(str);  
        // cell.getElement().focus();
         return false;
@@ -226,7 +241,10 @@ var validate = function(cell,value)
 
 
 
-this.cancel.onclick=function(){showSalesTable();};   
+this.cancel.onclick=function(){
+  SalesForm.clearForm();
+  showSalesTable();
+  };   
     
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
@@ -250,13 +268,14 @@ this.cancel.onclick=function(){showSalesTable();};
                               matches.push(o.name);
                           }
                       });
-                        if(matches.length==0){
+                        if(SalesForm.prevTerm!=term){
+                          SalesForm.prevTerm=term;
                           SalesForm.queryServer("../functions.php?action=itemlistname&key="+ term)
                            .then(function(response){
                                var obj=JSON.parse(response);  
                                   if(obj.values.length>0){
-                                  _this.values=obj.values;
-                                  _this.refreshList();
+                                 // _this.values=obj.values;
+                                  _this.refreshList(obj.values);
                                  // SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
                                   }
                                       
@@ -506,7 +525,7 @@ var sundryEditorParams={
           });
         
         
-        
+          SalesForm.fillDummyData();      
        }; 
 
 
@@ -586,15 +605,9 @@ SalesForm.saveSale=function(){
       this.showError("Empty Table!");
       return;
   }
-    // console.log(totalData);
-
-    //this.sendJSON("../functions.php?action=savesales",{data:JSON.stringify(SalesForm.table.getData())})
-    //.done(function(res){alert(res)});
-
+    
     SalesForm.sendJSON("../functions.php?action=savesales",totalData)
     .then(function(res){
-     // alert(res);
-       
         res=JSON.parse(res);
           if(res.status){
               SalesForm.showSuccess(res.message);
@@ -606,7 +619,7 @@ SalesForm.saveSale=function(){
                  showSalesPrintPage(response);
              });
              }
-             SalesForm.clear();
+             SalesForm.clearForm();
               SalesForm.newSale(); 
               
          
@@ -678,8 +691,7 @@ var d=r.getData();
 
 SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
 .then(function(res){
-     if(res.success){
-     // SalesForm.newSale(); 
+     if(res.success){ 
       var vno=SalesForm.invoice.value;
              DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
              .then(function(response){

@@ -114,11 +114,11 @@ input[type=number] {
 // traceChildren(PurchaseForm,PurchaseForm,PurchaseForm);
 
  PurchaseForm.newPurchase=function(){
-     this.clear();
+     //this.clear();
      this.focus();
      this.save.innerHTML="save";
         this.title.innerHTML="New Purchase Vochure";
-     PurchaseForm.account.selectedAutocompleteData=null;
+    // PurchaseForm.account.selectedAutocompleteData=null;
      this.nameEditorParams.values=[];
     if(this.account.hasAttribute("disabled"))
      this.account.removeAttribute("disabled");
@@ -126,14 +126,35 @@ input[type=number] {
     // this.dateTime.removeAttribute("disabled");
 
   PurchaseForm.save.onclick=function(){PurchaseForm.savePurchase()};
-  PurchaseForm.cancel=function(){showPurchaseTable()};
+  PurchaseForm.cancel=function(){
+    PurchaseForm.clearForm();
+    showPurchaseTable()
+    };
   this.queryServer("../functions.php?action=newpurchasedetails")    /// ToDo
     .then(function(response){
         // console.log(response);
          var o=JSON.parse(response); 
          PurchaseForm.invoice.value=o.voucherNo;
          PurchaseForm.dateTime.value=o.date;
-         var rows=[];
+      
+        
+    })
+    .catch(function(e){console.log("Quey server err "+e)});
+   // this.registerAutocomplete(this.account); 
+ }
+ PurchaseForm.clearForm=function(){
+    this.account.selectedAutocompleteData=null;
+    this.account.value="";
+    this.purchaseTotal.innerHTML="--";
+    this.discount.innerHTML="--";
+    this.tax.innerHTML="--";
+    this.totalAmount.innerHTML="--";
+    PurchaseForm.nameEditorParams.values=[];
+    this.fillDummyData();
+  };
+
+ PurchaseForm.fillDummyData=function(){
+  var rows=[];
      for(var i=1;i<101;i++)
         rows.push({serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
        PurchaseForm.table.setData(rows);
@@ -141,13 +162,8 @@ input[type=number] {
         for(var i=1;i<17;i++)
         sundryRows.push({serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
          PurchaseForm.sundryTable.setData(sundryRows);
-        
-    })
-    .catch(function(e){console.log("Quey server err "+e)});
-   // this.registerAutocomplete(this.account); 
- }
-
-
+        // PurchaseForm.updateUi();
+   }
 
 
  PurchaseForm.editPurchase=function(obj){
@@ -205,11 +221,11 @@ input[type=number] {
 var validate = function(cell,value)
 {
     
-    if (Number(value) < 1 )  
+    if (cell.getRow().getData().filled && Number(value) < 1 )  
     { 
       var field = cell.getField();
       
-      str= field + " can not be empty or zero";
+      str= field + " can't be empty or zero";
         PurchaseForm.showError(str);  
        // cell.getElement().focus();
         return false;
@@ -218,7 +234,10 @@ var validate = function(cell,value)
     return true;
           
 }
-  this.cancel.onclick=function(){showPurchaseTable();};   
+  this.cancel.onclick=function(){
+    PurchaseForm.clearForm();
+    showPurchaseTable();
+    };   
   
 var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                var  rowData=cell.getRow().getData();
@@ -240,13 +259,14 @@ var nameEditorParams={
                             matches.push(o.name);
                         }
                     });
-                      if(matches.length==0){
+                      if(PurchaseForm.prevTerm!=term){
+                        PurchaseForm.prevTerm=term;
                         PurchaseForm.queryServer("../functions.php?action=itemlistname&key="+ term)
                          .then(function(response){
                              var obj=JSON.parse(response);  
                                 if(obj.values.length>0){
-                                _this.values=obj.values;
-                                _this.refreshList();
+                               // _this.values=obj.values;
+                                _this.refreshList(obj.values);
                               }
                                     
                          } 
@@ -490,7 +510,7 @@ var sundryEditorParams={
 
         });
       
-      
+    PurchaseForm.fillDummyData();  
       
      }; 
 
@@ -573,10 +593,7 @@ if(purchaseTableData.length==0){
     this.showError("Empty Table!");
     return;
 }
-  // console.log(totalData);
-
-  //this.sendJSON("../functions.php?action=savePurchase",{data:JSON.stringify(PurchaseForm.table.getData())})
-  //.done(function(res){alert(res)});
+  
 
   PurchaseForm.sendJSON("../functions.php?action=savepurchase",totalData)
   .then(function(res){
@@ -584,6 +601,7 @@ if(purchaseTableData.length==0){
         if(res.status){
         // PurchaseForm.newpurchase();              
         PurchaseForm.showSuccess(res.message);
+        PurchaseForm.clearForm(); 
         PurchaseForm.newPurchase(); 
         }
          else

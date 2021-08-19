@@ -303,15 +303,13 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
       var a, b, i, val = inp.value;
       closeAllLists();
       if (!val) { return false;}
-      currentFocus = -1;
+     // currentFocus = -1;
       a = document.createElement("DIV");
       a.setAttribute("id", inp.id + "autocomplete-list");
-
       a.setAttribute("class", "autocomplete-items");
       inp.parentNode.appendChild(a);
       inp.autocompleteList=a;
       for (i = 0; i < arr.length; i++) {
-          
         var key=arr[i][k];
         if (key.substr(0, val.length).toUpperCase() == val.toUpperCase()) {
           b = document.createElement("DIV");
@@ -329,6 +327,8 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
 
           a.appendChild(b);
         }
+          currentFocus=0;  /// Let the first element be selected one
+          addActive( inp.autocompleteList.getElementsByTagName("div"));
       }
   }
  // inp.addEventListener("input",function(){populateList();});
@@ -352,7 +352,8 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
   inp.onkeydown=function(e) {
       var x = this.autocompleteList;
      // console.log("as  "+x);
-      if (x) x = x.getElementsByTagName("div");
+      if (x)
+       x = x.getElementsByTagName("div");
       if (e.keyCode == 40) {  // DOWN key
         currentFocus++;
         addActive(x);
@@ -362,9 +363,8 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
       } else if (e.keyCode == 13) {
         e.preventDefault();
         if (currentFocus > -1) {
-          /*and simulate a click on the "active" item:*/
-          // console.log( x[currentFocus]);
-          if (x) x[currentFocus].onmousedown(event);
+          if (x) 
+          x[currentFocus].onmousedown(event);
         }
       }
   };

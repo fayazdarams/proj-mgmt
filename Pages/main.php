@@ -32,7 +32,7 @@ date_default_timezone_set("Asia/Kolkata");
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
   -->
   
-<script type="text/javascript" src="tabulator.js"></script>
+<script type="text/javascript" src="tabulator.js?a=1"></script>
   
 	
 
@@ -71,6 +71,19 @@ date_default_timezone_set("Asia/Kolkata");
   }
 }
 
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+ 
+  ::-webkit-scrollbar-track {
+    width:6px;
+    background: rgba(200,200,200,0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(50,50,150,0.4);
+    border: 1px solid rgba(0,0,100,0.4);
+  }
 
 html {
   height: 100%;
@@ -97,7 +110,13 @@ body {
 .tabulator {
   border: 1px solid rgba(34,36,78,0.6);
   box-shadow: 0px 0px 1px black;
+  overflow: hidden;
 }  
+.tabulator .tabulator-tableHolder {
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
 .tabulator .tabulator-tableHolder .tabulator-placeholder span {
   color: #A0A0FF;
 }
@@ -136,6 +155,9 @@ body {
   border : 1px solid #D0D0FF;
 }
    
+.tabulator-row .tabulator-cell.tabulator-editing input[type='search']  {
+  
+}
 
  fieldset {
    border: 1px solid #a0a0F0;

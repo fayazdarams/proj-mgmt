@@ -140,15 +140,15 @@
                             matches.push(o.name);
                         }
                     });
-                    if (matches.length == 0) 
-                    {
+                    if (ReceiptSingleEntryForm.prevTerm!=term){
+                        ReceiptSingleEntryForm.prevTerm=term;
                         ReceiptSingleEntryForm.queryServer("../functions.php?action=accountlistname&key=" + term)
                         .then(function(response) 
                         {
                                 var obj = JSON.parse(response);
                                 if(obj.values.length>0){
-                                    _this.values=obj.values;
-                                    _this.refreshList();
+                                   // _this.values=obj.values;
+                                    _this.refreshList(obj.values);
                                 }
                         }).catch(function(errorCode) {});
                     }

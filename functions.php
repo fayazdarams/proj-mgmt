@@ -274,7 +274,7 @@ break;
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        $rs= $u->query("SELECT * from items where name LIKE '%$key%' ORDER BY name LIMIT 10;");
+        $rs= $u->query("SELECT * from items where name LIKE '%$key%' ORDER BY name LIMIT 50;");
         echo '{"values":'. $rs .'}';
       break;
 

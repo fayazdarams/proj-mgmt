@@ -1,7 +1,9 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<div id="ItemsTable" class="container shadow card  pb-4 pt-3 my-4">
-
+<div id="ItemsTable" class="container shadow card  pb-1 pt-2 my-1">
+<div class="row mb-1">
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ITEMS </b> </div>
+    </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 
 <div class="input-group input-group mb-1">
@@ -48,9 +50,9 @@ function filterItems(){
            // tooltips:true,            //show tool tips on cells
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
-            pagination:"local",       //paginate the data
+           // pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true, 
+              height:490, 
              placeholder:"No Data!..", 
 
       columns:[ //Define Table Columns

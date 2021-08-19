@@ -2,33 +2,36 @@
 
 <style type="text/css">
 .invoice-item { 
-     border-right:1px solid #c8c8c8;
+     border-right:1px solid #707070;
      padding-left:3px;
+     font-size:1.2em;
+     
   }
   .invoice-item:first-child{
-    border-left:0px solid #c8c8c8; 
+    border-left:0px solid #707070; 
   }
   .invoice-item:last-child{
-    border-right:0px solid #c8c8c8; 
+    border-right:0px solid #707070; 
   }
 
   .invoice-item-heading{
-    border-bottom:1px solid #c8c8c8;
-     border-right:1px solid #c8c8c8; 
-     border-top:#c8c8c8 1px solid;
+    border-bottom:1px solid #707070;
+     border-right:1px solid #707070; 
+     border-top:#707070 1px solid;
      font-family:Verdana, Geneva, sans-serif;
      text-align:center;
-     font-size:13px;
+     font-size:1.1em;
+     padding:3px;
   }
   .invoice-item-heading:first-child{
-    border-left:0px solid #c8c8c8; 
+    border-left:0px solid #707070; 
   }
   .invoice-item-heading:last-child{
-    border-right:0px solid #c8c8c8; 
+    border-right:0px solid #707070; 
   }
 </style>
 
-<table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
+<table style="box-sizing:border-box; border:1px solid #707070;" width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
     <td height="" style="text-align:center;" colspan="2">
           <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
@@ -48,7 +51,7 @@
     <td width="61%" height="28">
         <table style="box-sizing:border-box;margin:10px;" width="60%" border="0" cellspacing="0" cellpadding="0">
         <tr>
-        <td  width="40%" height="25"><strong>Party Details:: </strong></td>  <td width="75%"></td>
+        <td  width="40%" height="25"><strong>Party Details: </strong></td>  <td width="75%"></td>
       </tr>
         <tr>
         <td  width="40%" height="25"><strong>Name :</strong></td>  <td width="75%" data-id="partyName">Samsung</td>
@@ -242,7 +245,7 @@ SalesPrintPage.populate=function(obj){
    SalesPrintPage.gst.innerText=Number(taxableAmount).toFixed(2)+" ("+tax+"%)";
    
    SalesPrintPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
-   SalesPrintPage.amountInFigures.innerHTML="<b>" + numToString(Math.round(grandTotal))+"</b>";
+   SalesPrintPage.amountInFigures.innerHTML="<b>Rupees " + numToString(Math.round(grandTotal))+" Only</b>";
    
    // console.log("T: "+tax+ "   D: "+discount);
 

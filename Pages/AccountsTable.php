@@ -1,4 +1,7 @@
-<div id="AccountsTable" class="container shadow card  pb-4 pt-3 my-4">
+<div id="AccountsTable" class="container shadow card  pb-1 pt-1 my-1">
+<div class="row mb-1">
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNTS </b> </div>
+    </div>   
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-1">
 <button onclick="showAccount()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Account </button>
@@ -31,9 +34,9 @@ var AccountsTable= new DataForm("AccountsTable");
            // tooltips:true,            //show tool tips on cells
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
-            pagination:"local",       //paginate the data
+           // pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true, 
+            height:490,
            placeholder:"No Data!..", 
            maxHeight:"100%",
           
@@ -43,7 +46,7 @@ var AccountsTable= new DataForm("AccountsTable");
               {title:"Alias", field:"alias", sorter:"string" },
               {title:"Address", field:"address", sorter:"string"},
               {title:"Cell", field:"mobile", sorter:"string"},
-              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+              {title:"Action", field:"id",width:140, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
                    var p=document.createElement("hr");
                    return AccountsTable.getActionField(cell, formatterParams, onRendered); 

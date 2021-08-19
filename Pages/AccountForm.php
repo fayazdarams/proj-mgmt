@@ -139,8 +139,8 @@ input[type=number] {
        <div class="col-4"> <input  data-focus="11" data-id="openingBalance" min="0"  autocomplete="google-stop-doing-this"  style="max-width: 150px;" value=0 type="number" class="form-control form-control-sm" placeholder=""></div>
        <div class="col" style="max-width: 90px;" >
           <select data-focus=" " class="form-control form-control-sm"  data-id="openingBalanceCrDr"> 
-              <option value="1">Cr.</option>
-              <option value="2">Dr.</option>
+              <option value=1>Cr.</option>
+              <option value=2>Dr.</option>
           </select>
         </div>
     </div>
@@ -243,7 +243,8 @@ input[type=number] {
        this.openingBalance.onfocus=function(e)
        {
         
-        if (this.value == 0 )  this.select();
+        if (this.value == 0 ) 
+         this.select();
                     
        };
 
@@ -251,6 +252,20 @@ input[type=number] {
        
 
        AccountForm.newAccount = function(){
+        AccountForm.group.onchange=function(e){
+            var val=Number(e.target.value);
+               if(val==6)   // Debit
+               AccountForm.openingBalanceCrDr.value=2;
+               else if(val==7)   /// CRedit
+               AccountForm.openingBalanceCrDr.value=1;
+
+        }; 
+        AccountForm.group.value=6;
+        AccountForm.openingBalanceCrDr.setAttribute("disabled","true");
+        AccountForm.openingBalanceCrDr.value=2;
+       if(AccountForm.group.hasAttribute("disabled"))
+         AccountForm.group.removeAttribute("disabled");
+
         this.save.onclick=function(){AccountForm.saveAccount();};
         this.clear(); 
         AccountForm.openingBalance.value=0;
@@ -259,21 +274,28 @@ input[type=number] {
          this.cancel.onclick=showAccountsTable;
         this.focus();
        }
-       AccountForm.editAccount=function(obj){
+ AccountForm.editAccount=function(obj){
+  AccountForm.group.onchange=function(e){};  /// Must be empty 
+  AccountForm.openingBalanceCrDr.setAttribute("disabled","true");
+  AccountForm.group.setAttribute("disabled","true");
+
+ // if(AccountForm.openingBalanceCrDr.hasAttribute("disabled"))
+  // AccountForm.openingBalanceCrDr.removeAttribute("disabled");
+
             AccountForm.clear();
+           
             AccountForm.openingBalance.value="";
            // AccountForm.account=obj;
             this.populateWith(obj);
             this.adjustCrDr(obj);
-            this.save.onclick=function(){  AccountForm.updateAccount();
-                     // confirm(AccountForm.item + "Update ele");
-                      
+            this.save.onclick=function(){ 
+               AccountForm.updateAccount();
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Account"); 
             this.cancel.onclick= showAccountsTable;
              this.focus();      
-       }
+   }
  AccountForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
@@ -366,10 +388,11 @@ AccountForm.updateAccount=function(){
        
 AccountForm.adjustCrDr=function(obj){
     if(obj){
-       if(obj.openingBalanceCr>=0){
+       if(Number(obj.openingBalanceCr)>0){
         AccountForm.openingBalance.value=obj.openingBalanceCr;
         AccountForm.openingBalanceCrDr.value=1;
-       }else if(obj.openingBalanceDr>=0){
+       }
+       else if(Number(obj.openingBalanceDr)>0){
         AccountForm.openingBalance.value=obj.openingBalanceDr;
         AccountForm.openingBalanceCrDr.value=2;
        } 
@@ -378,7 +401,7 @@ AccountForm.adjustCrDr=function(obj){
     }
     else{  
           AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
-          if( AccountForm.openingBalanceCrDr.value==1){
+          if( AccountForm.openingBalanceCrDr.value==1 || AccountForm.openingBalanceCrDr.value=="1"){
               AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
               }
               else{

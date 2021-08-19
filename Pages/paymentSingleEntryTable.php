@@ -38,9 +38,9 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            //  autoColumns:true,
              placeholder: "No Data....",
-            pagination:"local",       //paginate the data
+          //  pagination:"local",       //paginate the data
             paginationSize:14,         //allow 7 rows per page of data
-           // movableColumns:true,  
+            height:490,  
            dataTree:true,
           dataTreeStartExpanded:true,
            //dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',

@@ -16460,7 +16460,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 			//style input
 			input.setAttribute("type", "search");
-
+			//input.style.border="1px solid red";
 			input.style.padding = "4px";
 			input.style.width = "100%";
 			input.style.boxSizing = "border-box";
@@ -16843,8 +16843,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				}
 			});
 
-			editorParams.refreshList=function(){   /// CUSTOM
-				
+			editorParams.refreshList=function(_l){   /// CUSTOM
+				editorParams.values=_l;
 				filterList(input.value);
 				autoSelect();
 			}	
@@ -16852,18 +16852,13 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				var index = displayItems.indexOf(currentItem);
 
 				if (vertNav == "editor" || vertNav == "hybrid" && index < displayItems.length - 1) {
-
-					//e.stopImmediatePropagation();
-					//e.stopPropagation();
-				//	e.preventDefault();
-
-					if (index < displayItems.length - 1) {
+					//if (index < displayItems.length - 1) {
 						if (index == -1) {
 							setCurrentItem(displayItems[0]);
 						} else {
-						//	setCurrentItem(displayItems[index + 1]);
+							//setCurrentItem(displayItems[index + 1]);
 						}
-					}
+					//}
 				}
 			};
 
