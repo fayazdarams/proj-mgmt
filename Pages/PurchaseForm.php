@@ -74,9 +74,10 @@
       <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
        Indicates a successful action
      </div>   
-     <div class="text-center m-2">
+     <div class="text-center m-0">
     <button data-id="save" type="button" class="btn btn-success">Save</button>
     <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+    <button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
   </div>
 </div>
  
@@ -117,7 +118,8 @@ input[type=number] {
      //this.clear();
      this.focus();
      this.save.innerHTML="save";
-        this.title.innerHTML="New Purchase Vochure";
+     this.title.innerHTML="New Purchase Vochure";
+    this.delete_.style.display="none";   
     // PurchaseForm.account.selectedAutocompleteData=null;
      this.nameEditorParams.values=[];
     if(this.account.hasAttribute("disabled"))
@@ -156,7 +158,7 @@ input[type=number] {
  PurchaseForm.fillDummyData=function(){
   var rows=[];
      for(var i=1;i<101;i++)
-        rows.push({serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+        rows.push({serialNumber:"", name: "",quantity: 0,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
        PurchaseForm.table.setData(rows);
         var sundryRows=[];
         for(var i=1;i<17;i++)
@@ -168,12 +170,13 @@ input[type=number] {
 
  PurchaseForm.editPurchase=function(obj){
   this.clear();
-  this.save.innerHTML="update";
-    this.title.innerHTML="UPDATE Purchase voucher";
+  this.save.innerHTML="Update";
+    this.title.innerHTML="UPDATE Purchase Voucher";
  this.save.onclick=function(){PurchaseForm.updatepurchase()};
  this.nameEditorParams.values=[];
   this.account.setAttribute("disabled","true");
   this.dateTime.setAttribute("disabled","true");
+  this.delete_.style.display="inline-block";
   var party,purchase,purchaseDetail,purchaseSundry; 
     party=obj.party;  
     purchase=obj.purchase;
@@ -193,7 +196,7 @@ input[type=number] {
         e.type=parseInt(e.type);
     });  
      for(var i=purchaseDetail.length;i<100;i++)
-     purchaseDetail.push({transactionId: purchase.id,serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+     purchaseDetail.push({transactionId: purchase.id,serialNumber:"", name: "",quantity: 0,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
      for(var i=purchaseSundry.length;i<16;i++)
         purchaseSundry.push({transactionId: purchase.id,serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
         
@@ -202,6 +205,9 @@ input[type=number] {
     PurchaseForm.sundryTable.setData(purchaseSundry);
     this.updateSundryTable(); 
     this.updateUi();
+    this.delete_.onclick=function(){
+           PurchaseForm.deletePurchase(purchase.id);
+      }
  }
 
  
@@ -307,14 +313,18 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                  Editors.paintRow(cell.getRow(),cell);
                  cell.nav().next();
                   }, editorParams:nameEditorParams},   
-            {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
+            {title:"Qty.", field:"quantity",width:60, bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
-                    var  rowData=cell.getRow().getData();
+                  var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
-                      // cell.getRow().update({amount:rowData.amount});
+                         if(!rowData.filled)
+                           cell.getRow().update({quantity:0});
+                          else
+                          cell.getRow().update({amount:rowData.price*rowData.quantity}); 
                       Editors.paintRow(cell.getRow(),cell); 
-                      if (cell.getValue()> 0 )        cell.nav().next();
+                      if (rowData.filled && cell.getValue()> 0 )        
+                            cell.nav().next();
                       else cell.getElement().focus();
 
                       PurchaseForm.updateSundryTable();
@@ -358,7 +368,7 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                     if(!rowData.filled)
                       return "";
                       rowData.amount=rowData.price*rowData.quantity;
-                      // cell.getRow().update({amount:rowData.amount});
+                       cell.getRow().update({amount:rowData.amount});
                       Editors.paintRow(cell.getRow(),cell); 
                       if (cell.getValue()> 0 )        cell.nav().next();
                       else cell.getElement().focus();
@@ -698,19 +708,36 @@ PurchaseForm.autoFillpurchaseRow=function(cell){
                   var cells=cell.getRow().getCells();
                   var items=PurchaseForm.table.getColumnDefinitions()[1].editorParams.values;
                   rowData.filled=false;
+                  var rval;
                       items.forEach(function(k){
                          if(k.name==val){  /// K represents Item table Row
-                          rowData.quantity=1;  
-                          rowData.unit=parseInt(k.unitId);
-                          rowData.price=k.purchasePrice;
-                          rowData.filled=true;
-                          rowData.amount=rowData.price*rowData.quantity;
-                          rowData.itemId=k.id;
-                         } 
+                         // rowData.quantity=1;  
+                         // rowData.unit=parseInt(k.unitId);
+                         // rowData.price=k.purchasePrice;
+                         // rowData.filled=true;
+                          //rowData.amount=rowData.price*rowData.quantity;
+                         // rowData.itemId=k.id;
+                         
+                          rval= cell.getRow().update(
+                              {
+                                quantity:1,
+                                unit:parseInt(k.unitId),
+                                amount:rowData.amount,
+                                price:k.purchasePrice,
+                                filled:true,
+                                amount:k.purchasePrice*1,
+                                itemId:k.id,
+                                ac:""
+
+                              }
+                              );
+                        
+                        } 
                       });
                    
                       PurchaseForm.updateSundryTable();
                       PurchaseForm.updateUi();
+                      return rval;
 }
 
 
@@ -803,5 +830,25 @@ PurchaseForm.getTotalAmountOfpurchaseTable=function(){
     return  Number(num).toFixed(2);
   }  
 
+  PurchaseForm.deletePurchase=function(vno){
+   // el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+    //var vno=row.getData()["Vch/Bill No"];
+    if(confirm("Delete Purchase?"))
+   this.queryServer("../functions.php?action=deletepurchase&id="+vno)
+   .then(function(response){
+    var obj=JSON.parse(response);
+              if(obj.success){
+                alert("Deleted....");
+                PurchaseForm.cancel.click();
+              }
+             // SalesTable.table.deleteRow(row);
+              else {
+                alert("Failed to Delete....");
+             // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
+              }
+   }).
+   catch(function(err){console.log(err)});
+  
 
+  };
 </script>

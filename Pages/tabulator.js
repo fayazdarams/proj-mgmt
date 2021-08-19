@@ -16730,7 +16730,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			function showList() {
 				if (!listEl.parentNode) {
 
-					//console.log("show", initialDisplayValue);
 					while (listEl.firstChild) {
 						listEl.removeChild(listEl.firstChild);
 					}var offset = Tabulator.prototype.helpers.elOffset(cellEl);
@@ -16856,7 +16855,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 				if (vertNav == "editor" || vertNav == "hybrid" && index < displayItems.length - 1) {
 					//if (index < displayItems.length - 1) {
-						if (index == -1) {
+						if (index == -1 && Number(input.value.length)>0) {
 							setCurrentItem(displayItems[0]);
 						} else {
 							//setCurrentItem(displayItems[index + 1]);
@@ -16893,7 +16892,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 			input.addEventListener("blur", function (e) {
 				if (blurable) {
-					chooseItem();
+					//chooseItem();
+					cancelItem();
 				}
 			});
 

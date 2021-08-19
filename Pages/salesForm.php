@@ -158,7 +158,7 @@ input[type=number] {
    
     var rows=[];
        for(var i=1;i<101;i++)
-          rows.push({serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+          rows.push({serialNumber:"", name: "",quantity: 0,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
          SalesForm.table.setData(rows);
           var sundryRows=[];
           for(var i=1;i<17;i++)
@@ -169,8 +169,8 @@ input[type=number] {
 
    SalesForm.editSale=function(obj){
     this.clear();
-    this.save.innerHTML="update";
-    this.title.innerHTML="UPDATE Sale Vochure";
+    this.save.innerHTML="Update";
+    this.title.innerHTML="UPDATE Sale Voucher";
     SalesForm.delete_.style.display="inline-block";
    this.save.onclick=function(){SalesForm.updateSale()};
    this.nameEditorParams.values=[];
@@ -196,7 +196,7 @@ input[type=number] {
          // e.sign="%";
       });  
        for(var i=salesDetail.length;i<100;i++)
-       salesDetail.push({transactionId: sale.id,serialNumber:"", name: "",quantity: 1,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
+       salesDetail.push({transactionId: sale.id,serialNumber:"", name: "",quantity: 0,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
        for(var i=salesSundry.length;i<16;i++)
           salesSundry.push({transactionId: sale.id,serialNumber:"", type: "",value:12,unit: 1,price: "",amount: "",ac:"",id: "",filled:false });
           
@@ -321,25 +321,30 @@ this.cancel.onclick=function(){
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
               {title:"Product Name", field:"name", editor:"autocomplete",cellEdited:function(cell){
-                  SalesForm.autoFillSalesRow(cell);
+                  SalesForm.autoFillSalesRow(cell)
                    Editors.paintRow(cell.getRow(),cell);
                    cell.nav().next();
+                   
                     }, editorParams:nameEditorParams},   
-              {title:"Qty.", field:"quantity",width:60, headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
+              {title:"Qty.", field:"quantity",width:60,bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
-                      // cell.getRow().update({amount:rowData.amount});
+                         if(!rowData.filled)
+                           cell.getRow().update({quantity:0});
+                          else
+                          cell.getRow().update({amount:rowData.price*rowData.quantity}); 
                       Editors.paintRow(cell.getRow(),cell); 
-                      if (cell.getValue()> 0 )        cell.nav().next();
+                      if (rowData.filled && cell.getValue()> 0 )        
+                            cell.nav().next();
                       else cell.getElement().focus();
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
                       /// Paints row
                  //  cell.getTable().redrawRow(cell);
-                  },editorParams:{properties:{type:"number",min:1}}},
+                  },editorParams:{min:1,properties:{type:"number",min:1}}},
 
                   {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
                      editorParams:{      
@@ -376,10 +381,12 @@ this.cancel.onclick=function(){
                     if(!rowData.filled)
                       return "";
                       rowData.amount=rowData.price*rowData.quantity;
-                      // cell.getRow().update({amount:rowData.amount});
+                       cell.getRow().update({amount:rowData.amount});
                       Editors.paintRow(cell.getRow(),cell); 
-                      if (cell.getValue()> 0 )        cell.nav().next();
-                      else cell.getElement().focus();
+                      if (cell.getValue()> 0 )       
+                       cell.nav().next();
+                      else 
+                      cell.getElement().focus();
                 
                      SalesForm.updateSundryTable();
                      SalesForm.updateUi();
@@ -731,20 +738,37 @@ SalesForm.autoFillSalesRow=function(cell){
                     var rowData=cell.getRow().getData();
                     var cells=cell.getRow().getCells();
                     var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+                    var rval=null;
                     rowData.filled=false;
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
-                            rowData.quantity=1;  
-                            rowData.unit=parseInt(k.unitId);
-                            rowData.price=k.salesPrice;
-                            rowData.filled=true;
-                            rowData.amount=rowData.price*rowData.quantity;
-                            rowData.itemId=k.id;
+                           // rowData.quantity=1;  
+                           // rowData.unit=parseInt(k.unitId);
+                           // rowData.price=k.salesPrice;
+                           // rowData.filled=true;
+                           // rowData.amount=rowData.price*rowData.quantity;
+                           // rowData.itemId=k.id;
+
+                          rval= cell.getRow().update(
+                              {
+                                quantity:1,
+                                unit:parseInt(k.unitId),
+                                amount:rowData.amount,
+                                price:k.salesPrice,
+                                filled:true,
+                                amount:k.salesPrice*1,
+                                itemId:k.id,
+                                ac:""
+
+                              }
+                              );
+
                            } 
                         });
                      
                         SalesForm.updateSundryTable();
                         SalesForm.updateUi();
+                        return rval;
 }
 
 
@@ -844,10 +868,12 @@ SalesForm.getTotalAmountOfSalesTable=function(){
    .then(function(response){
     var obj=JSON.parse(response);
               if(obj.success){
-                
+                alert("Deleted....");
+                SalesForm.cancel.click();
               }
              // SalesTable.table.deleteRow(row);
               else {
+                alert("Failed to Delete....");
              // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
               }
    }).

@@ -227,6 +227,14 @@ body {
     this.splice( index, 0, item );
 };
 
+document.addEventListener("visibilitychange", event => {
+  if (document.visibilityState == "visible") {
+    console.log("tab is active")
+  } else {
+    console.log("tab is inactive")
+  }
+})
+
   $(document).ready(function(){
      // alert("P");  
        $("#sidebar ul li").on("click",function(){

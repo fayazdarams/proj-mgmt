@@ -116,22 +116,35 @@ return editor;
 Editors.paintRow=function paint(row,cellNo){  /// Excluding
                         var cells=row.getCells();
                         var data=row.getData();
-                       // console.log(cell.getColumn().getDefinition());
+                       if(!data.filled)
+                           return;
                         var def,c;
                         //cells[5].getElement().innerHTML=;
-                         for(var i=0;i<cells.length;i++){
-                              if(i!=cellNo){
-                                  c=cells[i];
-                                  def=c.getColumn().getDefinition();
-                                //  if(def.formatter){
-                                //     c.getElement().innerHTML=def.formatter(c,def.formatterParams);
-                                //  }
-                                //  else
-                                 // c.getElement().innerHTML=data[def.field];
-                                 c.setValue(data[def.field]);
-
+                         for(var i=1;i<cells.length;i++){  // Ignore first
+                            c=cells[i];
+                              if(c!=cellNo){
+                               // console.log(c.getColumn().getDefinition());
+                                c.setValue(data[c.getField()]);
+                               // if(c.getColumn().getDefinition().formatter)
+                               // c.getElement().innerHTML=c.getColumn().getDefinition().formatter(c); 
+                               // else  
+                             //  c.getElement().innerHTML=data[c.getField()];     
                               }
                          } 
                     };
+  Editors.setValue=function(row,fieldName,value){  /// Excluding
+         var cells=row.getCells();
+       var data=row.getData();
+         // console.log(cell.getColumn().getDefinition());
+          var def,c;
+            //cells[5].getElement().innerHTML=;
+            for(var i=0;i<cells.length;i++){
+               c=cells[i];
+               if(c!=cellNo){
+                //  c.setValue(data[c.getField()]);
+                 c.getElement().innerHTML=data[c.getField()];     
+                   }
+              } 
+   };                   
 
  </script>   
