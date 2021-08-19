@@ -17,9 +17,9 @@
                          <div  class="input-group-prepend ml-2">
                               <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
                          </div>
-                         <input data-focus="" style="max-width:300px;" onkeyup="PaymentSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+                         <input data-focus="" style="max-width:300px;" onkeyup="PaymentSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search by Name">
                          
-                         <button  data-focus="" data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
+                        
                 
                                
                    </div>
@@ -38,6 +38,7 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
 }
 
  PaymentSingleEntryTable.init = function(){
+
    PaymentSingleEntryTable.table = new Tabulator("#allPaymentSingleEntryTableContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
      // height:120, // set height of table to enable virtual DOM
@@ -68,7 +69,7 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
               {title:"Mode", field:"mode", width:100 },
               {title:"Amount", field:"amount", headerSort:false, width:100, formatter:"money", hozAlign:"right", 
                 formatterParams: { decimal:".", thousand:","
-              },               },
+              }, bottomCalc:'sum'           },
               {title:"Remarks", field:"remarks", headerSort:false },
               {title:"Action", field:"id", width:120,headerSort:false, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
@@ -91,6 +92,10 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
             ]
 
      });
+
+    
+     this.toDate.onblur=function(){PaymentSingleEntryTable.reload()}; 
+     this.fromDate.onblur=function(){PaymentSingleEntryTable.reload()}; 
   };
   PaymentSingleEntryTable.getFieldEditDelete=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -152,18 +157,15 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
        return div;
      };
 
-PaymentSingleEntryTable.refresh=function()
-{
-
-  this.focus();
-  from=PaymentSingleEntryTable.fromDate.value;  
-  to=PaymentSingleEntryTable.toDate.value;  
+ PaymentSingleEntryTable.reload=function(){
+  var from=PaymentSingleEntryTable.fromDate.value;  
+  var to=PaymentSingleEntryTable.toDate.value;  
   this.queryServer("../functions.php?action=paymentsingleentrylist&from="+from +"&to="+to)
   .then
   (
       function(response)
       {
-        console.log(response);
+       // console.log(response);
           var data=JSON.parse(response);
          // console.log("data ->",data);
           var rowsCount=data.length;
@@ -173,8 +175,7 @@ PaymentSingleEntryTable.refresh=function()
           
           
         //  console.log("I am Here",rowsCount);
-          for(var i=0;i<rowsCount;i++)
-          {
+          for(var i=0;i<rowsCount;i++) {
             
             detail=data[i];
             if(accountid!=detail["accountId"]) //This is new Account 
@@ -201,6 +202,13 @@ PaymentSingleEntryTable.refresh=function()
         
       }
   );
+  }
+PaymentSingleEntryTable.refresh=function()
+{
+
+  this.focus();
+  this.reload();
+ 
 };
 
 /*PaymentSingleEntryTable.deleteReceipt=function(row,d)
