@@ -205,6 +205,10 @@ input[type=number] {
       SalesForm.sundryTable.setData(salesSundry);
       this.updateSundryTable(); 
       this.updateUi();
+      SalesForm.delete_.onclick=function(){
+           SalesForm.deleteSale(sale.id);
+      }
+
    }
 
    SalesForm.post=function(e){console.log("s")};
@@ -835,11 +839,13 @@ SalesForm.getTotalAmountOfSalesTable=function(){
   SalesForm.deleteSale=function(vno){
    // el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
     //var vno=row.getData()["Vch/Bill No"];
-    if(confirm())
+    if(confirm("Delete Sale?"))
    this.queryServer("../functions.php?action=deletesale&id="+vno)
    .then(function(response){
     var obj=JSON.parse(response);
-              if(obj.success)
+              if(obj.success){
+                
+              }
              // SalesTable.table.deleteRow(row);
               else {
              // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
