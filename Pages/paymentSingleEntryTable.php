@@ -1,21 +1,32 @@
 <div id="PaymentSingleEntryTable" class="container shadow card  pb-1 pt-1 my-1 ">
-    <div class="row mb-1" style="">
-        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PAYMENT </b> </div>
-    </div>  
-<div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-0">
-<button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success mr-3"><i class="fas fa-box fa-fw"></i> New Payment</button>
-    <div class="input-group-prepend">
-    <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
-    </div>
-    <input style="max-width:300px;" onkeyup="PaymentSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
-       
-   </div>
+      <div  class="row mb-1" style="">
+            <div  class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PAYMENT </b> </div>
+            <div  id="tabulator-controls" class="table-controls  hidden-xs">
+                  <div  class="input-group input-group mb-0">
+                        <button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success ml-2"><i class="fas fa-box fa-fw"></i> New Payment</button>
+                        <div  class="input-group-prepend ml-2">
+                              <span class="input-group-text">From</span>
+                        </div>
+                         <input data-focus="" data-first-focus="" class="form-control" style="" type="date" data-id="fromDate" value= <?php echo date('Y-m-d'); ?> >
+                       
+                         <div  class="input-group-prepend ml-2">
+                              <span class="input-group-text">To</span>
+                         </div>
+                         <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value= <?php echo date('Y-m-d'); ?> >   
+                          
+                         <div  class="input-group-prepend ml-2">
+                              <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
+                         </div>
+                         <input data-focus="" style="max-width:300px;" onkeyup="PaymentSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+                         
+                         <button  data-focus="" data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
+                
+                               
+                   </div>
+            </div>
+      </div>
 
-		</div>
-
-<div id="allPaymentSingleEntryTableContainer" class="" style="">
-</div>
+      <div id="allPaymentSingleEntryTableContainer" class="" style="">  </div>
 
 
 <script>
@@ -144,11 +155,15 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
 PaymentSingleEntryTable.refresh=function()
 {
 
-  this.queryServer("../functions.php?action=paymentsingleentrylist")
+  this.focus();
+  from=PaymentSingleEntryTable.fromDate.value;  
+  to=PaymentSingleEntryTable.toDate.value;  
+  this.queryServer("../functions.php?action=paymentsingleentrylist&from="+from +"&to="+to)
   .then
   (
       function(response)
       {
+        console.log(response);
           var data=JSON.parse(response);
          // console.log("data ->",data);
           var rowsCount=data.length;
