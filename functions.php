@@ -745,12 +745,18 @@ case "updatereceipt":
            break;
    
            case "paymentsingleentrylist":
+            $fromDate=$_REQUEST["from"];
+            $toDate=$_REQUEST["to"];
+            
             $rs= $u->query("
             select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.paymentDate, '%d/%m/%Y') 'paymentDate',
             case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
-            from  payments a , accounts b 
-            where  a.accountid = b.id
-            order by a.accountid ,a.paymentDate;
+            from  payments a 
+            left join  accounts  b
+            ON a.accountId=b.id
+            where   DATE_FORMAT(a.paymentDate, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+            and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+            order by a.paymentDate desc,a.accountid ;
            ;");
            echo  $rs;  // Array of objects
          break;  
