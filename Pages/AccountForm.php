@@ -397,7 +397,7 @@ AccountForm.adjustCrDr=function(obj){
         AccountForm.openingBalanceCrDr.value=2;
        } 
        else
-       AccountForm.openingBalance.value="";
+       AccountForm.openingBalance.value=0;
     }
     else{  
           AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
