@@ -362,8 +362,9 @@ break;
         break;
 
       case "saleslist":
-       // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-        $rs= $u->query("
+         $fromDate=$_REQUEST["from"];
+        $toDate=$_REQUEST["to"];
+         $rs= $u->query("
         select  
         c.name 'Account Name',
         DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
@@ -378,7 +379,9 @@ break;
         on a.accountId=c.id
         LEFT JOIN  items d
         on b.itemid=d.id
-        order by c.name,b.transactionId,b.serialNumber
+        where   DATE_FORMAT(a.dateTimestamp, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+        and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+        order by a.dateTimestamp desc, c.name, b.serialNumber;
         ;");
         echo  $rs;  // Array of objects
       break;  
@@ -562,30 +565,28 @@ case "getpurchase":
    break; 
 
    case "purchaselist":
-         // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-        $rs= $u->query("
-        select  
-        c.name 'Account Name',
-        DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
-        a.Id 'Vch/Bill No', 
-        b.quantity, b.price,
-        ifnull(d.name,'?')'Item Name'
-        from 
-        purchase a 
-        LEFT JOIN  purchase_detail b
-        on a.id = b.transactionId
-        LEFT JOIN  accounts c 
-        on a.accountId=c.id
-        LEFT JOIN  items d
-        on b.itemid=d.id
-        order by c.name,b.transactionId,b.serialNumber
-         ;");
-
-
-
-
-
-       echo  $rs;  // Array of objects
+      $fromDate=$_REQUEST["from"];
+      $toDate=$_REQUEST["to"];
+      $q="
+      select  
+      c.name 'Account Name',
+      DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
+      a.Id 'Vch/Bill No', 
+      b.quantity, b.price,
+      ifnull(d.name,'?')'Item Name'
+      from 
+      purchase a 
+      LEFT JOIN  purchase_detail b
+      on a.id = b.transactionId
+      LEFT JOIN  accounts c 
+      on a.accountId=c.id
+      LEFT JOIN  items d
+      on b.itemid=d.id
+      where   DATE_FORMAT(a.dateTimestamp, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+      and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+      order by a.dateTimestamp desc, c.name,b.serialNumber;";
+      $rs= $u->query($q);
+      echo  $rs;  // Array of objects
       break;  
 
 
@@ -703,12 +704,18 @@ case "updatereceipt":
          break;
 
         case "receiptsingleentrylist":
+         $fromDate=$_REQUEST["from"];
+         $toDate=$_REQUEST["to"];
+
          $rs= $u->query("
          select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
          case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
-         from  receipts a , accounts b 
-         where  a.accountid = b.id
-         order by a.accountid ,a.receiptDate;
+         from  receipts a 
+         left join accounts b 
+         ON a.accountid = b.id
+         where   DATE_FORMAT(a.receiptDate, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+         and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+         order by a.receiptDate desc,a.accountid ;
         ;");
         echo  $rs;  // Array of objects
       break;  
