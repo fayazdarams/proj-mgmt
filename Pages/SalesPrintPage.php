@@ -31,40 +31,6 @@
     border-right:0px solid #707070; 
   }
 
-
-
-
-
-
-
-
-
-  footer {
-  font-size: 9px;
-  color: #f00;
-  text-align: center;
-}
-
-@page {
-  size: A4;
-  margin: 11mm 17mm 17mm 17mm;
-}
-
-@media print {
-  footer {
-    position: fixed;
-    bottom: 0;
-  }
-
-  .content-block, p {
-    page-break-inside: avoid;
-  }
-
-  html, body {
-    width: 210mm;
-    height: 297mm;
-  }
-}
 </style>
 
 <table style="box-sizing:border-box; border:1px solid #707070;" width="100%" border="0" cellspacing="0" cellpadding="0">
