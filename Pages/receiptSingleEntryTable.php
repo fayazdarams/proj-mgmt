@@ -32,7 +32,7 @@ var ReceiptSingleEntryTable= new DataForm("ReceiptSingleEntryTable");
 ReceiptSingleEntryTable.filter=function(el)
 {
  //   var filtername=document.getElementById("filterName");
-ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
+ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
 }
 
  ReceiptSingleEntryTable.init = function(){
@@ -57,16 +57,17 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
         {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" , visible:false},            
-        {title:"Name", field:"Name", width:250,sorter:"string" },    
+        {title:"Date", field:"receiptDate", width:150,sorter:"date", hozAlign:"left"},
+         
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
               
-                
-              {title:"Received On", field:"receiptDate", width:150,sorter:"date", hozAlign:"left"},
-              
+                          
               {title:"Mode", field:"mode", width:100 },
+              
               {title:"Amount", field:"amount", headerSort:false, width:100, formatter:"money", hozAlign:"right", 
                 formatterParams: { decimal:".", thousand:","
               },               },
+              {title:"Name", field:"Name", width:250,sorter:"string" },  
               {title:"Remarks", field:"remarks", headerSort:false },
               {title:"Action", field:"id", width:120,headerSort:false, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
@@ -161,7 +162,7 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
       {
        // console.log(response);
           var data=JSON.parse(response);
-         // console.log("data ->",data);
+     /*
           var rowsCount=data.length;
           var accountid=null;
           var groups=[];
@@ -192,6 +193,8 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
 
           //console.log("groups:",groups);
           ReceiptSingleEntryTable.table.setData(groups);
+        */
+        PaymentSingleEntryTable.table.setData(data);
         
         
       }
