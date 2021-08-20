@@ -378,7 +378,7 @@ break;
         on a.accountId=c.id
         LEFT JOIN  items d
         on b.itemid=d.id
-        order by c.name,b.transactionId,b.serialNumber
+        order by  a.dateTimestamp  desc,  b.serialNumber
         ;");
         echo  $rs;  // Array of objects
       break;  
@@ -578,7 +578,7 @@ case "getpurchase":
         on a.accountId=c.id
         LEFT JOIN  items d
         on b.itemid=d.id
-        order by c.name,b.transactionId,b.serialNumber
+        order by  a.dateTimestamp  desc,  b.serialNumber
          ;");
 
 
