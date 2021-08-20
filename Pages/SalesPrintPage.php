@@ -1,3 +1,4 @@
+
 <div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 <style type="text/css">
@@ -29,6 +30,41 @@
   .invoice-item-heading:last-child{
     border-right:0px solid #707070; 
   }
+
+
+
+
+
+
+
+
+
+  footer {
+  font-size: 9px;
+  color: #f00;
+  text-align: center;
+}
+
+@page {
+  size: A4;
+  margin: 11mm 17mm 17mm 17mm;
+}
+
+@media print {
+  footer {
+    position: fixed;
+    bottom: 0;
+  }
+
+  .content-block, p {
+    page-break-inside: avoid;
+  }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+  }
+}
 </style>
 
 <table style="box-sizing:border-box; border:1px solid #707070;" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -49,7 +85,7 @@
 
   <tr>
     <td width="61%" height="28">
-        <table style="box-sizing:border-box;margin:10px;" width="60%" border="0" cellspacing="0" cellpadding="0">
+        <table style="box-sizing:border-box;margin:10px;font-size:1.2em;" width="60%" border="0" cellspacing="0" cellpadding="0">
         <tr>
         <td  width="40%" height="25"><strong>Party Details: </strong></td>  <td width="75%"></td>
       </tr>
@@ -65,7 +101,7 @@
       </tr>  
     </table></td>
     <td width="39%" align="right">
-        <table style="box-sizing:border-box; margin:10px;" width="70%" border="0" cellspacing="0" cellpadding="0">
+        <table style="box-sizing:border-box; margin:10px;font-size:1.2em;" width="70%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                  <td height="25" align="left" ><strong>Invoice No : </strong></td>
                     <td height="25" align="left" data-id="invoiceNumber">#202104011</td>
@@ -95,8 +131,6 @@
       </tr>
 
      
-      
-       
       <tr data-id="footer" height="35">
           <td width="100%" colspan="4" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
           
@@ -109,12 +143,12 @@
     </td>
   </tr>
   <tr>
-    <td style="padding:10px;" height="28">
-       <div>Total Payable Amount:</div>
+    <td style="padding:10px" height="28" ;>
+       <div style=font-size:1.2em;>Total Payable Amount:</div>
        <div data-id="amountInFigures"></div> 
      </td>
-    <td style="padding:5px;" height="28">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <td style="padding:5px;" height="28";>
+            <table  style= font-size:1.4em width="100%" border="0" cellspacing="0" cellpadding="0">
             <tr>
                 <td height="29">Discount </td>
                 <td align="left" data-id="discount">200</td>
