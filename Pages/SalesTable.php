@@ -3,12 +3,20 @@
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>SALES </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-0">
-<button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success mr-3"> New Sale</button>
-    <div class="input-group-prepend">
+<div class="input-group input-group-sm  btn-group-sm mb-0">
+<button onclick="showSalesForm()" data-id="vbv" type="button" class="btn btn-success mr-2"> New Sale</button>
+<div  class="input-group-prepend ml-2">
+          <span class="input-group-text">From</span>
+            </div>
+             <input data-focus="" data-first-focus="" class="form-control" style="" type="date" data-id="fromDate" value= <?php echo date('Y-m-d'); ?> >
+               <div  class="input-group-prepend ml-2">
+               <span class="input-group-text">To</span>
+             </div>
+      <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value= <?php echo date('Y-m-d'); ?> >   
+    <div class="input-group-prepend ml-2">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="SalesTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+    <input data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="SalesTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
        
    </div>
 
@@ -68,6 +76,8 @@ SalesTable.filter=function(el)
             ]
 
      });
+     this.fromDate.onblur=function(){SalesTable.reload()}; 
+     this.toDate.onblur=function(){SalesTable.reload()}; 
   };
   SalesTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -122,10 +132,11 @@ SalesTable.filter=function(el)
        return div;
      };
 
-  SalesTable.refresh=function(){
-
-    //  this.table.setData("../functions.php?action=saleslist")
-    this.queryServer("../functions.php?action=saleslist")
+  SalesTable.reload=function(){
+    var from=SalesTable.fromDate.value;  
+      var to=SalesTable.toDate.value;  
+      this.queryServer("../functions.php?action=saleslist&from="+from +"&to="+to)
+   
       .then(
         function(response){
           var data=JSON.parse(response);
@@ -162,7 +173,14 @@ SalesTable.filter=function(el)
       );
   };
 
-  
+  SalesTable.refresh=function()
+{
+
+  this.focus();
+  this.reload();
+ 
+};
+
 
  /* SalesTable.deleteSale=function(row,el){
     el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';

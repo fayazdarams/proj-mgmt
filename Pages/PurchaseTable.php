@@ -3,12 +3,21 @@
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PURCHASE </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-0">
+<div class="input-group input-group-sm  btn-group-sm mb-0">
 <button onclick="showPurchaseForm()" data-id="vbv" type="button" class="btn btn-success mr-3"> New Purchase</button>
-    <div class="input-group-prepend">
+<div  class="input-group-prepend ml-2">
+          <span class="input-group-text">From</span>
+            </div>
+             <input data-focus="" data-first-focus="" class="form-control" style="" type="date" data-id="fromDate" value= <?php echo date('Y-m-d'); ?> >
+               <div  class="input-group-prepend ml-2">
+               <span class="input-group-text">To</span>
+             </div>
+      <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value= <?php echo date('Y-m-d'); ?> >   
+                          
+    <div class="input-group-prepend ml-2">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="PurchaseTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+    <input data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="PurchaseTable.filter(this)"  type="text" class="form-control" placeholder="Search by name">
        
    </div>
 
@@ -66,6 +75,8 @@ PurchaseTable.filter=function(el)
             ]
 
      });
+     this.fromDate.onblur=function(){PurchaseTable.reload()}; 
+     this.toDate.onblur=function(){PurchaseTable.reload()}; 
   };
   PurchaseTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -116,13 +127,13 @@ PurchaseTable.filter=function(el)
       // div.appendChild(del);
        return div;
      };
-
-  PurchaseTable.refresh=function(){
-
-    //  this.table.setData("../functions.php?action=saleslist")
-    this.queryServer("../functions.php?action=purchaselist")
+     PurchaseTable.reload=function(){
+      var from=PurchaseTable.fromDate.value;  
+      var to=PurchaseTable.toDate.value;  
+      this.queryServer("../functions.php?action=purchaselist&from="+from +"&to="+to)
       .then(
         function(response){
+          console.log(response);
           var data=JSON.parse(response);
           var rowsCount=data.length;
           var vno=null;
@@ -156,6 +167,13 @@ PurchaseTable.filter=function(el)
         }
       );
   };
+  PurchaseTable.refresh=function()
+{
+
+  this.focus();
+  this.reload();
+ 
+};
 
   
 
