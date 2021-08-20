@@ -1,17 +1,17 @@
-<div id="ItemLedger" class="container shadow card  pb-1 pt-1 my-1"> 
-<div class="row mb-2 mt-0" style="">
+<div id="ItemLedger" class="container shadow card  py-1 my-1"> 
+<div class="row my-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ITEM LEDGER </b> </div>
     </div>
 
 <div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-1">
+<div class="input-group input-group mb-0">
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-table fa-fw"></i></span>
     </div>
     <div style="display:inline-block; width:250px; position:relative;">
-    <input data-id="itemName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=itemlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
+    <input data-id="itemName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=itemlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Search Item">
     </div>
-    <button  data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
+    <button  data-id="print" type="button" class="fw btn btn-sm btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
    
   </div>
 </div>
@@ -88,15 +88,16 @@ ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
            // tooltips:true,            //show tool tips on cells
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
-            pagination:"local",       //paginate the data
+           // pagination:"local",       //paginate the data
             paginationSize:14,         //allow 7 rows per page of data
+            height:480,
             placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
               {title:"Type", field:"type", sorter:"string"},
               {title:"Vch No.", field:"vchrNo", sorter:"string"},   //width:890
-              {title:"Party", field:"party", sorter:"string"},   //width:890
+              {title:"Party", field:"party", sorter:"string", headerSort:true},   //width:890
               {title:"Quantity In", field:"quantityIn", sorter:"string", bottomCalc:"sum" },
               {title:"Quantity Out", field:"quantityOut", sorter:"string", bottomCalc:"sum" },
                          

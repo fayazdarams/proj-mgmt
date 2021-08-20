@@ -1,20 +1,22 @@
 <div id="AccountLedger" class="container shadow card  pb-1 pt-1 my-1">
-<div class="row mb-2 mt-0" style="">
+<div class="row mb-0 mt-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNT LEDGER </b> </div>
     </div>
 
-<div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-1">
+<div id="tabulator-controls mb-0" class="table-controls  hidden-xs">
+<div class="input-group input-group mb-0">
     <div class="input-group-prepend">
-    <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
+      <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
     </div>
     <div style="display:inline-block; width:250px; position:relative;">
-    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
+    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Search Party">
     </div>
-    <button  data-id="print" type="button" class="fw btn btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
+    <button  data-id="print" type="button" class="fw btn btn-sm btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
   
   </div>
+
 </div>
+
 <div id="AccountLedgerContainer" class="" style="">
 </div>
 <div class="row">
@@ -72,8 +74,9 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
            // tooltips:true,            //show tool tips on cells
           //  addRowPos:"top",          //when adding a new row, add it to the top of the table
            // history:true,             //allow undo and redo actions on the table
-            pagination:"local",       //paginate the data
+           // pagination:"local",       //paginate the data
             paginationSize:14,         //allow 7 rows per page of data
+            height:480,
             placeholder:"No Data!..",  
            headerSort:false,
       columns:[ //Define Table Columns

@@ -224,7 +224,10 @@ input[type=number] {
   });
   //observer.observe(this.tableContainerParent);
 */
-    
+this.account.onselect=function(e){
+   console.log(e);
+
+}
 
 var validate = function(cell,value)
 {
@@ -310,22 +313,31 @@ this.cancel.onclick=function(){
            // height:"100%",
            // paginationSize:16,         //allow 10 rows per page of data
             headerSort:false,
-            cellEditCancelled:function(cell){
-              // console.log("Cancelled")
-              // cell.getTable().redrawRow(cell); 
-                    },
+            //cellEditCancelled:function(cell){ },
                     dataChanged:function(data){
                     //data - the updated table data
-                   },       
+                   },  
+               // selectable:true,        
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
-              {title:"Product Name", field:"name", editor:"autocomplete",cellEdited:function(cell){
+              {title:"Product Name", field:"name",editor:"autocomplete",cellEdited:function(cell){
                   SalesForm.autoFillSalesRow(cell)
                    Editors.paintRow(cell.getRow(),cell);
                    cell.nav().next();
-                   
-                    }, editorParams:nameEditorParams},   
+                   var rowData=cell.getRow().getData();
+                    //  if(!rowData.filled && rowData.serialNumber.length==0)
+                    //      cell.getRow().reformat();
+                       
+                    },cellEditCancelled:function(cell){
+                     // cell.clearValidation();
+                     
+                    console.log("can")
+                    if(cell.getRow().getData().filled && cell.getValue() && cell.getValue().length>0)
+                       cell.nav().next();
+                
+                      
+                  }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60,bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
@@ -740,6 +752,7 @@ SalesForm.autoFillSalesRow=function(cell){
                     var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
                     var rval=null;
                     rowData.filled=false;
+                    rval= cell.getRow().update({filled:false});
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
                            // rowData.quantity=1;  

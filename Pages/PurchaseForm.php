@@ -312,6 +312,14 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                 PurchaseForm.autoFillpurchaseRow(cell);
                  Editors.paintRow(cell.getRow(),cell);
                  cell.nav().next();
+                  },cellEditCancelled:function(cell){
+                     // cell.clearValidation();
+                     
+                    console.log("can")
+                    if(cell.getRow().getData().filled && cell.getValue() && cell.getValue().length>0)
+                       cell.nav().next();
+                
+                      
                   }, editorParams:nameEditorParams},   
             {title:"Qty.", field:"quantity",width:60, bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
@@ -708,7 +716,7 @@ PurchaseForm.autoFillpurchaseRow=function(cell){
                   var cells=cell.getRow().getCells();
                   var items=PurchaseForm.table.getColumnDefinitions()[1].editorParams.values;
                   rowData.filled=false;
-                  var rval;
+                  var rval=cell.getRow().update({filled:false});
                       items.forEach(function(k){
                          if(k.name==val){  /// K represents Item table Row
                          // rowData.quantity=1;  
