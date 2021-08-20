@@ -3,12 +3,21 @@
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>RECEIPT </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-0">
-<button onclick="showReceiptSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success mr-3"> New Receipt</button>
-    <div class="input-group-prepend">
+<div class="input-group btn-group-sm input-group-sm mb-0">
+<button onclick="showReceiptSingleEntryForm()" data-id="vbv" type="button" style="" class="btn btn-success"> New Receipt</button>
+    <div  class="input-group-prepend ml-1">
+                              <span class="input-group-text">From</span>
+                        </div>
+                         <input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value= <?php echo date('Y-m-d'); ?> >
+                       
+                         <div  class="input-group-prepend ml-2">
+                              <span class="input-group-text">To</span>
+                         </div>
+                         <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value= <?php echo date('Y-m-d'); ?> > 
+    <div class="input-group-prepend ml-2">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="ReceiptSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search Here">
+    <input  data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="ReceiptSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search by name">
        
    </div>
 
@@ -80,6 +89,8 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
             ]
 
      });
+     this.toDate.onblur=function(){ReceiptSingleEntryTable.reload()}; 
+     this.fromDate.onblur=function(){ReceiptSingleEntryTable.reload()}; 
   };
   ReceiptSingleEntryTable.getFieldEditDelete=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -140,15 +151,15 @@ ReceiptSingleEntryTable.table.setFilter("_name","like",el.value);
        div.appendChild(print);
        return div;
      };
-
-ReceiptSingleEntryTable.refresh=function()
-{
-
-  this.queryServer("../functions.php?action=receiptsingleentrylist")
+     ReceiptSingleEntryTable.reload=function(){
+  var from=ReceiptSingleEntryTable.fromDate.value;  
+  var to=ReceiptSingleEntryTable.toDate.value;  
+  this.queryServer("../functions.php?action=receiptsingleentrylist&from="+from +"&to="+to)
   .then
   (
       function(response)
       {
+       // console.log(response);
           var data=JSON.parse(response);
          // console.log("data ->",data);
           var rowsCount=data.length;
@@ -158,17 +169,16 @@ ReceiptSingleEntryTable.refresh=function()
           
           
         //  console.log("I am Here",rowsCount);
-          for(var i=0;i<rowsCount;i++)
-          {
+          for(var i=0;i<rowsCount;i++) {
             
             detail=data[i];
             if(accountid!=detail["accountId"]) //This is new Account 
             {
               accountid=detail["accountId"];
               var p={};
-               p.accountId=detail.accountId;
+              p.accountId=detail.accountId;
                p.Name=detail.Name;
-               p._name=detail.Name;            
+               p._name=detail.Name;
                p.isParent=true; 
                p._children=[]; 
               groups.push(p);  
@@ -186,6 +196,13 @@ ReceiptSingleEntryTable.refresh=function()
         
       }
   );
+  }
+
+ReceiptSingleEntryTable.refresh=function()
+{
+  this.focus();
+  this.reload();
+ 
 };
 
 /*ReceiptSingleEntryTable.deleteReceipt=function(row,d)
