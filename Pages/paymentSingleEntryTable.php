@@ -35,12 +35,13 @@ var PaymentSingleEntryTable= new DataForm("PaymentSingleEntryTable");
 PaymentSingleEntryTable.filter=function(el)
 {
  //   var filtername=document.getElementById("filterName");
-PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
+PaymentSingleEntryTable.table.setFilter("Name","like",el.value);
 }
 
  PaymentSingleEntryTable.init = function(){
 
    PaymentSingleEntryTable.table = new Tabulator("#allPaymentSingleEntryTableContainer",{
+    columnCalcs:"both",
       //ajaxURL:"../functions.php?action=getallitems",
      // height:120, // set height of table to enable virtual DOM
            // data:tabledata, //load initial data into table
@@ -62,15 +63,16 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
            rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
         {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string", visible:false },            
-        {title:"Name", field:"Name", width:250,sorter:"string" },    
+        
+                                         
+              {title:"Date", field:"paymentDate", width: 120, sorter:"date", hozAlign:"left"},
               {title:"vchrNo", field:"vchrNo",headerSort:false,  hozAlign:"left", width:80, sorter:"string" },      
-                             
-              {title:"Paid On", field:"paymentDate", width: 120, sorter:"date", hozAlign:"left"},
-              
+                            
               {title:"Mode", field:"mode", width:100 },
               {title:"Amount", field:"amount", headerSort:false, width:100, formatter:"money", hozAlign:"right", 
                 formatterParams: { decimal:".", thousand:","
-              }, bottomCalc:'sum'           },
+              }, bottomCalc:"sum"  },
+              {title:"Name", field:"Name", width:250,sorter:"string" },    
               {title:"Remarks", field:"remarks", headerSort:false },
               {title:"Action", field:"id", width:120,headerSort:false, formatter:function(cell, formatterParams, onRendered){
                   //  console.log(cell);
@@ -169,14 +171,14 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
        // console.log(response);
           var data=JSON.parse(response);
          // console.log("data ->",data);
-          var rowsCount=data.length;
-          var accountid=null;
-          var groups=[];
-          var detail;
+     //     var rowsCount=data.length;
+      //    var accountid=null;
+      //    var groups=[];
+      //    var detail;
           
           
         //  console.log("I am Here",rowsCount);
-          for(var i=0;i<rowsCount;i++) {
+       /*   for(var i=0;i<rowsCount;i++) {
             
             detail=data[i];
             if(accountid!=detail["accountId"]) //This is new Account 
@@ -186,6 +188,7 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
               p.accountId=detail.accountId;
                p.Name=detail.Name;
                p._name=detail.Name;
+               p.amount=0;
                p.isParent=true; 
                p._children=[]; 
               groups.push(p);  
@@ -198,8 +201,10 @@ PaymentSingleEntryTable.table.setFilter("_name","like",el.value);
           } 
 
           //console.log("groups:",groups);
-          PaymentSingleEntryTable.table.setData(groups);
         
+          PaymentSingleEntryTable.table.setData(groups);
+        */
+        PaymentSingleEntryTable.table.setData(data);
         
       }
   );
