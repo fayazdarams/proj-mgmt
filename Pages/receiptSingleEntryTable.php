@@ -194,7 +194,7 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
           //console.log("groups:",groups);
           ReceiptSingleEntryTable.table.setData(groups);
         */
-        PaymentSingleEntryTable.table.setData(data);
+        ReceiptSingleEntryTable.table.setData(data);
         
         
       }
