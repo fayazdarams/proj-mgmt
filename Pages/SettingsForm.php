@@ -112,8 +112,9 @@ SettingsForm.updatePassword=function()
                     {
                          if(res.success)
                          {
-                                alert ("Password updated Successfully")    ;
-                                window.location="../index.php";
+                                alert ("Password updated Successfully");
+                               // window.location="../index.php";
+                                location.reload();
                                 //SettingsForm.showSuccess("Password updated Successfully");
                                 
                          }
