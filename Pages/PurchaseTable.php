@@ -32,7 +32,7 @@ var PurchaseTable= new DataForm("PurchaseTable");
 PurchaseTable.filter=function(el)
 {
  //   var filtername=document.getElementById("filterName");
- PurchaseTable.table.setFilter("id","like",el.value);
+ PurchaseTable.table.setFilter("_name","like",el.value);
 }
 
  PurchaseTable.init = function(){
@@ -133,7 +133,7 @@ PurchaseTable.filter=function(el)
       this.queryServer("../functions.php?action=purchaselist&from="+from +"&to="+to)
       .then(
         function(response){
-          console.log(response);
+         // console.log(response);
           var data=JSON.parse(response);
           var rowsCount=data.length;
           var vno=null;
@@ -150,11 +150,12 @@ PurchaseTable.filter=function(el)
                     p.isParent=true;
                     p["Item Name"]="";
                     p["quantity"]="";
-                    p["price"]= "";                  
+                    p["price"]= "";  
+                    p["_name"]=_data["Account Name"];   // For searching                 
                     p._children=[];
                    groups.push(p);
                   }
-             
+                  _data["_name"]= _data["Account Name"];   /// for searching
                     _data["Date"]="";
                     _data["Vch/Bill No"]="";
                     _data["Account Name"]="";

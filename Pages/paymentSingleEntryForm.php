@@ -513,7 +513,7 @@ var validateAmount = function(cell,value)
             var obj;
          //   rows.forEach(function(r){
             var d=PaymentSingleEntryForm.table.getData()[0];
-             obj=
+           var obj=
             {
                 vchrNo :d.vchrNo,
                 accountId:d.accountId, //Todo Account Id to be collected Here

@@ -1089,7 +1089,21 @@ case "itemledger":
    $ct=0;
    foreach($arr as $key => $val){
       if(!in_array($key,$exclude)){   //  $key!="action"
-           if($val=='')
+               /////////////////////////////////
+
+               if(gettype($val) != 'integer' && $val=="")
+               $val='NULL';
+               else
+               $val="'$val'"; 
+               if($ct==0)
+               $str = $str . "$key=" . $val . "";
+            else 
+               $str = $str . ",$key=" . $val . "";
+           $ct++;
+
+               ////////////////////////////
+
+        /*   if($val=='')
              $val='NULL';
              else
              $val="'$val'"; 
@@ -1097,7 +1111,7 @@ case "itemledger":
             $str = $str . "$key=" . $val . "";
          else 
             $str = $str . ",$key=" . $val . "";
-         $ct++;
+         $ct++;*/
       }
   }
 

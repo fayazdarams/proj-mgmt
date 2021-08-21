@@ -31,7 +31,7 @@ var SalesTable= new DataForm("SalesTable");
 SalesTable.filter=function(el)
 {
  //   var filtername=document.getElementById("filterName");
- SalesTable.table.setFilter("id","like",el.value);
+ SalesTable.table.setFilter("_name","like",el.value);
 }
 
  SalesTable.init = function(){
@@ -127,7 +127,7 @@ SalesTable.filter=function(el)
        print.innerHTML='<i class="fa fa-print fa-fw"></i>';
        //del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
        div.appendChild(edit);
-       div.appendChild(print);
+      // div.appendChild(print);          ////// PRINT 
       // div.appendChild(del);
        return div;
      };
@@ -155,11 +155,12 @@ SalesTable.filter=function(el)
                     p.isParent=true;
                     p["Item Name"]="";
                     p["quantity"]="";
-                    p["overridenAmount"]= "";                  
+                    p["overridenAmount"]= "";  
+                    p["_name"]=_data["Account Name"];   // For searching                
                     p._children=[];
                    groups.push(p);
                   }
-             
+                  _data["_name"]= _data["Account Name"];   /// for searching
                     _data["Date"]="";
                     _data["Vch/Bill No"]="";
                     _data["Account Name"]="";

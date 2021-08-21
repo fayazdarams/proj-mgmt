@@ -17,7 +17,7 @@
 
 </div>
 
-<div id="AccountLedgerContainer" class="" style="">
+<div tab-index="0" data-id="tableContainer" id="AccountLedgerContainer" class="" style="">
 </div>
 <div class="row">
   <div class="col-8"></div> 
@@ -29,6 +29,15 @@
 
 
 <script>
+/*
+Tabulator.prototype.extendModule("keybindings", "actions", {
+    "navUp": function () { //delete selected rows
+      console.log(this.table);
+     
+      console.log('ROWS DELETED: Triggered with button keyboard');
+    },
+  });
+*/
 var AccountLedger= new DataForm("AccountLedger"); 
 function filterItemPromotion(el){
   //  var filtername=document.getElementById("filterName");
@@ -49,16 +58,12 @@ AccountLedger.init = function(){
                 if(p && p!="undefined")
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
                         .then(function(response) {
-                         // console.log(response);
-                        // console.log(response);
-                         
+                       
                           response=JSON.parse(response);
                           AccountLedger.print.printData=response;
                           response=AccountLedgerPrintPage.modify(response);
                           AccountLedger.table.setData(response.data);
-                         // var debitTotal=response.metadata. debitTotal;
-                         // var creditTotal=response.metadata. creditTotal;
-                         //    if()
+            
                           AccountLedger.total.innerHTML="<b>"+response.metadata.balanceText+"&nbsp;&nbsp; "+response.metadata.balance+"</b>";
                          // showAccountLedgerPrintPage(response);
                         });
@@ -79,6 +84,16 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
             height:480,
             placeholder:"No Data!..",  
            headerSort:false,
+           selectable:true,
+         //  keybindings:false, //disable all key bindings
+         rowClick:function(e, row){
+        //e - the click event object
+        //row - row component
+          row.getTable().deselectRow();  
+          row.select();
+       // row.toggleSelect(); //toggle row selected state on row click
+         
+       },
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
               {title:"type", field:"type", sorter:"string", hozAlign:"left"},
@@ -93,7 +108,91 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
             ]
 
      });
+
+     AccountLedger.table.element._table= AccountLedger.table;
+     registerListener( AccountLedger.table.element, AccountLedger.table);
+
   };
+
+function registerListener(el,table){
+   function selectFirstRow(){
+       table.deselectRow();
+     if(table.getRows().length>0)
+    table.getRows()[0].select();
+   }
+   function initialSelect(){
+        if(table.getSelectedRows().length>0)
+         return;
+         selectFirstRow(); 
+   }
+
+   function selectNextRow(){
+    if(table.getSelectedRows().length>0){
+      var row =table.getSelectedRows()[0];
+      if(row=row.getNextRow()){
+        table.deselectRow();
+        row.select();
+      }
+           
+    }
+   }
+
+   function selectPrevRow(){
+    if(table.getSelectedRows().length>0){
+      var row =table.getSelectedRows()[0];
+      if(row=row.getPrevRow()){
+        table.deselectRow();
+        row.select();
+      }
+           
+    }
+   }
+
+
+   /*
+  var _t=this.table;
+        if(_t.getSelectedRows().length==0){
+          _t.getRows()[0].select();
+        }else{
+         var row= _t.getSelectedRows()[0];
+        // console.log(pos-1);
+        if(!row.getPrevRow())
+           return;
+         _t.deselectRow();
+         row.getPrevRow().select();
+          // row.scrollTo();
+        }*/
+
+  el.addEventListener("keyup",function(e){
+     initialSelect();
+      switch(e.which){
+          case 37:
+          break;
+          case 38:      //Top
+            selectPrevRow();
+          break;
+          case 39:
+          break;
+          case 40:
+            selectNextRow();
+          break;  
+          case 13:   // Enter
+          break;
+      }
+  });
+  el.addEventListener("blur",function(e){
+    //var _t=e.target.table;
+     // console.log(table);
+     table.deselectRow();
+  });
+  el.addEventListener("focusin",function(e){
+    //var _t=e.target.table;
+     // console.log(table);
+     initialSelect();
+  });
+
+}
+
 
 AccountLedger.refresh=function(){
   AccountLedger.table.clearData();
