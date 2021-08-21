@@ -605,10 +605,8 @@ case "getpurchase":
       break;
 
     case "login":
-       
       //  $u->initConnection();   // 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
-        $msg = $u->loginWithUsernamePassword($_REQUEST["uname"],$_REQUEST["pswd"]);
-       // $u->closeConnection();
+        $msg = $u->loginWithUsernamePassword($_REQUEST['uname'],$_REQUEST['pswd']);
         echo $msg;
        break;
     case "verifyusername":

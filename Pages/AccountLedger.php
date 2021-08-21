@@ -95,7 +95,7 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
          
        },
       columns:[ //Define Table Columns
-              {title:"Date", field:"date", sorter:"string"},   //width:890
+              {title:"Date", field:"date", sorter:"date", headerSort:true},   //width:890
               {title:"type", field:"type", sorter:"string", hozAlign:"left"},
               {title:"Vch No.", field:"vchrNo", sorter:"string"},   //width:890
               {title:"Particulars", field:"particulars", sorter:"string"},   //width:890
