@@ -611,12 +611,47 @@ case "getpurchase":
        break;
     case "verifyusername":
         $uname=$_REQUEST["uname"];
+            
       
       //  $u->initConnection();  
         $msg= $u->userNameExists($uname);
        // $u->closeConnection();
         echo $msg;
        break;
+
+   case  'updatepassword':
+      $id=$_COOKIE['usr_i'];
+      $oldPassword=$_REQUEST["oldPswd"];
+      $newPassword=$_REQUEST["newPswd"];
+      $confirmPassword=$_REQUEST["confirmPswd"];
+        
+       if ( strcmp( $newPassword, $confirmPassword)){
+            echo '{"success":false,"message":"New Password does not match with confirm password"}';
+         }
+         else if(! strcmp( $oldPassword, $newPassword))
+         echo '{"success":false,"message":"New Password and Old password can\'t be same"}';
+       else
+       {
+         $oldPassword = hash("sha256", $oldPassword);
+         $newPassword = hash("sha256", $newPassword);
+            $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."';";
+             $err= $u->rawQuery($q);
+              $ct=mysqli_affected_rows($u->getConnection());
+           // $res= mysqli_query($this->con,$q );
+           // $count=mysqli_affected_rows($res);
+           if(!$err) {
+            echo $u->error();
+            return;
+           }
+               
+            if($ct==1)
+                  echo '{"success":true ,"message":"pswd ch"}';
+            else
+                  echo '{"success":false ,"message":"Invalid password"}';
+       }
+     break;
+
+
 
     case "getallitems":
          echo $u->getAllItems();
