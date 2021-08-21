@@ -97,7 +97,7 @@ SettingsForm.init = function()
 SettingsForm.updatePassword=function()
     {
                 
-                if(SettingsForm.newPswd.value.length<4)
+                if(SettingsForm.newPswd.value.length<5)
                         {
                             alert("Password must be more than 4 characters");
                             return;
