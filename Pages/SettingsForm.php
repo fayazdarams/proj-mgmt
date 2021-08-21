@@ -1,8 +1,8 @@
-<div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-4">
+<div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-1">
     <div class="row p-0">
         <div class="col-12 text-center  text-primary" style="">  <b data-id="title">Settings </b> </div>
     </div>
-    <div>
+    
        <!--<fieldset class="card px-2 pb-2" style="">
             <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Settings </legend>     
             <div class="row m-1">
@@ -56,21 +56,21 @@
         </fieldset>  -->
         
         <div>
-            <fieldset>
-                <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Set Password </legend>     
+            <fieldset class="pb-2">
+                <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit; margin-left:5px;"> <b class=" text-center  text-primary" >Change Password</b></legend>     
                 <div class="row m-1">
                       <div class="col">Old Password</div>
-                      <div class="col-9"><input data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                      <div class="col-9"><input data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
                 </div>
 
                 <div class="row m-1">
                     <div class="col">New Password</div>
-                    <div class="col-9"><input data-id="newPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="New Password"></div> 
+                    <div class="col-9"><input data-id="newPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div> 
               </div>
 
               <div class="row m-1">
                     <div class="col">Confirm Password</div>
-                    <div class="col-9"><input data-id="confirmPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:120px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
+                    <div class="col-9"><input data-id="confirmPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
               </div>
             
             </fieldset>
@@ -83,7 +83,7 @@
                <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
         </div>
 </div>
-
+</div>
 <script>
 
 
@@ -127,17 +127,7 @@ SettingsForm.updatePassword=function()
                 
     }
 
-
-           
-            
-        
-        
-        
-        
- 
-
 </script>
 
 
 
-<php
