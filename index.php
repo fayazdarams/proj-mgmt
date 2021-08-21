@@ -137,11 +137,15 @@ function login()
 var uname=document.getElementById("uname");
 var pswd=document.getElementById("pswd");
 var message=document.getElementById("message");
-
-LoginPage.queryServer( "../busy/functions.php?action=login&uname="+uname.value+"&pswd="+pswd.value)
+var data={
+  "uname":uname.value,
+  "pswd":pswd.value
+};
+// &uname="+uname.value+"&pswd="+pswd.value
+LoginPage.sendJSON( "../busy/functions.php?action=login",data)
 .then(function(response){
     console.log(response);
-  var obj=JSON.parse(response);
+  var obj=response;  //JSON.parse(response);
        if(obj.verified){
            if(obj.expiryAlert)
              alert(obj.message);
