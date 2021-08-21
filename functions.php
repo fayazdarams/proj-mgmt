@@ -638,14 +638,29 @@ case "savereceipt":
    $index=0;
    $str="";
   
-  
+   
+
+$i=1;
    foreach ($receipt as $row)
    {
+       $dt=$row->receiptDate;
+       $dt = $dt . ' 10:10:10' ;
+   
+       $date = strtotime($dt);
+       
+       $date+=$i;
+         $i++;
+       $row->receiptDate = date("Y/m/d h:i:s",$date);
+       echo json_encode('{"success":false, "message":"' . var_dump($row->receiptDate) . '"}');
+
       if($index>0)
        $str.=",";
        $str.= getParams($row); 
        $index++;             
   }
+  //echo json_encode('{"success":false, "message":"' . var_dump($receipt) . '"}');
+  return;
+
   if(! $u->rawQuery("INSERT INTO receipts VALUES$str;"))      {   $err=true;    }
 
   if($err)
