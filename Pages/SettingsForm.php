@@ -77,11 +77,62 @@
         <div>
                 
         <div class="text-center pt-4 pr-4">
-            <button data-id="save" type="button" class="btn btn-success">Save</button>
+            <button  onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
             <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
         </div>
                <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
         </div>
 </div>
+
+<script>
+
+
+var SettingsForm=new DataForm("SettingsForm"); 
+SettingsForm.init = function()
+{
+
+
+};
+
+SettingsForm.updatePassword=function()
+    {
+                
+                
+                    var obj={
+                       "oldPswd": SettingsForm.oldPswd.value,
+                       "newPswd": SettingsForm.newPswd.value,
+                       "confirmPswd": SettingsForm.confirmPswd.value
+                    };
+                    SettingsForm.sendJSON("../functions.php?action=updatepassword",obj)
+                    .then(function(res)
+                    {
+                         if(res.success)
+                         {
+                                alert ("Password updated Successfully")    ;
+                                //SettingsForm.showSuccess("Password updated Successfully");
+                                
+                         }
+                         else
+                            alert (res.message)    ;
+                         
+                    } )
+                    .catch(function(e){
+                         console.log(e);
+                    });
+                
+    }
+
+
+           
+            
+        
+        
+        
+        
+ 
+
+</script>
+
+
 
 <php

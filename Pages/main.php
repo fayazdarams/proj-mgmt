@@ -634,7 +634,7 @@ function showItem(item){
 function showSettings(item){
  
  clearMainContainer();
-    SettingsForm.editSettings();
+   // SettingsForm.editSettings();
    mainContainer.appendChild( SettingsForm.getRoot());
 
 }
