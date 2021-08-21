@@ -60,25 +60,25 @@
                 <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit; margin-left:5px;"> <b class=" text-center  text-primary" >Change Password</b></legend>     
                 <div class="row m-1">
                       <div class="col">Old Password</div>
-                      <div class="col-9"><input data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
                 </div>
 
                 <div class="row m-1">
                     <div class="col">New Password</div>
-                    <div class="col-9"><input data-id="newPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div> 
+                    <div class="col-9"><input data-id="newPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div> 
               </div>
 
               <div class="row m-1">
                     <div class="col">Confirm Password</div>
-                    <div class="col-9"><input data-id="confirmPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
+                    <div class="col-9"><input data-id="confirmPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
               </div>
             
             </fieldset>
         <div>
                 
         <div class="text-center pt-4 pr-4">
-            <button  onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
-            <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+            <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
+            <button data-id="cancel" onclick="showDashboard()" type="button" class="btn btn-warning">Cancel</button>
         </div>
                <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
         </div>

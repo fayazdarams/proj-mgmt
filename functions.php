@@ -644,8 +644,12 @@ case "getpurchase":
             return;
            }
                
-            if($ct==1)
-                  echo '{"success":true ,"message":"pswd ch"}';
+            if($ct==1){
+               setcookie("usr_h","", time() , "/"); // 86400 = 1 day
+               setcookie("usr_i", "", time() , "/");
+               echo '{"success":true ,"message":"pswd ch"}';
+            }
+                 
             else
                   echo '{"success":false ,"message":"Invalid password"}';
        }
