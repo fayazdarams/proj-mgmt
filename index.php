@@ -1,17 +1,8 @@
 <?php 
 include "user.php";
-  $u=new User();
-  // $u->initConnection();  
+header("Cache-Control: no-cache");
+  $u=new User(); 
    $u->clearCookies();
-   /*
-   if( $u->authWithCookies()){
-    $u->closeConnection();
-    header("Location: pages/main.php");
-    }
-    $u->closeConnection();
-
-    */
-    
 
 ?>
 <!DOCTYPE html>
@@ -28,7 +19,6 @@ include "user.php";
   <title></title>
 
   <!-- Custom fonts for this template-->
-  <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
   <!-- Custom styles for this template-->
@@ -59,16 +49,16 @@ include "user.php";
                   </div>
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
-                        <input data-first-focus=" " data-focus=" " id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
+                        <input data-first-focus=" " data-focus=" " data-field="uname" data-id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
                     </div>
                     <div class="form-group">
-                        <input  disabled="true" data-focus=" " id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
+                        <input  disabled="true" data-focus=" " data-field="pswd" data-id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
                     </div>
                     
-                    <button disabled="true" data-focus=" " id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
+                    <button disabled="true" data-focus=" " data-id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
                     <hr>
                    <div class="text-center">
-                    <div id="message" style="visibility:hidden;color:red;" class="medium"></div>
+                    <div data-id="messageBox" style="" class="medium"></div>
                   </div> 
                 </form>
                 </div>
@@ -97,10 +87,10 @@ var LoginPage=new DataForm("LoginPage");
   adjustPassword();
   adjustLogin();
 
-uname.onkeyup=function(){
+  LoginPage.uname.onkeyup=function(){
   adjustPassword();
 }
-pswd.onkeyup=function(){
+LoginPage.pswd.onkeyup=function(){
  adjustLogin();
 }
 
@@ -109,51 +99,35 @@ pswd.onkeyup=function(){
 })();
 
 function adjustPassword(){
-var pswd=document.getElementById("pswd");
-var message=document.getElementById("message");
-message.style.visibility="hidden";
-      if(uname.value.length>4)
-            pswd.removeAttribute("disabled");
-        else
-          pswd.setAttribute("disabled","true");
+  if(LoginPage.uname.value.length>4)
+     LoginPage.pswd._enable();
+   else
+     LoginPage.pswd._disable();
 
 }
 
 function adjustLogin(){
-  var  uname=document.getElementById("uname");
-var pswd=document.getElementById("pswd");
-var loginBtn=document.getElementById("loginBtn");
-var message=document.getElementById("message");
-message.style.visibility="hidden";
-      if(pswd.value.length>4)
-            loginBtn.removeAttribute("disabled");
-        else
-          loginBtn.setAttribute("disabled","true");
+   if(LoginPage.pswd.value.length>4)
+      LoginPage.loginBtn._enable();
+   else
+      LoginPage.loginBtn._disable();
 
 }
 
 function login()
 {
-var uname=document.getElementById("uname");
-var pswd=document.getElementById("pswd");
-var message=document.getElementById("message");
-var data={
-  "uname":uname.value,
-  "pswd":pswd.value
-};
-// &uname="+uname.value+"&pswd="+pswd.value
-LoginPage.sendJSON( "../busy/functions.php?action=login",data)
+
+LoginPage.sendJSON( "../busy/functions.php?action=login",LoginPage.getDataFieldsAsObject())
 .then(function(response){
-    console.log(response);
-  var obj=response;  //JSON.parse(response);
+  var obj=response; 
        if(obj.verified){
            if(obj.expiryAlert)
              alert(obj.message);
+          document.body.innerHTML="";   
           window.location=obj.redirect;
        }
        else{
-         message.style.visibility="visible";
-         message.innerHTML=obj.message;
+        LoginPage.showError(obj.message);
        }
 
 })
@@ -171,12 +145,7 @@ LoginPage.sendJSON( "../busy/functions.php?action=login",data)
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Core plugin JavaScript
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-   -->
-  <!-- Custom scripts for all pages
-  
-  <script src="../busy/js/sb-admin-2.min.js"></script>
+ 
   -->
 </body>
 
