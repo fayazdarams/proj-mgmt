@@ -510,15 +510,23 @@ ReceiptSingleEntryForm.saveReceipt=function()
 
     ReceiptSingleEntryForm.sort=function(data){
             data.sort(function(a,b){
-                 if(a.accountId>b.accountId )
-                   return 1;
-                   else if(b.accountId>a.accountId)
-                      return -1;
-                    else
-                     return 0;  
+                
+                if (a.accountId > b.accountId)
+                         return 1 ;
+                else if (a.accountId < b.accountId)
+                          return -1
+                else
+                {
+                   if (a.receiptDate > b.receiptDate )
+                           return 1;
+                    else if (a.receiptDate < b.receiptDate )
+                          return -1;
+                }
+                 //return comparison;
+                 return 0;
             });
     }
-    
+
     ReceiptSingleEntryForm.updateReceipt= function()
     {
             if(ReceiptSingleEntryForm.LOCKED)
