@@ -55,7 +55,7 @@ AccountLedger.init = function(){
     };
 
     this.partyName.onselect=function(p){
-                if(p && p!="undefined")
+                if(p && p!=undefined && p.id>=0)
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
                         .then(function(response) {
                        

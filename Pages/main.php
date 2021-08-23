@@ -1,5 +1,6 @@
 <?php
 include "../user.php";
+header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
 
   $u=new User();
@@ -245,11 +246,19 @@ document.addEventListener("visibilitychange", event => {
        })
       });
 
- // var source = new EventSource("EventStream.php");
- // source.onmessage = function(event) {
- //    console.log(event);
+  var source = new EventSource("EventStream.php");
+  source.onmessage = function(event) {
+      var res=JSON.parse(event.data);
+    // console.log(res);
+     if(!res.loggedIn){
+       document.body.innerHTML="";
+        this.close();
+       window.location=res.redirect;
+       }
    // document.getElementById("myDIV").innerHTML = event.origin;
- // };
+  };
+  source.onopen=function(e){console.log("E stream opened")};
+  source.onerror=function(e){console.log("E stream Err")};
 
 
 /*
@@ -737,7 +746,21 @@ function printPage(page){
      window.print();
 }
 
+function logout(){
+   SettingsForm.sendJSON("../functions.php?action=logout",{a:1})
+     .then(function(res){
+         if(res.success)
+          window.location=res.redirect;
+          else
+          location.reload();
+     })
+     .catch(function(e){
 
+       console.log(e);
+     });
+
+   
+}
 
 
 

@@ -595,12 +595,7 @@ case "getpurchase":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
        //  if(!isSet($_REQUEST["type"]))
-         $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;");
-       //  else{
-       //     $type=$_REQUEST["type"];     
-       //   $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
-       //  }
-       
+         $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;"); 
         echo '{"values":'. $rs .'}';
       break;
 
@@ -609,14 +604,13 @@ case "getpurchase":
         $msg = $u->loginWithUsernamePassword($_REQUEST['uname'],$_REQUEST['pswd']);
         echo $msg;
        break;
+     case "logout":
+           echo $u->logout();
+       break;   
     case "verifyusername":
-        $uname=$_REQUEST["uname"];
-            
-      
-      //  $u->initConnection();  
-        $msg= $u->userNameExists($uname);
-       // $u->closeConnection();
-        echo $msg;
+      //  $uname=$_REQUEST["uname"];      
+     //   $msg= $u->userNameExists($uname);
+     //   echo $msg;
        break;
 
    case  'updatepassword':
@@ -637,17 +631,14 @@ case "getpurchase":
             $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."';";
              $err= $u->rawQuery($q);
               $ct=mysqli_affected_rows($u->getConnection());
-           // $res= mysqli_query($this->con,$q );
-           // $count=mysqli_affected_rows($res);
            if(!$err) {
             echo $u->error();
             return;
            }
                
             if($ct==1){
-               setcookie("usr_h","", time() , "/"); // 86400 = 1 day
-               setcookie("usr_i", "", time() , "/");
-               echo '{"success":true ,"message":"pswd ch"}';
+               $u->clearCookies();
+               echo '{"success":true ,"message":"Password changed successfully!"}';
             }
                  
             else
@@ -661,8 +652,7 @@ case "getpurchase":
          echo $u->getAllItems();
         break;
         
-        
-
+      
 
 ///////////////////////////////////////////////// R E C E I P T /////////////////////////////////////////////////////
        
@@ -929,6 +919,7 @@ case "updatereceipt":
         
         
                   break; 
+   /*               
       case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
          if(!isSet($_REQUEST["type"]))
@@ -939,7 +930,7 @@ case "updatereceipt":
          }
         echo '{"values":'. $rs .'}';
       break;
-         
+   */      
       
         case "getallaccounts":
          echo $u->getAllAccounts();
@@ -960,8 +951,8 @@ case "updatereceipt":
  
  case "accountledger":
      $accountId=$_REQUEST["accountId"];
-     $party=$u->query("SELECT * FROM accounts WHERE id=". $accountId);
-     $accountLedger=$u->query("SELECT * FROM account_ledger WHERE accountId=". $accountId);
+     $party=$u->query("SELECT * FROM accounts WHERE id=". $accountId.";");
+     $accountLedger=$u->query("SELECT * FROM account_ledger WHERE accountId=". $accountId." ORDER BY date ASC;");
 
      echo '{
          "party": ' . $party. ',

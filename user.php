@@ -27,6 +27,7 @@ public $con;
      echo "Failed to connect: " .mysqli_connect_errno();
 
   }
+  /*
 function loginWithUsernamePassword($uname,$pswd)
 {
           $hash = hash("sha256",$pswd);
@@ -92,6 +93,67 @@ function loginWithUsernamePassword($uname,$pswd)
                
          
 }
+*/
+
+function loginWithUsernamePassword($uname,$pswd)
+{
+  $ct=0;    
+  $response=[
+    "verified" => false,
+    "redirect" => "pages/main.php",
+    "expiryAlert" => false
+   ]; 
+          $hash = hash("sha256",$pswd);
+          $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
+          $s= mysqli_query($this->con,$q);
+         // $ct = mysqli_affected_rows($this->con);
+         if($s){
+          $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
+           if($res= mysqli_query($this->con,$q)){
+            if(($count=mysqli_num_rows($res))>0){
+              $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
+              $id=$row["id"];
+              setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+              setcookie("usr_i", $id, time() + (43200), "/");
+              $response["verified"]=true; 
+              $response["message"]="Login successful!";
+            }
+            else {
+            $response["verified"]=false;
+            $response["message"]="Invalid credentials!";
+            }
+          } 
+          else 
+          $response["verified"]=false;
+         }
+         else 
+         $response["message"]="Error";
+         echo json_encode($response);
+
+
+         
+}
+
+function logout(){
+  $response=[
+    "success" => false,
+    "redirect" => ""
+  ];
+  $id=$_COOKIE["usr_i"];
+  $pswd=$_COOKIE["usr_h"];
+  $q="update auth set loggedIn=0  WHERE id='".$id."' and  password = '".$pswd."';";
+   $res=$this->rawQuery($q);
+   $ct = mysqli_affected_rows($this->con);
+    if($res){
+      $this->clearCookies();
+      $response["success"]=true;
+      $response["redirect"]="https://www.google.com";
+    }
+    echo json_encode($response);
+
+}
+
+
 
    function authWithCookies()
    {
@@ -102,10 +164,13 @@ function loginWithUsernamePassword($uname,$pswd)
      $p=$_COOKIE["usr_h"];
     // if( mysqli_select_db($this->con,"test"))
     // {
-          if ( $res= mysqli_query($this->con,"SELECT 1 from auth WHERE id='".$u."' AND password='". $p ."';"))
+          if ( $res= mysqli_query($this->con,"SELECT loggedIn from auth WHERE id='".$u."' AND password='". $p ."';"))
           {
               $count=mysqli_num_rows($res);
-              return  $count>0;
+              $row=false;
+               if($count>0)
+                 $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
+              return $row && $row["loggedIn"];
           }
           else
             return  FALSE;
