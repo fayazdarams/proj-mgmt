@@ -43,10 +43,11 @@
         const numberOfRows=20;
 
  ReceiptSingleEntryForm.newReceipt=function(){
+    this.save._enable();
     this.save.innerHTML="Save";          
     this.title.innerHTML="New Receipt Voucher";
     ReceiptSingleEntryForm.mode=0/// new receipt mode           
-     ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
+     ReceiptSingleEntryForm.save.onclick=function(){ReceiptSingleEntryForm.saveReceipt();};
       ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
       var colDef= ReceiptSingleEntryForm.table.getColumnDefinitions();
          colDef[1].editor="autocomplete";
@@ -58,6 +59,7 @@
   }
 
   ReceiptSingleEntryForm.editReceipt=function(data){
+    this.save._enable(); 
     this.save.innerHTML="Update";          
     this.title.innerHTML="Update Receipt Voucher";
     ReceiptSingleEntryForm.mode=1; /// edit mode 
@@ -85,7 +87,7 @@
  }
 
 
-        ReceiptSingleEntryForm.init = function()
+  ReceiptSingleEntryForm.init = function()
         {
             
             var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
@@ -442,14 +444,17 @@ var validateAmount = function(cell,value)
             return _data;     
     }
    
-    ReceiptSingleEntryForm.saveReceipt=function()
+ReceiptSingleEntryForm.saveReceipt=function()
     {
-        
+            if(ReceiptSingleEntryForm.LOCKED)
+            return;  
+             ReceiptSingleEntryForm.save._disable();
+
         var receiptTableData=[];
         var data=ReceiptSingleEntryForm.getFilledReceiptTableData();
         if(data.length==0) {
-            // alert("Nothing to save!");
              ReceiptSingleEntryForm.showError("Nothing to save!"); 
+             ReceiptSingleEntryForm.save.removeAttribute("disabled");
              return;
         }
            
@@ -475,27 +480,32 @@ var validateAmount = function(cell,value)
             receiptData:JSON.stringify(receiptTableData)
         };
         
-       // console.log(receiptTableData);
-       // console.log(totalData.receiptData);
         ReceiptSingleEntryForm.sendJSON("../functions.php?action=savereceipt",totalData)
         .then(function(res)
         {
+            ReceiptSingleEntryForm.save._enable();
             res=JSON.parse(res);
-            if(res.success)
-            {
+            if(res.success){
                 ReceiptSingleEntryForm.showSuccess(res.message);
                 ReceiptSingleEntryForm.newReceipt();
             }
             else
             ReceiptSingleEntryForm.showError(res.message); 
+
         } )
-        .catch(function(e){console.log(e)});
+        .catch(function(e){
+            ReceiptSingleEntryForm.save._enable();
+            ReceiptSingleEntryForm.showError("Error!");
+            console.log(e)
+            });
     }
 
 
     
     ReceiptSingleEntryForm.updateReceipt= function()
     {
+            if(ReceiptSingleEntryForm.LOCKED)
+               return;
             var editedCells= ReceiptSingleEntryForm.table.getEditedCells();
             var rows=[];
             var row=[];
@@ -527,11 +537,11 @@ var validateAmount = function(cell,value)
         {
             receiptData:JSON.stringify(obj)
         };
-        console.log("totalData:",totalData);
+      //  console.log("totalData:",totalData);
         ReceiptSingleEntryForm.sendJSON("../functions.php?action=updatereceipt",totalData)
         .then(function(res)
         {
-               // console.log(res);
+             
                 res=JSON.parse(res);
                // console.log(res);
                 if(res.success)

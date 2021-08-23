@@ -576,7 +576,8 @@ SalesForm.getFilledSalesTableData=function(){
 
 
 SalesForm.saveSale=function(){
-   
+        if(SalesForm.LOCKED)
+             return; 
        var partyData=SalesForm.account.selectedAutocompleteData;
      if(!partyData){
       SalesForm.showError("Please specify Party Name");
@@ -662,6 +663,9 @@ SalesForm.saveSale=function(){
 
 
 SalesForm.updateSale= function(){
+  if(SalesForm.LOCKED)
+             return; 
+             
 var editedCells= SalesForm.table.getEditedCells();
 var rows=[];
  editedCells.forEach(function(cell){

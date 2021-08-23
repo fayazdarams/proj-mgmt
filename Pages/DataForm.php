@@ -8,7 +8,7 @@ class DataForm{
      root=e; 
    else if(!(root instanceof Node)){
      throw("Illegal Argument Exception. Expected Node/Id, provided ("+ typeof root+")");
-   }    
+      }    
   var ref=this;
   this.root=root;
   this.children=root.querySelectorAll("[data-id]");
@@ -16,8 +16,17 @@ class DataForm{
   this.focusFields=root.querySelectorAll("[data-focus]"); 
   this.clearableFields=root.querySelectorAll("[data-clear]"); 
   this.firstFocus=root.querySelectorAll("[data-first-focus]"); 
+  var _this=this;
   this.children.forEach(function(el){
     Object.defineProperty(ref,el.getAttribute("data-id"),{value:el,writable:false});
+       /// Register element methods
+     Object.defineProperty(el,"_enable",{value:function(){el.removeAttribute("disabled");},writable:false});
+     Object.defineProperty(el,"_disable",{value:function(){el.setAttribute("disabled","true");},writable:false});
+     Object.defineProperty(el,"_isEnabled",{value:function(){return !el.hasAttribute("disabled");},writable:false});
+     Object.defineProperty(el,"_isDisabled",{value:function(){return el.hasAttribute("disabled");},writable:false}); 
+     Object.defineProperty(el,"_show",{value:function(){el.style.display="";},writable:false}); 
+     Object.defineProperty(el,"_hide",{value:function(){el.style.display="none";},writable:false});   
+
     });
     var len=this.focusFields.length-1;
      for(var i=0;i<len;i++){
@@ -47,7 +56,10 @@ class DataForm{
         _this.registerAutocomplete(el);
         
     }); 
-    
+     /// Register element methods
+     this.children.forEach(function(el){
+          
+     });
   }
   
   
@@ -94,6 +106,29 @@ DataForm.prototype.clear=function(){
        
      }); 
   
+}
+DataForm.prototype.enableElement=function(element){
+    if(element instanceof Node  && element.hasAttribute("disabled"))
+       element.removeAttribute("disabled");
+    else 
+     console.warn("Parameter must be of type Node");
+}
+
+DataForm.prototype.disableElement=function(element){
+    if(element instanceof Node)
+       element.setAttribute("disabled","true");
+    else 
+     console.warn("Parameter must be of type Node");
+}
+
+DataForm.prototype.isElementEnabled=function(element){
+    if(element instanceof Node)
+      return !element.hasAttribute("disabled");
+    else 
+     console.warn("Parameter must be of type Node");
+}
+DataForm.prototype.isElementDisabled=function(element){
+    return !this.isElementEnable(element);
 }
 
 DataForm.prototype.showError=function(msg){
@@ -262,11 +297,24 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
   }
 
   DataForm.prototype.sendJSON=function(_url,_data){
+    var _this=this;
    return $.ajax({
     url: _url,
     type: 'POST',
     dataType: 'JSON',//no need for setting this to JSON if you don't receive a json response.
-    data: _data
+    data: _data,
+    beforeSend:function(){
+        if(_this.LOCKED){
+          console.warn("LOCKED");
+          return false;
+        }
+        _this.LOCKED=true;
+        return true;
+    },
+    complete:function(){
+      _this.LOCKED=false;
+        console.log("complete ");
+    }
    });
   }
 
@@ -318,12 +366,15 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
       a.setAttribute("class", "autocomplete-items");
       inp.parentNode.appendChild(a);
       inp.autocompleteList=a;
+      var index;
       for (i = 0; i < arr.length; i++) {
-        var key=arr[i][k];
-        if (key.substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+        var key=arr[i][k];   /// key = name
+        index= key.toUpperCase().indexOf(val.toUpperCase());
+        if (index>-1) {  
           b = document.createElement("DIV");
-          b.innerHTML = "<strong>" + key.substr(0, val.length) + "</strong>";
-          b.innerHTML += key.substr(val.length);
+          b.innerHTML  = key.substr(0,index);
+          b.innerHTML += "<strong>" + key.substr(index, val.length) + "</strong>";
+          b.innerHTML += key.substr(Number(index)+Number(val.length),key.length);
           b.autocompleteData=arr[i];
           b.onmousedown= function(e) {
             //if(e)
@@ -355,7 +406,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
   inp.onblur= function(e) {
   //  e.preventDefault();
     closeAllLists();
-   setFinalData();
+   //setFinalData();
   };
   /*execute a function presses a key on the keyboard:*/
   inp.onkeydown=function(e) {
