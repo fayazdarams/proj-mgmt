@@ -469,7 +469,9 @@ var validateAmount = function(cell,value)
              receiptTableData.push(obj);
            
         });
-                
+
+        ReceiptSingleEntryForm.sort(receiptTableData);
+        console.log(receiptTableData);       
         var totalData=
         {
             receiptData:JSON.stringify(receiptTableData)
@@ -480,19 +482,30 @@ var validateAmount = function(cell,value)
         ReceiptSingleEntryForm.sendJSON("../functions.php?action=savereceipt",totalData)
         .then(function(res)
         {
-            res=JSON.parse(res);
+            console.log(res);
+          /*  res=JSON.parse(res);
             if(res.success)
             {
                 ReceiptSingleEntryForm.showSuccess(res.message);
                 ReceiptSingleEntryForm.newReceipt();
             }
             else
-            ReceiptSingleEntryForm.showError(res.message); 
+            ReceiptSingleEntryForm.showError(res.message); */
         } )
         .catch(function(e){console.log(e)});
     }
 
 
+    ReceiptSingleEntryForm.sort=function(data){
+            data.sort(function(a,b){
+                 if(a.accountId>b.accountId )
+                   return 1;
+                   else if(b.accountId>a.accountId)
+                      return -1;
+                    else
+                     return 0;  
+            });
+    }
     
     ReceiptSingleEntryForm.updateReceipt= function()
     {
