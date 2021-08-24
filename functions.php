@@ -695,31 +695,33 @@ case "savereceipt":
    $i=1;
    $found=false;
    $prevaccountId=-1;
-   $preacc=-1;
-
+  // $preacc=-1;
    $p=1;
    foreach ($receipt as $row)
    {
 
       $accountId=$row->accountId;
+      $date=$row->receiptDate;
         foreach($rs as $r){
            $maxDate= strtotime(explode(" ",$r->date)[0]);
            $receiptDate= strtotime($row->receiptDate);
             if($r->accountId==$accountId && $maxDate==$receiptDate){
-               if ($preacc !=  $accountId){                
+               if ($prevaccountId !=  $accountId)
+               {                
                   $p=1;
-                  $preacc =  $accountId;
-                 }
-              // $maxTime=strtotime(explode(" ",$r->date)[1])+$i;
-               $row->receiptDate=date("Y-m-d H:i:s",strtotime($r->date)+$p++);
-
-              // echo var_dump($r->date) . " " . var_dump( $row->receiptDate);
-               //return;
+                  $prevaccountId =  $accountId;
+               }
+               else
+               {
+                  $p=$p+1;
+               }
+                  $row->receiptDate=date("Y-m-d H:i:s",strtotime($r->date)+$p);
+             
                $found=true;
             }
         }
         if(!$found){
-           if ($prevaccountId !=  $accountId){                
+           if ($prevaccountId !=  $accountId && $prevdate=){                
                    $i=1;
                    $prevaccountId =  $accountId;
                   }
