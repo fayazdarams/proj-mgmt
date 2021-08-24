@@ -668,81 +668,111 @@ case "getpurchase":
 
 case "savereceipt":
    $receipt=json_decode($_POST['receiptData']);
+   // echo  $salesDetails[0]->;
    $str="";
-   $accid="";
-   $dt;
-   $first=1;
-   
-   foreach ($receipt as $row)
+   $next=0;
+      
+   foreach ($receipt as $row) //Preparing In Clause Here
    {
-      if (!$first)
+         if ($next)
             $str .= ",";
-      $accid=$row->accountId;
-      $dt   =$row->receiptDate;
-      $str .= " concat($accid,DATE_FORMAT('$dt','%d/%m/%Y')) ";
-      $first=0;
+         if  ( strtotime($row->receiptDate) != strtotime(date("Y-m-d",time())))
+         {
+               $str .= " concat($$row->accountId,DATE_FORMAT('$row->receiptDate','%d/%m/%Y')) ";
+               $next=1;
+         }
    }
-    $str .= ")";
    $err=false;
    $index=0;
+
+   if ( strlen($str))
+   {
+         $select= "select a.accountid accountId,  a.date date
+         from 
+         (select accountId, max(receiptdate) date from receipts";
+         $where=" where concat(accountid,DATE_FORMAT(receiptdate, '%d/%m/%Y') )";
+         $in = " in( " . $str . ")";
+         $groupby= "  group by accountId,DATE_FORMAT(receiptdate, '%d/%m/%Y') ) a ";
+         $orderby= "order by a.accountId,a.date;";
+         $q = $select . $where .$in .$groupby . $orderby ; 
+         $rs= json_decode($u->query($q)); // We have no mechanisim for now to check if the failed.
    
-   $select= "select a.accountid accountId,  a.date date
-   from 
-   (select accountId, max(receiptDate) date from receipts";
-   $where=" where concat(accountid,DATE_FORMAT(receiptDate, '%d/%m/%Y') )";
-   $in = " in( " . $str ;
-   $groupby= "  group by accountId,DATE_FORMAT(receiptDate, '%d/%m/%Y') ) a ";
-   $orderby= "order by a.accountId,a.date;";
-
-
-   $q = $select . $where . $in . $groupby . $orderby ;
-   $rs= json_decode($u->query($q));
- 
+   }
+   
+   
    $str="";
-   $i=1;
    $found=false;
    $prevaccountId=-1;
-   $preacc=-1;
-
-   $p=1;
-   foreach ($receipt as $row)
+   $prevreceiptDate=-1;
+   $addsecondsintoday=0;
+   $addsecondsinmaxdate=0;
+   foreach ($receipt as $row) //Read All receipts 
    {
-
-      $accountId=$row->accountId;
-        foreach($rs as $r){
-           $maxDate= strtotime(explode(" ",$r->date)[0]);
-           $receiptDate= strtotime($row->receiptDate);
-            if($r->accountId==$accountId && $maxDate==$receiptDate){
-               if ($preacc !=  $accountId){                
-                  $p=1;
-                  $preacc =  $accountId;
-                 }
-                 if(strtotime($row->receiptDate)==strtotime(date("Y-m-d"),time()))
-                 $row->receiptDate=date("Y-m-d H:i:s",time()+$p++);
-                 else  
-               $row->receiptDate=date("Y-m-d H:i:s",strtotime($r->date)+$p++);
-
-               $found=true;
-            }
-        }
-        if(!$found){
-           if ($prevaccountId !=  $accountId){                
-                   $i=1;
-                   $prevaccountId =  $accountId;
-                  }
-                if(strtotime($row->receiptDate)==strtotime(date("Y-m-d"),time()))
-                $row->receiptDate=date("Y-m-d H:i:s",time()+$i);
-                else
-                $row->receiptDate= date("Y-m-d H:i:s",strtotime($row->receiptDate)+(22*60*60)+$i);  
-           $i++;  
-         
-        }
-        $found=false;
-      if($index>0)
-       $str.=",";
-       $str.= getParams($row); 
-       $index++;             
-  }
+         $accountId=$row->accountId;
+         $receiptDate= strtotime($row->receiptDate);
+         if  ( strtotime($receiptDate) == strtotime(date("Y-m-d",time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->receiptDate
+         {
+               $addsecondsinmaxdate=0; // Reset $addsecondsinmaxdate
+               if($accountId != $prevaccountId )
+               {
+                     $prevaccountId = $accountId ;
+                     $addsecondsintoday=0;
+               }
+               $addsecondsintoday++;
+               $row->receiptDate=date("Y-m-d H:i:s",time()+$addsecondsintoday);
+      
+         }
+         else // //The receipt was received earlier but is recorded today -- There is no time in $row->receiptDate
+         {
+            
+            $addsecondsintoday=0;  // Reset $addsecondsintoday
+            foreach($rs as $r) // Is there  an entry of this account with same date
+               {
+                     $maxDate= strtotime(explode(" ",$r->date)[0]);
+                     
+                     if($r->accountId==$accountId && $maxDate==$receiptDate)
+                     {
+                           if ($prevaccountId !=  $accountId)
+                           {                
+                                 $addsecondsinmaxdate=0;
+                                 $prevaccountId =  $accountId;
+                           }
+                           else if (($prevreceiptDate !=  $receiptDate))
+                           {
+                              $addsecondsinmaxdate=0;
+                              $prevreceiptDate =  $receiptDate   ;
+                              
+                           }
+                           $addsecondsinmaxdate++;
+                           $row->receiptDate=date("Y-m-d H:i:s",strtotime($r->date)+$addsecondsinmaxdate);
+                           $found=true;
+                           // Break the loop here
+                     }
+               }
+               if(!$found) // No entry is found in the receipts table for this customer on this date
+               {
+                     
+                     if ($prevaccountId !=  $accountId)
+                     {                
+                           $addsecondsinmaxdate=0;
+                           $prevaccountId =  $accountId;
+                           $prevreceiptDate =  $receiptDate   ;
+                     }
+                     else if (($prevreceiptDate !=  $receiptDate))
+                     {
+                        $addsecondsinmaxdate=0;
+                        $prevreceiptDate =  $receiptDate   ;
+                     }
+                     $addsecondsinmaxdate++;   
+                     $row->receiptDate= date("Y-m-d H:i:s",strtotime($row->receiptDate)+(22*60*60)+$addsecondsinmaxdate);  
+               }
+         }
+         $found=false;
+         if($index>0)
+               $str.=",";
+         $str.= getParams($row); 
+         $index++;    
+   } // All receipts are read and time added
   $response=[
       "success" => false,
       "message" => ""
@@ -1142,122 +1172,130 @@ case "itemledger":
                //dar This is not Bulk Insert
    
  
-         case "savepayment":
-            $payment=json_decode($_POST['paymentData']);
-            $str="";
-            $accid="";
-            $dt;
-            $first=1;
-            
-            foreach ( $payment as $row)
-            {
-               if (!$first)
-                     $str .= ",";
-               $accid=$row->accountId;
-               $dt   =$row->paymentDate;
-               $str .= " concat($accid,DATE_FORMAT('$dt','%d/%m/%Y')) ";
-               $first=0;
-            }
-             $str .= ")";
-            $err=false;
-            $index=0;
-            
-            $select= "select a.accountid accountId,  a.date date
-            from 
-            (select accountId, max(paymentDate) date from payments";
-            $where=" where concat(accountid,DATE_FORMAT(paymentDate, '%d/%m/%Y') )";
-            $in = " in( " . $str ;
-            $groupby= "  group by accountId,DATE_FORMAT(paymentDate, '%d/%m/%Y') ) a ";
-            $orderby= "order by a.accountId,a.date;";
-         
-         
-            $q = $select . $where . $in . $groupby . $orderby ;
-            $rs= json_decode($u->query($q));
-          
-            $str="";
-            $i=1;
-            $found=false;
-            $prevaccountId=-1;
-            $preacc=-1;
-         
-            $p=1;
-            foreach ($payment as $row){
-               $accountId=$row->accountId;
-                 foreach($rs as $r){
-                    $maxDate= strtotime(explode(" ",$r->date)[0]);
-                    $paymentDate= strtotime($row->paymentDate);
-                     if($r->accountId==$accountId && $maxDate==$paymentDate){
-                        if ($preacc !=  $accountId){                
-                           $p=1;
-                           $preacc =  $accountId;
-                          }
-                          if(strtotime($row->paymentDate)==strtotime(date("Y-m-d"),time()))
-                          $row->paymentDate=date("Y-m-d H:i:s",time()+$p++);
-                          else  
-                        $row->paymentDate=date("Y-m-d H:i:s",strtotime($r->date)+$p++);
-         
-                        $found=true;
-                     }
-                 }
-                 if(!$found){
-                    if ($prevaccountId !=  $accountId){                
-                            $i=1;
-                            $prevaccountId =  $accountId;
-                           }
-                         if(strtotime($row->paymentDate)==strtotime(date("Y-m-d"),time()))
-                         $row->paymentDate=date("Y-m-d H:i:s",time()+$i);
-                         else
-                         $row->paymentDate= date("Y-m-d H:i:s",strtotime($row->paymentDate)+(22*60*60)+$i);  
-                    $i++;  
-                  
-                 }
-                 $found=false;
-               if($index>0)
-                $str.=",";
-                $str.= getParams($row); 
-                $index++;             
-           }
-           $response=[
-               "success" => false,
-               "message" => ""
-           ];
-          
-           if(!$u->rawQuery("INSERT INTO payments VALUES$str;")) {
-           $response["success"]=false;
-           $response["message"]=$u->error();
-          }
-             else{
-               $response["success"]=true;
-               $response["message"]="Done..!";
-             }
-             echo json_encode($response);
-
-          //////////////////////////// RCC  //////////////////////////////////  
-          /*
-          $payment=json_decode($_POST['paymentData']);
-            // echo  $salesDetails[0]->;
+               case "savepayment":
+                  $payment=json_decode($_POST['paymentData']);
+                  // echo  $salesDetails[0]->;
+                  $str="";
+                  $next=0;
                      
-            $err=false;
-            $index=0;
-            $str="";
-           
-           
-            foreach ($payment as $row)
-            {
-               if($index>0)
-                $str.=",";
-                $str.= getParams($row); 
-                $index++;             
-           }
-   
-           if(! $u->rawQuery("INSERT INTO payments VALUES$str;"))      {   $err=true;    }
-
-           if($err)
-               echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
-             else
-                echo json_encode('{"success":true, "message":"Done!"}');
-        */
-         break;
+                  foreach ($payment as $row) //Preparing In Clause Here
+                  {
+                        if ($next)
+                           $str .= ",";
+                        if  ( strtotime($row->paymentDate) != strtotime(date("Y-m-d",time())))
+                        {
+                              $str .= " concat($row->accountId,DATE_FORMAT('$row->paymentDate','%d/%m/%Y')) ";
+                              $next=1;
+                        }
+                  }
+                  $err=false;
+                  $index=0;
+               
+                  if ( strlen($str))
+                  {
+                        $select= "select a.accountid accountId,  a.date date
+                        from 
+                        (select accountId, max(paymentdate) date from payments";
+                        $where=" where concat(accountid,DATE_FORMAT(paymentdate, '%d/%m/%Y') )";
+                        $in = " in( " . $str . ")";
+                        $groupby= "  group by accountId,DATE_FORMAT(paymentdate, '%d/%m/%Y') ) a ";
+                        $orderby= "order by a.accountId,a.date;";
+                        $q = $select . $where .$in .$groupby . $orderby ; 
+                        $rs= json_decode($u->query($q)); // We have no mechanisim for now to check if the failed.
+                  
+                  }
+                  
+                  
+                  $str="";
+                  $found=false;
+                  $prevaccountId=-1;
+                  $prevpaymentDate=-1;
+                  $addsecondsintoday=0;
+                  $addsecondsinmaxdate=0;
+                  foreach ($payment as $row) //Read All payments 
+                  {
+                        $accountId=$row->accountId;
+                        $paymentDate= strtotime($row->paymentDate);
+                        if  ( strtotime($paymentDate) == strtotime(date("Y-m-d",time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->paymentDate
+                        {
+                              $addsecondsinmaxdate=0; // Reset $addsecondsinmaxdate
+                              if($accountId != $prevaccountId )
+                              {
+                                    $prevaccountId = $accountId ;
+                                    $addsecondsintoday=0;
+                              }
+                              $addsecondsintoday++;
+                              $row->paymentDate=date("Y-m-d H:i:s",time()+$addsecondsintoday);
+                     
+                        }
+                        else // //The payment was received earlier but is recorded today -- There is no time in $row->paymentDate
+                        {
+                           
+                           $addsecondsintoday=0;  // Reset $addsecondsintoday
+                           foreach($rs as $r) // Is there  an entry of this account with same date
+                              {
+                                    $maxDate= strtotime(explode(" ",$r->date)[0]);
+                                    
+                                    if($r->accountId==$accountId && $maxDate==$paymentDate)
+                                    {
+                                          if ($prevaccountId !=  $accountId)
+                                          {                
+                                                $addsecondsinmaxdate=0;
+                                                $prevaccountId =  $accountId;
+                                          }
+                                          else if (($prevpaymentDate !=  $paymentDate))
+                                          {
+                                             $addsecondsinmaxdate=0;
+                                             $prevpaymentDate =  $paymentDate   ;
+                                             
+                                          }
+                                          $addsecondsinmaxdate++;
+                                          $row->paymentDate=date("Y-m-d H:i:s",strtotime($r->date)+$addsecondsinmaxdate);
+                                          $found=true;
+                                          // Break the loop here
+                                    }
+                              }
+                              if(!$found) // No entry is found in the payment table for this customer on this date
+                              {
+                                    
+                                    if ($prevaccountId !=  $accountId)
+                                    {                
+                                          $addsecondsinmaxdate=0;
+                                          $prevaccountId =  $accountId;
+                                          $prevpaymentDate =  $paymentDate   ;
+                                    }
+                                    else if (($prevpaymentDate !=  $paymentDate))
+                                    {
+                                       $addsecondsinmaxdate=0;
+                                       $prevpaymentDate =  $paymentDate   ;
+                                    }
+                                    $addsecondsinmaxdate++;   
+                                    $row->paymentDate= date("Y-m-d H:i:s",strtotime($row->paymentDate)+(22*60*60)+$addsecondsinmaxdate);  
+                              }
+                        }
+                        $found=false;
+                        if($index>0)
+                              $str.=",";
+                        $str.= getParams($row); 
+                        $index++;    
+                  } // All payment are read and time added
+                 $response=[
+                     "success" => false,
+                     "message" => ""
+                 ];
+                
+                 if(!$u->rawQuery("INSERT INTO payments VALUES$str;")) {
+                 $response["success"]=false;
+                 $response["message"]=$u->error();
+                }
+                   else{
+                     $response["success"]=true;
+                     $response["message"]="Done..!";
+                   }
+                   echo json_encode($response);
+               
+               
+               break;
       
          case "updatepayment":
                   $payment=json_decode($_POST['paymentData']);
