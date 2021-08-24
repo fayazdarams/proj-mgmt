@@ -515,15 +515,14 @@ ReceiptSingleEntryForm.saveReceipt=function()
                          return 1 ;
                 else if (a.accountId < b.accountId)
                           return -1
-                else
+                else // If accountid is same sort on date
                 {
                    if (a.receiptDate > b.receiptDate )
                            return 1;
                     else if (a.receiptDate < b.receiptDate )
                           return -1;
                 }
-                 //return comparison;
-                 return 0;
+                return 0;
             });
     }
 
