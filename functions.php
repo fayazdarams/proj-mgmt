@@ -596,13 +596,13 @@ case "getpurchase":
         
        //  if(!isSet($_REQUEST["type"]))
          $q="SELECT 
-         IFNULL(SUM(CEIL(account_ledger.debit)),0) 'debit', 
-         IFNULL(CEIL(SUM(account_ledger.credit)),0) 'credit', 
+         IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
+         IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit', 
          accounts.* FROM accounts
          LEFT JOIN 
          account_ledger 
-         ON accounts.id= account_ledger.accountId 
-         WHERE name LIKE '%$key%'  GROUP BY id ORDER BY name LIMIT 10";
+         ON accounts.id = account_ledger.accountId 
+         WHERE accounts.name LIKE '%$key%' GROUP BY id ORDER BY accounts.name LIMIT 10";
          $rs= $u->query($q); 
         // $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;"); 
         echo '{"values":'. $rs .'}';
