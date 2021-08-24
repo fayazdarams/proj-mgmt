@@ -54,7 +54,7 @@ AccountLedger.init = function(){
          showAccountLedgerPrintPage(this.printData);
     };
 
-    this.partyName.onselect=function(p){
+    this.partyName._onselect=function(p){
                 if(p && p!=undefined && p.id>=0)
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
                         .then(function(response) {

@@ -397,8 +397,8 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
   function setFinalData(){
     if(inp.selectedAutocompleteData){
          inp.value=inp.selectedAutocompleteData[k];
-         if(inp.onselect)
-            inp.onselect(inp.selectedAutocompleteData);
+         if(inp._onselect)
+            inp._onselect(inp.selectedAutocompleteData);
          }
      else 
      inp.value="";   

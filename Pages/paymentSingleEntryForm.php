@@ -24,6 +24,7 @@
                 <div class="col-4">
                 <button data-id="save" type="button" class="btn btn-success">Save</button>
                 <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+                <button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
                 </div>
             </div>
                </fieldset>
@@ -44,7 +45,8 @@
 
  PaymentSingleEntryForm.newPayment=function(){
     this.save.innerHTML="Save"; 
-    this.clear();       
+    this.clear();  
+    this._delete._hide();     
     this.title.innerHTML="New Payment Voucher";
     PaymentSingleEntryForm.mode=0/// new payment mode 
              
@@ -65,21 +67,30 @@
   PaymentSingleEntryForm.editPayment=function(data){
     this.save.innerHTML="Update";          
     this.title.innerHTML="Update Payment Voucher";
+    this._delete._show();
+    this._delete.onclick=function(){
+       var vchrNo=data[0].vchrNo;
+       if(confirm("Delete Payment?"))
+       ReceiptSingleEntryForm.sendJSON("../functions.php?action=deletepayment",{"vchrNo":vchrNo})
+       .then(function(res){
+            if(res.success){
+                PaymentSingleEntryForm.cancel.click();     
+            }
+       })
+       .catch(function(e){
+            console.log(e);
+       });
 
+   };
     PaymentSingleEntryForm.mode=1; /// edit mode 
    // PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
    this.clear();
    this.save.onclick=function(){PaymentSingleEntryForm.updatePayment()}; 
    PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
      var rows=[];
-     //for(var i=1;i<=numberOfRows;i++)
-     // rows.push( {serialNo: i,accountName: "", mode: 0,paymentDate: "",amount: "",remarks: "", ac:"",filled:false,} );
       var el=data[0];
         el.mode=parseInt(el.mode);
         el.filled=true;
-       
-        console.log("el = " ,el);
-
         var dt  = el.paymentDate.split(" ")[0];
         dt =moment(dt, "YYYY-MM-DD").format("DD/MM/YYYY");
         el.paymentDate= dt;
@@ -173,11 +184,6 @@
     editor.style.padding = "3px";
     editor.style.width = "100%";
     editor.style.boxSizing = "border-box";
-    
-
-    //Set value of editor to the current value of the cell
-    //console.log(cell.getValue());
-   // console.log( moment(cell.getValue(), "DD/MM/YYYY").format("DD/MM/YYYY"));
     editor.value =   moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD");
     onRendered(function(){
         editor.focus();
@@ -473,7 +479,7 @@ var validateAmount = function(cell,value)
              paymentTableData.push(obj);
              
         });
-                
+        PaymentSingleEntryForm.sort( paymentTableData);      
         var totalData=
         {
             paymentData:JSON.stringify(paymentTableData)
@@ -482,9 +488,7 @@ var validateAmount = function(cell,value)
         
        // console.log(totalData.paymentData);
         PaymentSingleEntryForm.sendJSON("../functions.php?action=savepayment",totalData)
-        .then(function(res)
-        {
-               res=JSON.parse(res);
+        .then(function(res){
                 if(res.success)
                 {
                     PaymentSingleEntryForm.showSuccess(res.message);   
@@ -496,6 +500,24 @@ var validateAmount = function(cell,value)
         catch(function(e){console.log(e);});
     }
 
+    PaymentSingleEntryForm.sort=function(data){
+            data.sort(function(a,b){
+                
+                if (a.accountId > b.accountId)
+                         return 1 ;
+                else if (a.accountId < b.accountId)
+                          return -1
+                else
+                {
+                   if (a.paymentDate > b.paymentDate )
+                           return 1;
+                    else if (a.paymentDate < b.paymentDate )
+                          return -1;
+                }
+                 //return comparison;
+                 return 0;
+            });
+    }
 
 
     PaymentSingleEntryForm.updatePayment= function()
@@ -531,7 +553,7 @@ var validateAmount = function(cell,value)
         {
             paymentData:JSON.stringify(obj)
         };
-        console.log("totalData:",totalData);
+      //  console.log("totalData:",totalData);
         PaymentSingleEntryForm.sendJSON("../functions.php?action=updatepayment",totalData)
         .then(function(res)
         {

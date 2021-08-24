@@ -24,6 +24,7 @@
                 <div class="col-4">
                 <button data-id="save" type="button" class="btn btn-success">Save</button>
                 <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+                <button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
                 </div>
             </div>
                </fieldset>
@@ -44,6 +45,7 @@
 
  ReceiptSingleEntryForm.newReceipt=function(){
     this.save._enable();
+    this._delete._hide();
     this.save.innerHTML="Save";          
     this.title.innerHTML="New Receipt Voucher";
     ReceiptSingleEntryForm.mode=0/// new receipt mode           
@@ -60,16 +62,28 @@
 
   ReceiptSingleEntryForm.editReceipt=function(data){
     this.save._enable(); 
+    this._delete._show();
     this.save.innerHTML="Update";          
     this.title.innerHTML="Update Receipt Voucher";
     ReceiptSingleEntryForm.mode=1; /// edit mode 
-   // ReceiptSingleEntryForm.save.onclick=ReceiptSingleEntryForm.saveReceipt;
    this.clear();
    this.save.onclick=function(){ReceiptSingleEntryForm.updateReceipt()}; 
+   this._delete.onclick=function(){
+       var vchrNo=data[0].vchrNo;
+       if(confirm("Delete Receipt?"))
+       ReceiptSingleEntryForm.sendJSON("../functions.php?action=deletereceipt",{"vchrNo":vchrNo})
+       .then(function(res){
+            if(res.success){
+                ReceiptSingleEntryForm.cancel.click();     
+            }
+       })
+       .catch(function(e){
+            console.log(e);
+       });
+
+   };
     ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
      var rows=[];
-     //for(var i=1;i<=numberOfRows;i++)
-     // rows.push( {serialNo: i,accountName: "", mode: 0,receiptDate: "",amount: "",remarks: "", ac:"",filled:false,} );
       var el=data[0];
         el.mode=parseInt(el.mode);
         el.filled=true;
@@ -80,15 +94,13 @@
         var colDef= ReceiptSingleEntryForm.table.getColumnDefinitions();
         delete colDef[1].editor;
         ReceiptSingleEntryForm.table.setColumns(colDef);
-
-        console.log(ReceiptSingleEntryForm.table.getColumnDefinitions()[1]);
-
       ReceiptSingleEntryForm.table.setData(data); 
  }
 
 
-  ReceiptSingleEntryForm.init = function()
-        {
+  ReceiptSingleEntryForm.init = function() {
+
+       
             
             var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
@@ -171,9 +183,6 @@
     editor.style.width = "100%";
     editor.style.boxSizing = "border-box";
     
-
-    //Set value of editor to the current value of the cell
-    //console.log(cell.getValue());
    // console.log( moment(cell.getValue(), "DD/MM/YYYY").format("DD/MM/YYYY"));
     editor.value =   moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD");
     onRendered(function(){
@@ -476,7 +485,7 @@ ReceiptSingleEntryForm.saveReceipt=function()
         });
 
         ReceiptSingleEntryForm.sort(receiptTableData);
-        console.log(receiptTableData);       
+       // console.log(receiptTableData);       
         var totalData=
         {
             receiptData:JSON.stringify(receiptTableData)
@@ -529,6 +538,7 @@ ReceiptSingleEntryForm.saveReceipt=function()
 
     ReceiptSingleEntryForm.updateReceipt= function()
     {
+          
             if(ReceiptSingleEntryForm.LOCKED)
                return;
             var editedCells= ReceiptSingleEntryForm.table.getEditedCells();

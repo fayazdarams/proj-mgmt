@@ -3,12 +3,39 @@
 
 
 
-  <div class="row-12">
+  <div class="row-12 p-0 m-0" style=""> 
     
-   <!-- ITEM DETAILS --> 
-    <fieldset class="cardb px-2 py-1 pb-2" style="">
-    <legend class="ml-1 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">ADD Sales Voucher </b> </legend>
-      <div class="row">
+    <fieldset class=" px-2 pb-2" style="display:inline-block; ">
+    <legend class="ml-1 mb-0 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">ADD Sales Voucher </b> </legend>
+     
+     <div class="input-group input-group-sm mb-0">
+        <div class="input-group-prepend">
+        <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
+        </div>
+        <div style="display:inline-block; width:250px; position:relative;">
+        <input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Party Name">
+        </div>
+
+        <div class="input-group-prepend ml-2">
+        <span class="input-group-text"><i class="fa fa-receipt fa-fw"></i></span>
+        </div>
+        <div class="">
+          <input  disabled="true"  data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm">
+        </div> 
+
+        <div class="input-group-prepend ml-2">
+        <span class="input-group-text"><i class="fa fa-calendar-alt fa-fw"></i></span>
+        </div>
+        <div class="">
+           <input disabled="true"  data-id="dateTime" data-field="_4" type="datetime" class="form-control form-control-sm"  value="">
+         </div> 
+
+      </div>
+
+
+
+    <!--
+    <div class="row">
            <div class="col">
                     <div class="row">
                       <div class="col">Party</div>
@@ -41,9 +68,10 @@
 
       </div>
      
-   
+-->
   
   </fieldset>
+  
   </div>
 
 
@@ -84,7 +112,9 @@
 </div>
 
 
-<div  style="display:block;height:10px;"><!-- MUST --></div>
+<div class="balance-banner" data-id="balanceBanner" style=""></div>
+
+
   </div>
 
 
@@ -117,10 +147,11 @@ input[type=number] {
    SalesForm.newSale=function(){
       // this.clear();
        this.focus();
+      // SalesForm.balanceBanner._hide();
        SalesForm.nameEditorParams.values=[];
       // SalesForm.account.selectedAutocompleteData=null;
        this.save.innerHTML="save";
-        this.title.innerHTML="New Sale Vochure";
+        this.title.innerHTML="NEW SALES VOUCHER";
         SalesForm.delete_.style.display="none";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
@@ -144,6 +175,7 @@ input[type=number] {
    }
 
   SalesForm.clearForm=function(){
+    SalesForm.balanceBanner._hide();
     SalesForm.account.selectedAutocompleteData=null;
     SalesForm.account.value="";
     SalesForm.salesTotal.innerHTML="--";
@@ -169,8 +201,9 @@ input[type=number] {
 
    SalesForm.editSale=function(obj){
     this.clear();
+    SalesForm.balanceBanner._hide();
     this.save.innerHTML="Update";
-    this.title.innerHTML="UPDATE Sale Voucher";
+    this.title.innerHTML="UPDATE SALES VOUCHER";
     SalesForm.delete_.style.display="inline-block";
    this.save.onclick=function(){SalesForm.updateSale()};
    this.nameEditorParams.values=[];
@@ -224,10 +257,14 @@ input[type=number] {
   });
   //observer.observe(this.tableContainerParent);
 */
-this.account.onselect=function(e){
-   console.log(e);
+SalesForm.balanceBanner._hide();
+this.account._onselect=function(e){
+  // console.log(getBalance(e));
+   SalesForm.balanceBanner.innerHTML=SalesForm.getBalance(e);
+   SalesForm.balanceBanner._show();
 
 }
+
 
 var validate = function(cell,value)
 {
@@ -245,10 +282,6 @@ var validate = function(cell,value)
     return true;
           
 }
-
-
-
-
 
 
 this.cancel.onclick=function(){
@@ -330,9 +363,7 @@ this.cancel.onclick=function(){
                     //      cell.getRow().reformat();
                        
                     },cellEditCancelled:function(cell){
-                     // cell.clearValidation();
-                     
-                    console.log("can")
+                    
                     if(cell.getRow().getData().filled && cell.getValue() && cell.getValue().length>0)
                        cell.nav().next();
                 
@@ -897,4 +928,16 @@ SalesForm.getTotalAmountOfSalesTable=function(){
   
 
   };
+
+  SalesForm.getBalance=function(party){
+   var credit=Number(party.credit)+Number(party.openingBalanceCr);
+   var debit= Number(party.debit)+Number(party.openingBalanceDr);
+    if(credit-debit>0){
+      return "Credit Balance: "+ Number(credit-debit).toFixed(2);
+    }
+    else if(debit-credit>0)
+     return "Debit Balance: "+ Number(debit-credit).toFixed(2);
+     else 
+       return "Balance: 0.00";
+};
 </script>

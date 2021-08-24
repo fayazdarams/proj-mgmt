@@ -43,7 +43,7 @@ ItemLedger.init = function(){
          showItemLedgerPrintPage(this.printData);
     };
 
-    this.itemName.onselect=function(p){
+    this.itemName._onselect=function(p){
                 if(p && p!="undefined")
        ItemLedger.queryServer("../functions.php?action=itemledger&itemId="+p.id)
                         .then(function(response) {

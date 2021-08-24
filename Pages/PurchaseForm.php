@@ -6,40 +6,32 @@
 <div class="row-12">
   
  <!-- ITEM DETAILS --> 
-  <fieldset class="cardb px-2 py-1 pb-2" style="">
-  <legend class="ml-1 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">Purchase </b> </legend>
-    <div class="row">
-         <div class="col">
-                  <div class="row">
-                    <div class="col">Party</div>
-                      <div class="col-8">
-                      <input data-first-focus=" " data-focus=" " data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
-                      </div>  
-                    </div>
-            </div>
+ <fieldset class="cardb px-2 pb-2" style="display:inline-block; ">
+    <legend class="ml-1 mb-0 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  <b class=" text-center  text-primary" data-id="title">ADD PURCHASE VOUCHER </b> </legend>
+     
+     <div class="input-group input-group-sm mb-0">
+        <div class="input-group-prepend">
+        <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
+        </div>
+        <div style="display:inline-block; width:250px; position:relative;">
+        <input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Party Name">
+        </div>
 
-            <div class="col">
-              <div class="row ">
-                      <div class="col">Invoice No</div>
-                      <div class="col-7"> 
-                      <input type="hidden" data-id="id" data-field="_1"  >  
-                      <input disabled="true" autocomplete="google-stop-doing-this" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
-                      </div>  
-               </div>
-                 
-            </div>
+        <div class="input-group-prepend ml-2">
+        <span class="input-group-text"><i class="fa fa-receipt fa-fw"></i></span>
+        </div>
+        <div class="">
+          <input  disabled="true"  data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm">
+        </div> 
 
-            
-           <div class="col-5">
-               <div class="row">
-                    <div class="col">Date & Time</div>
-                    <div class="col-6">
-                      <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime" class="form-control form-control-sm" placeholder="" value="">
-                    </div>  
-                </div>
-          </div>   
+        <div class="input-group-prepend ml-2">
+        <span class="input-group-text"><i class="fa fa-calendar-alt fa-fw"></i></span>
+        </div>
+        <div class="">
+           <input disabled="true"  data-id="dateTime" data-field="_4" type="datetime" class="form-control form-control-sm"  value="">
+         </div> 
 
-    </div>
+      </div>
    
  
 
@@ -84,7 +76,8 @@
 </div>
 
 
-<div  style="display:block;height:10px;"><!-- MUST --></div>
+<div class="balance-banner" data-id="balanceBanner" style=""></div>
+
 </div>
 
 
@@ -118,12 +111,11 @@ input[type=number] {
      //this.clear();
      this.focus();
      this.save.innerHTML="save";
-     this.title.innerHTML="New Purchase Vochure";
+     this.title.innerHTML="NEW PURCHASE VOUCHER";
     this.delete_.style.display="none";   
     // PurchaseForm.account.selectedAutocompleteData=null;
      this.nameEditorParams.values=[];
-    if(this.account.hasAttribute("disabled"))
-     this.account.removeAttribute("disabled");
+    this.account._enable();
     // if(this.dateTime.hasAttribute("disabled"))
     // this.dateTime.removeAttribute("disabled");
 
@@ -145,6 +137,7 @@ input[type=number] {
    // this.registerAutocomplete(this.account); 
  }
  PurchaseForm.clearForm=function(){
+    this.balanceBanner._hide();
     this.account.selectedAutocompleteData=null;
     this.account.value="";
     this.purchaseTotal.innerHTML="--";
@@ -171,11 +164,11 @@ input[type=number] {
  PurchaseForm.editPurchase=function(obj){
   this.clear();
   this.save.innerHTML="Update";
-    this.title.innerHTML="UPDATE Purchase Voucher";
+    this.title.innerHTML="UPDATE PURCHASE VOUCHER";
  this.save.onclick=function(){PurchaseForm.updatepurchase()};
  this.nameEditorParams.values=[];
-  this.account.setAttribute("disabled","true");
-  this.dateTime.setAttribute("disabled","true");
+  this.account._disable();
+  this.dateTime._disable();
   this.delete_.style.display="inline-block";
   var party,purchase,purchaseDetail,purchaseSundry; 
     party=obj.party;  
@@ -223,6 +216,13 @@ input[type=number] {
 });
 //observer.observe(this.tableContainerParent);
 */
+this.account._onselect=function(e){
+  // console.log(getBalance(e));
+  PurchaseForm.balanceBanner.innerHTML=SalesForm.getBalance(e); /// Get balance of Party
+  PurchaseForm.balanceBanner._show();
+
+}
+this.balanceBanner._hide();
 
 var validate = function(cell,value)
 {
@@ -397,7 +397,6 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                        if(confirm("Delte entry?"))
                         DataForm.prototype.queryServer("../functions.php?action=deletepurchasedetail&serialNumber="+rowData.serialNumber)
                              .then(function(response){
-                                 // console.log(response);
                                     response=JSON.parse(response);
                                      if(response.success){
                                       cell.getTable().deleteRow(cell.getRow());
@@ -845,12 +844,11 @@ PurchaseForm.getTotalAmountOfpurchaseTable=function(){
    .then(function(response){
     var obj=JSON.parse(response);
               if(obj.success){
-                alert("Deleted....");
                 PurchaseForm.cancel.click();
               }
              // SalesTable.table.deleteRow(row);
               else {
-                alert("Failed to Delete....");
+                PurchaseForm,showError("Failed to Delete....");
              // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
               }
    }).

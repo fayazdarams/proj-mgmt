@@ -595,7 +595,16 @@ case "getpurchase":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
        //  if(!isSet($_REQUEST["type"]))
-         $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;"); 
+         $q="SELECT 
+         IFNULL(SUM(CEIL(account_ledger.debit)),0) 'debit', 
+         IFNULL(CEIL(SUM(account_ledger.credit)),0) 'credit', 
+         accounts.* FROM accounts
+         LEFT JOIN 
+         account_ledger 
+         ON accounts.id= account_ledger.accountId 
+         WHERE name LIKE '%$key%'  GROUP BY id ORDER BY name LIMIT 10";
+         $rs= $u->query($q); 
+        // $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;"); 
         echo '{"values":'. $rs .'}';
       break;
 
@@ -659,7 +668,6 @@ case "getpurchase":
 
 case "savereceipt":
    $receipt=json_decode($_POST['receiptData']);
-   // echo  $salesDetails[0]->;
    $str="";
    $accid="";
    $dt;
@@ -680,17 +688,16 @@ case "savereceipt":
    
    $select= "select a.accountid accountId,  a.date date
    from 
-   (select accountId, max(entrydate) date from receipts";
-   $where=" where concat(accountid,DATE_FORMAT(entryDate, '%d/%m/%Y') )";
+   (select accountId, max(receiptDate) date from receipts";
+   $where=" where concat(accountid,DATE_FORMAT(receiptDate, '%d/%m/%Y') )";
    $in = " in( " . $str ;
-   $groupby= "  group by accountId,DATE_FORMAT(entryDate, '%d/%m/%Y') ) a ";
+   $groupby= "  group by accountId,DATE_FORMAT(receiptDate, '%d/%m/%Y') ) a ";
    $orderby= "order by a.accountId,a.date;";
 
 
    $q = $select . $where . $in . $groupby . $orderby ;
    $rs= json_decode($u->query($q));
-   //echo var_dump($rs);
-   //return;
+ 
    $str="";
    $i=1;
    $found=false;
@@ -710,11 +717,11 @@ case "savereceipt":
                   $p=1;
                   $preacc =  $accountId;
                  }
-              // $maxTime=strtotime(explode(" ",$r->date)[1])+$i;
+                 if(strtotime($row->receiptDate)==strtotime(date("Y-m-d"),time()))
+                 $row->receiptDate=date("Y-m-d H:i:s",time()+$p++);
+                 else  
                $row->receiptDate=date("Y-m-d H:i:s",strtotime($r->date)+$p++);
 
-              // echo var_dump($r->date) . " " . var_dump( $row->receiptDate);
-               //return;
                $found=true;
             }
         }
@@ -723,35 +730,33 @@ case "savereceipt":
                    $i=1;
                    $prevaccountId =  $accountId;
                   }
-           $row->receiptDate= date("Y-m-d H:i:s",strtotime($row->receiptDate)+(10*60*60)+$i);  
+                if(strtotime($row->receiptDate)==strtotime(date("Y-m-d"),time()))
+                $row->receiptDate=date("Y-m-d H:i:s",time()+$i);
+                else
+                $row->receiptDate= date("Y-m-d H:i:s",strtotime($row->receiptDate)+(22*60*60)+$i);  
            $i++;  
          
         }
         $found=false;
-     //  $dt=$row->receiptDate;
-     //  $dt = $dt . ' 10:10:10' ;
-   
-      // $date = strtotime($dt);
-       
-     //  $date+=$i;
-        
-      // $row->receiptDate = date("Y/m/d h:i:s",$date);
-     //  echo json_encode('{"success":false, "message":"' . var_dump($row->receiptDate) . '"}');
-
       if($index>0)
        $str.=",";
        $str.= getParams($row); 
        $index++;             
   }
-  echo $str;
-  return;
-
-  if(! $u->rawQuery("INSERT INTO receipts VALUES$str;"))      {   $err=true;    }
-
-  if($err)
-      echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
-    else
-       echo json_encode('{"success":true, "message":"Done!"}');
+  $response=[
+      "success" => false,
+      "message" => ""
+  ];
+ 
+  if(!$u->rawQuery("INSERT INTO receipts VALUES$str;")) {
+  $response["success"]=false;
+  $response["message"]=$u->error();
+ }
+    else{
+      $response["success"]=true;
+      $response["message"]="Done..!";
+    }
+    echo json_encode($response);
 
 break;
 
@@ -796,11 +801,20 @@ case "updatereceipt":
         break;
 
         case "deletereceipt":
-         $rs= $u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
-         if($rs)
-            echo '{"success":true,"message":"Receipt deleted successfuly!"}';
-         else
-            echo '{"success":false,"message":"' . $u->error().  '"}';
+         $response=[
+            "success" => false,
+            "message" => ""
+         ];
+          if($u->rawQuery("DELETE FROM receipts WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";")){
+             $response["success"]=true;
+             $response["message"]="Receipt deleted successfuly!";
+          }
+          else{
+            $response["success"]=false;
+            $response["message"]=$u->error();
+
+          }
+            echo json_encode($response);  
          break;
 
         case "receiptsingleentrylist":
@@ -870,12 +884,22 @@ case "updatereceipt":
          
    
          
-         case "deletepayment":
-            $rs= $u->rawQuery("DELETE FROM payments WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";");
-            if($rs)
-               echo '{"success":true,"message":"Item deleted successfuly!"}';
-            else
-               echo '{"success":false,"message":"' . $u->error().  '"}';
+         case "deletepayment":       
+               $response=[
+                  "success" => false,
+                  "message" => ""
+               ];
+                if($u->rawQuery("DELETE FROM payments WHERE vchrNo   = ". $_REQUEST["vchrNo"] .";")){
+                   $response["success"]=true;
+                   $response["message"]="Payment deleted successfuly!";
+                }
+                else{
+                  $response["success"]=false;
+                  $response["message"]=$u->error();
+      
+                }
+                  echo json_encode($response);  
+
             break;
    
 /////////////////////////////////// A C C O U N T //////////////////////////////////////////////////////////
@@ -1120,6 +1144,97 @@ case "itemledger":
  
          case "savepayment":
             $payment=json_decode($_POST['paymentData']);
+            $str="";
+            $accid="";
+            $dt;
+            $first=1;
+            
+            foreach ( $payment as $row)
+            {
+               if (!$first)
+                     $str .= ",";
+               $accid=$row->accountId;
+               $dt   =$row->paymentDate;
+               $str .= " concat($accid,DATE_FORMAT('$dt','%d/%m/%Y')) ";
+               $first=0;
+            }
+             $str .= ")";
+            $err=false;
+            $index=0;
+            
+            $select= "select a.accountid accountId,  a.date date
+            from 
+            (select accountId, max(paymentDate) date from payments";
+            $where=" where concat(accountid,DATE_FORMAT(paymentDate, '%d/%m/%Y') )";
+            $in = " in( " . $str ;
+            $groupby= "  group by accountId,DATE_FORMAT(paymentDate, '%d/%m/%Y') ) a ";
+            $orderby= "order by a.accountId,a.date;";
+         
+         
+            $q = $select . $where . $in . $groupby . $orderby ;
+            $rs= json_decode($u->query($q));
+          
+            $str="";
+            $i=1;
+            $found=false;
+            $prevaccountId=-1;
+            $preacc=-1;
+         
+            $p=1;
+            foreach ($payment as $row){
+               $accountId=$row->accountId;
+                 foreach($rs as $r){
+                    $maxDate= strtotime(explode(" ",$r->date)[0]);
+                    $paymentDate= strtotime($row->paymentDate);
+                     if($r->accountId==$accountId && $maxDate==$paymentDate){
+                        if ($preacc !=  $accountId){                
+                           $p=1;
+                           $preacc =  $accountId;
+                          }
+                          if(strtotime($row->paymentDate)==strtotime(date("Y-m-d"),time()))
+                          $row->paymentDate=date("Y-m-d H:i:s",time()+$p++);
+                          else  
+                        $row->paymentDate=date("Y-m-d H:i:s",strtotime($r->date)+$p++);
+         
+                        $found=true;
+                     }
+                 }
+                 if(!$found){
+                    if ($prevaccountId !=  $accountId){                
+                            $i=1;
+                            $prevaccountId =  $accountId;
+                           }
+                         if(strtotime($row->paymentDate)==strtotime(date("Y-m-d"),time()))
+                         $row->paymentDate=date("Y-m-d H:i:s",time()+$i);
+                         else
+                         $row->paymentDate= date("Y-m-d H:i:s",strtotime($row->paymentDate)+(22*60*60)+$i);  
+                    $i++;  
+                  
+                 }
+                 $found=false;
+               if($index>0)
+                $str.=",";
+                $str.= getParams($row); 
+                $index++;             
+           }
+           $response=[
+               "success" => false,
+               "message" => ""
+           ];
+          
+           if(!$u->rawQuery("INSERT INTO payments VALUES$str;")) {
+           $response["success"]=false;
+           $response["message"]=$u->error();
+          }
+             else{
+               $response["success"]=true;
+               $response["message"]="Done..!";
+             }
+             echo json_encode($response);
+
+          //////////////////////////// RCC  //////////////////////////////////  
+          /*
+          $payment=json_decode($_POST['paymentData']);
             // echo  $salesDetails[0]->;
                      
             $err=false;
@@ -1141,7 +1256,7 @@ case "itemledger":
                echo json_encode('{"success":false, "message":"' . mysqli_error($u->getConnection()) . '"}');
              else
                 echo json_encode('{"success":true, "message":"Done!"}');
-        
+        */
          break;
       
          case "updatepayment":

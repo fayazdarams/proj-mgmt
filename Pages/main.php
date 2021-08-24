@@ -96,7 +96,21 @@ body {
   display:flex;
 }
 
-
+ .balance-banner {
+  box-shadow: -1px 1px 3px #A0A0A0;
+   display:inline-block; 
+   max-width:320px;
+  border-left: 4px solid #8080FF;
+  background-color:#C0C0FF; 
+  padding:3px;
+  font-size:0.9em;
+ }
+ .input-group-prepend,.input-group-text{
+  background-color:#D0D0FF; 
+ }
+ .input-group-text {
+   color: #1010A0;
+ }
   #sidebar {
     max-width:160px;
     min-width:160px;
