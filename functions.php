@@ -678,13 +678,13 @@ case "savereceipt":
             $str .= ",";
          if  ( strtotime($row->receiptDate) != strtotime(date("Y-m-d",time())))
          {
-               $str .= " concat($$row->accountId,DATE_FORMAT('$row->receiptDate','%d/%m/%Y')) ";
+               $str .= " concat($row->accountId,DATE_FORMAT('$row->receiptDate','%d/%m/%Y')) ";
                $next=1;
          }
    }
    $err=false;
    $index=0;
-   $rs=[];
+  $rs=[];
 
    if ( strlen($str))
    {
@@ -699,6 +699,8 @@ case "savereceipt":
          $rs= json_decode($u->query($q)); // We have no mechanisim for now to check if the query failed.
    
    }
+  // echo var_dump($q);
+  
    
    
    $str="";

@@ -314,7 +314,7 @@ SalesPrintPage.populate=function(obj){
     if (pageLength <  actualLength) // Number of pages  > 1 
     {
         pageLength = 40; // We can print 40 lines in pages. Taking up of footer space
-        for (i=0;i<=actualLength; i=i+40)  
+        for (i=0;i<actualLength; i=i+40)  
             numberOfPages++;
     }
     numberOfPages++;
