@@ -711,7 +711,7 @@ case "savereceipt":
    {
          $accountId=$row->accountId;
          $receiptDate= strtotime($row->receiptDate);
-         if  ( strtotime($receiptDate) == strtotime(date("Y-m-d",time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->receiptDate
+         if  ( $receiptDate == strtotime(date("Y-m-d",time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->receiptDate
          {
                $addsecondsinmaxdate=0; // Reset $addsecondsinmaxdate
                if($accountId != $prevaccountId )
@@ -1218,7 +1218,7 @@ case "itemledger":
                   {
                         $accountId=$row->accountId;
                         $paymentDate= strtotime($row->paymentDate);
-                        if  ( strtotime($paymentDate) == strtotime(date("Y-m-d",time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->paymentDate
+                        if  ( $paymentDate == strtotime(date("Y-m-d",time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->paymentDate
                         {
                               $addsecondsinmaxdate=0; // Reset $addsecondsinmaxdate
                               if($accountId != $prevaccountId )

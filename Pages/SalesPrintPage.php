@@ -1,4 +1,112 @@
 
+-- query to create report for opening balance and ledger records  --
+select a.id,CURRENT_DATE date, " " typ , "" TransactionId,""Particulars,""Narration,
+openingBalanceCr Credit ,openingBalanceDr debit from accounts a where id=51
+union
+select * from account_ledger;
+
+-- query to create report for Item Ledger
+select a.*,IFNULL(b.name,'unknown')as itemName  from
+item_ledger a left join items b
+on  a.itemid=b.id ;
+
+
+Future views
+
+create or replace view receipts_sequence as select `a`.`accountId` AS `accountid`,concat(date_format(curdate(),'%Y%m%d'),lpad(`b`.`id`,5,0),lpad(`a`.`accountId`,5,0),lpad(max(substr(`a`.`vchrNo`,19)) + 1,2,0)) AS `vchrNo` from (`test`.`receipts` `a` join `test`.`auth` `b`) where date_format(`a`.`entryDate`,'%Y%m%d') = curdate() group by `a`.`accountId`;
+
+create or replace view receipts_series as select `a`.`accountId` AS `accountid`,concat(date_format(curdate(),'%Y%m%d'),lpad(`b`.`id`,5,0),lpad(`a`.`accountId`,5,0),lpad(max(substr(`a`.`vchrNo`,19)) + 1,2,0)) AS `vchrNo` from (`test`.`receipts` `a` join `test`.`auth` `b`) where date_format(`a`.`entryDate`,'%Y%m%d') = curdate() group by `a`.`accountId`;
+
+
+
+
+
+
+ -- Get the definiton of the view --
+SELECT  concat('create or replace view ', table_name , ' as ' , VIEW_DEFINITION,';' ) as viewCreation
+    FROM    INFORMATION_SCHEMA.VIEWS
+    WHERE   TABLE_SCHEMA    = 'CQJKGZNZ_BILL' 
+    order by table_name
+
+
+
+-- Drop all views at once
+
+SELECT  concat('drop view ', table_name,';' ) as dropview
+    FROM    INFORMATION_SCHEMA.VIEWS
+    WHERE   TABLE_SCHEMA    = 'CQJKGZNZ_BILL'
+    order by table_name;
+
+
+SELECT  view_definition
+    FROM    INFORMATION_SCHEMA.VIEWS
+    WHERE   TABLE_SCHEMA    = 'CQJKGZNZ_BILL' 
+    and table_name='ACCOUNT_LEDGER' 
+    order by table_name;
+
+
+
+-- Display tables/views and column Definitions
+select tab.table_schema as database_schema,
+    tab.table_name as table_name,
+    tab.table_type as table_type,
+    col.ordinal_position as column_id,
+    col.column_name as column_name,
+    col.data_type as data_type,
+    case when col.numeric_precision is not null
+        then col.numeric_precision
+        else col.character_maximum_length end as max_length,
+    case when col.datetime_precision is not null
+        then col.datetime_precision
+        when col.numeric_scale is not null
+        then col.numeric_scale
+            else 0 end as 'precision'
+from information_schema.tables as tab
+    inner join information_schema.columns as col
+        on col.table_schema = tab.table_schema
+        and col.table_name = tab.table_name
+where upper(tab.table_type) IN( 'BASE TABLE','VIEW')
+            and upper(tab.table_schema) = 'TEST' 
+order by tab.table_type,tab.table_name, col.ordinal_position;
+
+
+
+
+ -- Break on table
+select 
+   ( CASE WHEN @prev_table_type != tab.table_type THEN @prev_table_type := tab.table_type ELSE '' END ) AS table_type  ,
+      ( CASE WHEN @prev_table_name != tab.table_name THEN @prev_table_name := tab.table_name ELSE '' END ) AS table_name  ,
+    col.ordinal_position as column_id,
+    col.column_name as column_name,
+    col.data_type as data_type,
+    case when col.numeric_precision is not null
+        then col.numeric_precision
+        else col.character_maximum_length end as max_length,
+    case when col.datetime_precision is not null
+        then col.datetime_precision
+        when col.numeric_scale is not null
+        then col.numeric_scale
+            else 0 end as 'precision'
+from information_schema.tables as tab 
+    inner join information_schema.columns as col
+        on col.table_schema = tab.table_schema
+        and col.table_name = tab.table_name , 
+        ( SELECT @prev_table_type := '' ) AS init1,
+         ( SELECT @prev_table_name := '' ) AS init2
+          where upper(tab.table_type) IN( 'BASE TABLE','VIEW')
+            and upper(tab.table_schema) = 'TEST' 
+order by tab.table_type,tab.table_name, col.ordinal_position;
+
+newsaledetails
+$rs=$u->rawQuery("SELECT IFNULL(MAX(CAST(SUBSTR(id,9) AS SIGNED )) , 0) + 1   from sales  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+newpurchasedetails
+$rs=$u->rawQuery("SELECT IFNULL(MAX(CAST(SUBSTR(id,9) AS SIGNED )) , 0) + 1   from purchase  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+
+
+
+
+
+
 <div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 <style type="text/css">
@@ -23,7 +131,7 @@
      text-align:center;
      font-size:1.1em;
      padding:3px;
-     page-break-before: always;
+     
   }
   .invoice-item-heading:first-child{
     border-left:0px solid #707070; 
@@ -35,7 +143,8 @@
 </style>
 
 <table style="box-sizing:border-box; border:1px solid #707070;" width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
+<thead>
+<tr>
     <td height="" style="text-align:center;" colspan="2">
           <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
         </td>
@@ -82,12 +191,19 @@
                 </tr>
           </table>
 </td>
-  </tr>
-  <p style="page-break-before: always">
+  </tr> 
+  
+</thead>
+
+
+
+
+  
   <tr>
     <td style="padding:0px;" height="28" colspan="2">
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
-      <tr data-id="header">
+    <thead>
+    <tr colspan="2" width="100%" data-id="headerkkk">
         <td width="6%" height="28" class="invoice-item-heading"><strong>S.NO</strong></td>
         <td width="35%" class="invoice-item-heading"><strong>ITEM DESCRIPTION </strong></td>
         <td width="8%" class="invoice-item-heading"><strong>QUANTITY</strong></td>
@@ -95,7 +211,13 @@
         <td width="9%" class="invoice-item-heading"><strong>PRICE</strong></td>
         <td width="10%" class="invoice-item-heading"><strong>AMOUNT</strong></td>
       </tr>
+</thead>
+   
 
+<p style="page-break-before: always">Page #2...</p>
+
+    <tr data-id="header">
+         </tr>
      
       <tr data-id="footer" height="35">
           <td width="100%" colspan="4" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
@@ -183,43 +305,67 @@ SalesPrintPage.populate=function(obj){
 
     var tr=document.createElement("TR");
     var str="";
-    var index=0;
-    var length= Math.max(35,salesDetail.length);
+    var i=0;
+    var j=0;
     var actualLength=salesDetail.length;
+    var numberOfPages=0;
+    var pageLength=35;
+    var lineNumber=0;
+    if (pageLength <  actualLength) // Number of pages  > 1 
+    {
+        pageLength = 40; // We can print 40 lines in pages. Taking up of footer space
+        for (i=0;i<=actualLength; i=i+40)  
+            numberOfPages++;
+    }
+    numberOfPages++;
+
     var row;
     var sno;
     
+    console.log(actualLength, numberOfPages );
    $(".invoice-item_temp").remove();
-    for(;index<length;index++){
-            if(index>actualLength-1){
-                 row={};
-                row.name=" "
-                row.quantity=" ";
-                row.unitName=" ";
-                row.price=" ";
-                row.amount=" ";
-                sno="&nbsp;";
-            } 
-            else{
-              row=salesDetail[index];
-              sno=(index+1)+".";
-              total+= (row.quantity* row.price); 
-              itemsCount+=parseInt(row.quantity);
-              }
-        var tr=document.createElement("TR");
-         tr.setAttribute("class","invoice-item_temp");
-        str='<td align="center" class="invoice-item">'+ sno +'</td>';
-         str+='<td class="invoice-item">'+ row.name+"</td>";
-         str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
-         str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
-         str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
-         str+='<td class="invoice-item">'+ row.amount+"</td>"; 
-         tr.innerHTML=str;
-         SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
-         //document.body.appendChild(tr);
-         tr.setAttribute('style', 'page-break-after:always');
-       }
+    for(i=1;i<=numberOfPages;i++)
+    {
+      if (i==numberOfPages) //Last page is being printed
+          pageLength=35;
+          
+          for(j=1;j<pageLength;j++,lineNumber++)
+          {
 
+            console.log(lineNumber,pageLength) ;
+    
+               if(lineNumber>actualLength-1)
+               {
+                      row={};
+                     row.name=" "
+                     row.quantity=" ";
+                     row.unitName=" ";
+                      row.price=" ";
+                      row.amount=" ";
+                      sno="&nbsp;";
+              } 
+              else
+              {
+                      row=salesDetail[lineNumber];
+                      //sno++;
+                      sno=(lineNumber+1)+".";
+                      total+= (row.quantity* row.price); 
+                      itemsCount+=parseInt(row.quantity);
+              }
+              var tr=document.createElement("TR");
+              tr.setAttribute("class","invoice-item_temp");
+              str='<td align="center" class="invoice-item">'+ sno +'</td>';
+              str+='<td class="invoice-item">'+ row.name+"</td>";
+              str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
+              str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
+              str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
+              str+='<td class="invoice-item">'+ row.amount+"</td>"; 
+              tr.innerHTML=str;
+              SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
+              //document.body.appendChild(tr);
+              tr.setAttribute('style', 'page-break-after:always');
+          }
+    }
 
    // Total Quantity    
    SalesPrintPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
@@ -382,4 +528,8 @@ return str;
 
 
 </script>
+
+
+
+
 
