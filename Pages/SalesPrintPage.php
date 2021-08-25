@@ -308,17 +308,20 @@ SalesPrintPage.populate=function(obj){
     var i=0;
     var j=0;
     var actualLength=salesDetail.length;
-    var numberOfPages=0;
-    var pageLength=35;
+    var numberOfPages=1;
+    var pageLength=34;
     var lineNumber=0;
-    if (pageLength <  actualLength) // Number of pages  > 1 
-    {
-        pageLength = 40; // We can print 40 lines in pages. Taking up of footer space
-        for (i=0;i<actualLength; i=i+40)  
-            numberOfPages++;
-    }
-    numberOfPages++;
 
+    if (actualLength >  pageLength ) // Number of pages  > 1 
+    {
+          length =  actualLength - 34 ;    
+          while  ( length >  0)
+          {
+              numberOfPages++
+              length =  length - 44 ;  
+          }
+    }
+    
     var row;
     var sno;
     
@@ -327,9 +330,9 @@ SalesPrintPage.populate=function(obj){
     for(i=1;i<=numberOfPages;i++)
     {
       if (i==numberOfPages) //Last page is being printed
-          pageLength=35;
+          pageLength=34;
           
-          for(j=1;j<pageLength;j++,lineNumber++)
+          for(j=0;j<pageLength;j++,lineNumber++)
           {
 
             console.log(lineNumber,pageLength) ;
