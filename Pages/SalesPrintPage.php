@@ -23,6 +23,7 @@
      text-align:center;
      font-size:1.1em;
      padding:3px;
+     page-break-before: always;
   }
   .invoice-item-heading:first-child{
     border-left:0px solid #707070; 
@@ -79,11 +80,10 @@
                     <td height="25" align="left" ><strong>GR/RR No  : </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
-      
-    </table>
+          </table>
 </td>
   </tr>
-  
+  <p style="page-break-before: always">
   <tr>
     <td style="padding:0px;" height="28" colspan="2">
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -216,6 +216,8 @@ SalesPrintPage.populate=function(obj){
          str+='<td class="invoice-item">'+ row.amount+"</td>"; 
          tr.innerHTML=str;
          SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
+         //document.body.appendChild(tr);
+         tr.setAttribute('style', 'page-break-after:always');
        }
 
 
@@ -223,6 +225,8 @@ SalesPrintPage.populate=function(obj){
    SalesPrintPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
    SalesPrintPage.total.innerText="Total Amount: "+total;   ///
   
+//Footer starts Here
+
   var tax=0;
   var discount=0;
     salesSundry.forEach(function(s){

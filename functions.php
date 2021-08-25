@@ -684,6 +684,7 @@ case "savereceipt":
    }
    $err=false;
    $index=0;
+   $rs=[];
 
    if ( strlen($str))
    {
@@ -695,7 +696,7 @@ case "savereceipt":
          $groupby= "  group by accountId,DATE_FORMAT(receiptdate, '%d/%m/%Y') ) a ";
          $orderby= "order by a.accountId,a.date;";
          $q = $select . $where .$in .$groupby . $orderby ; 
-         $rs= json_decode($u->query($q)); // We have no mechanisim for now to check if the failed.
+         $rs= json_decode($u->query($q)); // We have no mechanisim for now to check if the query failed.
    
    }
    
@@ -1190,6 +1191,7 @@ case "itemledger":
                   }
                   $err=false;
                   $index=0;
+                  $rs=[];
                
                   if ( strlen($str))
                   {
