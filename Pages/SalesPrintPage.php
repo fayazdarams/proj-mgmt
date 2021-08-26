@@ -196,21 +196,25 @@ SalesPrintPage.populate=function(obj){
     var i=0;
     var j=0;
     var totalItemsToPrint=salesDetail.length;
-    var NumberOfItemsPerpage=20; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
+    var NumberOfItemsPerpage=5; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
     var NumberOfItemsWithFooter=35; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
     var NumberOfItemsWithoutFooter=46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
     var pageLength=NumberOfItemsWithoutFooter;
+    var length=0;
     var numberOfPages=1;
     var serialnumber=0;
 
-    if (totalItemsToPrint > NumberOfItemsWithFooter) // Bill will be printed on more than one page
+    if (totalItemsToPrint >= NumberOfItemsPerpage) // Bill will be printed on more than one page
     {
-          length =  totalItemsToPrint - NumberOfItemsWithFooter ;     
-          while  ( length >  0)
-          {
-              numberOfPages++;
-              length =  length - NumberOfItemsPerpage ;  
-          }
+        if  ( NumberOfItemsPerpage >  NumberOfItemsWithFooter ) 
+             length =  totalItemsToPrint - NumberOfItemsWithFooter ;     
+        else  
+             length =  totalItemsToPrint - NumberOfItemsPerpage ;     
+        while  ( length >  0)
+        {
+            numberOfPages++;
+            length =  length - NumberOfItemsPerpage ;  
+        }
     }
     
     var row;
@@ -229,7 +233,7 @@ SalesPrintPage.populate=function(obj){
        
           for(j=0;j<pageLength;j++)
           {
-               console.log(j,NumberOfItemsPerpage,serialnumber , totalItemsToPrint);
+               
                if  (  ( j > NumberOfItemsPerpage - 1 ) || ( serialnumber > totalItemsToPrint - 1 ) )
                {
                       row={};
