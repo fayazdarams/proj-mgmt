@@ -1072,6 +1072,26 @@ case "itemledger":
              
         break;
 
+        case "getsettings":
+         $linesPerPage	=$u->query("SELECT  linesPerPage FROM settings");
+         $autoApplyGst	=$u->query("SELECT  autoApplyGst FROM settings");
+         $autoApplyDiscount	=$u->query("SELECT  autoApplyDiscount FROM settings");
+         $overridenPrice	=$u->query("SELECT  overridenPrice FROM settings");
+         $showCurrencyNotes	=$u->query("SELECT  showCurrencyNotes FROM settings");
+         $fontSize	=$u->query("SELECT  fontSize FROM settings");
+         $menuPosition	=$u->query("SELECT  menuPosition FROM settings");
+         echo '{
+                        "linesPerPage":      ' .$linesPerPage.' ,
+                        "autoApplyGst":      ' .$autoApplyGst.' , 
+                        "autoApplyDiscount": ' .$autoApplyDiscount.' ,
+                        "overridenPrice":    ' .$overridenPrice.' ,
+                        "showCurrencyNotes": ' .$showCurrencyNotes.' ,
+                        "fontSize":          ' .$fontSize.' ,
+                        "menuPosition":      ' .$menuPosition.'
+               }';
+               
+           break;
+   
         case "saveitem":
          $data=$_REQUEST['data'];
             // $str=getParams($data); 
@@ -1149,27 +1169,7 @@ case "itemledger":
 
     
           
-          case "updatesettings":
-   
-            $id = $_REQUEST["id"]; 
-            $value = $_REQUEST["value"];
-            $q="UPDATE SETTINGS SET 
-               value=$value
-               WHERE id =  $id";
-               $u=new User();
-               $u->initConnection();
-               $con=$u->getConnection();
-               mysqli_select_db($con,"test");  
-               $rs=mysqli_query($con,"$q");
-               if($rs)
-                   echo '{"success":true,"message":"Settings updated successfuly!"}';
-               else 
-               {
-                  $err=mysqli_error($con);
-                  echo "{'success':false,'message':'$err'}";
-               }
-               $u->closeConnection();  
-          break; 
+         
 
 
                //dar This is not Bulk Insert

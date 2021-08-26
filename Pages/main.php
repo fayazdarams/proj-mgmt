@@ -539,6 +539,7 @@ PaymentSingleEntryForm.init();
 AccountLedger.init();
 ItemLedger.init();
 SettingsForm.init();
+SalesPrintPage.init();
 
 
 // PROMOS START
@@ -700,6 +701,8 @@ function clearMainContainer(){
 }
 
 function showSalesPrintPage(data){
+  
+ 
   SalesPrintPage.populate(data);
   printPage(SalesPrintPage); 
 }
