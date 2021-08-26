@@ -1,112 +1,3 @@
-
--- query to create report for opening balance and ledger records  --
-select a.id,CURRENT_DATE date, " " typ , "" TransactionId,""Particulars,""Narration,
-openingBalanceCr Credit ,openingBalanceDr debit from accounts a where id=51
-union
-select * from account_ledger;
-
--- query to create report for Item Ledger
-select a.*,IFNULL(b.name,'unknown')as itemName  from
-item_ledger a left join items b
-on  a.itemid=b.id ;
-
-
-Future views
-
-create or replace view receipts_sequence as select `a`.`accountId` AS `accountid`,concat(date_format(curdate(),'%Y%m%d'),lpad(`b`.`id`,5,0),lpad(`a`.`accountId`,5,0),lpad(max(substr(`a`.`vchrNo`,19)) + 1,2,0)) AS `vchrNo` from (`test`.`receipts` `a` join `test`.`auth` `b`) where date_format(`a`.`entryDate`,'%Y%m%d') = curdate() group by `a`.`accountId`;
-
-create or replace view receipts_series as select `a`.`accountId` AS `accountid`,concat(date_format(curdate(),'%Y%m%d'),lpad(`b`.`id`,5,0),lpad(`a`.`accountId`,5,0),lpad(max(substr(`a`.`vchrNo`,19)) + 1,2,0)) AS `vchrNo` from (`test`.`receipts` `a` join `test`.`auth` `b`) where date_format(`a`.`entryDate`,'%Y%m%d') = curdate() group by `a`.`accountId`;
-
-
-
-
-
-
- -- Get the definiton of the view --
-SELECT  concat('create or replace view ', table_name , ' as ' , VIEW_DEFINITION,';' ) as viewCreation
-    FROM    INFORMATION_SCHEMA.VIEWS
-    WHERE   TABLE_SCHEMA    = 'CQJKGZNZ_BILL' 
-    order by table_name
-
-
-
--- Drop all views at once
-
-SELECT  concat('drop view ', table_name,';' ) as dropview
-    FROM    INFORMATION_SCHEMA.VIEWS
-    WHERE   TABLE_SCHEMA    = 'CQJKGZNZ_BILL'
-    order by table_name;
-
-
-SELECT  view_definition
-    FROM    INFORMATION_SCHEMA.VIEWS
-    WHERE   TABLE_SCHEMA    = 'CQJKGZNZ_BILL' 
-    and table_name='ACCOUNT_LEDGER' 
-    order by table_name;
-
-
-
--- Display tables/views and column Definitions
-select tab.table_schema as database_schema,
-    tab.table_name as table_name,
-    tab.table_type as table_type,
-    col.ordinal_position as column_id,
-    col.column_name as column_name,
-    col.data_type as data_type,
-    case when col.numeric_precision is not null
-        then col.numeric_precision
-        else col.character_maximum_length end as max_length,
-    case when col.datetime_precision is not null
-        then col.datetime_precision
-        when col.numeric_scale is not null
-        then col.numeric_scale
-            else 0 end as 'precision'
-from information_schema.tables as tab
-    inner join information_schema.columns as col
-        on col.table_schema = tab.table_schema
-        and col.table_name = tab.table_name
-where upper(tab.table_type) IN( 'BASE TABLE','VIEW')
-            and upper(tab.table_schema) = 'TEST' 
-order by tab.table_type,tab.table_name, col.ordinal_position;
-
-
-
-
- -- Break on table
-select 
-   ( CASE WHEN @prev_table_type != tab.table_type THEN @prev_table_type := tab.table_type ELSE '' END ) AS table_type  ,
-      ( CASE WHEN @prev_table_name != tab.table_name THEN @prev_table_name := tab.table_name ELSE '' END ) AS table_name  ,
-    col.ordinal_position as column_id,
-    col.column_name as column_name,
-    col.data_type as data_type,
-    case when col.numeric_precision is not null
-        then col.numeric_precision
-        else col.character_maximum_length end as max_length,
-    case when col.datetime_precision is not null
-        then col.datetime_precision
-        when col.numeric_scale is not null
-        then col.numeric_scale
-            else 0 end as 'precision'
-from information_schema.tables as tab 
-    inner join information_schema.columns as col
-        on col.table_schema = tab.table_schema
-        and col.table_name = tab.table_name , 
-        ( SELECT @prev_table_type := '' ) AS init1,
-         ( SELECT @prev_table_name := '' ) AS init2
-          where upper(tab.table_type) IN( 'BASE TABLE','VIEW')
-            and upper(tab.table_schema) = 'TEST' 
-order by tab.table_type,tab.table_name, col.ordinal_position;
-
-newsaledetails
-$rs=$u->rawQuery("SELECT IFNULL(MAX(CAST(SUBSTR(id,9) AS SIGNED )) , 0) + 1   from sales  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-newpurchasedetails
-$rs=$u->rawQuery("SELECT IFNULL(MAX(CAST(SUBSTR(id,9) AS SIGNED )) , 0) + 1   from purchase  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-
-
-
-
-
-
 <div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 <style type="text/css">
@@ -325,7 +216,7 @@ SalesPrintPage.populate=function(obj){
     var row;
     var sno;
     
-    console.log(totalItemsToPrint, numberOfPages );
+    
    $(".invoice-item_temp").remove();
     for(i=1;i<=numberOfPages;i++)
     {
@@ -337,11 +228,7 @@ SalesPrintPage.populate=function(obj){
           
           for(j=0;j<pageLength;j++)
           {
-
-            console.log("j:",j, "serialnumber:",serialnumber, "pageLenght:",pageLength) ;
-    
-               //if(serialnumber>totalItemsToPrint-1)
-               
+   
                if  (  ( j > NumberOfItemsPerpage ) || ( serialnumber > totalItemsToPrint - 1 ) )
                {
                       row={};
@@ -396,8 +283,7 @@ SalesPrintPage.populate=function(obj){
     netAmount=total-discountAmount;
     taxableAmount = (tax*(netAmount)/100);
     grandTotal= total- discountAmount+ taxableAmount;   // apply tax
-   //grandTotal-= (discount*total/100);  // apply discount
-   
+     
 
    SalesPrintPage.discount.innerText=Number(discountAmount).toFixed(2)+" ("+discount+"%)";
    SalesPrintPage.netAmount.innerText=Number(netAmount).toFixed(2);   //netAmount
@@ -406,7 +292,7 @@ SalesPrintPage.populate=function(obj){
    SalesPrintPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
    SalesPrintPage.amountInFigures.innerHTML="<b>Rupees " + numToString(Math.round(grandTotal))+" Only</b>";
    
-   // console.log("T: "+tax+ "   D: "+discount);
+   
 
 };
     SalesPrintPage.show=function(){
