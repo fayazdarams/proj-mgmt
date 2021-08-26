@@ -213,9 +213,6 @@ $rs=$u->rawQuery("SELECT IFNULL(MAX(CAST(SUBSTR(id,9) AS SIGNED )) , 0) + 1   fr
       </tr>
 </thead>
    
-
-<p style="page-break-before: always">Page #2...</p>
-
     <tr data-id="header">
          </tr>
      
@@ -307,37 +304,45 @@ SalesPrintPage.populate=function(obj){
     var str="";
     var i=0;
     var j=0;
-    var actualLength=salesDetail.length;
+    var totalItemsToPrint=salesDetail.length;
+    var NumberOfItemsPerpage=44; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
+    var NumberOfItemsWithFooter=35; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
+    var NumberOfItemsWithoutFooter=46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
+    var pageLength=NumberOfItemsWithoutFooter;
     var numberOfPages=1;
-    var pageLength=34;
-    var lineNumber=0;
+    var serialnumber=0;
 
-    if (actualLength >  pageLength ) // Number of pages  > 1 
+    if (totalItemsToPrint > NumberOfItemsWithFooter) // Bill will be printed on more than one page
     {
-          length =  actualLength - 34 ;    
+          length =  totalItemsToPrint - NumberOfItemsWithFooter ;     
           while  ( length >  0)
           {
-              numberOfPages++
-              length =  length - 44 ;  
+              numberOfPages++;
+              length =  length - NumberOfItemsPerpage ;  
           }
     }
     
     var row;
     var sno;
     
-    console.log(actualLength, numberOfPages );
+    console.log(totalItemsToPrint, numberOfPages );
    $(".invoice-item_temp").remove();
     for(i=1;i<=numberOfPages;i++)
     {
       if (i==numberOfPages) //Last page is being printed
-          pageLength=34;
+      {   
+          pageLength=NumberOfItemsWithFooter;
+          NumberOfItemsPerpage=pageLength;
+      }
           
-          for(j=0;j<pageLength;j++,lineNumber++)
+          for(j=0;j<pageLength;j++)
           {
 
-            console.log(lineNumber,pageLength) ;
+            console.log("j:",j, "serialnumber:",serialnumber, "pageLenght:",pageLength) ;
     
-               if(lineNumber>actualLength-1)
+               //if(serialnumber>totalItemsToPrint-1)
+               
+               if  (  ( j > NumberOfItemsPerpage ) || ( serialnumber > totalItemsToPrint - 1 ) )
                {
                       row={};
                      row.name=" "
@@ -349,11 +354,12 @@ SalesPrintPage.populate=function(obj){
               } 
               else
               {
-                      row=salesDetail[lineNumber];
-                      //sno++;
-                      sno=(lineNumber+1)+".";
+                      
+                      row=salesDetail[serialnumber];
+                      sno=(serialnumber+1)+".";
                       total+= (row.quantity* row.price); 
                       itemsCount+=parseInt(row.quantity);
+                      serialnumber++;
               }
               var tr=document.createElement("TR");
               tr.setAttribute("class","invoice-item_temp");
