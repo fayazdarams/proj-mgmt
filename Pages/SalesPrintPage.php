@@ -217,13 +217,10 @@ SalesPrintPage.populate=function(obj){
     var serialnumber=0;
 
     
-   if  ( SalesPrintPage.NumberOfItemsPerpage < 1 )
-        NumberOfItemsPerpage = 46 //Default
+   if  ( ( SalesPrintPage.NumberOfItemsPerpage < 1 )  || ( NumberOfItemsPerpage > NumberOfItemsWithoutFooter ) )
+        NumberOfItemsPerpage = NumberOfItemsWithoutFooter //Default
    
-    if ( NumberOfItemsPerpage > NumberOfItemsWithoutFooter ) 
-            NumberOfItemsPerpage = NumberOfItemsWithoutFooter ; 
-
-    if (totalItemsToPrint >= NumberOfItemsPerpage) // Bill will be printed on more than one page
+   if (totalItemsToPrint >= NumberOfItemsPerpage) // Bill will be printed on more than one page
     {
         if  ( NumberOfItemsPerpage >  NumberOfItemsWithFooter ) 
              length =  totalItemsToPrint - NumberOfItemsWithFooter ;     
@@ -252,7 +249,7 @@ SalesPrintPage.populate=function(obj){
       if (i==numberOfPages) //Last page is being printed
       {   
           pageLength=NumberOfItemsWithFooter;
-          NumberOfItemsPerpage=pageLength;
+          NumberOfItemsPerpage=NumberOfItemsWithFooter;
       }
           
        
