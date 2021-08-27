@@ -1,6 +1,6 @@
 <div id="Transactions" class="container shadow card  pb-1 pt-1 my-1 ">
     <div class="row mb-1" style="">
-        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>RECEIPT </b> </div>
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>TRANSACTIONS</b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group btn-group-sm input-group-sm mb-0">
@@ -82,7 +82,7 @@ Transactions.onSaveInstanceState=function(){
           Transactions.table.focus();
      }
      this.search.oninput=function(){
-      Transactions.table.setFilter("Name","like",this.value);
+      Transactions.table.setFilter("name","like",this.value);
      }
      this.toDate._onselect=function(){Transactions.refresh(function(){})}; 
      this.fromDate._onselect=function(){Transactions.refresh(function(){})}; 
