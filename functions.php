@@ -1034,6 +1034,21 @@ case "itemledger":
 
  break;
 
+ ///////////////////////////////////D A I L Y      T R A N S A C T I O N S  //////////////////////////////////////
+
+ case "transactionslist":
+   $fromDate=$_REQUEST["from"];
+   $toDate=$_REQUEST["to"];
+   $rs= $u->query("select * from transactions  where   DATE_FORMAT(a.Date, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+   and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+   order by a.Date desc,a.accountid ;
+  
+     ;");
+  echo  $rs;  // Array of objects
+break;  
+
+
+ /////////////////////////////////////D A S H B O A R D  //////////////////////////////////////////
 
      case "dashboardinfo":
       $accountCount=$u->query("SELECT count(*) accountCount FROM accounts");
