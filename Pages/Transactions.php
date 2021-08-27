@@ -109,7 +109,7 @@ Transactions.refresh=function(callback){
   this.queryServer("../functions.php?action=transactionslist&from="+from +"&to="+to)
   .then(
       function(response){
-        console.log(response);
+       // console.log(response);
         var data=JSON.parse(response);
         Transactions.table.setData(data) 
         .then(function(e){
