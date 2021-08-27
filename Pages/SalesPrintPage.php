@@ -1,4 +1,3 @@
-
 <div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 <style type="text/css">
@@ -23,6 +22,7 @@
      text-align:center;
      font-size:1.1em;
      padding:3px;
+     
   }
   .invoice-item-heading:first-child{
     border-left:0px solid #707070; 
@@ -34,7 +34,8 @@
 </style>
 
 <table style="box-sizing:border-box; border:1px solid #707070;" width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
+<thead>
+<tr>
     <td height="" style="text-align:center;" colspan="2">
           <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
         </td>
@@ -79,15 +80,21 @@
                     <td height="25" align="left" ><strong>GR/RR No  : </strong></td>
                     <td height="25" align="left" ></td>
                 </tr>
-      
-    </table>
+          </table>
 </td>
-  </tr>
+  </tr> 
+  
+</thead>
+
+
+
+
   
   <tr>
     <td style="padding:0px;" height="28" colspan="2">
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
-      <tr data-id="header">
+    <thead>
+    <tr colspan="2" width="100%" data-id="headerkkk">
         <td width="6%" height="28" class="invoice-item-heading"><strong>S.NO</strong></td>
         <td width="35%" class="invoice-item-heading"><strong>ITEM DESCRIPTION </strong></td>
         <td width="8%" class="invoice-item-heading"><strong>QUANTITY</strong></td>
@@ -95,7 +102,10 @@
         <td width="9%" class="invoice-item-heading"><strong>PRICE</strong></td>
         <td width="10%" class="invoice-item-heading"><strong>AMOUNT</strong></td>
       </tr>
-
+</thead>
+   
+    <tr data-id="header">
+         </tr>
      
       <tr data-id="footer" height="35">
           <td width="100%" colspan="4" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
@@ -160,7 +170,19 @@
 <script type="text/javascript">
    
 var SalesPrintPage=new DataForm("SalesPrintPage");
-SalesPrintPage.init=function(){};
+SalesPrintPage.init=function(){
+
+  this.queryServer("../functions.php?action=getsettings")
+    .then(function(response){
+                
+                var obj=JSON.parse(response);
+                SalesPrintPage.NumberOfItemsPerpage=obj.linesPerPage.length>0?obj.linesPerPage[0]["linesPerPage"]:46;
+                
+    })
+    .catch(function(e){ 
+      console.log(e);
+     });
+};
 
 SalesPrintPage.populate=function(obj){
 
@@ -183,46 +205,97 @@ SalesPrintPage.populate=function(obj){
 
     var tr=document.createElement("TR");
     var str="";
-    var index=0;
-    var length= Math.max(35,salesDetail.length);
-    var actualLength=salesDetail.length;
+    var i=0;
+    var j=0;
+    var totalItemsToPrint=salesDetail.length;
+    var NumberOfItemsPerpage=SalesPrintPage.NumberOfItemsPerpage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
+    var NumberOfItemsWithFooter=35; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
+    var NumberOfItemsWithoutFooter=46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
+    var pageLength=NumberOfItemsWithoutFooter;
+    var length=0;
+    var numberOfPages=1;
+    var serialnumber=0;
+
+    
+   if  ( ( SalesPrintPage.NumberOfItemsPerpage < 1 )  || ( NumberOfItemsPerpage > NumberOfItemsWithoutFooter ) )
+        NumberOfItemsPerpage = NumberOfItemsWithoutFooter //Default
+   
+   if (totalItemsToPrint >= NumberOfItemsPerpage) // Bill will be printed on more than one page
+    {
+        if  ( NumberOfItemsPerpage >  NumberOfItemsWithFooter ) 
+             length =  totalItemsToPrint - NumberOfItemsWithFooter ;     
+        else  
+             length =  totalItemsToPrint - NumberOfItemsPerpage ;     
+        while  ( length >  0)
+        {
+            numberOfPages++;
+            length =  length - NumberOfItemsPerpage ;  
+        }
+    }
+    else
+    {
+      if (totalItemsToPrint > NumberOfItemsWithFooter)
+          numberOfPages++;
+
+    }
+    
     var row;
     var sno;
     
+    
    $(".invoice-item_temp").remove();
-    for(;index<length;index++){
-            if(index>actualLength-1){
-                 row={};
-                row.name=" "
-                row.quantity=" ";
-                row.unitName=" ";
-                row.price=" ";
-                row.amount=" ";
-                sno="&nbsp;";
-            } 
-            else{
-              row=salesDetail[index];
-              sno=(index+1)+".";
-              total+= (row.quantity* row.price); 
-              itemsCount+=parseInt(row.quantity);
+    for(i=1;i<=numberOfPages;i++)
+    {
+      if (i==numberOfPages) //Last page is being printed
+      {   
+          pageLength=NumberOfItemsWithFooter;
+          NumberOfItemsPerpage=NumberOfItemsWithFooter;
+      }
+          
+       
+          for(j=0;j<pageLength;j++)
+          {
+               
+               if  (  ( j > NumberOfItemsPerpage - 1 ) || ( serialnumber > totalItemsToPrint - 1 ) )
+               {
+                      row={};
+                     row.name=" "
+                     row.quantity=" ";
+                     row.unitName=" ";
+                      row.price=" ";
+                      row.amount=" ";
+                      sno="&nbsp;";
+              } 
+              else
+              {
+                      
+                      row=salesDetail[serialnumber];
+                      sno=(serialnumber+1)+".";
+                      total+= (row.quantity* row.price); 
+                      itemsCount+=parseInt(row.quantity);
+                      serialnumber++;
               }
-        var tr=document.createElement("TR");
-         tr.setAttribute("class","invoice-item_temp");
-        str='<td align="center" class="invoice-item">'+ sno +'</td>';
-         str+='<td class="invoice-item">'+ row.name+"</td>";
-         str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
-         str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
-         str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
-         str+='<td class="invoice-item">'+ row.amount+"</td>"; 
-         tr.innerHTML=str;
-         SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
-       }
-
+              var tr=document.createElement("TR");
+              tr.setAttribute("class","invoice-item_temp");
+              str='<td align="center" class="invoice-item">'+ sno +'</td>';
+              str+='<td class="invoice-item">'+ row.name+"</td>";
+              str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
+              str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
+              str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
+              str+='<td class="invoice-item">'+ row.amount+"</td>"; 
+              tr.innerHTML=str;
+              SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
+              //document.body.appendChild(tr);
+              tr.setAttribute('style', 'page-break-after:always');
+          }
+    }
 
    // Total Quantity    
    SalesPrintPage.itemsCount.innerText="Total Quantity:  "+itemsCount;
    SalesPrintPage.total.innerText="Total Amount: "+total;   ///
   
+//Footer starts Here
+
   var tax=0;
   var discount=0;
     salesSundry.forEach(function(s){
@@ -237,8 +310,7 @@ SalesPrintPage.populate=function(obj){
     netAmount=total-discountAmount;
     taxableAmount = (tax*(netAmount)/100);
     grandTotal= total- discountAmount+ taxableAmount;   // apply tax
-   //grandTotal-= (discount*total/100);  // apply discount
-   
+     
 
    SalesPrintPage.discount.innerText=Number(discountAmount).toFixed(2)+" ("+discount+"%)";
    SalesPrintPage.netAmount.innerText=Number(netAmount).toFixed(2);   //netAmount
@@ -247,7 +319,7 @@ SalesPrintPage.populate=function(obj){
    SalesPrintPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
    SalesPrintPage.amountInFigures.innerHTML="<b>Rupees " + numToString(Math.round(grandTotal))+" Only</b>";
    
-   // console.log("T: "+tax+ "   D: "+discount);
+   
 
 };
     SalesPrintPage.show=function(){
@@ -378,4 +450,8 @@ return str;
 
 
 </script>
+
+
+
+
 

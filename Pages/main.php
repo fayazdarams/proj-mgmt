@@ -636,6 +636,7 @@ PaymentSingleEntryForm.init();
 AccountLedger.init();
 ItemLedger.init();
 SettingsForm.init();
+SalesPrintPage.init();
 
 ///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
 //eventStack.saveState();
@@ -837,6 +838,8 @@ function clearMainContainer(){
 }
 
 function showSalesPrintPage(data){
+  
+ 
   SalesPrintPage.populate(data);
   printPage(SalesPrintPage); 
 }

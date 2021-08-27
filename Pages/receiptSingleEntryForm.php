@@ -505,6 +505,7 @@ ReceiptSingleEntryForm.saveReceipt=function()
         {
             ReceiptSingleEntryForm.save._enable();
             console.log(res);
+            console.log("I am Here");
            // res=JSON.parse(res);
             if(res.success)
             {
