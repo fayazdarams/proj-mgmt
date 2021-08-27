@@ -195,6 +195,8 @@ SalesForm.onSaveInstanceState=function(){
     SalesForm.totalAmount.innerHTML="--";
     SalesForm.nameEditorParams.values=[];
     this.fillDummyData();
+    SalesForm.salesDetailsDeleted={};
+    SalesForm.salesSundryDeleted={};
   };
 
    SalesForm.fillDummyData=function(){
@@ -464,25 +466,23 @@ this.cancel.onclick=function(){
                      p.setAttribute("class","text-danger pl-1");
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                      p.onclick=function(e){
-                      // cell.getTable()
-                      
                        if(rowData.serialNumber){
-                         // alert("ser"+rowData.serialNumber);
+                         SalesForm.salesDetailsDeleted[rowData.serialNumber]=rowData.serialNumber;
+                        /*
                          if(confirm("Delte entry?"))
                           DataForm.prototype.queryServer("../functions.php?action=deletesaledetail&serialNumber="+rowData.serialNumber)
                                .then(function(response){
-                                   // console.log(response);
                                       response=JSON.parse(response);
                                        if(response.success){
                                         cell.getTable().deleteRow(cell.getRow());
                                          cell.getTable().addRow({filled:false,name:""});
                                        }
-                                      //showSalesForm(response);
-                                    });
-                       }else {
+                                      
+                             });  */
+                       }//else {
                         cell.getTable().deleteRow(cell.getRow());
                        cell.getTable().addRow({filled:false,name:""});
-                       }
+                      // }
                      
                      }
                  
@@ -769,7 +769,8 @@ var d=r.getData();
  var totalData={
    sales:JSON.stringify({}),
    salesDetails:JSON.stringify(salesDetails),
-   salesSundry:JSON.stringify(sundryDetails) 
+   salesSundry:JSON.stringify(sundryDetails),
+   salesDetailsDeleted:JSON.stringify(SalesForm.salesDetailsDeleted)
  };
  //console.log(totalData); 
 
@@ -791,7 +792,8 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
              }
 
                  
-             }); 
+             }).
+             catch(function(e){alert(e)}) ; 
      }
       else
       SalesForm.showError(res.message); 

@@ -212,8 +212,12 @@ case "newsaledetails":
       $salesSundry= json_decode($_POST['salesSundry']);
       $err=false;
     
-     
       $index=0;
+      $salesDetailsDeleted=json_decode($_POST['salesDetailsDeleted']);
+      $salesDetailsDeletedCount=count((array)$salesDetailsDeleted);
+       if($salesDetailsDeletedCount>0)
+         $salesDetailsDeleted="DELETE  FROM `sales_detail` WHERE serialNumber IN " . getParams( $salesDetailsDeleted) .";";
+  
       $str="";
      foreach ($salesDetails as $row){
          if($index>0)
@@ -268,7 +272,8 @@ case "newsaledetails":
         
 
      }
-        
+        if($res && $salesDetailsDeletedCount>0)
+            $res=$u->rawQuery($salesDetailsDeleted);
       if($res)
         echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
         else
@@ -449,6 +454,10 @@ $purchaseDetails= json_decode($_POST['purchaseDetails']);
 $purchaseSundry= json_decode($_POST['purchaseSundry']);
 $err=false;
 
+$purchaseDetailsDeleted=json_decode($_POST['purchaseDetailsDeleted']);
+$purchaseDetailsDeletedCount=count((array)$purchaseDetailsDeleted);
+ if($purchaseDetailsDeletedCount>0)
+   $purchaseDetailsDeleted="DELETE  FROM `purchase_detail` WHERE serialNumber IN " . getParams( $purchaseDetailsDeleted) .";";
 
 $index=0;
 $str="";
@@ -505,7 +514,8 @@ $q= "
   
 
 }
-  
+  if($res && $purchaseDetailsDeletedCount>0)
+     $res=$u->rawQuery($purchaseDetailsDeleted);
 if($res)
   echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
   else
@@ -1378,9 +1388,7 @@ break;
    $str="UPDATE $tableName SET ";
    $ct=0;
    foreach($arr as $key => $val){
-      if(!in_array($key,$exclude)){   //  $key!="action"
-               /////////////////////////////////
-
+      if(!in_array($key,$exclude)){   
                if(gettype($val) != 'integer' && $val=="")
                $val='NULL';
                else
@@ -1391,17 +1399,6 @@ break;
                $str = $str . ",$key=" . $val . "";
            $ct++;
 
-               ////////////////////////////
-
-        /*   if($val=='')
-             $val='NULL';
-             else
-             $val="'$val'"; 
-         if($ct==0)
-            $str = $str . "$key=" . $val . "";
-         else 
-            $str = $str . ",$key=" . $val . "";
-         $ct++;*/
       }
   }
 

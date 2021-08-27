@@ -155,6 +155,7 @@ input[type=number] {
     this.totalAmount.innerHTML="--";
     PurchaseForm.nameEditorParams.values=[];
     this.fillDummyData();
+    PurchaseForm.purchaseDetailsDeleted={};
   };
 
  PurchaseForm.fillDummyData=function(){
@@ -336,8 +337,6 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                  cell.nav().next();
                   },cellEditCancelled:function(cell){
                      // cell.clearValidation();
-                     
-                    console.log("can")
                     if(cell.getRow().getData().filled && cell.getValue() && cell.getValue().length>0)
                        cell.nav().next();
                 
@@ -415,8 +414,8 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                    p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                    p.onclick=function(e){
                      if(rowData.serialNumber){
-                       // alert("ser"+rowData.serialNumber);
-                       if(confirm("Delte entry?"))
+                       PurchaseForm.purchaseDetailsDeleted[rowData.serialNumber]=rowData.serialNumber;
+                      /* if(confirm("Delte entry?"))
                         DataForm.prototype.queryServer("../functions.php?action=deletepurchasedetail&serialNumber="+rowData.serialNumber)
                              .then(function(response){
                                     response=JSON.parse(response);
@@ -426,10 +425,11 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                                      }
                                     //showPurchaseForm(response);
                                   });
-                     }else {
+                       */           
+                     }
                       cell.getTable().deleteRow(cell.getRow());
                      cell.getTable().addRow({filled:false,name:""});
-                     }
+                     
                    
                    }
                
@@ -702,7 +702,8 @@ var obj={
 var totalData={
  purchase:JSON.stringify({}),
  purchaseDetails:JSON.stringify(purchaseDetails),
- purchaseSundry:JSON.stringify(sundryDetails) 
+ purchaseSundry:JSON.stringify(sundryDetails),
+ purchaseDetailsDeleted:JSON.stringify(PurchaseForm.purchaseDetailsDeleted) 
 };
 //console.log(totalData); 
 
