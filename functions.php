@@ -1052,9 +1052,13 @@ case "itemledger":
  case "transactionslist":
    $fromDate=$_REQUEST["from"];
    $toDate=$_REQUEST["to"];
-   $rs= $u->query("select * from transactions  where   DATE_FORMAT(a.Date, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+   $rs= $u->query("select accounts.name AS name, transactions.* 
+    from transactions 
+   left join accounts 
+   ON transactions .accountid = accounts.id
+   where   DATE_FORMAT(transactions.Date, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
    and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
-   order by a.Date desc,a.accountid ;
+   order by transactions.Date ASC,transactions.accountid ;
   
      ;");
   echo  $rs;  // Array of objects

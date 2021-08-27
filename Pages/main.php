@@ -464,6 +464,7 @@ include "PurchaseTable.php";
 include "PurchaseForm.php";
 include "AccountLedger.php";
 include "ItemLedger.php";
+include "Transactions.php";
 
 include "receiptSingleEntryTable.php";
 include "receiptSingleEntryForm.php";
@@ -635,6 +636,8 @@ PaymentSingleEntryTable.init();
 PaymentSingleEntryForm.init();
 AccountLedger.init();
 ItemLedger.init();
+Transactions.init();
+
 SettingsForm.init();
 SalesPrintPage.init();
 
@@ -828,6 +831,14 @@ function showItemLedger(){
    mainContainer.appendChild(ItemLedger.getRoot());
    ItemLedger.refresh(); 
    SideBar.selectTab(ItemLedger.tabRef); 
+}
+
+function showTransactions(){
+  eventStack.saveState();  
+ clearMainContainer();
+   mainContainer.appendChild(Transactions.getRoot());
+   Transactions.refresh(); 
+   SideBar.selectTab(Transactions.tabRef); 
 }
 
 function clearMainContainer(){

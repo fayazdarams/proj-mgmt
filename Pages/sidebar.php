@@ -29,10 +29,9 @@
                 <li>
                 <a  data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
-                             <li data-id="accountLedger" ><a href="#"> Account  Ledger</a></li>
-                             <!-- <li><a onclick="showGroupPromotionTable()"> Account  Summary</a></li>-->
+                             <li data-id="accountLedger" ><a href="#"> Account Ledger</a></li>
                              <li data-id="itemLedger"><a href="#"> Item Ledger</a></li>
-                          <!--    <li><a onclick="showReceiptPromotionTable()"> Item Summary</a></li>-->
+                             <li data-id="transactions"><a href="#"> Transactions</a></li>
                     </ul>
                 </li> 
                <!--
@@ -93,6 +92,10 @@
         this.itemLedger.onmousedown=function(e){
             if(this._isEnabled())
             showItemLedger();
+        }
+        this.transactions.onmousedown=function(e){
+            if(this._isEnabled())
+            showTransactions();
         }
 
 
