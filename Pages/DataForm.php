@@ -9,7 +9,10 @@ class DataForm{
    else if(!(root instanceof Node)){
      throw("Illegal Argument Exception. Expected Node/Id, provided ("+ typeof root+")");
       }    
-  var ref=this;
+      var ref=this;
+  Object.defineProperty(root,"_form",{value:ref,writable:false});  
+  Object.defineProperty(root,"_getForm",{value:function(){return ref;},writable:false});
+ 
   this.root=root;
   this.children=root.querySelectorAll("[data-id]");
   this.dataFields=root.querySelectorAll("[data-field]"); 
@@ -33,7 +36,14 @@ class DataForm{
       this.focusFields[i].nextFocusField= this.focusFields[i+1];
       this.focusFields[i].addEventListener("keydown",function(e){
         if(!e.shiftKey && !e.ctrlKey && e.which==13){
-          
+           // e.stopPropagation();
+          //  e.preventDefault();
+          //  e.stopImmediatePropagation();   /// Don't capture events
+            var _callback=e.target._onselect;
+            if(_callback && typeof _callback == "function"){
+                _callback(null);
+            }
+
            var nxt=e.target.nextFocusField;
            while(nxt.hasAttribute("disabled") && nxt.nextFocusField)
                 nxt=nxt.nextFocusField;
@@ -43,7 +53,8 @@ class DataForm{
             nxt.focus();
             if(nxt.nodeName.toLowerCase()=="input")
             nxt.select();
-          }   
+          }  
+             
          
         }
          
@@ -313,7 +324,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
     },
     complete:function(){
       _this.LOCKED=false;
-        console.log("complete ");
+       // console.log("complete ");
     }
    });
   }

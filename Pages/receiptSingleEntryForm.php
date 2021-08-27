@@ -50,7 +50,7 @@
     this.title.innerHTML="New Receipt Voucher";
     ReceiptSingleEntryForm.mode=0/// new receipt mode           
      ReceiptSingleEntryForm.save.onclick=function(){ReceiptSingleEntryForm.saveReceipt();};
-      ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
+      ReceiptSingleEntryForm.cancel.onclick=function(){eventStack.restoreState();};
       var colDef= ReceiptSingleEntryForm.table.getColumnDefinitions();
          colDef[1].editor="autocomplete";
         ReceiptSingleEntryForm.table.setColumns(colDef);
@@ -60,7 +60,17 @@
          ReceiptSingleEntryForm.table.setData(rows);
   }
 
-  ReceiptSingleEntryForm.editReceipt=function(data){
+ReceiptSingleEntryForm.editReceipt=function(data){
+    if(!(data instanceof Object)){
+      DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo="+data)
+             .then(function(response){
+                response=JSON.parse(response);
+                ReceiptSingleEntryForm.editReceipt(response);
+             });
+      // console.log("returning");      
+        return;
+     }
+
     this.save._enable(); 
     this._delete._show();
     this.save.innerHTML="Update";          
@@ -82,7 +92,7 @@
        });
 
    };
-    ReceiptSingleEntryForm.cancel.onclick=function() { showReceiptSingleEntryTable() };
+    ReceiptSingleEntryForm.cancel.onclick=function(){eventStack.restoreState();};
      var rows=[];
       var el=data[0];
         el.mode=parseInt(el.mode);
@@ -97,9 +107,8 @@
       ReceiptSingleEntryForm.table.setData(data); 
  }
 
-
-  ReceiptSingleEntryForm.init = function() {
-
+ReceiptSingleEntryForm.init = function() {
+    this.tabRef=SideBar.receipt;       
        
             
             var clearNotFilledFormatter=function(cell, formatterParams, onRendered){

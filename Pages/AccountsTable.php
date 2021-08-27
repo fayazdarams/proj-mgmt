@@ -4,28 +4,36 @@
     </div>   
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-1">
-<button onclick="showAccount()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Account </button>
+<button onclick=" eventStack.saveState(),showAccount()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Account </button>
 <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="AccountsTable.filterAccounts(this)"  type="text" class="form-control" placeholder="Search Here">
+    <input data-id="search"  data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
      </div>
 
 		</div>
 
-<div id="allAccountsTableContainer" class="" style="">
+<div tab-index="0" id="allAccountsTableContainer" class="" style="">
 </div>
 
 
 <script>
 var AccountsTable= new DataForm("AccountsTable");
- AccountsTable.filterAccounts=function(el)
-{
-  //var filtername=document.getElementById("filterName");
- AccountsTable.table.setFilter("name","like",el.value);
+
+AccountsTable.onSaveInstanceState=function(){
+   this.table.saveScroll();
+ }
+
+ AccountsTable.onRestoreInstanceState=function(){
+   this.refresh(function(){
+    AccountsTable.table.restoreScroll();
+    AccountsTable.table.focus();
+   });
+
 }
 
  AccountsTable.init = function(){
+  this.tabRef=SideBar.account;
     AccountsTable.table = new Tabulator("#allAccountsTableContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
           //  layout:"fitData", //fit columns to width of table (optional)
@@ -39,6 +47,7 @@ var AccountsTable= new DataForm("AccountsTable");
             height:490,
            placeholder:"No Data!..", 
            maxHeight:"100%",
+           selectable:1,
           
       columns:[ //Define Table Columns
               {title:"Name", field:"name", sorter:"string"},   //width:890
@@ -60,6 +69,17 @@ var AccountsTable= new DataForm("AccountsTable");
             ]
 
      });
+     this.search.onkeyup=function(e){
+          if(e.which==13)
+          AccountsTable.table.focus();
+          else 
+          AccountsTable.table.setFilter("name","like",e.target.value);
+     }
+     this.table.setRowSelectListener(function(row){
+        showAccount(row.getData().id);
+     });
+
+
   };
   AccountsTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -72,7 +92,7 @@ var AccountsTable= new DataForm("AccountsTable");
        ledger.setAttribute("title","Print Account Ledger" );
        del.setAttribute("title","Delete");  
        edit.onclick=function(){
-             // console.log(cell);
+             eventStack.saveState();
              showAccount(cell._cell.row.data);
        };
        del.onclick=function(){
@@ -102,9 +122,14 @@ var AccountsTable= new DataForm("AccountsTable");
        div.appendChild(del);
        return div;
      };
-  AccountsTable.refresh=function(){
-
-      this.table.setData("../functions.php?action=getallaccounts");
+AccountsTable.refresh=function(callback){
+      this.table.setData("../functions.php?action=getallaccounts")
+          .then(function(e){
+                if(callback)
+                 callback();
+                 else
+                 AccountsTable.focus();
+            });
   };
   AccountsTable.deleteAccount=function(row){
    

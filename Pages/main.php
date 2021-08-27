@@ -174,6 +174,12 @@ body {
   
 }
 
+
+ .tabulator-row.tabulator-selected:hover {
+    background-color: #769bcc!important;
+    cursor: pointer;
+}
+
  fieldset {
    border: 1px solid #a0a0F0;
    border-radius: 5px;
@@ -226,6 +232,13 @@ body {
 }
 /*  AUTOCOMPLETE END */
 
+
+
+li[disabled]  {
+  opacity: 0.8;
+  color:yellow;
+}
+
   </style>
 
     <title></title>
@@ -250,20 +263,138 @@ document.addEventListener("visibilitychange", event => {
   }
 })
 
-  $(document).ready(function(){
-     // alert("P");  
-       $("#sidebar ul li").on("click",function(){
-        $("#sidebar ul li").attr("class","");
-       // $("#sidebar ul li ul").attr("class","list-unstyled collapse");
-        
-           $(this).attr("class","active");
-       })
+  $(document).ready(function(){  
+       showDashboard();
+     //  $("#sidebar ul li").on("mouseup",function(){
+     //   $("#sidebar ul li").attr("class","");
+     //      $(this).attr("class","active");
+     //  });
+
+     
+
+
       });
+
+ Tabulator.prototype.saveScroll=function(){
+          this._vs=this.getVerticalScroll();
+          this._rowPosition=0;
+        if(this.getSelectedRows().length>0) {
+          var row=this.getSelectedRows()[0];
+          this._rowPosition=row.getPosition();
+            if( this._rowPosition<0 && (row=row.getTreeParent()))
+            this._rowPosition=row.getPosition();
+         // console.log(row.getPosition(true));
+         // this._rowPosition=row.getPosition();
+        }
+         
+
+      };
+  Tabulator.prototype.restoreScroll=function(){
+         if(this.getRows().length>this._rowPosition){
+              this.deselectRow();  
+              this.getRows()[this._rowPosition].select();
+         }
+         this.setVerticalScroll(Number(this._vs)); 
+      };
+
+   Tabulator.prototype.getVerticalScroll = function () {
+        var rowHolder = this.rowManager.getElement();
+        var scrollTop = rowHolder.scrollTop;
+        return scrollTop;
+        }
+        Tabulator.prototype.setVerticalScroll = function (top) {
+        var rowHolder = this.rowManager.getElement();
+        rowHolder.scrollTop = top;
+        }
+        Tabulator.prototype.focus=function(){
+          this.rowManager.getElement().focus(); 
+        }
+        Tabulator.prototype.setRowSelectListener=function(callback){
+          var table=this;
+          var el=table.element;
+          function selectFirstRow(){
+              table.deselectRow();
+            if(table.getRows("active").length>0)
+            table.getRows("active")[0].select();
+          }
+          function initialSelect(){
+                if(table.getSelectedRows().length>0)
+                return;
+                selectFirstRow(); 
+          }
+
+          function selectNextRow(){
+            if(table.getSelectedRows().length>0){
+              var row =table.getSelectedRows()[0];
+              if(row=row.getNextRow()){
+                table.deselectRow();
+                row.select();
+              }
+                  
+            }
+          }
+
+          function selectPrevRow(){
+            if(table.getSelectedRows().length>0){
+              var row =table.getSelectedRows()[0];
+              if(row=row.getPrevRow()){
+                table.deselectRow();
+                row.select();
+              }
+                  
+            }
+          }
+
+        function makeSelectedVisible(){
+        var selectedRow= table.getSelectedRows()[0];
+        var rowHeight= selectedRow.getElement().getBoundingClientRect().height;
+        var pos= selectedRow.getPosition();
+        selectedRow.getElement().scrollIntoView(false);
+        
+        
+        }
+
+   el.addEventListener("keydown",function(e){
+            e.preventDefault();
+            initialSelect();
+              switch(e.which){
+                  case 37:
+                  break;
+                  case 38:      //Top
+                    selectPrevRow();
+                    makeSelectedVisible();
+                  break;
+                  case 39:
+                  break;
+                  case 40:
+                    selectNextRow();
+                    makeSelectedVisible();
+                  break;  
+                  case 13:   // Enter
+                    if(callback && table.getSelectedRows().length>0){
+                      callback(table.getSelectedRows()[0]);
+                    }
+                  break;
+              }
+          });
+          el.addEventListener("focusout",function(e){
+            table.deselectRow();
+          });
+          el.addEventListener("focusin",function(e){
+            initialSelect();
+          });
+
+};
+
+
+
 
   var source = new EventSource("EventStream.php");
   source.onmessage = function(event) {
+   // console.log(event);
+     // return;
       var res=JSON.parse(event.data);
-    // console.log(res);
+    
      if(!res.loggedIn){
        document.body.innerHTML="";
         this.close();
@@ -275,162 +406,8 @@ document.addEventListener("visibilitychange", event => {
   source.onerror=function(e){console.log("E stream Err")};
 
 
-/*
-function traceChildren(root,parent,child){
-    if(child.nodeType==1){
-        if(child.hasAttribute("data-id") && root!=child)
-              Object.defineProperty(root,child.getAttribute("data-id"),{value:child,writable:false});
-         if(child.hasChildNodes())
-            return  traceChildren(root,child,child.firstChild);
-    }
-    if(child.nextSibling)
-        return traceChildren(root,parent,child.nextSibling);
-     else if(parent!=root){
-        if(parent.nextSibling)
-        traceChildren(root,parent.parentNode,parent.nextSibling);
-        else
-        traceChildren(root,parent.parentNode,parent);
-     }
-   //  console.log(child);
-   }
-
-   function fetchFieldsFromForm(obj,root,parent,child){
-    if(child.nodeType==1){
-        if(child.hasAttribute("data-field") && root!=child){
-             // Object.defineProperty(obj,child.getAttribute("data-field"),{value:child.value,writable:true});
-             var key=child.getAttribute("data-field");
-             var value=child.value;
-              var keyVal={};
-                keyVal[key]=value;
-             Object.assign(obj,keyVal);
-             
-             }
-         if(child.hasChildNodes())
-            return  fetchFieldsFromForm(obj,root,child,child.firstChild);
-    }
-    if(child.nextSibling)
-        return fetchFieldsFromForm(obj,root,parent,child.nextSibling);
-     else if(parent!=root){
-        if(parent.nextSibling)
-        fetchFieldsFromForm(obj,root,parent.parentNode,parent.nextSibling);
-        else
-        fetchFieldsFromForm(obj,root,parent.parentNode,parent);
-     }
-   //  console.log(child);
-   }
 
 
-
-  
-   function autocomplete(inp, arrObj) {
-    var arr=[];
-
-    if(arrObj.length==0){
-      closeAllLists();
-      return;
-    }
-       
-    for (i = 0; i < arrObj.length; i++){
-       arr.push(arrObj[i]["name"]);
-    }
-    
-  var currentFocus;
-  /*execute a function when someone writes in the text field:
-    function populateList (e) {
-   // alert("inv");
-      var a, b, i, val = inp.value;
-      closeAllLists();
-      if (!val) { return false;}
-      currentFocus = -1;
-      a = document.createElement("DIV");
-      a.setAttribute("id", inp.id + "autocomplete-list");
-      a.setAttribute("class", "autocomplete-items");
-      inp.parentNode.appendChild(a);
-      for (i = 0; i < arr.length; i++) {
-        /*check if the item starts with the same letters as the text field value:
-        if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
-          b = document.createElement("DIV");
-          /*make the matching letters bold:
-          b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
-          b.innerHTML += arr[i].substr(val.length);
-          b.setAttribute("data-itemid",arrObj[i]["id"]);
-          b.setAttribute("data-itemvalue",arrObj[i]["name"]);
-          /*insert a input field that will hold the current array item's value:
-         // b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
-          b.addEventListener("click", function(e) {
-             // alert("clicked");
-              inp.setAttribute("data-itemid",this.getAttribute("data-itemid"));
-              inp.value =this.getAttribute("data-itemValue");// this.getElementsByTagName("input")[0].value;
-              closeAllLists();
-          });
-          a.appendChild(b);
-        }
-      }
-  }
- // inp.addEventListener("input",function(){populateList();});
-  populateList();
-  /*execute a function presses a key on the keyboard:
-  inp.addEventListener("keydown", function(e) {
-      var x = document.getElementById(this.id + "autocomplete-list");
-     // console.log("as  "+x);
-      if (x) x = x.getElementsByTagName("div");
-      if (e.keyCode == 40) {  // DOWN key
-        currentFocus++;
-        addActive(x);
-      } else if (e.keyCode == 38) { //up
-        currentFocus--;
-        addActive(x);
-      } else if (e.keyCode == 13) {
-        e.preventDefault();
-        if (currentFocus > -1) {
-          /*and simulate a click on the "active" item:
-          if (x) x[currentFocus].click();
-        }
-      }
-  });
-  function addActive(x) {
-    if (!x)
-     return false;
-    removeActive(x);
-    if (currentFocus >= x.length) currentFocus = 0;
-    if (currentFocus < 0) currentFocus = (x.length - 1);
-    /*add class "autocomplete-active":
-      if( x[currentFocus])
-     x[currentFocus].classList.add("autocomplete-active");
-  }
-  function removeActive(x) {
-    for (var i = 0; i < x.length; i++) {
-      x[i].classList.remove("autocomplete-active");
-    }
-  }
-
-  
-  function closeAllLists(elmnt) {
-    var x = document.getElementsByClassName("autocomplete-items");
-    for (var i = 0; i < x.length; i++) {
-      if (elmnt != x[i] && elmnt != inp) 
-        x[i].parentNode.removeChild(x[i]);
-      
-    }
-  }
-
-
-  /*execute a function when someone clicks in the document:
-  document.addEventListener("click", function (e) {
-      closeAllLists(e.target);
-  });
-}
-*/
-
-$(document).ready(function(){
- // console.log(this);
- // $("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
-  //document.body.requestFullscreen();
-});
-
-function adjustHeight(){
-  //$("#mainWrapper").height(document.body.getBoundingClientRect().height+"px");
-}
 function NumberFormat(n){
  return Number(n).toFixed(2);
 }
@@ -507,6 +484,126 @@ include "ItemLedgerPrintPage.php";
 
 <script>
 
+class EventStack{
+  constructor(){
+    this.stack=[];
+    var _this=this;
+    document.body.addEventListener("keyup",
+    function(e){
+      if(e.which==27){
+        _this.restoreState();
+       }
+      });
+  }
+  
+  }
+EventStack.prototype.saveState=function(){
+       if(mainContainer.children.length<1)
+         return;
+      function saveInstanceState(df){
+        if(df instanceof DataForm && df.onSaveInstanceState)
+          df.onSaveInstanceState();  
+      } 
+
+   var _dataForm=this.getMainContainerDataForm(); 
+   var _sideBar=$("#sidebar .active")[0];    
+  if(_dataForm){  
+    var obj={
+        "dataForm": _dataForm,
+        "sideBar" : _sideBar
+        };
+    if(this.push(obj)){ 
+          saveInstanceState(_dataForm._getForm()); 
+           this.disableTabOf(obj);
+        }
+    
+    }
+  else
+  console.warn("Could not save current state(Invalid Node Type)");   
+} 
+EventStack.prototype.getMainContainerDataForm=function(){
+  var _dataForm=mainContainer.children[0];      
+  if(_dataForm.nodeType==1 && _dataForm.nodeName!=="script")
+        return _dataForm;
+   else
+      null;     
+}
+
+EventStack.prototype.restoreState=function(){
+  function restoreInstanceState(df){
+        if(df instanceof DataForm && df.onRestoreInstanceState)
+          df.onRestoreInstanceState();  
+      } 
+    var obj=this.pop(); //remove the last saved state
+      if(obj && obj.dataForm==this.getMainContainerDataForm()){
+          // console.warn("Can't restore the same state!");
+          // console.warn("Looking for previous state!");
+          this.enableTabOf(obj);
+           obj=this.pop(); 
+           }
+      if(obj){
+        clearMainContainer(); 
+        mainContainer.appendChild(obj.dataForm);
+        restoreInstanceState(obj.dataForm._getForm());
+        SideBar.selectTab(obj.dataForm._getForm().tabRef); 
+        this.enableTabOf(obj);    
+      }
+ 
+}
+EventStack.prototype.enableTabOf=function(obj){
+  var tabRef=obj.dataForm._getForm().tabRef; 
+     var stack=this.stack;
+     var enable=true;
+        for(var i=0;i<stack.length;i++)
+             if(stack[i].dataForm._getForm().tabRef==tabRef){
+                enable=false;
+                break;
+             }
+
+    if(enable && tabRef){
+      tabRef._enable();
+      } 
+} 
+EventStack.prototype.disableTabOf=function(obj){
+  var tabRef=obj.dataForm._getForm().tabRef; 
+           if(tabRef){
+             tabRef._disable();
+             
+             } 
+} 
+
+EventStack.prototype.push=function(obj){
+  if(this.stack.length>0){
+     var topObj=this.stack[this.stack.length-1];
+       if(topObj.dataForm!==obj.dataForm){
+          if(this.stack.length>=15){
+            var pObj=this.stack.splice(0, 1);
+            this.enableTabOf(pObj[0]);
+          }
+          this.stack.push(obj);
+          return true;
+          }
+       else{
+           // Discard 
+           return false;
+       }   
+  }
+  else {
+  this.stack.push(obj);
+  return true;
+  }
+}
+EventStack.prototype.pop=function(){
+  var obj;
+    if(this.stack.length==1)
+      obj=this.stack[this.stack.length-1];
+      else 
+      obj=this.stack.pop();
+   return obj;   
+}
+
+var eventStack=new EventStack();
+
 var hiddenContainer= document.getElementById("hiddenContainer");
 var mainContainer=document.getElementById("mainContainer");
 
@@ -515,10 +612,10 @@ var mainContainer=document.getElementById("mainContainer");
 //var dashboard=document.getElementById("dashboard");
 
 //var table;
-
+SideBar.init();
+Dashboard.init();
 ItemForm.init();
 ItemsTable.init();
-Dashboard.init();
 AccountForm.init();
 Dashboard.refresh();
 
@@ -540,7 +637,9 @@ AccountLedger.init();
 ItemLedger.init();
 SettingsForm.init();
 
-
+///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
+//eventStack.saveState();
+////////////////////////////////////////////////////////////////////////////////////////
 // PROMOS START
 function showItemPromotion(){
  clearMainContainer(); 
@@ -566,83 +665,98 @@ function showReceiptPromotion(){
 function showReceiptPromotionTable(){
  clearMainContainer();
    mainContainer.appendChild( ReceiptPromotionTable.getRoot());
-   ReceiptPromotionTable.refresh();  
+   ReceiptPromotionTable.refresh(); 
+    
 
 }
 //PROMOS END
 
 function showSalesTable(){
-  clearMainContainer();
+  eventStack.saveState(); 
+   clearMainContainer();
    mainContainer.appendChild(SalesTable.getRoot());
    SalesTable.refresh();
+  // eventStack.saveState();
+  SideBar.selectTab(SalesTable.tabRef); 
 }
 
 
 function showSalesForm(obj){
+  eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( SalesForm.getRoot());
    if(obj)
    SalesForm.editSale(obj);
    else
    SalesForm.newSale();
-
+   SideBar.selectTab(SalesForm.tabRef); 
 }
 
 function showPurchaseTable(){
+  eventStack.saveState(); 
   clearMainContainer();
    mainContainer.appendChild(PurchaseTable.getRoot());
    PurchaseTable.refresh();
+   SideBar.selectTab(PurchaseTable.tabRef); 
 }
 function showPurchaseForm(obj){
+  eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( PurchaseForm.getRoot());
    if(obj)
    PurchaseForm.editPurchase(obj);
    else
    PurchaseForm.newPurchase();
+   SideBar.selectTab(PurchaseForm.tabRef); 
 
 }
 
 
 function showReceiptSingleEntryTable(){
+  eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( ReceiptSingleEntryTable.getRoot());
    ReceiptSingleEntryTable.refresh();
+   SideBar.selectTab(ReceiptSingleEntryTable.tabRef); 
   }
 
 
   function showReceiptSingleEntryForm(obj){
+    eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( ReceiptSingleEntryForm.getRoot());
    if(obj)
    ReceiptSingleEntryForm.editReceipt(obj);
    else
    ReceiptSingleEntryForm.newReceipt();
-
+   SideBar.selectTab(ReceiptSingleEntryForm.tabRef); 
 }
 
 
 function showPaymentSingleEntryTable(){
+  eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( PaymentSingleEntryTable.getRoot());
    PaymentSingleEntryTable.refresh();
+   SideBar.selectTab(PaymentSingleEntryTable.tabRef); 
   }
 
 
   function showPaymentSingleEntryForm(obj){
+    eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( PaymentSingleEntryForm.getRoot());
    if(obj)
    PaymentSingleEntryForm.editPayment(obj);
    else
    PaymentSingleEntryForm.newPayment();
-
+   SideBar.selectTab(PaymentSingleEntryForm.tabRef); 
 }
 
 
 
 function showItem(item){
- 
+  eventStack.saveState(); 
   clearMainContainer();
     if(item==null || item==undefined){
        ItemForm.newItem();
@@ -651,18 +765,19 @@ function showItem(item){
       ItemForm.editItem(item);
     }
     mainContainer.appendChild( ItemForm.root);
-
+    SideBar.selectTab(ItemForm.tabRef); 
 }
 
 function showSettings(item){
- 
- clearMainContainer();
+  eventStack.saveState(); 
+   clearMainContainer();
    // SettingsForm.editSettings();
    mainContainer.appendChild( SettingsForm.getRoot());
-
+   SideBar.selectTab(SettingsForm.tabRef); 
 }
 
 function showAccount(item){
+  eventStack.saveState(); 
   clearMainContainer();
     if(item==null || item==undefined){
        AccountForm.newAccount();
@@ -671,25 +786,47 @@ function showAccount(item){
       AccountForm.editAccount(item);
     }
     mainContainer.appendChild(AccountForm.getRoot());
-
+    SideBar.selectTab(AccountForm.tabRef); 
 }
 function showAccountsTable(){
-  clearMainContainer();
+  eventStack.saveState(); 
+    clearMainContainer();
     mainContainer.appendChild(AccountsTable.getRoot());
-    AccountsTable.refresh()
+    AccountsTable.refresh();
+    SideBar.selectTab(AccountsTable.tabRef); 
 }
 
 
 function showDashboard(){
+  eventStack.saveState(); 
   clearMainContainer();
   Dashboard.refresh();
   mainContainer.appendChild(Dashboard.getRoot());
+  SideBar.selectTab(Dashboard.tabRef); 
 }
 
 function showAllItems(){
+  eventStack.saveState(); 
   clearMainContainer();
   mainContainer.appendChild(ItemsTable.getRoot());
   ItemsTable.refresh();
+  SideBar.selectTab(ItemsTable.tabRef); 
+}
+function showAccountLedger(){
+  eventStack.saveState(); 
+ clearMainContainer();
+   mainContainer.appendChild(AccountLedger.getRoot());
+   AccountLedger.refresh();  
+   SideBar.selectTab(AccountLedger.tabRef); 
+
+}
+
+function showItemLedger(){
+  eventStack.saveState();  
+ clearMainContainer();
+   mainContainer.appendChild(ItemLedger.getRoot());
+   ItemLedger.refresh(); 
+   SideBar.selectTab(ItemLedger.tabRef); 
 }
 
 function clearMainContainer(){
@@ -713,19 +850,6 @@ function showReceiptPrintPage(data){
   printPage(ReceiptPrintPage); 
 }
 
-function showAccountLedger(){
- clearMainContainer();
-   mainContainer.appendChild(AccountLedger.getRoot());
-   AccountLedger.refresh();  
-
-}
-
-function showItemLedger(){
- clearMainContainer();
-   mainContainer.appendChild(ItemLedger.getRoot());
-   ItemLedger.refresh();  
-
-}
 
 // AccountLedgerPrintPage
 function showAccountLedgerPrintPage(data){
@@ -741,6 +865,21 @@ function showItemLedgerPrintPage(data){
 
 
 function printPage(page){
+
+
+ // var prtContent = document.getElementById("printshot");
+ /*
+          var WinPrint = window.open('', '', 'letf=10,top=10,width=900,height=500');
+          WinPrint.document.write(page.getRoot().innerHTML);
+          WinPrint.document.close();
+          WinPrint.focus();
+          WinPrint.print();
+          WinPrint.close()   
+
+
+return;
+*/
+
      // page.populate(data); 
        var c=document.createElement("DIV");
          c.setAttribute("id","printDialog");

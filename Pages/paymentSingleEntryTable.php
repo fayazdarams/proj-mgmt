@@ -8,7 +8,7 @@
 
       <div  id="tabulator-controls" class="table-controls  hidden-xs">
                   <div  class="input-group input-group-sm  btn-group-sm mb-0">
-                        <button onclick="showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"><i class="fas fa-box fa-fw"></i> New Payment</button>
+                        <button onclick="eventStack.saveState(),showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"><i class="fas fa-box fa-fw"></i> New Payment</button>
                         <div  class="input-group-prepend ml-2">
                               <span class="input-group-text">From</span>
                         </div>
@@ -22,24 +22,37 @@
                          <div  class="input-group-prepend ml-2">
                               <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
                          </div>
-                         <input data-focus="" style="max-width:300px;" onkeyup="PaymentSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search by Name">
+                         <input data-id="search" data-focus="" style="max-width:300px;"  type="text" class="form-control" placeholder="Search by Name">
                               
                    </div>
             </div>
 
-      <div id="allPaymentSingleEntryTableContainer" class="" style="">  </div>
+      <div id="allPaymentSingleEntryTableContainer" data-focus="" class="" style="">  </div>
 
 
 <script>
 var PaymentSingleEntryTable= new DataForm("PaymentSingleEntryTable");
-PaymentSingleEntryTable.filter=function(el)
-{
- //   var filtername=document.getElementById("filterName");
-PaymentSingleEntryTable.table.setFilter("Name","like",el.value);
+
+
+PaymentSingleEntryTable.onSaveInstanceState=function(){
+   this.table.saveScroll();
+ }
+
+ PaymentSingleEntryTable.onRestoreInstanceState=function(){
+  //this.reload(this.vs);
+  this.refresh(function(){
+    PaymentSingleEntryTable.table.restoreScroll();
+    PaymentSingleEntryTable.table.focus();
+  });
+ 
 }
 
  PaymentSingleEntryTable.init = function(){
 
+this.search._onselect=function(){
+  PaymentSingleEntryTable.table.focus();
+}
+  this.tabRef=SideBar.payment;
    PaymentSingleEntryTable.table = new Tabulator("#allPaymentSingleEntryTableContainer",{
     columnCalcs:"both",
       //ajaxURL:"../functions.php?action=getallitems",
@@ -57,10 +70,11 @@ PaymentSingleEntryTable.table.setFilter("Name","like",el.value);
             height:490,  
            dataTree:true,
           dataTreeStartExpanded:true,
+          selectable:1,
            //dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
            //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
            dataTreeChildIndent:75, //indent child rows by 15 px
-           rowClick:function(e,row){ row.treeToggle();}, 
+         //  rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
         {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string", visible:false },            
         
@@ -96,9 +110,23 @@ PaymentSingleEntryTable.table.setFilter("Name","like",el.value);
 
      });
 
-    
-     this.toDate.onblur=function(){PaymentSingleEntryTable.reload()}; 
-     this.fromDate.onblur=function(){PaymentSingleEntryTable.reload()}; 
+     this.search._onselect=function(e){
+          //if(e.which==13)
+          PaymentSingleEntryTable.table.focus();
+     }
+     this.search.oninput=function(){
+      PaymentSingleEntryTable.table.setFilter("Name","like",this.value);
+     }
+     this.toDate._onselect=function(){
+       PaymentSingleEntryTable.refresh(function(){});
+       }; 
+     this.fromDate._onselect=function(){
+       PaymentSingleEntryTable.refresh(function(){});      
+        }; 
+     this.table.setRowSelectListener(function(row){
+         showPaymentSingleEntryForm(row.getData().vchrNo);
+     });
+
   };
   PaymentSingleEntryTable.getFieldEditDelete=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -111,12 +139,13 @@ PaymentSingleEntryTable.table.setFilter("Name","like",el.value);
       {
         e.stopPropagation();
             var vno=cell.getRow().getData().vchrNo;
-             DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo="+vno)
-             .then(function(response)
-             {
-                response=JSON.parse(response);
-               showPaymentSingleEntryForm(response);
-             });
+            showPaymentSingleEntryForm(vno);
+            //  DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo="+vno)
+            //  .then(function(response)
+            //  {
+            //     response=JSON.parse(response);
+            //    showPaymentSingleEntryForm(response);
+            //  });
              
        };
 
@@ -160,89 +189,29 @@ PaymentSingleEntryTable.table.setFilter("Name","like",el.value);
        return div;
      };
 
- PaymentSingleEntryTable.reload=function(){
+
+PaymentSingleEntryTable.refresh=function(callback){
   var from=PaymentSingleEntryTable.fromDate.value;  
   var to=PaymentSingleEntryTable.toDate.value;  
   this.queryServer("../functions.php?action=paymentsingleentrylist&from="+from +"&to="+to)
-  .then
-  (
-      function(response)
-      {
-       // console.log(response);
-          var data=JSON.parse(response);
-         // console.log("data ->",data);
-     //     var rowsCount=data.length;
-      //    var accountid=null;
-      //    var groups=[];
-      //    var detail;
-          
-          
-        //  console.log("I am Here",rowsCount);
-       /*   for(var i=0;i<rowsCount;i++) {
-            
-            detail=data[i];
-            if(accountid!=detail["accountId"]) //This is new Account 
-            {
-              accountid=detail["accountId"];
-              var p={};
-              p.accountId=detail.accountId;
-               p.Name=detail.Name;
-               p._name=detail.Name;
-               p.amount=0;
-               p.isParent=true; 
-               p._children=[]; 
-              groups.push(p);  
-              
-            }
-                detail._name=detail.Name;
-                detail.Name="";
-               groups[groups.length-1]._children.push(detail);
-            
-          } 
-
-          //console.log("groups:",groups);
-        
-          PaymentSingleEntryTable.table.setData(groups);
-        */
-        PaymentSingleEntryTable.table.setData(data);
+  .then(
+      function(response){
+        var data=JSON.parse(response);
+        PaymentSingleEntryTable.table.setData(data) 
+        .then(function(e){
+         if(callback)
+         callback();
+         else
+         PaymentSingleEntryTable.focus();
+      });
         
       }
   );
-  }
-PaymentSingleEntryTable.refresh=function()
-{
 
-  this.focus();
-  this.reload();
  
 };
 
-/*PaymentSingleEntryTable.deleteReceipt=function(row,d)
-{
-     d.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-     
 
-    PaymentSingleEntryTable.queryServer("../functions.php?action=deletepayment&vchrNo="+row.getData().vchrNo)
-                        .then(function(response) 
-                        {
-                          
-                         // console.log("Fayaz row is :",row);
-                          var obj=JSON.parse(response);
-                          
-                          
-                          if(obj.success)
-                           {  
-                              
-                                alert(obj.message);
-                                PaymentSingleEntryTable.table.deleteRow(row);
-                           }
-                          else{
-                                  alert(obj.message);
-                                  d.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
-
-                          }
-                        }).catch(function(errorCode) {});
-};*/
   
 </script>
 </div>

@@ -8,7 +8,9 @@ $u=new User();
 $counter = rand(1, 10);
 while (true) {
   // Every second, send a "ping" event.
-
+ if ( connection_aborted() )
+   break;
+   
   $curDate = date(DATE_ISO8601);
 
   //echo "event: ping\n";
@@ -34,14 +36,26 @@ if(!$res){
   flush();
   break;
 }
+ echo "event: ping\n";  
+ // echo 'data: {"p":"1"}'  ;
+  echo "\n\n";
+  
+  if (ob_get_length()){
+		ob_end_flush();
+	}
+  //ob_end_flush();
+  flush();
  
   
-  if ( connection_aborted() )
-   break;
+ 
 
   sleep(2);
 }
 
-ob_end_flush();
+if (ob_get_length()){
+		ob_end_flush();
+	}
+
+//ob_end_flush();
 
 ?>

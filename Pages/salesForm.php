@@ -141,12 +141,23 @@ input[type=number] {
 
 
 
-   var SalesForm=new DataForm("SalesForm"); 
-  // traceChildren(SalesForm,SalesForm,SalesForm);
+var SalesForm=new DataForm("SalesForm"); 
 
-   SalesForm.newSale=function(){
+SalesForm.onSaveInstanceState=function(){
+   this.vs=this.table.getVerticalScroll();
+ }
+
+ SalesForm.onRestoreInstanceState=function(){
+  this.table.redraw(true);
+  this.table.setVerticalScroll(Number(this.vs));
+  this.sundryTable.redraw(true);
+}
+
+ SalesForm.newSale=function(){
       // this.clear();
+      SalesForm.clearForm();
        this.focus();
+      
       // SalesForm.balanceBanner._hide();
        SalesForm.nameEditorParams.values=[];
       // SalesForm.account.selectedAutocompleteData=null;
@@ -161,7 +172,7 @@ input[type=number] {
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     SalesForm.cancel=function(){
       SalesForm.clearForm();
-      showSalesTable();
+      eventStack.restoreState();
       };
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
@@ -199,7 +210,17 @@ input[type=number] {
           // SalesForm.updateUi();   
    }
 
-   SalesForm.editSale=function(obj){
+SalesForm.editSale=function(obj){
+     if(!(obj instanceof Object)){
+      SalesForm.clearForm();
+      DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+obj)
+             .then(function(response){
+                response=JSON.parse(response);
+                SalesForm.editSale(response);
+             });
+      // console.log("returning");      
+        return;
+     }
     this.clear();
     SalesForm.balanceBanner._hide();
     this.save.innerHTML="Update";
@@ -207,8 +228,8 @@ input[type=number] {
     SalesForm.delete_.style.display="inline-block";
    this.save.onclick=function(){SalesForm.updateSale()};
    this.nameEditorParams.values=[];
-    this.account.setAttribute("disabled","true");
-    this.dateTime.setAttribute("disabled","true");
+    this.account._disable();
+    this.dateTime._disable();
     var party,sale,salesDetail,salesSundry;
       party=obj.party;  
       sale=obj.sale;
@@ -257,9 +278,11 @@ input[type=number] {
   });
   //observer.observe(this.tableContainerParent);
 */
+this.tabRef=SideBar.sales;
 SalesForm.balanceBanner._hide();
 this.account._onselect=function(e){
-  // console.log(getBalance(e));
+   if(!e)
+      return;   /// May return null 
    SalesForm.balanceBanner.innerHTML=SalesForm.getBalance(e);
    SalesForm.balanceBanner._show();
 
@@ -286,7 +309,7 @@ var validate = function(cell,value)
 
 this.cancel.onclick=function(){
   SalesForm.clearForm();
-  showSalesTable();
+  eventStack.restoreState();
   };   
     
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
