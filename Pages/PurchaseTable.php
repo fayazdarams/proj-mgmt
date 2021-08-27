@@ -4,7 +4,7 @@
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group-sm  btn-group-sm mb-0">
-<button onclick="showPurchaseForm()" data-id="vbv" type="button" class="btn btn-success"> New Purchase</button>
+<button onclick="eventStack.saveState(),showPurchaseForm()" data-id="vbv" type="button" class="btn btn-success"> New Purchase</button>
 <div  class="input-group-prepend ml-2">
           <span class="input-group-text">From</span>
             </div>
@@ -12,30 +12,37 @@
                <div  class="input-group-prepend ml-2">
                <span class="input-group-text">To</span>
              </div>
-      <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value= <?php echo date('Y-m-d'); ?> >   
-                          
+      <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value= <?php echo date('Y-m-d'); ?> >                      
     <div class="input-group-prepend ml-2">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="PurchaseTable.filter(this)"  type="text" class="form-control" placeholder="Search by name">
+    <input data-focus="" data-id="search" autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search by name">
        
    </div>
 
 		</div>
 
-<div id="allPurchaseTableContainer" class="" style="">
+<div id="allPurchaseTableContainer" data-focus="" tab-index="0" class="" style="">
 </div>
 
 
 <script>
 var PurchaseTable= new DataForm("PurchaseTable");
-PurchaseTable.filter=function(el)
-{
- //   var filtername=document.getElementById("filterName");
- PurchaseTable.table.setFilter("_name","like",el.value);
+
+
+PurchaseTable.onSaveInstanceState=function(){
+  this.table.saveScroll();
+ }
+
+ PurchaseTable.onRestoreInstanceState=function(){
+  this.refresh(function(){
+    PurchaseTable.table.restoreScroll();
+    PurchaseTable.table.focus();
+  });
 }
 
  PurchaseTable.init = function(){
+  this.tabRef=SideBar.purchase;
     PurchaseTable.table = new Tabulator("#allPurchaseTableContainer",{
        placeholder: "No Data",
       //ajaxURL:"../functions.php?action=getallitems",
@@ -52,8 +59,9 @@ PurchaseTable.filter=function(el)
             height:490,  
            dataTree:true,
            dataTreeStartExpanded:true,
+           selectable:1,
           // dataTreeBranchElement:'<i class="fa fa-angle-right"></i>',
-           rowClick:function(e,row){ row.treeToggle();}, 
+          // rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
               {title:"Date", field:"Date"},   //width:890
               {title:"Vch/Bill No", field:"Vch/Bill No", sorter:"string", hozAlign:"left"},
@@ -75,8 +83,17 @@ PurchaseTable.filter=function(el)
             ]
 
      });
-     this.fromDate.onblur=function(){PurchaseTable.reload()}; 
-     this.toDate.onblur=function(){PurchaseTable.reload()}; 
+     this.search.oninput=function(e){
+          PurchaseTable.table.setFilter("_name","like",this.value);
+     }
+     this.search._onselect=function(){
+      PurchaseTable.table.focus();
+     }
+     this.fromDate._onselect=function(){ PurchaseTable.refresh(function(){})}; 
+     this.toDate._onselect=function(){ PurchaseTable.refresh(function(){})}; 
+     this.table.setRowSelectListener(function(row){
+        showPurchaseForm(row.getData().id);
+     });
   };
   PurchaseTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -90,7 +107,8 @@ PurchaseTable.filter=function(el)
       // del.setAttribute("title","Delete"); 
        edit.onclick=function(e){
         e.stopPropagation();
-              var vno=cell.getRow().getData()["Vch/Bill No"];
+         eventStack.saveState();
+         var vno=cell.getRow().getData()["Vch/Bill No"];
              DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+vno)
              .then(function(response){
                 response=JSON.parse(response);
@@ -123,12 +141,13 @@ PurchaseTable.filter=function(el)
        print.innerHTML='<i class="fa fa-print fa-fw"></i>';
       // del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
        div.appendChild(edit);
-       div.appendChild(print);
+      // div.appendChild(print);
       // div.appendChild(del);
        return div;
      };
-     PurchaseTable.reload=function(){
-      var from=PurchaseTable.fromDate.value;  
+
+PurchaseTable.refresh=function(callback){
+    var from=PurchaseTable.fromDate.value;  
       var to=PurchaseTable.toDate.value;  
       this.queryServer("../functions.php?action=purchaselist&from="+from +"&to="+to)
       .then(
@@ -164,15 +183,14 @@ PurchaseTable.filter=function(el)
                 
                  
            }  
-                PurchaseTable.table.setData(groups);
+                PurchaseTable.table.setData(groups).then(function(e){
+                  if(callback)
+                   callback();
+                   else 
+                   PurchaseTable.focus();
+                });
         }
       );
-  };
-  PurchaseTable.refresh=function()
-{
-
-  this.focus();
-  this.reload();
  
 };
 

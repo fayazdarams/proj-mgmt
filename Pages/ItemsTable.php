@@ -7,17 +7,17 @@
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 
 <div class="input-group input-group mb-1">
-<button onclick="showItem()" data-id="vbvbvb" type="button" class="btn btn-success mr-3">Add new Item</button>
+<button onclick="eventStack.saveState(),showItem()"  type="button" class="btn btn-success mr-3">Add new Item</button>
 
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="filterItems()" id="filterName" type="text" class="form-control" placeholder="Search Here">
+    <input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search Here">
   </div>
 
 		</div>
 
-<div id="allItemsTableContainer" class="" style="">
+<div id="allItemsTableContainer" tab-index="0" class="" style="">
 </div>
 
 
@@ -28,18 +28,23 @@
 
 <script>
 var ItemsTable= new DataForm("ItemsTable");
-function filterItems(){
- var filtername=document.getElementById("filterName");
- ItemsTable.table.setFilter("name","like",filterName.value);
 
+
+ItemsTable.onSaveInstanceState=function(){
+  this.table.saveScroll();
+ }
+
+ ItemsTable.onRestoreInstanceState=function(){
+  this.refresh(function(){
+    ItemsTable.table.restoreScroll();
+    ItemsTable.table.focus();
+   });
 }
 
 
 
-(
-
- function(){
   ItemsTable.init = function(){
+    this.tabRef=SideBar.items;
     ItemsTable.table = new Tabulator("#allItemsTableContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
      // height:120, // set height of table to enable virtual DOM
@@ -53,7 +58,8 @@ function filterItems(){
            // pagination:"local",       //paginate the data
             paginationSize:10,         //allow 7 rows per page of data
               height:490, 
-             placeholder:"No Data!..", 
+             placeholder:"No Data!..",
+             selectable:1, 
 
       columns:[ //Define Table Columns
               {title:"Product Name", field:"name", sorter:"string"},   //width:890
@@ -87,6 +93,16 @@ function filterItems(){
             ]
 
      });
+     this.search.onkeyup=function(e){
+          if(e.which==13)
+          ItemsTable.table.focus();
+           else
+           ItemsTable.table.setFilter("name","like", ItemsTable.search.value); 
+     }
+     this.table.setRowSelectListener(function(row){
+       // showItem(row.getData().id);
+        showItem(row.getData());
+     });
   };
   ItemsTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -97,6 +113,7 @@ function filterItems(){
        del.setAttribute("title","Delete");  
        edit.onclick=function(){
              // console.log(cell);
+             eventStack.saveState();
              showItem(cell._cell.row.data);
        };
        del.onclick=function(){
@@ -113,8 +130,14 @@ function filterItems(){
        div.appendChild(del);
        return div;
      };
-  ItemsTable.refresh=function(){
-      this.table.setData("../functions.php?action=getallitems");
+  ItemsTable.refresh=function(callback){
+      this.table.setData("../functions.php?action=getallitems")
+      .then(function(e){
+         if(callback)
+            callback();
+          else  
+         ItemsTable.focus();
+      });
   };
   ItemsTable.deleteItem=function(row){
    
@@ -134,9 +157,8 @@ function filterItems(){
    
       
    
- } 
+ 
 
-)();
 
 </script>
 

@@ -37,7 +37,7 @@ function filterItemPromotion(el){
 //traceChildren(ItemLedger,ItemLedger,ItemLedger);
 
 ItemLedger.init = function(){
-
+     this.tabRef=SideBar.itemLedger;
     this.print.onclick=function(e){
           if(ItemLedger.itemName.selectedAutocompleteData)
          showItemLedgerPrintPage(this.printData);

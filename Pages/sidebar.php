@@ -2,36 +2,36 @@
 <nav onclick="sidebar.style.marginLeft='';" id="sidebar" style="height:100%">
           
             <ul class="list-unstyled components">
-                <li class="active">
-                    <a onclick="showDashboard()"><i class="fa fa-home fa-fw"></i> Dashboard</a>
+                <li data-id="dashBoard" class="active">
+                    <a href="#"><i class="fa fa-home fa-fw"></i> Dashboard</a>
                 </li>
 
-               <li>
-                   <a onclick="showAccountsTable()"><i class="fas fa-users fa-fw"></i> Account</a>
+               <li data-id="account">
+                   <a href="#" ><i class="fas fa-users fa-fw"></i> Account</a>
                 </li>
-                <li>
-                    <a onclick="showAllItems()"><i class="fas fa-table fa-fw"></i> Items</a>
+                <li data-id="items">
+                    <a href="#"><i class="fas fa-table fa-fw"></i> Items</a>
                 </li>
-                <li>
-                   <a onclick="showSalesTable()"><i class="fas fa-box fa-fw"></i> Sales</a>
+                <li data-id="sales" >
+                   <a href="#"><i class="fas fa-box fa-fw"></i> Sales</a>
                 </li>   
-                <li>
-                   <a onclick="showPurchaseTable()"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
+                <li  data-id="purchase">
+                   <a href="#"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
                 </li>
                     
                 </li>
-                <li>
-                    <a onclick="showPaymentSingleEntryTable()"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
+                <li  data-id="payment" >
+                    <a href="#"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
+                </li>
+                <li  data-id="receipt" >
+                    <a href="#"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
                 <li>
-                    <a onclick="showReceiptSingleEntryTable()"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
-                </li>
-                <li>
-                <a  href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
+                <a  data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
-                             <li><a onclick="showAccountLedger()"> Account  Ledger</a></li>
+                             <li data-id="accountLedger" ><a href="#"> Account  Ledger</a></li>
                              <!-- <li><a onclick="showGroupPromotionTable()"> Account  Summary</a></li>-->
-                             <li><a onclick="showItemLedger()"> Item Ledger</a></li>
+                             <li data-id="itemLedger"><a href="#"> Item Ledger</a></li>
                           <!--    <li><a onclick="showReceiptPromotionTable()"> Item Summary</a></li>-->
                     </ul>
                 </li> 
@@ -45,8 +45,8 @@
                     </ul>
                 </li> 
                 -->
-                <li> 
-		            <a onclick="showSettings()" style="color: greenyellow;font-family:verdana;font-size:15px;color: greenyellow;";><i class="fas fa-wrench fa-fw"></i> Settings</a>     
+                <li  data-id="settings" onmousedown="showSettings()"> 
+		            <a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-wrench fa-fw"></i> Settings</a>     
                     
                 </li> 
                    
@@ -54,4 +54,67 @@
               </ul>
               <a onclick="logout()" class="btn btn-info m-2" style="diplay:block; width:80%;">
           <span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</a>
+
+  <script>
+   var SideBar=new DataForm("sidebar");
+   SideBar.init=function(){
+        this.dashBoard.onmousedown=function(e){
+            if(this._isEnabled())
+                showDashboard();
+        }
+        this.account.onmousedown=function(e){
+            if(this._isEnabled())
+                showAccountsTable();
+        }
+        this.items.onmousedown=function(e){
+            if(this._isEnabled())
+             showAllItems();
+        }
+        this.sales.onmousedown=function(e){
+            if(this._isEnabled())
+              showSalesTable();
+        }
+        this.purchase.onmousedown=function(e){
+            if(this._isEnabled())
+             showPurchaseTable();
+        }
+        this.payment.onmousedown=function(e){
+            if(this._isEnabled())
+            showPaymentSingleEntryTable();
+        }
+        this.receipt.onmousedown=function(e){
+            if(this._isEnabled())
+            showReceiptSingleEntryTable();
+        }
+        this.accountLedger.onmousedown=function(e){
+            if(this._isEnabled())
+            showAccountLedger();
+        }
+        this.itemLedger.onmousedown=function(e){
+            if(this._isEnabled())
+            showItemLedger();
+        }
+
+
+   }
+   SideBar.selectTab=function(tab){
+       
+         if(tab instanceof Node)
+            {   
+                this.clearTabs();
+                tab.classList.add("active")
+            }
+            else
+            console.warn("SideBar - Invalid parameter type passed to the function");
+    }
+   SideBar.clearTabs=function(){
+       this.children.forEach(function(t){
+          if(t.classList.contains("active"))
+            t.classList.remove("active");
+          // t.removeAttribute("class");
+
+       });
+   } 
+
+  </script>        
 </nav>

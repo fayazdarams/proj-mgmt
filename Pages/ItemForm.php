@@ -187,6 +187,7 @@ var ItemForm=new DataForm("ItemForm");
  function(){
    
 ItemForm.init = function(){
+        this.tabRef=SideBar.items;
         this.name.onkeyup=function(e){
            ItemForm.printName.value=ItemForm.name.value; 
        
@@ -210,11 +211,20 @@ ItemForm.init = function(){
         this.clear(); 
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save"; 
-        this.cancel.onclick=showAllItems;
+        this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus();   
        }
-       ItemForm.editItem=function(obj){
+  ItemForm.editItem=function(obj){
             this.clear();
+      if(!(obj instanceof Object)){
+        this.queryServer("../functions.php?action=itemdetails&id="+obj)
+              .then(function(response) {
+                response=JSON.parse(response);
+                ItemForm.editItem(response[0]);
+               });     
+        return;
+     }
+
           //  ItemForm.item=obj;
             this.populateWith(obj);
             this.save.onclick=function(){
@@ -222,7 +232,7 @@ ItemForm.init = function(){
               };
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
-            this.cancel.onclick= showAllItems;   
+            this.cancel.onclick= function(){eventStack.restoreState();};   
             this.focus();      
        }
        ItemForm.setTitle= function(t){

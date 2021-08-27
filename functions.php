@@ -591,7 +591,15 @@ case "getpurchase":
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      case "accountlistname":
+     
+case "accountdetails":
+
+   $rs= $u->query("SELECT * FROM accounts WHERE id=" . $_REQUEST["id"]); 
+   echo  $rs;
+   break; 
+
+
+  case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
        //  if(!isSet($_REQUEST["type"]))
@@ -660,7 +668,12 @@ case "getpurchase":
     case "getallitems":
          echo $u->getAllItems();
         break;
-        
+    
+   case "itemdetails":
+
+         $rs= $u->query("SELECT * FROM items WHERE id=" . $_REQUEST["id"]); 
+         echo  $rs;
+   break;   
       
 
 ///////////////////////////////////////////////// R E C E I P T /////////////////////////////////////////////////////

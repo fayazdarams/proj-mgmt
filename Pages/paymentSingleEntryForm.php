@@ -51,7 +51,7 @@
     PaymentSingleEntryForm.mode=0/// new payment mode 
              
      PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
-      PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
+      PaymentSingleEntryForm.cancel.onclick=function(){eventStack.restoreState();};
       var colDef= PaymentSingleEntryForm.table.getColumnDefinitions();
          colDef[1].editor="autocomplete";
         PaymentSingleEntryForm.table.setColumns(colDef);
@@ -65,6 +65,17 @@
   }
 
   PaymentSingleEntryForm.editPayment=function(data){
+
+    if(!(data instanceof Object)){
+      DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo="+data)
+             .then(function(response){
+                response=JSON.parse(response);
+                PaymentSingleEntryForm.editPayment(response);
+             });
+      // console.log("returning");      
+        return;
+     }
+
     this.save.innerHTML="Update";          
     this.title.innerHTML="Update Payment Voucher";
     this._delete._show();
@@ -86,7 +97,7 @@
    // PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
    this.clear();
    this.save.onclick=function(){PaymentSingleEntryForm.updatePayment()}; 
-   PaymentSingleEntryForm.cancel.onclick=function() { showPaymentSingleEntryTable() };
+   PaymentSingleEntryForm.cancel.onclick=function(){eventStack.restoreState();};
      var rows=[];
       var el=data[0];
         el.mode=parseInt(el.mode);
@@ -101,9 +112,9 @@
  }
 
 
-        PaymentSingleEntryForm.init = function()
+ PaymentSingleEntryForm.init = function()
         {
-            
+            this.tabRef=SideBar.payment;
             var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
                  if(rowData.filled)

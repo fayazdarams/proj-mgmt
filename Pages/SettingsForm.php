@@ -78,7 +78,7 @@
                 
         <div class="text-center pt-4 pr-4">
             <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
-            <button data-id="cancel" onclick="showDashboard()" type="button" class="btn btn-warning">Cancel</button>
+            <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
         </div>
                <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
         </div>
@@ -90,9 +90,17 @@
 var SettingsForm=new DataForm("SettingsForm"); 
 SettingsForm.init = function()
 {
-
-
+    this.tabRef=SideBar.settings;
+    this.cancel.onclick=function(){eventStack.restoreState();};
 };
+
+SettingsForm.onSaveInstanceState=function(){
+  
+ }
+
+ SettingsForm.onRestoreInstanceState=function(){
+ 
+}
 
 SettingsForm.updatePassword=function()
     {

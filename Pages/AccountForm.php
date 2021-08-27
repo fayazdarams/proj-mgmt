@@ -219,6 +219,7 @@ input[type=number] {
    var AccountForm=new DataForm("AccountForm"); 
    
    AccountForm.init = function(){
+    this.tabRef=SideBar.account;
     AccountForm.openingBalanceCrDr.onchange=function(r){
       AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
       if(r.target.value==1)
@@ -251,7 +252,7 @@ input[type=number] {
    };
        
 
-       AccountForm.newAccount = function(){
+ AccountForm.newAccount = function(){
         AccountForm.group.onchange=function(e){
             var val=Number(e.target.value);
                if(val==6)   // Debit
@@ -271,10 +272,22 @@ input[type=number] {
         AccountForm.openingBalance.value=0;
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
-         this.cancel.onclick=showAccountsTable;
+         this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus();
        }
  AccountForm.editAccount=function(obj){
+  if(!(obj instanceof Object)){
+    this.queryServer("../functions.php?action=accountdetails&id="+obj)
+                        .then(function(response) {
+                          response=JSON.parse(response);
+                          AccountForm.editAccount(response[0]);
+                        });     
+        return;
+     }
+
+ 
+
+
   AccountForm.group.onchange=function(e){};  /// Must be empty 
   AccountForm.openingBalanceCrDr.setAttribute("disabled","true");
   AccountForm.group.setAttribute("disabled","true");
@@ -293,7 +306,7 @@ input[type=number] {
                       };
             this.save.innerHTML="Update";          
             this.setTitle("Update Account"); 
-            this.cancel.onclick= showAccountsTable;
+            this.cancel.onclick= function(){eventStack.restoreState();};
              this.focus();      
    }
  AccountForm.setTitle= function(t){
