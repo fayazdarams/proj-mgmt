@@ -345,6 +345,7 @@ break;
                               SELECT units.unit as unitName,
                               items.unitId as unit,
                               items.name as name,
+                              items.printName as printName,
                               sales_detail.quantity *  sales_detail.price as amount, 
                               sales_detail.* 
                               FROM sales_detail,items,units
