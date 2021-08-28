@@ -263,6 +263,7 @@ SalesPrintPage.populate=function(obj){
                      row.quantity=" ";
                      row.unitName=" ";
                       row.price=" ";
+                      row.printName="";
                       row.amount=" ";
                       sno="&nbsp;";
               } 
@@ -278,7 +279,7 @@ SalesPrintPage.populate=function(obj){
               var tr=document.createElement("TR");
               tr.setAttribute("class","invoice-item_temp");
               str='<td align="center" class="invoice-item">'+ sno +'</td>';
-              str+='<td class="invoice-item">'+ row.name+"</td>";
+              str+='<td class="invoice-item">'+ row.printName+"</td>";
               str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
               str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
               str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
