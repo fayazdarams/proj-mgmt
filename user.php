@@ -108,10 +108,7 @@ function loginWithUsernamePassword($uname,$pswd)
           $s= mysqli_query($this->con,$q);
          // $ct = mysqli_affected_rows($this->con);
          if($s){
-          $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,IFNULL(databaseServer,"localhost"), IFNULL( "cqjkgznz_bill")
-
-          ,"","SjoFIguauVj*"
-
+          $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,IFNULL(databaseServer,'localhost')databaseServer , IFNULL(databaseName, 'cqjkgznz_bill') databaseName
           from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
            if($res= mysqli_query($this->con,$q)){
             if(($count=mysqli_num_rows($res))>0){
@@ -119,26 +116,33 @@ function loginWithUsernamePassword($uname,$pswd)
               $id=$row["id"];
               $databaseServer=$row["databaseServer"];
               $databaseName=$row["databaseName"];
-              $schemaName=$row["schemaName"];
+              //$schemaName=$row["schemaName"];
               setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
               setcookie("usr_i", $id, time() + (43200), "/");
-              echo "Hello" , $databaseServer,$databaseName;
-              console.log("Hello");
-              
-              $this->con=mysqli_connect($databaseServer,"root","");
+              $this->closeConnection();
+              if( $this->con=@mysqli_connect($databaseServer, "cqjkgznz_bill","SjoFIguauVj*") )
+                {
+                  if (mysqli_select_db($this->con,$databaseName) ) 
+                  {
+                        $response["verified"]=true; 
+                        $response["message"]="Login successful!";
+                        $r = mysqli_query($this->con,"SELECT DATABASE() as  'DB' ") or die(mysql_error());
+                        $row = mysqli_fetch_array($r, MYSQLI_ASSOC);
+                        echo $row["DB"];
+                  }
+                  else
+                  {
+                      $response["verified"]=false;
+                      $response["message"]="Can not select Database !";
+                  }
+                }
+                else
+                {
   
-              if($this->con)
-              {
-                   mysqli_select_db($this->con,$databaseName);
-                    $response["verified"]=true; 
-                    $response["message"]="Login successful!";
-              }
-              else
-              {
-
-                $response["verified"]=false;
-                $response["message"]="Invalid credentials!";
-              }
+                  $response["verified"]=false;
+                  $response["message"]="Can not connect";
+                }
+             
                                                         
             }
             else {
@@ -152,9 +156,6 @@ function loginWithUsernamePassword($uname,$pswd)
          else 
          $response["message"]="Error";
          echo json_encode($response);
-
-
-         
 }
 
 function logout(){
@@ -287,7 +288,8 @@ function error(){
    }
    
    function closeConnection(){
-    mysqli_close($this->con);
+    if ($this->con)
+           mysqli_close($this->con);
  
   }
 
