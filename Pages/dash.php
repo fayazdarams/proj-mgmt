@@ -106,7 +106,7 @@
             <script>
              var Dashboard=new DataForm("Dashboard");
             Dashboard.init=function(){
-               
+                  this.tabRef=SideBar.dashBoard;
             };
     Dashboard.refresh=function(){
                 this.productsCount.innerHTML='<i class="fa fa-spinner fa-pulse"></i>';

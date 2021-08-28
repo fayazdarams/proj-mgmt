@@ -212,8 +212,12 @@ case "newsaledetails":
       $salesSundry= json_decode($_POST['salesSundry']);
       $err=false;
     
-     
       $index=0;
+      $salesDetailsDeleted=json_decode($_POST['salesDetailsDeleted']);
+      $salesDetailsDeletedCount=count((array)$salesDetailsDeleted);
+       if($salesDetailsDeletedCount>0)
+         $salesDetailsDeleted="DELETE  FROM `sales_detail` WHERE serialNumber IN " . getParams( $salesDetailsDeleted) .";";
+  
       $str="";
      foreach ($salesDetails as $row){
          if($index>0)
@@ -268,7 +272,8 @@ case "newsaledetails":
         
 
      }
-        
+        if($res && $salesDetailsDeletedCount>0)
+            $res=$u->rawQuery($salesDetailsDeleted);
       if($res)
         echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
         else
@@ -449,6 +454,10 @@ $purchaseDetails= json_decode($_POST['purchaseDetails']);
 $purchaseSundry= json_decode($_POST['purchaseSundry']);
 $err=false;
 
+$purchaseDetailsDeleted=json_decode($_POST['purchaseDetailsDeleted']);
+$purchaseDetailsDeletedCount=count((array)$purchaseDetailsDeleted);
+ if($purchaseDetailsDeletedCount>0)
+   $purchaseDetailsDeleted="DELETE  FROM `purchase_detail` WHERE serialNumber IN " . getParams( $purchaseDetailsDeleted) .";";
 
 $index=0;
 $str="";
@@ -505,7 +514,8 @@ $q= "
   
 
 }
-  
+  if($res && $purchaseDetailsDeletedCount>0)
+     $res=$u->rawQuery($purchaseDetailsDeleted);
 if($res)
   echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
   else
@@ -591,7 +601,15 @@ case "getpurchase":
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      case "accountlistname":
+     
+case "accountdetails":
+
+   $rs= $u->query("SELECT * FROM accounts WHERE id=" . $_REQUEST["id"]); 
+   echo  $rs;
+   break; 
+
+
+  case "accountlistname":
          $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
         
        //  if(!isSet($_REQUEST["type"]))
@@ -660,7 +678,12 @@ case "getpurchase":
     case "getallitems":
          echo $u->getAllItems();
         break;
-        
+    
+   case "itemdetails":
+
+         $rs= $u->query("SELECT * FROM items WHERE id=" . $_REQUEST["id"]); 
+         echo  $rs;
+   break;   
       
 
 ///////////////////////////////////////////////// R E C E I P T /////////////////////////////////////////////////////
@@ -1034,6 +1057,25 @@ case "itemledger":
 
  break;
 
+ ///////////////////////////////////D A I L Y      T R A N S A C T I O N S  //////////////////////////////////////
+
+ case "transactionslist":
+   $fromDate=$_REQUEST["from"];
+   $toDate=$_REQUEST["to"];
+   $rs= $u->query("select accounts.name AS name, transactions.* 
+    from transactions 
+   left join accounts 
+   ON transactions .accountid = accounts.id
+   where   DATE_FORMAT(transactions.Date, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
+   and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+   order by transactions.Date ASC,transactions.accountid ;
+  
+     ;");
+  echo  $rs;  // Array of objects
+break;  
+
+
+ /////////////////////////////////////D A S H B O A R D  //////////////////////////////////////////
 
      case "dashboardinfo":
       $accountCount=$u->query("SELECT count(*) accountCount FROM accounts");
@@ -1346,9 +1388,7 @@ case "itemledger":
    $str="UPDATE $tableName SET ";
    $ct=0;
    foreach($arr as $key => $val){
-      if(!in_array($key,$exclude)){   //  $key!="action"
-               /////////////////////////////////
-
+      if(!in_array($key,$exclude)){   
                if(gettype($val) != 'integer' && $val=="")
                $val='NULL';
                else
@@ -1359,17 +1399,6 @@ case "itemledger":
                $str = $str . ",$key=" . $val . "";
            $ct++;
 
-               ////////////////////////////
-
-        /*   if($val=='')
-             $val='NULL';
-             else
-             $val="'$val'"; 
-         if($ct==0)
-            $str = $str . "$key=" . $val . "";
-         else 
-            $str = $str . ",$key=" . $val . "";
-         $ct++;*/
       }
   }
 

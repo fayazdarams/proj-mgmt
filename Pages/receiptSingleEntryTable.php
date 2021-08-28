@@ -4,7 +4,7 @@
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group btn-group-sm input-group-sm mb-0">
-<button onclick="showReceiptSingleEntryForm()" data-id="vbv" type="button" style="" class="btn btn-success"> New Receipt</button>
+<button onclick="eventStack.saveState(),showReceiptSingleEntryForm()" data-id="vbv" type="button" style="" class="btn btn-success"> New Receipt</button>
     <div  class="input-group-prepend ml-1">
                               <span class="input-group-text">From</span>
                         </div>
@@ -17,25 +17,34 @@
     <div class="input-group-prepend ml-2">
     <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
     </div>
-    <input  data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="ReceiptSingleEntryTable.filter(this)"  type="text" class="form-control" placeholder="Search by name">
+    <input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control" placeholder="Search by name">
        
    </div>
 
 		</div>
 
-<div id="allReceiptSingleEntryTableContainer" class="" style="">
+<div id="allReceiptSingleEntryTableContainer" data-focus="" tab-index="0" class="" style="">
 </div>
 
 
 <script>
 var ReceiptSingleEntryTable= new DataForm("ReceiptSingleEntryTable");
-ReceiptSingleEntryTable.filter=function(el)
-{
- //   var filtername=document.getElementById("filterName");
-ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
+
+
+ReceiptSingleEntryTable.onSaveInstanceState=function(){
+   this.table.saveScroll();
+ }
+
+ ReceiptSingleEntryTable.onRestoreInstanceState=function(){
+  this.refresh(function(){
+    ReceiptSingleEntryTable.table.restoreScroll();
+    ReceiptSingleEntryTable.table.focus();
+  });
+ // this.table.setVerticalScroll(Number(this.vs));
 }
 
  ReceiptSingleEntryTable.init = function(){
+  this.tabRef=SideBar.receipt;
    ReceiptSingleEntryTable.table = new Tabulator("#allReceiptSingleEntryTableContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
      // height:120, // set height of table to enable virtual DOM
@@ -52,9 +61,10 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
            height:490,  
            dataTree:true,
           dataTreeStartExpanded:true,
+          selectable:1,
            //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
            dataTreeChildIndent:75, //indent child rows by 15 px
-           rowClick:function(e,row){ row.treeToggle();}, 
+         //  rowClick:function(e,row){ row.treeToggle();}, 
       columns:[ //Define Table Columns
         {title:"Acc </br> Id", field:"accountId",headerSort:false, width:80, sorter:"string" , visible:false},            
         {title:"Date", field:"receiptDate", width:150,sorter:"date", hozAlign:"left"},
@@ -90,8 +100,18 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
             ]
 
      });
-     this.toDate.onblur=function(){ReceiptSingleEntryTable.reload()}; 
-     this.fromDate.onblur=function(){ReceiptSingleEntryTable.reload()}; 
+     this.search._onselect=function(e){
+          ReceiptSingleEntryTable.table.focus();
+     }
+     this.search.oninput=function(){
+      ReceiptSingleEntryTable.table.setFilter("Name","like",this.value);
+     }
+     this.toDate._onselect=function(){ReceiptSingleEntryTable.refresh(function(){})}; 
+     this.fromDate._onselect=function(){ReceiptSingleEntryTable.refresh(function(){})}; 
+     this.table.setRowSelectListener(function(row){
+      showReceiptSingleEntryForm(row.getData().vchNo);
+      // console.log(row);
+     });
   };
   ReceiptSingleEntryTable.getFieldEditDelete=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
@@ -152,81 +172,31 @@ ReceiptSingleEntryTable.table.setFilter("Name","like",el.value);
        div.appendChild(print);
        return div;
      };
-     ReceiptSingleEntryTable.reload=function(){
+
+
+
+
+ReceiptSingleEntryTable.refresh=function(callback){
   var from=ReceiptSingleEntryTable.fromDate.value;  
   var to=ReceiptSingleEntryTable.toDate.value;  
   this.queryServer("../functions.php?action=receiptsingleentrylist&from="+from +"&to="+to)
-  .then
-  (
-      function(response)
-      {
-       // console.log(response);
-          var data=JSON.parse(response);
-     /*
-          var rowsCount=data.length;
-          var accountid=null;
-          var groups=[];
-          var detail;
-          
-          
-        //  console.log("I am Here",rowsCount);
-          for(var i=0;i<rowsCount;i++) {
-            
-            detail=data[i];
-            if(accountid!=detail["accountId"]) //This is new Account 
-            {
-              accountid=detail["accountId"];
-              var p={};
-              p.accountId=detail.accountId;
-               p.Name=detail.Name;
-               p._name=detail.Name;
-               p.isParent=true; 
-               p._children=[]; 
-              groups.push(p);  
-              
-            }
-                detail._name=detail.Name;
-                detail.Name="";
-               groups[groups.length-1]._children.push(detail);
-            
-          } 
-
-          //console.log("groups:",groups);
-          ReceiptSingleEntryTable.table.setData(groups);
-        */
-        ReceiptSingleEntryTable.table.setData(data);
-        
-        
+  .then(
+      function(response){
+        var data=JSON.parse(response);
+        ReceiptSingleEntryTable.table.setData(data) 
+        .then(function(e){
+         if(callback)
+           callback();
+         else
+         ReceiptSingleEntryTable.focus(); 
+      });
+         
       }
   );
-  }
-
-ReceiptSingleEntryTable.refresh=function()
-{
-  this.focus();
-  this.reload();
  
 };
 
-/*ReceiptSingleEntryTable.deleteReceipt=function(row,d)
-{
-     d.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-     
 
-    ReceiptSingleEntryTable.queryServer("../functions.php?action=deletereceipt&vchrNo="+row.getData().vchrNo)
-                        .then(function(response) {
-                          var obj=JSON.parse(response);
-                          if(obj.success)
-                           {   alert(obj.message);
-                                ReceiptSingleEntryTable.table.deleteRow(row);
-                           }
-                          else{
-                                  alert(obj.message);
-                                  d.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
-
-                          }
-                        }).catch(function(errorCode) {});
-};*/
   
 </script>
 </div>

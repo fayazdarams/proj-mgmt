@@ -9,7 +9,7 @@
       <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
     </div>
     <div style="display:inline-block; width:250px; position:relative;">
-    <input data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Search Party">
+    <input data-focus="" data-id="partyName" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Search Party">
     </div>
     <button  data-id="print" type="button" class="fw btn btn-sm btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
   
@@ -29,44 +29,48 @@
 
 
 <script>
-/*
-Tabulator.prototype.extendModule("keybindings", "actions", {
-    "navUp": function () { //delete selected rows
-      console.log(this.table);
-     
-      console.log('ROWS DELETED: Triggered with button keyboard');
-    },
-  });
-*/
+
 var AccountLedger= new DataForm("AccountLedger"); 
-function filterItemPromotion(el){
-  //  var filtername=document.getElementById("filterName");
 
- // AccountLedger.table.setFilter("DESCRIPTION","like",el.value);
+AccountLedger.onSaveInstanceState=function(){
+  this.table.saveScroll();
 
+ }
+
+ AccountLedger.onRestoreInstanceState=function(){
+  this.table.redraw(true);
+   if(this.partyName.selectedAutocompleteData){
+       this.showLedgerOf(this.partyName.selectedAutocompleteData.id,function(){
+        AccountLedger.table.restoreScroll(); 
+       })
+   }
+ 
 }
-//traceChildren(AccountLedger,AccountLedger,AccountLedger);
+AccountLedger.showLedgerOf=function(id,callback){
+  if(id && id!=undefined && id>=0)
+        AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+id)
+                        .then(function(response) {
+                          response=JSON.parse(response);
+                          AccountLedger.print.printData=response;
+                          response=AccountLedgerPrintPage.modify(response);
+                          AccountLedger.table.setData(response.data);
+                          AccountLedger.total.innerHTML="<b>"+response.metadata.balanceText+"&nbsp;&nbsp; "+response.metadata.balance+"</b>";
+                          AccountLedger.table.focus();
+                          if(callback){
+                            callback();
+                          }
+                        });
+}
 
 AccountLedger.init = function(){
-
+  this.tabRef=SideBar.accountLedger;
     this.print.onclick=function(e){
           if(AccountLedger.partyName.selectedAutocompleteData)
          showAccountLedgerPrintPage(this.printData);
     };
 
     this.partyName._onselect=function(p){
-                if(p && p!=undefined && p.id>=0)
-        AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+p.id)
-                        .then(function(response) {
-                       
-                          response=JSON.parse(response);
-                          AccountLedger.print.printData=response;
-                          response=AccountLedgerPrintPage.modify(response);
-                          AccountLedger.table.setData(response.data);
-            
-                          AccountLedger.total.innerHTML="<b>"+response.metadata.balanceText+"&nbsp;&nbsp; "+response.metadata.balance+"</b>";
-                         // showAccountLedgerPrintPage(response);
-                        });
+           AccountLedger.showLedgerOf(p.id);   
 
         };
 AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
@@ -84,7 +88,7 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
             height:480,
             placeholder:"No Data!..",  
            headerSort:false,
-           selectable:true,
+           selectable:1,
          //  keybindings:false, //disable all key bindings
          rowClick:function(e, row){
         //e - the click event object
@@ -109,89 +113,30 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
 
      });
 
-     AccountLedger.table.element._table= AccountLedger.table;
-     registerListener( AccountLedger.table.element, AccountLedger.table);
+   //  AccountLedger.table.element._table= AccountLedger.table;
+    
+   
+     AccountLedger.table.setRowSelectListener(function(row){
+          var rowData=row.getData();
+          var type=rowData.type.toLowerCase();
+          if(type=="sale")
+            showSalesForm(rowData.vchrNo);
+           else if(type=="purc")
+            showPurchaseForm(rowData.vchrNo);
+            else if(type=="rcpt")
+            showReceiptSingleEntryForm(rowData.vchrNo);
+            else if(type=="pymt")
+            showPaymentSingleEntryForm(rowData.vchrNo);
+            else  if(type=="op"){   // account
+              showAccount(AccountLedger.partyName.selectedAutocompleteData.id); 
+            }
+              
+
+        // console.log(row.getData());
+     });
+     
 
   };
-
-function registerListener(el,table){
-   function selectFirstRow(){
-       table.deselectRow();
-     if(table.getRows().length>0)
-    table.getRows()[0].select();
-   }
-   function initialSelect(){
-        if(table.getSelectedRows().length>0)
-         return;
-         selectFirstRow(); 
-   }
-
-   function selectNextRow(){
-    if(table.getSelectedRows().length>0){
-      var row =table.getSelectedRows()[0];
-      if(row=row.getNextRow()){
-        table.deselectRow();
-        row.select();
-      }
-           
-    }
-   }
-
-   function selectPrevRow(){
-    if(table.getSelectedRows().length>0){
-      var row =table.getSelectedRows()[0];
-      if(row=row.getPrevRow()){
-        table.deselectRow();
-        row.select();
-      }
-           
-    }
-   }
-
-
-   /*
-  var _t=this.table;
-        if(_t.getSelectedRows().length==0){
-          _t.getRows()[0].select();
-        }else{
-         var row= _t.getSelectedRows()[0];
-        // console.log(pos-1);
-        if(!row.getPrevRow())
-           return;
-         _t.deselectRow();
-         row.getPrevRow().select();
-          // row.scrollTo();
-        }*/
-
-  el.addEventListener("keyup",function(e){
-     initialSelect();
-      switch(e.which){
-          case 37:
-          break;
-          case 38:      //Top
-            selectPrevRow();
-          break;
-          case 39:
-          break;
-          case 40:
-            selectNextRow();
-          break;  
-          case 13:   // Enter
-          break;
-      }
-  });
-  el.addEventListener("blur",function(e){
-    //var _t=e.target.table;
-     // console.log(table);
-     table.deselectRow();
-  });
-  el.addEventListener("focusin",function(e){
-    //var _t=e.target.table;
-     // console.log(table);
-     initialSelect();
-  });
-
-}
 
 
 AccountLedger.refresh=function(){
@@ -199,6 +144,7 @@ AccountLedger.refresh=function(){
   AccountLedger.partyName.selectedAutocompleteData=null;
   AccountLedger.partyName.value="";
   AccountLedger.total.innerHTML="";
+  this.focus();
  // this.table.s
     return ;
  

@@ -105,16 +105,25 @@ input[type=number] {
 
 
  var PurchaseForm=new DataForm("PurchaseForm"); 
-// traceChildren(PurchaseForm,PurchaseForm,PurchaseForm);
+
+ PurchaseForm.onSaveInstanceState=function(){
+   this.vs=this.table.getVerticalScroll();
+ }
+
+ PurchaseForm.onRestoreInstanceState=function(){
+  this.table.redraw(true);
+  this.table.setVerticalScroll(Number(this.vs));
+  this.sundryTable.redraw(true);
+}
 
  PurchaseForm.newPurchase=function(){
-     //this.clear();
+     this.clearForm();
      this.focus();
      this.save.innerHTML="save";
      this.title.innerHTML="NEW PURCHASE VOUCHER";
     this.delete_.style.display="none";   
     // PurchaseForm.account.selectedAutocompleteData=null;
-     this.nameEditorParams.values=[];
+    this.nameEditorParams.values=[];
     this.account._enable();
     // if(this.dateTime.hasAttribute("disabled"))
     // this.dateTime.removeAttribute("disabled");
@@ -122,7 +131,7 @@ input[type=number] {
   PurchaseForm.save.onclick=function(){PurchaseForm.savePurchase()};
   PurchaseForm.cancel=function(){
     PurchaseForm.clearForm();
-    showPurchaseTable()
+    eventStack.restoreState();
     };
   this.queryServer("../functions.php?action=newpurchasedetails")    /// ToDo
     .then(function(response){
@@ -146,6 +155,7 @@ input[type=number] {
     this.totalAmount.innerHTML="--";
     PurchaseForm.nameEditorParams.values=[];
     this.fillDummyData();
+    PurchaseForm.purchaseDetailsDeleted={};
   };
 
  PurchaseForm.fillDummyData=function(){
@@ -162,6 +172,17 @@ input[type=number] {
 
 
  PurchaseForm.editPurchase=function(obj){
+  if(!(obj instanceof Object)){
+    this.clearForm();
+      DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+obj)
+             .then(function(response){
+                response=JSON.parse(response);
+                PurchaseForm.editPurchase(response);
+             });
+      // console.log("returning");      
+        return;
+     }
+
   this.clear();
   this.save.innerHTML="Update";
     this.title.innerHTML="UPDATE PURCHASE VOUCHER";
@@ -216,8 +237,10 @@ input[type=number] {
 });
 //observer.observe(this.tableContainerParent);
 */
+this.tabRef=SideBar.purchase;
 this.account._onselect=function(e){
-  // console.log(getBalance(e));
+  if(!e)
+      return;   /// May return null 
   PurchaseForm.balanceBanner.innerHTML=SalesForm.getBalance(e); /// Get balance of Party
   PurchaseForm.balanceBanner._show();
 
@@ -242,7 +265,7 @@ var validate = function(cell,value)
 }
   this.cancel.onclick=function(){
     PurchaseForm.clearForm();
-    showPurchaseTable();
+    eventStack.restoreState();
     };   
   
 var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
@@ -314,8 +337,6 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                  cell.nav().next();
                   },cellEditCancelled:function(cell){
                      // cell.clearValidation();
-                     
-                    console.log("can")
                     if(cell.getRow().getData().filled && cell.getValue() && cell.getValue().length>0)
                        cell.nav().next();
                 
@@ -393,8 +414,8 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                    p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                    p.onclick=function(e){
                      if(rowData.serialNumber){
-                       // alert("ser"+rowData.serialNumber);
-                       if(confirm("Delte entry?"))
+                       PurchaseForm.purchaseDetailsDeleted[rowData.serialNumber]=rowData.serialNumber;
+                      /* if(confirm("Delte entry?"))
                         DataForm.prototype.queryServer("../functions.php?action=deletepurchasedetail&serialNumber="+rowData.serialNumber)
                              .then(function(response){
                                     response=JSON.parse(response);
@@ -404,10 +425,11 @@ PurchaseForm.nameEditorParams=nameEditorParams;
                                      }
                                     //showPurchaseForm(response);
                                   });
-                     }else {
+                       */           
+                     }
                       cell.getTable().deleteRow(cell.getRow());
                      cell.getTable().addRow({filled:false,name:""});
-                     }
+                     
                    
                    }
                
@@ -680,7 +702,8 @@ var obj={
 var totalData={
  purchase:JSON.stringify({}),
  purchaseDetails:JSON.stringify(purchaseDetails),
- purchaseSundry:JSON.stringify(sundryDetails) 
+ purchaseSundry:JSON.stringify(sundryDetails),
+ purchaseDetailsDeleted:JSON.stringify(PurchaseForm.purchaseDetailsDeleted) 
 };
 //console.log(totalData); 
 
