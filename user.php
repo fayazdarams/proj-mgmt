@@ -120,38 +120,37 @@ function loginWithUsernamePassword($uname,$pswd)
               setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
               setcookie("usr_i", $id, time() + (43200), "/");
               $this->closeConnection();
-              if( $this->con=@mysqli_connect($databaseServer, "cqjkgznz_bill","SjoFIguauVj*") )
-                {
-                  if (mysqli_select_db($this->con,$databaseName) ) 
-                  {
-                        $response["verified"]=true; 
-                        $response["message"]="Login successful!";
-                        $r = mysqli_query($this->con,"SELECT DATABASE() as  'DB' ") or die(mysql_error());
-                        $row = mysqli_fetch_array($r, MYSQLI_ASSOC);
-                        echo $row["DB"];
-                  }
-                  else
-                  {
-                      $response["verified"]=false;
-                      $response["message"]="Can not select Database !";
-                  }
+              if( $this->con=@mysqli_connect("localhost", "cqjkgznz_bill","SjoFIguauVj*") ) {
+                          if (mysqli_select_db($this->con,$databaseName) )  {
+                                $response["verified"]=true; 
+                                $response["message"]="Login successful!";
+                                $r = mysqli_query($this->con,"SELECT DATABASE() as  'DB' ") or die(mysql_error());
+                                $row = mysqli_fetch_array($r, MYSQLI_ASSOC);
+                              // echo $row["DB"];
+                          }
+                          else{
+                              $response["verified"]=false;
+                              $response["message"]="Can not select Database !" .  $this->error();
+                          }
                 }
-                else
-                {
+                else{
   
                   $response["verified"]=false;
-                  $response["message"]="Can not connect";
+                  $response["message"]="Can not connect" . $this->error();
                 }
              
                                                         
             }
-            else {
-            $response["verified"]=false;
-            $response["message"]="Invalid credentials!";
-            }
+                else {
+                $response["verified"]=false;
+                $response["message"]="Invalid credentials!";
+                }
           } 
-          else 
+          else {
           $response["verified"]=false;
+          $response["message"]=$this->error();
+        }
+          
          }
          else 
          $response["message"]="Error";
