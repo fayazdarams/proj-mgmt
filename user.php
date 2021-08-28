@@ -14,8 +14,8 @@ public $con;
   function initConnection(){
     //  echo hash("sha256","admin");
 
-   // $this->con=mysqli_connect("localhost","cqjkgznz_bill","SjoFIguauVj*"); // 144.76.97.27
-    $this->con=mysqli_connect("localhost","root","");
+   $this->con=mysqli_connect("localhost","cqjkgznz_bill","SjoFIguauVj*"); 
+   
   
     if($this->con){
      // echo "connected";
@@ -108,15 +108,38 @@ function loginWithUsernamePassword($uname,$pswd)
           $s= mysqli_query($this->con,$q);
          // $ct = mysqli_affected_rows($this->con);
          if($s){
-          $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
+          $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,IFNULL(databaseServer,"localhost"), IFNULL( "cqjkgznz_bill")
+
+          ,"","SjoFIguauVj*"
+
+          from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
            if($res= mysqli_query($this->con,$q)){
             if(($count=mysqli_num_rows($res))>0){
               $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
               $id=$row["id"];
+              $databaseServer=$row["databaseServer"];
+              $databaseName=$row["databaseName"];
+              $schemaName=$row["schemaName"];
               setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
               setcookie("usr_i", $id, time() + (43200), "/");
-              $response["verified"]=true; 
-              $response["message"]="Login successful!";
+              echo "Hello" , $databaseServer,$databaseName;
+              console.log("Hello");
+              
+              $this->con=mysqli_connect($databaseServer,"root","");
+  
+              if($this->con)
+              {
+                   mysqli_select_db($this->con,$databaseName);
+                    $response["verified"]=true; 
+                    $response["message"]="Login successful!";
+              }
+              else
+              {
+
+                $response["verified"]=false;
+                $response["message"]="Invalid credentials!";
+              }
+                                                        
             }
             else {
             $response["verified"]=false;
