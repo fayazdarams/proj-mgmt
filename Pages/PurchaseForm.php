@@ -173,7 +173,7 @@ input[type=number] {
 
  PurchaseForm.editPurchase=function(obj){
   if(!(obj instanceof Object)){
-    this.clearForm();
+   
       DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+obj)
              .then(function(response){
                 response=JSON.parse(response);
@@ -182,7 +182,7 @@ input[type=number] {
       // console.log("returning");      
         return;
      }
-
+     this.clearForm();
   this.clear();
   this.save.innerHTML="Update";
     this.title.innerHTML="UPDATE PURCHASE VOUCHER";

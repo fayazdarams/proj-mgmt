@@ -120,7 +120,7 @@ function loginWithUsernamePassword($uname,$pswd)
               setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
               setcookie("usr_i", $id, time() + (43200), "/");
               $this->closeConnection();
-              if( $this->con=@mysqli_connect("localhost", "cqjkgznz_bill","SjoFIguauVj*") ) {
+              if( $this->con=@mysqli_connect($databaseServer, "cqjkgznz_bill","SjoFIguauVj*") ) {
                           if (mysqli_select_db($this->con,$databaseName) )  {
                                 $response["verified"]=true; 
                                 $response["message"]="Login successful!";

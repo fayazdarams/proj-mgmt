@@ -214,7 +214,6 @@ SalesForm.onSaveInstanceState=function(){
 
 SalesForm.editSale=function(obj){
      if(!(obj instanceof Object)){
-      SalesForm.clearForm();
       DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+obj)
              .then(function(response){
                 response=JSON.parse(response);
@@ -224,6 +223,7 @@ SalesForm.editSale=function(obj){
         return;
      }
     this.clear();
+    SalesForm.clearForm();
     SalesForm.balanceBanner._hide();
     this.save.innerHTML="Update";
     this.title.innerHTML="UPDATE SALES VOUCHER";
