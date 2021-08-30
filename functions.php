@@ -4,7 +4,10 @@ date_default_timezone_set("Asia/Kolkata");
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 //sleep(2);
-$u=new User();
+if($_REQUEST["action"]=="login")
+   $u=new User(false);
+else
+$u=new User(true);
  switch($action){
     case "test":
        //  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
