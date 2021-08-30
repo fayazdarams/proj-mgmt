@@ -106,6 +106,7 @@
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
       <button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
+      <button data-id="transfer" type="button" class="btn btn-success">Transfer</button>
     </div>
   </div>
    
@@ -164,6 +165,7 @@ SalesForm.onSaveInstanceState=function(){
        this.save.innerHTML="save";
         this.title.innerHTML="NEW SALES VOUCHER";
         SalesForm.delete_.style.display="none";
+        SalesForm.transfer.style.display="none";
       if(this.account.hasAttribute("disabled"))
        this.account.removeAttribute("disabled");
       // if(this.dateTime.hasAttribute("disabled"))
@@ -228,7 +230,9 @@ SalesForm.editSale=function(obj){
     this.save.innerHTML="Update";
     this.title.innerHTML="UPDATE SALES VOUCHER";
     SalesForm.delete_.style.display="inline-block";
+    SalesForm.transfer.style.display="inline-block";
    this.save.onclick=function(){SalesForm.updateSale()};
+   this.transfer.onclick=function(){SalesForm.transferSale()};
    this.nameEditorParams.values=[];
     this.account._disable();
     this.dateTime._disable();
