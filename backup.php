@@ -20,7 +20,7 @@ if($con){
                       foreach($records as $row){
                                 $id=$row["id"];
                                 $databaseHost=$row["databaseHost"];
-                                $databaseUsername=$row["databaseUsername"];
+                                $databaseUsername=$row["databaseUser"];
                                 $databasePassword=$row["databasePassword"];
                                 $databaseName=$row["databaseName"];
                                 $file= "D:/". date("d-m-Y",time()) . hash("sha256",$id ."salt".time()).".gz";  //  /usr/bin/mysqldump
