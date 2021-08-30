@@ -3,6 +3,10 @@
 class User{
 
 public $con;
+public $defaultDatabaseHost;
+public $defaultDatabaseUser;
+public $defaultDatabasePassword;
+public $defaultDatabaseName;
 
   function __construct(){
     $this->initConnection();
@@ -13,20 +17,20 @@ public $con;
   
   function initConnection(){
     //  echo hash("sha256","admin");
-
-   $this->con=mysqli_connect("localhost","cqjkgznz_bill","SjoFIguauVj*"); 
-   
-  
-    if($this->con){
-     // echo "connected";
-      mysqli_select_db($this->con,"cqjkgznz_bill");
-     // mysqli_select_db($this->con,"test");
-
-    }
-    else
-     echo "Failed to connect: " .mysqli_connect_errno();
-
-  }
+    
+    
+    
+    $this->defaultDatabaseHost=getenv("DEFAULT_DATABASE_HOST");
+    $this->defaultDatabaseUser=getenv("DEFAULT_DATABASE_USER");
+    $this->defaultDatabasePassword=getenv("DEFAULT_DATABASE_PASSWORD");
+    $this->defaultDatabaseName=getenv("DEFAULT_DATABASE_NAME");
+             
+    if(  ( $this->con=@mysqli_connect($this->defaultDatabaseHost, $this->defaultDatabaseUser,$this->defaultDatabasePassword) ) or die ("Can not connect to the default database server: " ))
+          mysqli_select_db($this->con,$this->defaultDatabaseName) or die ("Can not select default Database!" );
+           
+    
+    
+ }
   /*
 function loginWithUsernamePassword($uname,$pswd)
 {
@@ -97,7 +101,11 @@ function loginWithUsernamePassword($uname,$pswd)
 
 function loginWithUsernamePassword($uname,$pswd)
 {
-  $ct=0;    
+  $ct=0;   
+  $databaseHost="";
+  $databaseName="";
+  $databaseUser="";
+  $databasePasswd="";
   $response=[
     "verified" => false,
     "redirect" => "pages/main.php",
@@ -108,39 +116,44 @@ function loginWithUsernamePassword($uname,$pswd)
           $s= mysqli_query($this->con,$q);
          // $ct = mysqli_affected_rows($this->con);
          if($s){
-          $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,IFNULL(databaseServer,'localhost')databaseServer , IFNULL(databaseName, 'cqjkgznz_bill') databaseName
+          $q="SELECT id, 
+          DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,
+          databaseHost,
+          databaseUser,
+          databasePasswd,
+          databaseName
           from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
            if($res= mysqli_query($this->con,$q)){
             if(($count=mysqli_num_rows($res))>0){
               $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
               $id=$row["id"];
-              $databaseServer=$row["databaseServer"];
+              $databaseHost=$row["databaseHost"];
+              $databaseUser=$row["databaseUser"];
+              $databasePasswd=$row["databasePasswd"];
               $databaseName=$row["databaseName"];
               //$schemaName=$row["schemaName"];
               setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
               setcookie("usr_i", $id, time() + (43200), "/");
               $this->closeConnection();
-              if( $this->con=@mysqli_connect($databaseServer, "cqjkgznz_bill","SjoFIguauVj*") )
+              if( $this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) )
                 {
                   if (mysqli_select_db($this->con,$databaseName) ) 
                   {
                         $response["verified"]=true; 
                         $response["message"]="Login successful!";
-                        $r = mysqli_query($this->con,"SELECT DATABASE() as  'DB' ") or die(mysql_error());
-                        $row = mysqli_fetch_array($r, MYSQLI_ASSOC);
-                        echo $row["DB"];
                   }
                   else
                   {
                       $response["verified"]=false;
-                      $response["message"]="Can not select Database !";
+                      $response["message"]="Can not select Database!";
                   }
                 }
                 else
                 {
   
                   $response["verified"]=false;
-                  $response["message"]="Can not connect";
+                  $response["message"]="Can not connect to the database server. ErrorNo: " . mysqli_connect_errno() ;
+                  
                 }
              
                                                         
