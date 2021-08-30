@@ -9,10 +9,10 @@ public $defaultDatabasePassword;
 public $defaultDatabaseName;
 
   function __construct($user=false){
-     if($user)
-    $this->initUserConnection();
-    else 
-    $this->initConnection();
+   //  if($user)
+   // $this->initUserConnection();
+   // else 
+   // $this->initConnection();
   }
   function __destruct(){
     $this->closeConnection();
@@ -142,7 +142,22 @@ function loginWithUsernamePassword($uname,$pswd)
               $databasePasswd=$row["databasePassword"];
               $databaseName=$row["databaseName"];
               //$schemaName=$row["schemaName"];
-              
+              $createdOn=date("Y-m-d H:i:s",time());
+              $validUpTo=date("Y-m-d H:i:s",time()+  (43200));
+              $sessionValue=hash("sha256",$id.$hash.$createdOn);    //// CREATE NEW SESSION
+              if($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")){
+                    setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                    setcookie("usr_i", $id, time() + (43200), "/");
+                    setcookie("usr_s", $sessionValue, time() + (43200), "/");
+                    setcookie("d_h",  $databaseHost, time() + (43200), "/"); 
+                    setcookie("d_u", $databaseUser, time() + (43200), "/"); 
+                    setcookie("d_p",  $databasePasswd, time() + (43200), "/"); 
+                    setcookie("d_n",  $databaseName, time() + (43200), "/"); 
+                $response["verified"]=true; 
+                $response["message"]="Login successful!";
+              }
+                  
+              /*
               $this->closeConnection();
               if( $this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) )
                 {
@@ -169,7 +184,7 @@ function loginWithUsernamePassword($uname,$pswd)
                   $response["message"]="Can not connect to the database server. ErrorNo: " . mysqli_connect_errno() ;
                   
                 }
-             
+                */
                                                         
             }
                 else {
@@ -195,7 +210,7 @@ function logout(){
   ];
   $id=$_COOKIE["usr_i"];
   $pswd=$_COOKIE["usr_h"];
-  $q="update auth set loggedIn=0  WHERE id='".$id."' and  password = '".$pswd."';";
+  $q="DELETE FROM sessions WHERE accountId='".$id."';";
    $res=$this->rawQuery($q);
    $ct = mysqli_affected_rows($this->con);
     if($res){
@@ -208,7 +223,34 @@ function logout(){
 }
 
 
+function authWithCookies()
+{
+ // return true;
+   if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_s"])))
+      return false;
 
+  $u=$_COOKIE["usr_i"];   // user id
+  $v=$_COOKIE["usr_s"];    /// user session
+
+
+ // $this->closeConnection();  //Close existing connection
+ // $this->initConnection();   /// establish a new connection;
+ // if( mysqli_select_db($this->con,"test"))
+ // {
+       if ( $res= $this->rawQuery("SELECT * from sessions WHERE accountId='".$u."' AND value='". $v ."';")){
+           $count=mysqli_num_rows($res);
+           $row=false;
+            if($count>0)
+              $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
+           return $row;
+       }
+       else
+         return  FALSE;
+
+}
+
+
+/*
    function authWithCookies()
    {
       if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_h"])))
@@ -216,6 +258,7 @@ function logout(){
 
      $u=$_COOKIE["usr_i"];
      $p=$_COOKIE["usr_h"];
+
     // if( mysqli_select_db($this->con,"test"))
     // {
           if ( $res= mysqli_query($this->con,"SELECT loggedIn from auth WHERE id='".$u."' AND password='". $p ."';"))
@@ -228,10 +271,10 @@ function logout(){
           }
           else
             return  FALSE;
-    // }
-   //  else
-     //     return  FALSE;
+   
    }
+*/
+
 
    function userNameExists($u){
    // mysqli_select_db($this->con,"test");
