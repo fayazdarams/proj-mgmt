@@ -148,8 +148,7 @@ function loginWithUsernamePassword($uname,$pswd)
                       $response["message"]="Can not select Database!";
                   }
                 }
-                else
-                {
+                else{
   
                   $response["verified"]=false;
                   $response["message"]="Can not connect to the database server. ErrorNo: " . mysqli_connect_errno() ;
@@ -158,13 +157,16 @@ function loginWithUsernamePassword($uname,$pswd)
              
                                                         
             }
-            else {
-            $response["verified"]=false;
-            $response["message"]="Invalid credentials!";
-            }
+                else {
+                $response["verified"]=false;
+                $response["message"]="Invalid credentials!";
+                }
           } 
-          else 
+          else {
           $response["verified"]=false;
+          $response["message"]=$this->error();
+        }
+          
          }
          else 
          $response["message"]="Error";
