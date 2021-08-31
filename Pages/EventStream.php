@@ -5,6 +5,7 @@ include "../user.php";
 header("Cache-Control: no-cache");
 header("Content-Type: text/event-stream");
 $u=new User();
+$u->initConnection();
 $counter = rand(1, 10);
 while (true) {
   // Every second, send a "ping" event.

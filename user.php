@@ -8,18 +8,28 @@ public $defaultDatabaseUser;
 public $defaultDatabasePassword;
 public $defaultDatabaseName;
 
-  function __construct(){
-    $this->initConnection();
+  function __construct($user=false){
+   //  if($user)
+   // $this->initUserConnection();
+   // else 
+   // $this->initConnection();
   }
   function __destruct(){
     $this->closeConnection();
   }
   
+  
+  function initUserConnection(){
+    if(isset($_COOKIE["d_h"]) && isset($_COOKIE["d_u"]) && isset($_COOKIE["d_p"]) && isset($_COOKIE["d_n"])){
+    if( ( $this->con=@mysqli_connect($_COOKIE["d_h"], $_COOKIE["d_u"],$_COOKIE["d_p"]) ) or die ("Can not connect to the default database server: " ))
+    mysqli_select_db($this->con,$_COOKIE["d_n"]) or die ("Can not select default Database!" );
+  }
+  else die("Invalid cookies");
+  }
+
   function initConnection(){
     //  echo hash("sha256","admin");
-    
-    
-    
+  
     $this->defaultDatabaseHost=getenv("DEFAULT_DATABASE_HOST");
     $this->defaultDatabaseUser=getenv("DEFAULT_DATABASE_USER");
     $this->defaultDatabasePassword=getenv("DEFAULT_DATABASE_PASSWORD");
@@ -120,7 +130,7 @@ function loginWithUsernamePassword($uname,$pswd)
           DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,
           databaseHost,
           databaseUser,
-          databasePasswd,
+          databasePassword,
           databaseName
           from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
            if($res= mysqli_query($this->con,$q)){
@@ -129,16 +139,36 @@ function loginWithUsernamePassword($uname,$pswd)
               $id=$row["id"];
               $databaseHost=$row["databaseHost"];
               $databaseUser=$row["databaseUser"];
-              $databasePasswd=$row["databasePasswd"];
+              $databasePasswd=$row["databasePassword"];
               $databaseName=$row["databaseName"];
               //$schemaName=$row["schemaName"];
-              setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-              setcookie("usr_i", $id, time() + (43200), "/");
+              $createdOn=date("Y-m-d H:i:s",time());
+              $validUpTo=date("Y-m-d H:i:s",time()+  (43200));
+              $sessionValue=hash("sha256",$id.$hash.$createdOn);    //// CREATE NEW SESSION
+              if($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")){
+                    setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                    setcookie("usr_i", $id, time() + (43200), "/");
+                    setcookie("usr_s", $sessionValue, time() + (43200), "/");
+                    setcookie("d_h",  $databaseHost, time() + (43200), "/"); 
+                    setcookie("d_u", $databaseUser, time() + (43200), "/"); 
+                    setcookie("d_p",  $databasePasswd, time() + (43200), "/"); 
+                    setcookie("d_n",  $databaseName, time() + (43200), "/"); 
+                $response["verified"]=true; 
+                $response["message"]="Login successful!";
+              }
+                  
+              /*
               $this->closeConnection();
               if( $this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) )
                 {
                   if (mysqli_select_db($this->con,$databaseName) ) 
                   {
+                    setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                    setcookie("usr_i", $id, time() + (43200), "/");
+                    setcookie("d_h",  $databaseHost, time() + (43200), "/"); 
+                    setcookie("d_u", $databaseUser, time() + (43200), "/"); 
+                    setcookie("d_p",  $databasePasswd, time() + (43200), "/"); 
+                    setcookie("d_n",  $databaseName, time() + (43200), "/"); 
                         $response["verified"]=true; 
                         $response["message"]="Login successful!";
                   }
@@ -154,7 +184,7 @@ function loginWithUsernamePassword($uname,$pswd)
                   $response["message"]="Can not connect to the database server. ErrorNo: " . mysqli_connect_errno() ;
                   
                 }
-             
+                */
                                                         
             }
                 else {
@@ -180,7 +210,7 @@ function logout(){
   ];
   $id=$_COOKIE["usr_i"];
   $pswd=$_COOKIE["usr_h"];
-  $q="update auth set loggedIn=0  WHERE id='".$id."' and  password = '".$pswd."';";
+  $q="DELETE FROM sessions WHERE accountId='".$id."';";
    $res=$this->rawQuery($q);
    $ct = mysqli_affected_rows($this->con);
     if($res){
@@ -193,7 +223,34 @@ function logout(){
 }
 
 
+function authWithCookies()
+{
+ // return true;
+   if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_s"])))
+      return false;
 
+  $u=$_COOKIE["usr_i"];   // user id
+  $v=$_COOKIE["usr_s"];    /// user session
+
+
+ // $this->closeConnection();  //Close existing connection
+ // $this->initConnection();   /// establish a new connection;
+ // if( mysqli_select_db($this->con,"test"))
+ // {
+       if ( $res= $this->rawQuery("SELECT * from sessions WHERE accountId='".$u."' AND value='". $v ."';")){
+           $count=mysqli_num_rows($res);
+           $row=false;
+            if($count>0)
+              $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
+           return $row;
+       }
+       else
+         return  FALSE;
+
+}
+
+
+/*
    function authWithCookies()
    {
       if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_h"])))
@@ -201,6 +258,7 @@ function logout(){
 
      $u=$_COOKIE["usr_i"];
      $p=$_COOKIE["usr_h"];
+
     // if( mysqli_select_db($this->con,"test"))
     // {
           if ( $res= mysqli_query($this->con,"SELECT loggedIn from auth WHERE id='".$u."' AND password='". $p ."';"))
@@ -213,10 +271,10 @@ function logout(){
           }
           else
             return  FALSE;
-    // }
-   //  else
-     //     return  FALSE;
+   
    }
+*/
+
 
    function userNameExists($u){
    // mysqli_select_db($this->con,"test");
@@ -231,6 +289,10 @@ function logout(){
    function clearCookies(){
     setcookie("usr_h", "", time() - (43200), "/"); // 86400 = 1 day
     setcookie("usr_i", "", time() - (43200), "/");
+    setcookie("d_h", "", time() - (43200), "/"); 
+    setcookie("d_u", "", time() - (43200), "/"); 
+    setcookie("d_p", "", time() - (43200), "/"); 
+    setcookie("d_n",  "", time() - (43200), "/"); 
 
    }
 

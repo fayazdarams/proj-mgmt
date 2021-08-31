@@ -178,8 +178,7 @@ input[type=number] {
              .then(function(response){
                 response=JSON.parse(response);
                 PurchaseForm.editPurchase(response);
-             });
-      // console.log("returning");      
+             });      
         return;
      }
      this.clearForm();

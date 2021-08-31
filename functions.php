@@ -4,7 +4,13 @@ date_default_timezone_set("Asia/Kolkata");
 if(isset($_REQUEST["action"])){
     $action=$_REQUEST["action"];
 //sleep(2);
-$u=new User();
+$action=$_REQUEST["action"];
+
+$u=new User(false);
+if($action=="login" || $action=="logout")
+   $u->initConnection();
+else
+$u->initUserConnection();
  switch($action){
     case "test":
        //  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
@@ -277,10 +283,30 @@ case "newsaledetails":
       if($res)
         echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
         else
-        echo '{"success":false,"message":"'.$u->error() . $q . '"}';  
+            echo '{"success":false,"message":"'. $u->error().'"}';
     
       break;
 
+
+      case "transfersale":
+         
+         $transactionId=$_REQUEST["vno"];
+         $accountId=$_REQUEST["accountId"];
+         $q="update sales set accountId= '". $accountId."'  WHERE id ='". $transactionId ."';";
+         $success= $u->rawQuery($q);
+         if(!$success)
+         {
+                     echo '{"success":false,"message":Bill Transfer failed"'. $u->error().'"}';  
+                     return;
+         }
+         /*if (  ($ct=mysqli_affected_rows($u->getConnection()) ) )
+                       echo '{"success":true,"message":"Bill Transfer successfull"}';  
+         else
+                       echo '{"success":false,"message":"Bill Transfer failed" }';  
+         */
+         echo '{"success":true,"message":"Bill Transfer successfull"}';  
+         break;
+      
    case "deletesale":
       $rs= $u->rawQuery("DELETE FROM sales WHERE id = ". $_REQUEST["id"] .";");
       if($rs)
