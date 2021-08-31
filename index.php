@@ -61,6 +61,7 @@ header("Cache-Control: no-cache");
                     <div data-id="messageBox" style="" class="medium"></div>
                   </div> 
                 </form>
+               <a href="NewUserForm.php">NewUser</a>
                 </div>
               </div>
             </div>

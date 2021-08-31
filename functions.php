@@ -7,7 +7,7 @@ if(isset($_REQUEST["action"])){
 $action=$_REQUEST["action"];
 
 $u=new User(false);
-if($action=="login" || $action=="logout")
+if($action=="login" || $action=="logout" || $action=="newuser")
    $u->initConnection();
 else
 $u->initUserConnection();
@@ -283,10 +283,30 @@ case "newsaledetails":
       if($res)
         echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
         else
-        echo '{"success":false,"message":"'.$u->error() . $q . '"}';  
+            echo '{"success":false,"message":"'. $u->error().'"}';
     
       break;
 
+
+      case "transfersale":
+         
+         $transactionId=$_REQUEST["vno"];
+         $accountId=$_REQUEST["accountId"];
+         $q="update sales set accountId= '". $accountId."'  WHERE id ='". $transactionId ."';";
+         $success= $u->rawQuery($q);
+         if(!$success)
+         {
+                     echo '{"success":false,"message":Bill Transfer failed"'. $u->error().'"}';  
+                     return;
+         }
+         /*if (  ($ct=mysqli_affected_rows($u->getConnection()) ) )
+                       echo '{"success":true,"message":"Bill Transfer successfull"}';  
+         else
+                       echo '{"success":false,"message":"Bill Transfer failed" }';  
+         */
+         echo '{"success":true,"message":"Bill Transfer successfull"}';  
+         break;
+      
    case "deletesale":
       $rs= $u->rawQuery("DELETE FROM sales WHERE id = ". $_REQUEST["id"] .";");
       if($rs)
@@ -646,6 +666,34 @@ case "accountdetails":
      //   $msg= $u->userNameExists($uname);
      //   echo $msg;
        break;
+
+       case "newuser":
+         $data=$_REQUEST['data'];
+         $data["databaseUser"]=getenv("DEFAULT_DATABASE_USER");
+         $data["databasePassword"]=getenv("DEFAULT_DATABASE_PASSWORD");
+         $data["databaseName"]=getenv("DEFAULT_DATABASE_NAME");
+         $data["databaseHost"]=getenv("DEFAULT_DATABASE_HOST");
+         $data["password"]= hash("sha256",$data["password"]);
+          //  echo var_dump($data);
+         $vals= getParams($data);  
+         $response=[
+            "success"=>false,
+            "message"=>""
+         ];   
+         if($u->rawQuery("INSERT INTO auth VALUES" . $vals .";")){
+            $response["success"]=true;
+            $response["message"]="Account created successfully!";
+         }
+         else{
+         $response["success"]=false;
+         $response["message"]=$u->error();
+      }
+         echo json_encode($response);
+
+ 
+          
+      break;          
+
 
    case  'updatepassword':
       $id=$_COOKIE['usr_i'];
