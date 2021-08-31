@@ -490,11 +490,44 @@ class EventStack{
   constructor(){
     this.stack=[];
     var _this=this;
-    document.body.addEventListener("keyup",
+    var captureEvent=function(e){
+       e.stopPropagation();
+       e.preventDefault();
+    };
+
+    document.body.addEventListener("keydown",
     function(e){
-      if(e.which==27){
-        _this.restoreState();
-       }
+
+     function performShortcutKey(e){
+        var element=_this.getMainContainerDataForm();
+        var dataForm=null;
+         if(e.ctrlKey && element._getForm())
+             dataForm=element._getForm();
+          else
+          return;   
+              switch(e.which){
+                case 80:   // P
+                  if(dataForm.onPrint){
+                     captureEvent(e);
+                     dataForm.onPrint();
+                    } 
+                break;
+              }
+             
+         }
+
+
+      switch(e.which){
+        case 27:   // ESC
+          _this.restoreState();
+        break;
+        case 80:   /// P
+          performShortcutKey(e);
+          console.log(e);
+        break;
+
+      }
+      
       });
   }
   

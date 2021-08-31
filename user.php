@@ -22,8 +22,8 @@ public $defaultDatabaseName;
   function initUserConnection(){
     if(isset($_COOKIE["d_h"]) && isset($_COOKIE["d_u"]) && isset($_COOKIE["d_p"]) && isset($_COOKIE["d_n"])){
     if( ( $this->con=@mysqli_connect($_COOKIE["d_h"], $_COOKIE["d_u"],$_COOKIE["d_p"]) ) or die ("Can not connect to the default database server: " ))
-    mysqli_select_db($this->con,$_COOKIE["d_n"]) or die ("Can not select default Database!" );
-  }
+      mysqli_select_db($this->con,$_COOKIE["d_n"]) or die ("Can not select default Database!" );
+    }
   else die("Invalid cookies");
   }
 
@@ -37,80 +37,11 @@ public $defaultDatabaseName;
              
     if(  ( $this->con=@mysqli_connect($this->defaultDatabaseHost, $this->defaultDatabaseUser,$this->defaultDatabasePassword) ) or die ("Can not connect to the default database server: " ))
           mysqli_select_db($this->con,$this->defaultDatabaseName) or die ("Can not select default Database!" );
-           
-    
-    
+            
  }
-  /*
-function loginWithUsernamePassword($uname,$pswd)
-{
-          $hash = hash("sha256",$pswd);
-           $q="SELECT id, DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
 
-                if( $res= mysqli_query($this->con,$q) )
-                {
-                    
-                        if ( $count=mysqli_num_rows($res) )
-                        {
-                              $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
-                              
-                              $diff= $row['validUpTo'] - date('Ymd') ;
-                              
-                                if($diff<1){
-                               return  '{
-                                  "verified" : false
-                                  ,"expiryAlert" : true
-                                  ,"message" : "Your Licence has expired"
-                                  ,"redirect" : "pages/main.php"
-                                  }'; 
-                                }
-                               else if($diff>0 && $diff<10){
-                                setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-                                setcookie("usr_i", $row["id"], time() + (43200), "/");
-                                  return 
-                                  '{
-                                          "verified" : true
-                                          ,"expiryAlert" : true
-                                          ,"message" : "Your Licence is about to expire in ' . $diff . ' days"
-                                          ,"redirect" : "pages/main.php"
-                                    }'; 
-                                }
 
-                                else
-                                {                 
-                                  setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-                                  setcookie("usr_i", $row["id"], time() + (43200), "/");
-                                      return 
-                                      '{
-                                      "verified" : true
-                                      ,"message" : "Login successful!"
-                                      ,"redirect" : "pages/main.php"
-                                      }';
-                                }
-                               
-                          }
-                        else
-                              return 
-                              '{
-                                      "verified" : false
-                                      ,"message" : "Invalid credentials!"
-                                      ,"redirect" : ""
-                                }';
-                  }
-                  else
-                          return  
-                         '{
-                               "verified" : false
-                                ,"message" : "'. $this->error().'"
-                                ,"redirect" : ""
-                          }';
-               
-         
-}
-*/
-
-function loginWithUsernamePassword($uname,$pswd)
-{
+function loginWithUsernamePassword($uname,$pswd){
   $ct=0;   
   $databaseHost="";
   $databaseName="";
@@ -122,10 +53,10 @@ function loginWithUsernamePassword($uname,$pswd)
     "expiryAlert" => false
    ]; 
           $hash = hash("sha256",$pswd);
-          $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
-          $s= mysqli_query($this->con,$q);
+        //  $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
+        //  $s= mysqli_query($this->con,$q);
          // $ct = mysqli_affected_rows($this->con);
-         if($s){
+        // if($s){
           $q="SELECT id, 
           DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,
           databaseHost,
@@ -145,7 +76,7 @@ function loginWithUsernamePassword($uname,$pswd)
               $createdOn=date("Y-m-d H:i:s",time());
               $validUpTo=date("Y-m-d H:i:s",time()+  (43200));
               $sessionValue=hash("sha256",$id.$hash.$createdOn);    //// CREATE NEW SESSION
-              if($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")){
+                 if($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")){
                     setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
                     setcookie("usr_i", $id, time() + (43200), "/");
                     setcookie("usr_s", $sessionValue, time() + (43200), "/");
@@ -153,53 +84,24 @@ function loginWithUsernamePassword($uname,$pswd)
                     setcookie("d_u", $databaseUser, time() + (43200), "/"); 
                     setcookie("d_p",  $databasePasswd, time() + (43200), "/"); 
                     setcookie("d_n",  $databaseName, time() + (43200), "/"); 
-                $response["verified"]=true; 
-                $response["message"]="Login successful!";
-              }
-                  
-              /*
-              $this->closeConnection();
-              if( $this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) )
-                {
-                  if (mysqli_select_db($this->con,$databaseName) ) 
-                  {
-                    setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-                    setcookie("usr_i", $id, time() + (43200), "/");
-                    setcookie("d_h",  $databaseHost, time() + (43200), "/"); 
-                    setcookie("d_u", $databaseUser, time() + (43200), "/"); 
-                    setcookie("d_p",  $databasePasswd, time() + (43200), "/"); 
-                    setcookie("d_n",  $databaseName, time() + (43200), "/"); 
-                        $response["verified"]=true; 
-                        $response["message"]="Login successful!";
-                  }
-                  else
-                  {
-                      $response["verified"]=false;
-                      $response["message"]="Can not select Database!";
-                  }
-                }
-                else{
-  
-                  $response["verified"]=false;
-                  $response["message"]="Can not connect to the database server. ErrorNo: " . mysqli_connect_errno() ;
-                  
-                }
-                */
-                                                        
+                    $response["verified"]=true; 
+                    $response["message"]="Login successful!";
+                 }
+                                                              
             }
-                else {
-                $response["verified"]=false;
+             else {
+               // $response["verified"]=false;
                 $response["message"]="Invalid credentials!";
                 }
           } 
           else {
-          $response["verified"]=false;
+         // $response["verified"]=false;
           $response["message"]=$this->error();
         }
           
-         }
-         else 
-         $response["message"]="Error";
+      //   }
+      //   else 
+      //   $response["message"]="Error";
          echo json_encode($response);
 }
 
@@ -211,9 +113,9 @@ function logout(){
   $id=$_COOKIE["usr_i"];
   $pswd=$_COOKIE["usr_h"];
   $q="DELETE FROM sessions WHERE accountId='".$id."';";
-   $res=$this->rawQuery($q);
-   $ct = mysqli_affected_rows($this->con);
-    if($res){
+  // $res=$this->rawQuery($q);
+  // $ct = mysqli_affected_rows($this->con);
+    if($this->authWithCookies() && $res=$this->rawQuery($q)){
       $this->clearCookies();
       $response["success"]=true;
       $response["redirect"]="https://www.google.com";
@@ -223,20 +125,11 @@ function logout(){
 }
 
 
-function authWithCookies()
-{
- // return true;
+function authWithCookies(){
    if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_s"])))
       return false;
-
   $u=$_COOKIE["usr_i"];   // user id
   $v=$_COOKIE["usr_s"];    /// user session
-
-
- // $this->closeConnection();  //Close existing connection
- // $this->initConnection();   /// establish a new connection;
- // if( mysqli_select_db($this->con,"test"))
- // {
        if ( $res= $this->rawQuery("SELECT * from sessions WHERE accountId='".$u."' AND value='". $v ."';")){
            $count=mysqli_num_rows($res);
            $row=false;
@@ -250,30 +143,7 @@ function authWithCookies()
 }
 
 
-/*
-   function authWithCookies()
-   {
-      if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_h"])))
-         return false;
 
-     $u=$_COOKIE["usr_i"];
-     $p=$_COOKIE["usr_h"];
-
-    // if( mysqli_select_db($this->con,"test"))
-    // {
-          if ( $res= mysqli_query($this->con,"SELECT loggedIn from auth WHERE id='".$u."' AND password='". $p ."';"))
-          {
-              $count=mysqli_num_rows($res);
-              $row=false;
-               if($count>0)
-                 $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
-              return $row && $row["loggedIn"];
-          }
-          else
-            return  FALSE;
-   
-   }
-*/
 
 
    function userNameExists($u){
