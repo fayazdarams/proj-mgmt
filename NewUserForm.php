@@ -45,16 +45,16 @@
                </div>  
     </div>
     <div class="col-8"> 
-              <input  data-id="role" type="hidden"  data-field="role"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="role" type="hidden"  data-field="role" value="0" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div>  
      <div class="col-8"> 
               <input  data-id="validUpTo" type="hidden"  data-field="validUpTo"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div> 
        <div class="col-8"> 
-              <input  data-id="loggedIn" type="hidden"  data-field="loggedIn"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="loggedIn" type="hidden" value="0" data-field="loggedIn"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div> 
          <div class="col-8"> 
-              <input  data-id="storeNumber" type="hidden"  data-field="storeNumber"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="storeNumber" type="hidden" value="0"  data-field="storeNumber"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div> 
 
     <div class="row m-1">
@@ -72,14 +72,14 @@
     <div class="row m-1">
             <div class="col">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
     <div class="row m-1">
             <div class="col">WhatsApp</div>
               <div class="col-8">
-              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -120,36 +120,56 @@ include "pages/DataForm.php";
 var NewUserForm=new DataForm("NewUserForm");
   
 NewUserForm.init=function(){
-
+  this.focus();
 };
 
-NewUserForm.init();{
+NewUserForm.init();
 
+
+
+
+
+   
+
+NewUserForm.validate=function(){
+  var rval=true;
+     if(NewUserForm.userName.value.length==0){
+       rval=false;
+        NewUserForm.showError("Empty user name");
+       this.userName.focus();
+     }
+    else if(NewUserForm.password.value.length<5){
+     rval=false;
+      NewUserForm.showError("Password must be more than 4 characters");
+      this.password.focus();
+    }
+  else if(this.password.value!=this.cnfrmPassword.value) {
+   rval=false;
+    NewUserForm.showError("Password and confirm password must be same");
+                         
+   }
+   return rval;                  
+                   
 }
 
-NewUserForm.submitForm=function()
-   {
-         if(NewUserForm.password.value.length<5)
-                        {
-                            alert("Password must be more than 4 characters");
-                            this.password.focus();
-                        }
-          else if(strcmp(password,cnfrmPassword))
-                        {
-                          alert("Password and confirm password must be same");
-                        }
-                    var obj={
-                      data:this.getDataFieldsAsObject()
-                      };
-                  NewUserForm.sendJSON("functions.php?action=newuser",obj)
+
+NewUserForm.submitForm=function(){
+  if(!this.validate())
+  return;
+  var obj={
+          data:this.getDataFieldsAsObject()
+         };
+    NewUserForm.sendJSON("functions.php?action=newuser",obj)
                     .then(function(res)
                     {
-                      console.log(res);
+                     // console.log(res);
                          if(res.success)
                          {
-                                alert ("Your demo ends on ---------");
+                               
+                                NewUserForm.showSuccess(res.message) ;
+                               // alert ("Your demo ends on ---------");
                                // window.location="../index.php";
-                                location.reload();
+                                window.location="index.php";
                                 //SettingsForm.showSuccess("Password updated Successfully");
                                 
                          }
@@ -163,9 +183,6 @@ NewUserForm.submitForm=function()
                     });
                 
     }
-
-
-
 
 
 </script>  

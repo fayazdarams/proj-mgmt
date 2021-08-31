@@ -7,7 +7,7 @@ if(isset($_REQUEST["action"])){
 $action=$_REQUEST["action"];
 
 $u=new User(false);
-if($action=="login" || $action=="logout")
+if($action=="login" || $action=="logout" || $action=="newuser")
    $u->initConnection();
 else
 $u->initUserConnection();
@@ -668,32 +668,29 @@ case "accountdetails":
        break;
 
        case "newuser":
-         echo getParams($_REQUEST['data']);  
-         return;
-       
-         $userName=$_REQUEST["userName"];
-         $password=$_REQUEST["password"];
-         $cnfrmPassword=$_REQUEST["cnfrmPassword"]
-         $storeName=$_REQUEST["storeName"];
-         $email=$_REQUEST["email"];
-         $contact=$_REQUEST["contact"];
-         $whatsApp=$_REQUEST["whatsApp"];
+         $data=$_REQUEST['data'];
+         $data["databaseUser"]=getenv("DEFAULT_DATABASE_USER");
+         $data["databasePassword"]=getenv("DEFAULT_DATABASE_PASSWORD");
+         $data["databaseName"]=getenv("DEFAULT_DATABASE_NAME");
+         $data["databaseHost"]=getenv("DEFAULT_DATABASE_HOST");
+         $data["password"]= hash("sha256",$data["password"]);
+          //  echo var_dump($data);
+         $vals= getParams($data);  
+         $response=[
+            "success"=>false,
+            "message"=>""
+         ];   
+         if($u->rawQuery("INSERT INTO auth VALUES" . $vals .";")){
+            $response["success"]=true;
+            $response["message"]="Account created successfully!";
+         }
+         else{
+         $response["success"]=false;
+         $response["message"]=$u->error();
+      }
+         echo json_encode($response);
 
-
-         if(!strcmp($_userName,$uname)){
-            echo'{"success":false,"message":"User with this username already exists"}';
-                 }
-                 else if(strcmp($password,$cnfrmPassword)){
-                    echo'{"success":false,"message":"Pasword does not match with confirm password"}';
-                 }
-            else
-            {
-               $password = hash("sha256",$password);
-               $q=" INSERT into `auth` (`id`, `username`, `password`, `role`, `validUpTo`, `loggedIn`, `storeNumber`, `storeName`, `email`, `mobile`, `whatsapp`,
-                `databaseUser`, `databasePassword`, `databaseName`, `databaseHost`) VALUES  ;"; 
-
-            }
-            
+ 
           
       break;          
 
