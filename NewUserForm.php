@@ -138,6 +138,11 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Empty user name");
        this.userName.focus();
      }
+    else if(NewUserForm.password.value.length==0){
+       rval=false;
+        NewUserForm.showError("Empty password");
+       this.password.focus();
+     }
     else if(NewUserForm.password.value.length<5){
      rval=false;
       NewUserForm.showError("Password must be more than 4 characters");
@@ -146,8 +151,13 @@ NewUserForm.validate=function(){
   else if(this.password.value!=this.cnfrmPassword.value) {
    rval=false;
     NewUserForm.showError("Password and confirm password must be same");
-                         
+     this. cnfrmPassword.focus();                   
    }
+   else if(NewUserForm.storeName.value.length==0){
+       rval=false;
+        NewUserForm.showError("Specify store name or company name");
+       this.storeName.focus();
+     }
    return rval;                  
                    
 }
