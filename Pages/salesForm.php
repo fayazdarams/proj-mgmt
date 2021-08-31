@@ -1,4 +1,3 @@
-
 <div id="SalesForm" style="min-height:100%;  min-width:100%; " class="container shadow card px-4 pb-2 pt-1 m-0">
 
 
@@ -105,8 +104,9 @@
        <div class="text-center m-0">
       <button data-id="save" type="button" class="btn btn-success">Save</button>
       <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+      <button data-id="transfer" type="button" class="btn  btn-dark" data-toggle="modal" data-target="#tranferBill">Transfer</button>
       <button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
-      <button data-id="transfer" type="button" class="btn btn-success">Transfer</button>
+      
     </div>
   </div>
    
@@ -114,6 +114,43 @@
 
 
 <div class="balance-banner" data-id="balanceBanner" style=""></div>
+
+<div class="mt-4 bg-light border">
+            <div class="modal fade mt-4" id="tranferBill" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                            <div class="modal-header text-center">
+                                <h2 class="modal-title font-weight-bold">transfer Bill</h2>
+                            </div>
+                            <div class="modal-body mx-10">
+                                  <div class="md-form mb-10">
+
+                                  <div class="input-group input-group-sm mt-10">
+                                        <div class="input-group-prepend">
+                                              <span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
+                                        </div>
+                                        <div style="display:inline-block; width:250px; position:relative;">
+                                                <input data-first-focus=" " data-focus=" " data-id="transferAccount" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Party Name">
+                                        </div>
+                                  </div>
+                          
+                                        
+                                  </div>
+
+                            </div>
+                            <div class="modal-footer d-flex justify-content-center">
+                                  <button id="send" onclick="SalesForm.transferSale(SalesForm.transferAccount.selectedAutocompleteData)" class="btn btn-info">OK <i class="fa fa-paper-plane-o ml-1"></i></button>
+				                          <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                            </div>
+                      </div>
+                </div>
+            </div>
+            <div class="text-center">
+                    <div class="modal-body">
+                    <div id="result"></div>
+                </div>
+            </div>
+</div>
 
 
   </div>
@@ -232,7 +269,7 @@ SalesForm.editSale=function(obj){
     SalesForm.delete_.style.display="inline-block";
     SalesForm.transfer.style.display="inline-block";
    this.save.onclick=function(){SalesForm.updateSale()};
-   this.transfer.onclick=function(){SalesForm.transferSale()};
+  // this.transfer.onclick=function(){SalesForm.transferSale(obj.sale.id)};
    this.nameEditorParams.values=[];
     this.account._disable();
     this.dateTime._disable();
@@ -807,6 +844,53 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
    
   
    };
+
+
+
+
+SalesForm.transferSale=function(party)
+{
+  if(party==null)
+      return;
+      var vno=this.invoice.value; 
+      var accountId=party.id;   
+      console.log(party);
+                
+         SalesForm.sendJSON("../functions.php?action=transfersale&vno="+vno + "&accountId=" + accountId)
+         .then(function(res)
+        {
+          if(res.success)
+          { 
+                      SalesForm.showSuccess(res.message);
+                      DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+                      .then(function(response)
+                      {
+                            response=JSON.parse(response);
+                            showSalesForm(response);
+                            SalesForm.transferAccount.value="";
+                            SalesForm.transferAccount.selectedAutocompleteData=null;
+
+                            $('#tranferBill').modal('hide');
+                            
+                            if(confirm("Print voucher?"))
+                            {
+                                  DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+                                 .then(function(response)
+                                  {
+                                      response=JSON.parse(response);
+
+                                      showSalesPrintPage(response);
+                                  });
+                              }
+
+                          
+                      }).catch(function(e){alert(e)}) ; 
+            }
+            else
+                  SalesForm.showError(res.message); 
+        }).catch(function(e){alert(e)}) ; 
+};
+
 
 
 SalesForm.autoFillSalesRow=function(cell){
