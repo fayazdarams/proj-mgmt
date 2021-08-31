@@ -641,6 +641,37 @@ case "accountdetails":
      //   echo $msg;
        break;
 
+       case "newuser":
+         echo getParams($_REQUEST['data']);  
+         return;
+       
+         $userName=$_REQUEST["userName"];
+         $password=$_REQUEST["password"];
+         $cnfrmPassword=$_REQUEST["cnfrmPassword"]
+         $storeName=$_REQUEST["storeName"];
+         $email=$_REQUEST["email"];
+         $contact=$_REQUEST["contact"];
+         $whatsApp=$_REQUEST["whatsApp"];
+
+
+         if(!strcmp($_userName,$uname)){
+            echo'{"success":false,"message":"User with this username already exists"}';
+                 }
+                 else if(strcmp($password,$cnfrmPassword)){
+                    echo'{"success":false,"message":"Pasword does not match with confirm password"}';
+                 }
+            else
+            {
+               $password = hash("sha256",$password);
+               $q=" INSERT into `auth` (`id`, `username`, `password`, `role`, `validUpTo`, `loggedIn`, `storeNumber`, `storeName`, `email`, `mobile`, `whatsapp`,
+                `databaseUser`, `databasePassword`, `databaseName`, `databaseHost`) VALUES  ;"; 
+
+            }
+            
+          
+      break;          
+
+
    case  'updatepassword':
       $id=$_COOKIE['usr_i'];
       $oldPassword=$_REQUEST["oldPswd"];
