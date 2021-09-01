@@ -411,8 +411,8 @@ break;
         on a.accountId=c.id
         LEFT JOIN  items d
         on b.itemid=d.id
-        where   DATE_FORMAT(a.dateTimestamp, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-        and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+        where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d')  between  '$fromDate'
+        and   '$toDate' 
         order by a.dateTimestamp desc, c.name, b.serialNumber;
         ;");
         echo  $rs;  // Array of objects
@@ -619,8 +619,8 @@ case "getpurchase":
       on a.accountId=c.id
       LEFT JOIN  items d
       on b.itemid=d.id
-      where   DATE_FORMAT(a.dateTimestamp, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-      and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+      where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d') between  '$fromDate'
+      and   '$toDate'
       order by a.dateTimestamp desc, c.name,b.serialNumber;";
       $rs= $u->query($q);
       echo  $rs;  // Array of objects
@@ -938,10 +938,9 @@ case "updatereceipt":
          from  receipts a 
          left join accounts b 
          ON a.accountid = b.id
-         where   DATE_FORMAT(a.receiptDate, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-         and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
-         order by a.receiptDate desc,a.accountid ;
-        ;");
+         where  DATE_FORMAT(a.receiptDate, '%Y-%m-%d')   between  '$fromDate'
+         and   '$toDate' 
+         order by a.receiptDate desc,a.accountid ;");
         echo  $rs;  // Array of objects
       break;  
       
@@ -986,10 +985,10 @@ case "updatereceipt":
             from  payments a 
             left join  accounts  b
             ON a.accountId=b.id
-            where   DATE_FORMAT(a.paymentDate, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-            and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+            where   DATE_FORMAT(a.paymentDate, '%Y-%m-%d')  between  '$fromDate' 
+            and   '$toDate' 
             order by a.paymentDate desc,a.accountid ;
-           ;");
+           ");
            echo  $rs;  // Array of objects
          break;  
          
@@ -1121,11 +1120,10 @@ case "itemledger":
     from transactions 
    left join accounts 
    ON transactions .accountid = accounts.id
-   where   DATE_FORMAT(transactions.Date, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-   and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+   where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
+   and   '$toDate' 
    order by transactions.Date ASC,transactions.accountid ;
-  
-     ;");
+  ");
   echo  $rs;  // Array of objects
 break;  
 
