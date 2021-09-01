@@ -43,7 +43,7 @@
     
     </div>
     <div class="tab-pane fade p-2" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-      <div class="" id="backupsTableContainer">
+      <div class="" id="backupsTableContainer" style="max-width:500px; margin:auto;">
     </div>
 
    </div>
@@ -115,6 +115,30 @@ SettingsForm.init = function()
 {
     this.tabRef=SideBar.settings;
     this.cancel.onclick=function(){eventStack.restoreState();};
+
+    this.table = new Tabulator("#backupsTableContainer",{
+       placeholder: "No Data",
+      //ajaxURL:"../functions.php?action=getallitems",
+           // data:tabledata, //load initial data into table
+            //layout:"fitData", //fit columns to width of table (optional)
+              layout:"fitColumns",      //fit columns to width of table
+            //responsiveLayout:"hide",  //hide columns that dont fit on the table
+           // tooltips:true,            //show tool tips on cells
+          //  addRowPos:"top",          //when adding a new row, add it to the top of the table
+           //  autoColumns:true,
+           // pagination:"local",       //paginate the data
+            paginationSize:15,         //allow 7 rows per page of data 
+           height:390,
+           
+      columns:[ //Define Table Columns
+              {title:"Date", field:"Date",sorter:"date"},   //width:890
+              {title:"", field:"link", sorter:"string" },
+              
+              
+            ]
+
+     });
+
 };
 
 SettingsForm.onSaveInstanceState=function(){
