@@ -66,7 +66,7 @@
     <div class="row m-1">
             <div class="col">Email</div>
               <div class="col-8">
-              <input data-id="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"  data-focus="2" data-field="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
@@ -133,6 +133,7 @@ NewUserForm.init();
 
 NewUserForm.validate=function(){
   var rval=true;
+  
      if(NewUserForm.userName.value.length==0){
        rval=false;
         NewUserForm.showError("Empty user name");
@@ -158,6 +159,18 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Specify store name or company name");
        this.storeName.focus();
      }
+     else if(NewUserForm.email.value.length<5 || !(NewUserForm.email.validity.valid))
+    {     rval=false;
+        NewUserForm.showError("Enter a Valid E-mail address !");
+         this.email.focus();
+    }
+    else if(NewUserForm.mobile.value.length<10){
+       rval=false;
+        NewUserForm.showError("Enter a Valid Mobile Number !");
+       this.password.focus();
+     }
+
+ 
    return rval;                  
                    
 }
@@ -193,7 +206,6 @@ NewUserForm.submitForm=function(){
                     });
                 
     }
-
 
 </script>  
 
