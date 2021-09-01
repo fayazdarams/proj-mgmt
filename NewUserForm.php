@@ -161,12 +161,12 @@ NewUserForm.validate=function(){
      }
      else if(NewUserForm.email.value.length<5 || !(NewUserForm.email.validity.valid))
     {     rval=false;
-        NewUserForm.showError("You have entered an invalid email address !");
+        NewUserForm.showError("Enter a Valid E-mail address !");
          this.email.focus();
     }
     else if(NewUserForm.mobile.value.length<10){
        rval=false;
-        NewUserForm.showError("Invalid MobileNo !");
+        NewUserForm.showError("Enter a Valid Mobile Number !");
        this.password.focus();
      }
 
