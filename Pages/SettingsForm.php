@@ -1,8 +1,57 @@
 <div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-1">
     <div class="row p-0">
-        <div class="col-12 text-center  text-primary" style="">  <b data-id="title">Settings </b> </div>
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em;">  <b data-id="title">SETTINGS </b> </div>
     </div>
     
+
+    <div >
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Change Password</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Backups</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false">Contact</a>
+        </li>
+    </ul>
+ 
+</div>
+<div >
+<div class="tab-content" id="myTabContent" style="border:1px solid #dee2e6; border-top:0px solid transparent;">
+  <div class="tab-pane fade show active p-2" id="home" role="tabpanel" aria-labelledby="home-tab">
+  
+              <div class="row m-1 mt-0">
+                      <div class="col">Old Password</div>
+                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                </div>
+
+                <div class="row m-1">
+                    <div class="col">New Password</div>
+                    <div class="col-9"><input data-id="newPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div> 
+              </div>
+
+              <div class="row m-1">
+                    <div class="col">Confirm Password</div>
+                    <div class="col-9"><input data-id="confirmPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
+              </div>
+              <div class="text-center pt-4 pr-4">
+            <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
+            <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+        </div>
+    
+    </div>
+    <div class="tab-pane fade p-2" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+      <div class="" id="backupsTableContainer" style="max-width:500px; margin:auto;">
+    </div>
+
+   </div>
+  <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">...</div>
+</div> 
+</div>    
+
+
        <!--<fieldset class="card px-2 pb-2" style="">
             <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Settings </legend>     
             <div class="row m-1">
@@ -54,35 +103,9 @@
                  </div>
             </div>
         </fieldset>  -->
-        
-        <div>
-            <fieldset class="pb-2">
-                <legend class="ml-8  text-left" style=" display:inline-block; font-size:1em; width:inherit; margin-left:5px;"> <b class=" text-center  text-primary" >Change Password</b></legend>     
-                <div class="row m-1">
-                      <div class="col">Old Password</div>
-                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
-                </div>
-
-                <div class="row m-1">
-                    <div class="col">New Password</div>
-                    <div class="col-9"><input data-id="newPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div> 
-              </div>
-
-              <div class="row m-1">
-                    <div class="col">Confirm Password</div>
-                    <div class="col-9"><input data-id="confirmPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
-              </div>
-            
-            </fieldset>
-        <div>
-                
-        <div class="text-center pt-4 pr-4">
-            <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
-            <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-        </div>
-               <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
-        </div>
-</div>
+        <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
+         
+       
 </div>
 <script>
 
@@ -92,6 +115,30 @@ SettingsForm.init = function()
 {
     this.tabRef=SideBar.settings;
     this.cancel.onclick=function(){eventStack.restoreState();};
+
+    this.table = new Tabulator("#backupsTableContainer",{
+       placeholder: "No Data",
+      //ajaxURL:"../functions.php?action=getallitems",
+           // data:tabledata, //load initial data into table
+            //layout:"fitData", //fit columns to width of table (optional)
+              layout:"fitColumns",      //fit columns to width of table
+            //responsiveLayout:"hide",  //hide columns that dont fit on the table
+           // tooltips:true,            //show tool tips on cells
+          //  addRowPos:"top",          //when adding a new row, add it to the top of the table
+           //  autoColumns:true,
+           // pagination:"local",       //paginate the data
+            paginationSize:15,         //allow 7 rows per page of data 
+           height:390,
+           
+      columns:[ //Define Table Columns
+              {title:"Date", field:"Date",sorter:"date"},   //width:890
+              {title:"", field:"link", sorter:"string" },
+              
+              
+            ]
+
+     });
+
 };
 
 SettingsForm.onSaveInstanceState=function(){
@@ -107,7 +154,7 @@ SettingsForm.updatePassword=function()
                 
                 if(SettingsForm.newPswd.value.length<5)
                         {
-                            alert("Password must be more than 4 characters");
+                            this.showWarning("Password must be more than 4 characters");
                             return;
                         }
                     var obj={
@@ -120,14 +167,14 @@ SettingsForm.updatePassword=function()
                     {
                          if(res.success)
                          {
-                                alert ("Password updated Successfully");
+                            SettingsForm.showSuccess("Password updated Successfully");
                                // window.location="../index.php";
                                 location.reload();
                                 //SettingsForm.showSuccess("Password updated Successfully");
                                 
                          }
                          else
-                            alert (res.message)    ;
+                         SettingsForm.showError(res.message)    ;
                          
                     } )
                     .catch(function(e){

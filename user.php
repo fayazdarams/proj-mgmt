@@ -23,8 +23,10 @@ public $defaultDatabaseName;
     if(isset($_COOKIE["d_h"]) && isset($_COOKIE["d_u"]) && isset($_COOKIE["d_p"]) && isset($_COOKIE["d_n"])){
     if( ( $this->con=@mysqli_connect($_COOKIE["d_h"], $_COOKIE["d_u"],$_COOKIE["d_p"]) ) or die ("Can not connect to the default database server: " ))
       mysqli_select_db($this->con,$_COOKIE["d_n"]) or die ("Can not select default Database!" );
+      return true;
     }
-  else die("Invalid cookies");
+  else 
+     return false;  //die("Invalid cookies");
   }
 
   function initConnection(){
@@ -141,9 +143,6 @@ function authWithCookies(){
          return  FALSE;
 
 }
-
-
-
 
 
    function userNameExists($u){

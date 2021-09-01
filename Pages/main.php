@@ -3,12 +3,10 @@ include "../user.php";
 header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
 
-  $u=new User();
-  $u->initUserConnection();
-  // $u->initConnection();  
-   if(! $u->authWithCookies()){
-   // header("Location: ../index.php");
-   /// exit();
+  $u=new User(); 
+   if(!$u->initUserConnection() || ! $u->authWithCookies()){
+    header("Location: ../index.php");
+    exit();
     }
  
 
@@ -42,14 +40,16 @@ date_default_timezone_set("Asia/Kolkata");
     
    
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  
     
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+ 
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   
-      <script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
+  <script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
   <link rel="stylesheet" href="style.css?a=1">
   
  
@@ -271,9 +271,6 @@ document.addEventListener("visibilitychange", event => {
      //      $(this).attr("class","active");
      //  });
 
-     
-
-
       });
 
  Tabulator.prototype.saveScroll=function(){
@@ -491,11 +488,12 @@ class EventStack{
     this.stack=[];
     var _this=this;
     var captureEvent=function(e){
+       e.stopImmediatePropagation()
        e.stopPropagation();
        e.preventDefault();
     };
 
-    document.body.addEventListener("keydown",
+    document.addEventListener("keydown",
     function(e){
 
      function performShortcutKey(e){
@@ -512,6 +510,12 @@ class EventStack{
                      dataForm.onPrint();
                     } 
                 break;
+                case 83:   // P
+                  if(dataForm.onSave){
+                     captureEvent(e);
+                     dataForm.onSave();
+                    } 
+                break;
               }
              
          }
@@ -522,13 +526,26 @@ class EventStack{
           _this.restoreState();
         break;
         case 80:   /// P
+        case 83: /// S
           performShortcutKey(e);
-          console.log(e);
+          
         break;
+        case 91: // F1    Add Account
+          showAccount();
+          captureEvent(e);
+        break;
+        case 255: // F2    Add Item
+          showItem();
+          captureEvent(e);
+        break;  
 
+        break;
+         default:
+          console.log(e.which);
       }
+      return false;
       
-      });
+      },false);
   }
   
   }

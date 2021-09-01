@@ -411,8 +411,8 @@ break;
         on a.accountId=c.id
         LEFT JOIN  items d
         on b.itemid=d.id
-        where   DATE_FORMAT(a.dateTimestamp, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-        and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+        where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d')  between  '$fromDate'
+        and   '$toDate' 
         order by a.dateTimestamp desc, c.name, b.serialNumber;
         ;");
         echo  $rs;  // Array of objects
@@ -619,8 +619,8 @@ case "getpurchase":
       on a.accountId=c.id
       LEFT JOIN  items d
       on b.itemid=d.id
-      where   DATE_FORMAT(a.dateTimestamp, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-      and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+      where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d') between  '$fromDate'
+      and   '$toDate'
       order by a.dateTimestamp desc, c.name,b.serialNumber;";
       $rs= $u->query($q);
       echo  $rs;  // Array of objects
@@ -669,12 +669,22 @@ case "accountdetails":
 
        case "newuser":
          $data=$_REQUEST['data'];
+         $data["validUpTo"]=date('Y-m-d H:i:s', strtotime("+30 days"));
+        // $data["storeNumber"]=("select IFNULL(max(storeNumber+1), 50000) AS storeNumber from auth where storeNumber >=50000");
          $data["databaseUser"]=getenv("DEFAULT_DATABASE_USER");
          $data["databasePassword"]=getenv("DEFAULT_DATABASE_PASSWORD");
          $data["databaseName"]=getenv("DEFAULT_DATABASE_NAME");
          $data["databaseHost"]=getenv("DEFAULT_DATABASE_HOST");
          $data["password"]= hash("sha256",$data["password"]);
           //  echo var_dump($data);
+
+        //  $rs="";  
+          if($rs=$u->rawQuery("select IFNULL(max(storeNumber+1), 50000) AS storeNumber from auth where storeNumber >=50000;")){
+             if(mysqli_num_rows($rs)>0){
+                $row=mysqli_fetch_array($rs,MYSQLI_ASSOC);
+                $data["storeNumber"]=$row["storeNumber"];
+             }
+          }
          $vals= getParams($data);  
          $response=[
             "success"=>false,
@@ -692,7 +702,7 @@ case "accountdetails":
 
  
           
-      break;          
+      break;                  
 
 
    case  'updatepassword':
@@ -721,14 +731,16 @@ case "accountdetails":
             if($ct==1){
                $u->clearCookies();
                echo '{"success":true ,"message":"Password changed successfully!"}';
-            }
-                 
+            }    
             else
                   echo '{"success":false ,"message":"Invalid password"}';
        }
      break;
 
+  case "backupslist":
+    echo  $u->query("SELECT * FROM backups;");
 
+   break;
 
     case "getallitems":
          echo $u->getAllItems();
@@ -938,10 +950,9 @@ case "updatereceipt":
          from  receipts a 
          left join accounts b 
          ON a.accountid = b.id
-         where   DATE_FORMAT(a.receiptDate, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-         and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
-         order by a.receiptDate desc,a.accountid ;
-        ;");
+         where  DATE_FORMAT(a.receiptDate, '%Y-%m-%d')   between  '$fromDate'
+         and   '$toDate' 
+         order by a.receiptDate desc,a.accountid ;");
         echo  $rs;  // Array of objects
       break;  
       
@@ -986,10 +997,10 @@ case "updatereceipt":
             from  payments a 
             left join  accounts  b
             ON a.accountId=b.id
-            where   DATE_FORMAT(a.paymentDate, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-            and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+            where   DATE_FORMAT(a.paymentDate, '%Y-%m-%d')  between  '$fromDate' 
+            and   '$toDate' 
             order by a.paymentDate desc,a.accountid ;
-           ;");
+           ");
            echo  $rs;  // Array of objects
          break;  
          
@@ -1121,11 +1132,10 @@ case "itemledger":
     from transactions 
    left join accounts 
    ON transactions .accountid = accounts.id
-   where   DATE_FORMAT(transactions.Date, '%d/%m/%Y')  between  DATE_FORMAT('$fromDate', '%d/%m/%Y') 
-   and   DATE_FORMAT('$toDate', '%d/%m/%Y') 
+   where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
+   and   '$toDate' 
    order by transactions.Date ASC,transactions.accountid ;
-  
-     ;");
+  ");
   echo  $rs;  // Array of objects
 break;  
 

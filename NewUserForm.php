@@ -15,6 +15,7 @@
 <div class="row p-2">
 <div class="col-12 text-center  text-primary" style="font-size:1.2em;">
    <b data-id="title">Form for a new user </b>
+   <hr>
   </div>
  </div>
 
@@ -35,13 +36,13 @@
     <div class="row m-1">
             <div class="col">Password</div>
               <div class="col-8">
-              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Confirm Password</div>
               <div class="col-8">
-              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -66,7 +67,7 @@
     <div class="row m-1">
             <div class="col">Email</div>
               <div class="col-8">
-              <input data-id="email" data-focus="2" data-field="email" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
@@ -79,7 +80,7 @@
     <div class="row m-1">
             <div class="col">WhatsApp</div>
               <div class="col-8">
-              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -94,7 +95,7 @@
        <div class="col-8"> 
               <input  data-id="databaseHost" type="hidden"  data-field="databaseHost"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div> 
-  
+<hr>
    <div class="row mt-2 mr-2">
      <div class="col-8">
         </div>  
@@ -133,6 +134,7 @@ NewUserForm.init();
 
 NewUserForm.validate=function(){
   var rval=true;
+  
      if(NewUserForm.userName.value.length==0){
        rval=false;
         NewUserForm.showError("Empty user name");
@@ -158,6 +160,18 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Specify store name or company name");
        this.storeName.focus();
      }
+     else if(NewUserForm.email.value.length<5 || !(NewUserForm.email.validity.valid))
+    {     rval=false;
+        NewUserForm.showError("Enter a Valid E-mail address !");
+         this.email.focus();
+    }
+    else if(NewUserForm.mobile.value.length<10){
+       rval=false;
+        NewUserForm.showError("Enter a Valid Mobile Number !");
+       this.mobile.focus();
+     }
+
+ 
    return rval;                  
                    
 }
@@ -193,7 +207,6 @@ NewUserForm.submitForm=function(){
                     });
                 
     }
-
 
 </script>  
 
