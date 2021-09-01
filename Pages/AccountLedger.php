@@ -46,6 +46,12 @@ AccountLedger.onSaveInstanceState=function(){
    }
  
 }
+
+AccountLedger.onPrint=function(){
+
+this.print.click();
+};
+
 AccountLedger.showLedgerOf=function(id,callback){
   if(id && id!=undefined && id>=0)
         AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+id)
