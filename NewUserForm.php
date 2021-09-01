@@ -35,13 +35,13 @@
     <div class="row m-1">
             <div class="col">Password</div>
               <div class="col-8">
-              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Confirm Password</div>
               <div class="col-8">
-              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -66,20 +66,20 @@
     <div class="row m-1">
             <div class="col">Email</div>
               <div class="col-8">
-              <input data-id="email" data-focus="2" data-field="email" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"  data-focus="2" data-field="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
     <div class="row m-1">
             <div class="col">WhatsApp</div>
               <div class="col-8">
-              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -138,6 +138,11 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Empty user name");
        this.userName.focus();
      }
+    else if(NewUserForm.password.value.length==0){
+       rval=false;
+        NewUserForm.showError("Empty password");
+       this.password.focus();
+     }
     else if(NewUserForm.password.value.length<5){
      rval=false;
       NewUserForm.showError("Password must be more than 4 characters");
@@ -146,8 +151,13 @@ NewUserForm.validate=function(){
   else if(this.password.value!=this.cnfrmPassword.value) {
    rval=false;
     NewUserForm.showError("Password and confirm password must be same");
-                         
+     this. cnfrmPassword.focus();                   
    }
+   else if(NewUserForm.storeName.value.length==0){
+       rval=false;
+        NewUserForm.showError("Specify store name or company name");
+       this.storeName.focus();
+     }
    return rval;                  
                    
 }
