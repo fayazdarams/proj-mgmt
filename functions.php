@@ -731,14 +731,16 @@ case "accountdetails":
             if($ct==1){
                $u->clearCookies();
                echo '{"success":true ,"message":"Password changed successfully!"}';
-            }
-                 
+            }    
             else
                   echo '{"success":false ,"message":"Invalid password"}';
        }
      break;
 
+  case "backupslist":
+    echo  $u->query("SELECT * FROM backups;");
 
+   break;
 
     case "getallitems":
          echo $u->getAllItems();
