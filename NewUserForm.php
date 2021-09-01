@@ -15,6 +15,7 @@
 <div class="row p-2">
 <div class="col-12 text-center  text-primary" style="font-size:1.2em;">
    <b data-id="title">Form for a new user </b>
+   <hr>
   </div>
  </div>
 
@@ -72,7 +73,7 @@
     <div class="row m-1">
             <div class="col">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
@@ -94,7 +95,7 @@
        <div class="col-8"> 
               <input  data-id="databaseHost" type="hidden"  data-field="databaseHost"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div> 
-  
+<hr>
    <div class="row mt-2 mr-2">
      <div class="col-8">
         </div>  
@@ -167,7 +168,7 @@ NewUserForm.validate=function(){
     else if(NewUserForm.mobile.value.length<10){
        rval=false;
         NewUserForm.showError("Enter a Valid Mobile Number !");
-       this.password.focus();
+       this.mobile.focus();
      }
 
  
