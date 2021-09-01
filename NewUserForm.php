@@ -35,13 +35,13 @@
     <div class="row m-1">
             <div class="col">Password</div>
               <div class="col-8">
-              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Confirm Password</div>
               <div class="col-8">
-              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -66,7 +66,7 @@
     <div class="row m-1">
             <div class="col">Email</div>
               <div class="col-8">
-              <input data-id="email" data-focus="2" data-field="email" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" pattern=".+@globex\.com" data-focus="2" data-field="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="row m-1">
