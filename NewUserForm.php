@@ -66,20 +66,24 @@
     <div class="row m-1">
             <div class="col">Email</div>
               <div class="col-8">
+<<<<<<< HEAD
               <input data-id="email"   data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
+=======
+              <input data-id="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"  data-focus="2" data-field="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
+>>>>>>> 2a513479b835026d1ad156b7a480eb51e49e6013
                </div>  
     </div>
     <div class="row m-1">
             <div class="col">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
     <div class="row m-1">
             <div class="col">WhatsApp</div>
               <div class="col-8">
-              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
