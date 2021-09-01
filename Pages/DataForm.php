@@ -43,17 +43,21 @@ class DataForm{
             if(_callback && typeof _callback == "function"){
                 _callback(null);
             }
-
            var nxt=e.target.nextFocusField;
+           if(!nxt)
+               return;
            while(nxt.hasAttribute("disabled") && nxt.nextFocusField)
                 nxt=nxt.nextFocusField;
-          if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
+         // setTimeout(() => {
+              if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
              ref.focusOnTable(nxt);
           else{
             nxt.focus();
             if(nxt.nodeName.toLowerCase()=="input")
             nxt.select();
           }  
+           //  }, 100);   
+         
              
          
         }
@@ -425,6 +429,8 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
      // console.log("as  "+x);
       if (x)
        x = x.getElementsByTagName("div");
+       else
+       return;
       if (e.keyCode == 40) {  // DOWN key
         currentFocus++;
         addActive(x);
@@ -433,6 +439,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
         addActive(x);
       } else if (e.keyCode == 13) {
         e.preventDefault();
+        e.stopPropagation();
         if (currentFocus > -1) {
           if (x) 
           x[currentFocus].onmousedown(event);
