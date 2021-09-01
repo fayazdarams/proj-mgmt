@@ -669,6 +669,7 @@ case "accountdetails":
 
        case "newuser":
          $data=$_REQUEST['data'];
+         $data=$_REQUEST=
          $data["databaseUser"]=getenv("DEFAULT_DATABASE_USER");
          $data["databasePassword"]=getenv("DEFAULT_DATABASE_PASSWORD");
          $data["databaseName"]=getenv("DEFAULT_DATABASE_NAME");
