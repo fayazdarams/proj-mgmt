@@ -167,7 +167,7 @@ NewUserForm.validate=function(){
     else if(NewUserForm.mobile.value.length<10){
        rval=false;
         NewUserForm.showError("Enter a Valid Mobile Number !");
-       this.password.focus();
+       this.mobile.focus();
      }
 
  
