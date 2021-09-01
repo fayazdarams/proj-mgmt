@@ -114,7 +114,7 @@ function logout(){
   ];
   $id=$_COOKIE["usr_i"];
   $pswd=$_COOKIE["usr_h"];
-  $q="DELETE FROM sessions WHERE accountId='".$id."';";
+  $q="DELETE FROM sessions WHERE userId='".$id."';";
   // $res=$this->rawQuery($q);
   // $ct = mysqli_affected_rows($this->con);
     if($this->authWithCookies() && $res=$this->rawQuery($q)){
@@ -132,7 +132,7 @@ function authWithCookies(){
       return false;
   $u=$_COOKIE["usr_i"];   // user id
   $v=$_COOKIE["usr_s"];    /// user session
-       if ( $res= $this->rawQuery("SELECT * from sessions WHERE accountId='".$u."' AND value='". $v ."';")){
+       if ( $res= $this->rawQuery("SELECT * from sessions WHERE userId='".$u."' AND value='". $v ."';")){
            $count=mysqli_num_rows($res);
            $row=false;
             if($count>0)
