@@ -21,8 +21,17 @@ public $defaultDatabaseName;
   
   function initUserConnection(){
     if(isset($_COOKIE["d_h"]) && isset($_COOKIE["d_u"]) && isset($_COOKIE["d_p"]) && isset($_COOKIE["d_n"])){
-    if( ( $this->con=@mysqli_connect($_COOKIE["d_h"], $_COOKIE["d_u"],$_COOKIE["d_p"]) ) or die ("Can not connect to the default database server: " ))
-      mysqli_select_db($this->con,$_COOKIE["d_n"]) or die ("Can not select default Database!" );
+
+     // $hash=$User::encrypt($hash);  
+     // $id=$User::encrypt($id);
+      //$sessionValue=User::decrypt($sessionValue);
+      $databaseHost=User::decrypt($_COOKIE["d_h"]); 
+      $databaseUser=User::decrypt($_COOKIE["d_u"]);
+      $databasePasswd=User::decrypt($_COOKIE["d_p"]);  
+      $databaseName=User::decrypt($_COOKIE["d_n"]); 
+
+    if( ( $this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) ) or die ("Can not connect to the default database server: " ))
+      mysqli_select_db($this->con,$databaseName) or die ("Can not select default Database!" );
       return true;
     }
   else 
@@ -78,8 +87,16 @@ function loginWithUsernamePassword($uname,$pswd){
               $createdOn=date("Y-m-d H:i:s",time());
               $validUpTo=date("Y-m-d H:i:s",time()+  (43200));
               $sessionValue=hash("sha256",$id.$hash.$createdOn);    //// CREATE NEW SESSION
+
                  if($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")){
-                    setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                   // setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+                   //  $hash=$User::encrypt($hash);  
+                    $id=User::encrypt($id);
+                   // $sessionValue=User::encrypt($sessionValue);
+                    $databaseHost=User::encrypt($databaseHost); 
+                    $databaseUser=User::encrypt($databaseUser);
+                    $databasePasswd=User::encrypt($databasePasswd);  
+                    $databaseName=User::encrypt($databaseName); 
                     setcookie("usr_i", $id, time() + (43200), "/");
                     setcookie("usr_s", $sessionValue, time() + (43200), "/");
                     setcookie("d_h",  $databaseHost, time() + (43200), "/"); 
@@ -91,19 +108,14 @@ function loginWithUsernamePassword($uname,$pswd){
                  }
                                                               
             }
-             else {
-               // $response["verified"]=false;
+             else 
                 $response["message"]="Invalid credentials!";
-                }
+                
           } 
           else {
-         // $response["verified"]=false;
           $response["message"]=$this->error();
         }
-          
-      //   }
-      //   else 
-      //   $response["message"]="Error";
+    
          echo json_encode($response);
 }
 
@@ -113,10 +125,8 @@ function logout(){
     "redirect" => ""
   ];
   $id=$_COOKIE["usr_i"];
-  $pswd=$_COOKIE["usr_h"];
+  $id=User::decrypt($id);
   $q="DELETE FROM sessions WHERE userId='".$id."';";
-  // $res=$this->rawQuery($q);
-  // $ct = mysqli_affected_rows($this->con);
     if($this->authWithCookies() && $res=$this->rawQuery($q)){
       $this->clearCookies();
       $response["success"]=true;
@@ -126,12 +136,48 @@ function logout(){
 
 }
 
+function updatePassword( $oldPassword, $newPassword, $confirmPassword){
+  $id=$_COOKIE['usr_i'];
+  $id=User::decrypt($id);
+ // $oldPassword=$_REQUEST["oldPswd"];
+ // $newPassword=$_REQUEST["newPswd"];
+ // $confirmPassword=$_REQUEST["confirmPswd"];
+    
+   if ( strcmp( $newPassword, $confirmPassword)){
+        return '{"success":false,"message":"New Password does not match with confirm password"}';
+     }
+     else if(! strcmp( $oldPassword, $newPassword))
+     return '{"success":false,"message":"New Password and Old password can\'t be same"}';
+   else
+   {
+     $oldPassword = hash("sha256", $oldPassword);
+     $newPassword = hash("sha256", $newPassword);
+        $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."';";
+         $err= $this->rawQuery($q);
+          $ct=mysqli_affected_rows($this->getConnection());
+       if(!$err) {
+        return $this->error();
+        
+       }
+           
+        if($ct==1){
+           $this->logout();
+           return '{"success":true ,"message":"Password changed successfully!"}';
+        }    
+        else
+           return '{"success":false ,"message":"Invalid password"}';
+   }
+
+}
+
 
 function authWithCookies(){
    if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_s"])))
       return false;
   $u=$_COOKIE["usr_i"];   // user id
   $v=$_COOKIE["usr_s"];    /// user session
+  $u=User::decrypt($u);
+  //$v=User::decrypt($v);
        if ( $res= $this->rawQuery("SELECT * from sessions WHERE userId='".$u."' AND value='". $v ."';")){
            $count=mysqli_num_rows($res);
            $row=false;
@@ -156,7 +202,7 @@ function authWithCookies(){
    }
 
    function clearCookies(){
-    setcookie("usr_h", "", time() - (43200), "/"); // 86400 = 1 day
+    setcookie("usr_s", "", time() - (43200), "/"); // 86400 = 1 day
     setcookie("usr_i", "", time() - (43200), "/");
     setcookie("d_h", "", time() - (43200), "/"); 
     setcookie("d_u", "", time() - (43200), "/"); 
@@ -164,6 +210,24 @@ function authWithCookies(){
     setcookie("d_n",  "", time() - (43200), "/"); 
 
    }
+
+   public static $ciphering = "AES-128-CTR";
+   public static $encryption_iv = '1234567891011121';
+   public static $encryption_key = '_cookiesKey_';
+   function encrypt($str){
+   // $iv_length = openssl_cipher_iv_length($ciphering);
+    $options = 0;
+    $encryption = openssl_encrypt($str, User::$ciphering,User::$encryption_key, $options,  User::$encryption_iv);
+    return $encryption;
+    }
+    
+    function decrypt($str){
+    //$iv_length = openssl_cipher_iv_length($ciphering);
+    $options = 0;
+    $encryption = openssl_decrypt($str,  User::$ciphering, User::$encryption_key, $options,  User::$encryption_iv);
+    return $encryption;
+    }
+
 
 
    function getAllItems(){
