@@ -73,7 +73,7 @@
     <div class="row m-1">
             <div class="col">Mobile</div>
               <div class="col-8">
-              <input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+              <input data-id="mobile" data-focus="2"  data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
   
@@ -213,4 +213,14 @@ NewUserForm.submitForm=function(){
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+<style>
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+input[type="number"] {
+-moz-appearance: textfield;
+}
+</style>
 </html>
