@@ -6,24 +6,31 @@
         $index=0;
 
         $today = '"' . date("Y-m-d",time()) . '"';    
-
-
-        $configFile="/home/cqjkgznz/user.ini";
-
+        
+        $environment="test";
+        $newline='</br>'; 
+        $configFile="C:\\xampp\htdocs\busy\user.ini";
+        
+        if (file_exists("/home/cqjkgznz/user.ini"))  // Production Environment
+        {    
+            $environment="production";
+            $newline="\n";
+            $configFile="/home/cqjkgznz/user.ini";
+        }
         if (! ($config = parse_ini_file($configFile) ) )
         {        
-            echo "Error reading file user.ini";
+            echo $newline . 'Error reading file user.ini'; // On production this will send  mail to admin only
             return;
         }
-
-
+       
         $defaultDatabaseHost=$config['DEFAULT_DATABASE_HOST'];
         $backupDatabaseUser=$config['BACKUP_DATABASE_USER'];
         $backupDatabasePassword=$config['BACKUP_DATABASE_PASSWORD'];
         $defaultDatabaseName=$config['DEFAULT_DATABASE_NAME'];
         $backUpPath=$config['BACKUP_PATH'];
         $ExpireDays=$config['EXPIRE_DAYS'];
-        $fileExpireDays='-' . $fileExpireDays . 'DAYS';
+        
+        $fileExpireDays='-' . $ExpireDays . 'DAYS';
         $backupfile="";
         $records=array();
 
@@ -45,7 +52,7 @@
             if (filemtime($file) > $expire)
                 continue;
         unlink($file);
-        echo  $file . " deleted!\n";
+        echo  $newline . $file . ' deleted!'; //On production this will send  mail to admin only
         
         } //END Remove old files
 
@@ -56,109 +63,172 @@
         {
             if (mysqli_select_db($con,$defaultDatabaseName) )
             {
-                $q="SELECT distinct databaseHost,databaseName from auth;" ;
+                $q="SELECT distinct  databaseHost,databaseName from auth;" ;
                 if($res= mysqli_query($con,$q))
                 {
-                    // mysqli_close($con);
                         if(($count=mysqli_num_rows($res))>0)
                         {
                             while($record = mysqli_fetch_array($res,MYSQLI_ASSOC))
-                            array_push($records,$record);
+                            {
+                                $q="select distinct email from auth where databaseHost = '" . $record["databaseHost"] . "' and databaseName = '" . $record["databaseName"] ."';";
+                                if($res= mysqli_query($con,$q))
+                                {
+                                    $first=0;
+                                    $emailAddresses = "";
+                                    while ($email = mysqli_fetch_array($res,MYSQLI_ASSOC))
+                                    {
+                                        if  ($first)
+                                            $emailAddresses = $emailAddresses . ',';
+                                        $emailAddresses = $emailAddresses .  $email["email"];
+                                        $first++;
+                                        
+                                    }
+                                }
+                                $record["email"]=$emailAddresses;
+                                array_push($records,$record);
+                              
+                            }
+                                                        
                             foreach($records as $row)
                             {
-                                    // $id=$row["id"];
-                                    $success=1;
+                                    $error=0;
+                                    $to = $row["email"];
+                                    $subject = "Backup";
+                                    $header = "From:backupmanager@billsoft.xyz \r\n";
+                                    $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
+                                    $header .= "MIME-Version: 1.0\r\n";
+                                    $header .= "Content-type: text\r\n";
+                                    $message = "";
                                     $databaseHost=$row["databaseHost"];                               
                                     $databaseName=$row["databaseName"];
-                                    $backupFile= $backUpPath . "/" . date("d-m-Y",time()) . hash("sha256",$databaseName ."salt".time());
+                                    $backupFile= $backUpPath  . date("d-m-Y",time()) . hash("sha256",$databaseName ."salt".time());
                                     $zipFile= $backupFile . ".gz";
                                     $encryptedFile= $zipFile . ".enc";
                                     
-                                    //exec("/usr/bin/mysqldump  --defaults-file=/home/cqjkgznz/.my.cnf --routines -h $databaseHost $databaseName", $arrayOutput,$ret);
-                                    
-                                    //$cmd="/usr/bin/mysqldump  --defaults-file=/home/cqjkgznz/.my.cnf--routines -h $databaseHost $databaseName | openssl enc -aes-256-cbc -k crypto | gzip > $backupFile"; // This encryption is  vulnerable to padding oracle attacks.
-                                    
-                                    $cmd="/usr/bin/mysqldump  --defaults-file=/home/cqjkgznz/sqldump.ini --routines -h  $databaseHost $databaseName > $backupFile"; 
+                                    if ( $environment == 'production')
+                                        $cmd="/usr/bin/mysqldump  --defaults-file=/home/cqjkgznz/sqldump.ini  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile"; 
+                                    else //Development,Test  Environment
+                                        $cmd="C:\\xampp\mysql\bin\mysqldump.exe  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile";  
                                     system($cmd,$ret);
                                     
                                     
                                     if ($ret) 
                                     {
-                                            echo 'backup of ' .   $databaseName . '@'  . $databaseHost  . ' failed!! error code: ' . $ret . '\n';
-                                            $success=0;
-                                            $error++;
+                                        
+                                        echo  $newline . 'backup of ' .   $databaseName . '@'  . $databaseHost  . ' failed!! error code: ' . $ret ;
+                                        $message = 'backup of ' .   $databaseName . '@'  . $databaseHost  . ' failed!! error code: ' . $ret ;
+                                        $error++;
                                     }
                                     else
                                     {
+                                        if ( $environment == 'production')
+                                        {
+                                            $cmd="gzip $backupFile" ; //This will add .gz to  $backupFile
+                                        }
+                                        else
+                                        {   
+                                            $cmd='"c:\Program Files\\7-Zip\\7z.exe"  a ' .  $zipFile . ' ' . $backupFile;
+                                            
+                                        }
                                         
-                                        $cmd="gzip $backupFile" ; //This will add .gz to  $backupFile
                                         system($cmd,$ret);
+                                        
                                         if ($ret) 
                                         {
-                                            echo 'Compression failed for ' .  $backupFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret . '\n';
-                                            $success=0;
+                                            echo $newline . 'Compression failed for ' .  $backupFile . ' for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret ;
+                                            $message= 'Compression failed for ' .  $backupFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret ;
                                             $error++;
                                         }
                                         else
                                         {
                                             
-                                            $cmd="openssl enc -e -aes-256-cbc -in $zipFile -out $encryptedFile -k cryptalgo" ; // This encryption is  vulnerable to padding oracle attacks.
+                                            if ( $environment == 'production')
+                                            {
+                                                $cmd="openssl enc -e -aes-256-cbc -in $zipFile -out $encryptedFile -k cryptalgo" ; // This encryption is  vulnerable to padding oracle attacks.
+                                                
+                                            }
+                                            else
+                                                $cmd='"C:\Program Files\Git\usr\bin\openssl.exe" ' .  'aes-256-cbc -in ' . $zipFile . ' -out ' . $encryptedFile . ' -k cryptalgo';
                                             system($cmd,$ret);
                                             if ($ret) 
                                             {
-                                                echo 'Encryption failed for ' .  $zipFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret . '\n';
-                                                $success=0;
+                                                echo $newline . 'Encryption failed for ' .  $zipFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret;
+                                                $message='Encryption failed for ' .  $zipFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret;
                                                 $error++;
                                             
                                             }
-                                            else
+                                            else    //All went Ok 
+                                            {
+                                                unlink($backupFile); //Remove the intermediatory  file 
                                                 unlink($zipFile); //Remove the intermediatory  file 
+                                                $con=mysqli_connect($databaseHost,$backupDatabaseUser,$backupDatabasePassword); 
+                                                if($con)
+                                                {
+                                                    if (mysqli_select_db($con,$databaseName) )
+                                                    { 
+                                                        $file='"' . $encryptedFile . '"';
+                                                        $str.=$today . "," . $file ; 
+                                                        $q="INSERT INTO backups VALUES($str)";
+                                                        if(!(mysqli_query($con,$q)))
+                                                        {
+                                                            echo $newline . 'Insert Failed...' .mysqli_error($con);
+                                                            $message='Insert Failed...' .mysqli_error($con);
+                                                            $error++;
+                                                        }
+                                                            
+                                                            
+                                                            
+                                                        $q="delete from backups where date <  DATE_SUB(CURDATE(), INTERVAL $ExpireDays DAY) ;";
+                                                        if(!(mysqli_query($con,$q)))
+                                                        {
+                                                            echo $newline . 'Could not delete records before ' . $ExpireDays . ' days. Error Code: ' . mysqli_error($con);
+                                                            $message='Could not delete records before ' . $ExpireDays . ' days. Error Code: ' . mysqli_error($con);
+                                                            $error++;
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                            echo $newline . 'Failed to select database: ' . $databaseName;
+                                                            $message='Failed to select database: ' . $databaseName;
+                                                            $error++;
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    echo $newline . 'Failed to connect ' . $databaseName . '@'  . $databaseHost  . '. error code: '  . mysqli_connect_errno();
+                                                    $message='Failed to connect ' . $databaseName . '@'  . $databaseHost  . '. error code: '  . mysqli_connect_errno();
+                                                    $error++;
+                                                }
+                                                    
+                                            }
                                               
                                         }
                                             
                                             
                                     }
-                                  
-                                        
-                                    if ($success)
+                                    
+                                    if(!$error)
                                     {
-                                            if($index>0)
-                                                    $str.=",";
-                                            $file='"' . $zipFile . '"';
-                                            $str.=$today . "," . $file ; 
-                                            $index++;
+                                        $message="your database backup is successfull";
+                                        echo $newline . $message;
+                                        if ( $environment == 'production')
+                                            mail($to,$subject,$message,$header);
                                     }
-                                    
-                            }
-                                    
-                            if(!$error)
-                                    echo "backup successfull";
                                 
-                            if ( strlen($str) )
-                            {
-                                    $q="INSERT INTO backups VALUES($str)";
-                                    if(!(mysqli_query($con,$q)))
-                                            echo "Insert Failed..." .mysqli_error($con);
-                                    
-                                    $q="delete from backups where date <  DATE_SUB(CURDATE(), INTERVAL $ExpireDays DAY) ;";
-                            
-                                    if(!(mysqli_query($con,$q)))
-                                            echo "Could not delete records before " . $ExpireDays . " days. Error Code: ".mysqli_error($con);
                             }
                             
-                        
                         }
                         else
-                            echo "No Databases found!!" .mysqli_error($con);
+                            echo "No Databases found!!" .mysqli_error($con); ////On production this will send  mail to admin only
                 }
                 else
-                    echo "Query Failed: " .mysqli_error($con);
+                    echo "Query Failed: " .mysqli_error($con); ////On production this will send  mail to admin only
             }
             else
-                echo "Failed to select default database: " ;
+                echo "Failed to select default database: " ; ////On production this will send  mail to admin only
         }
         else
-            echo 'Failed to connect ' . $defaultDatabaseName . '@'  . $defaultDatabaseHost  . "error code:"  . mysqli_connect_errno();
+            echo 'Failed to connect ' . $defaultDatabaseName . '@'  . $defaultDatabaseHost  . " error code: "  . mysqli_connect_errno(); //On production this will send  mail to admin only
         
 ?>
 
