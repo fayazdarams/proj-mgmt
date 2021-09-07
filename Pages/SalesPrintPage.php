@@ -65,19 +65,18 @@
 
   <tr>
     <td colspan="10" height="28">
-      <table style="box-sizing:border-box;margin:10px;font-size:1.2em;" width="60%" border="0" cellspacing="0" cellpadding="0">
+      <table style="box-sizing:border-box;margin:10px;font-size:1.2em;" width="80%" border="0" cellspacing="0" cellpadding="0">
         <tr>
-        <td height="25" colspan="2"><strong>Party Details: </strong></td>
+        <td align="left" height="25" colspan="2"><strong>Party Details: </strong></td>
       </tr>
         <tr>
-        <td  width="40%" height="25"><strong>Name :</strong></td>  <td width="75%" data-id="partyName">Samsung</td>
+        <td align="left" width="40%" height="25"><strong>Name :</strong></td>  <td align=left data-id="partyName">Samsung</td>
       </tr>
       <tr>
-        <td  width="40%" height="25"><strong>Address :</strong></td>  <td width="75%" data-id="partyAddress">KP Roas</td>
+        <td align="left"  height="25"><strong>Address :</strong></td> <td align="left" data-id="partyAddress">KP Roas</td>
       </tr>
-
       <tr>
-        <td  width="40%" height="25"><strong>Cell :</strong></td>  <td width="75%" data-id="partyCell">4567</td>
+        <td align="left" width="40%" height="25"><strong>Cell :</strong></td>  <td align="left" data-id="partyCell">4567</td>
       </tr>  
     </table></td>
     <td colspan="10" align="right">
