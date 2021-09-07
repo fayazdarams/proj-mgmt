@@ -212,8 +212,8 @@ SalesForm.onPrint=function(){
                 response=JSON.parse(response);
                 var prevDetails={
                   "newSale" : isNewSale,
-                  "credit":Number(response.party.credit),
-                  "debit": Number(response.party.debit),
+                  "credit":Number(response.party.credit)+Number(response.party.openingBalanceCr),
+                  "debit": Number(response.party.debit)+Number(response.party.openingBalanceDr),
                   "lastPayment" :  Number(response.party.lastPayment)
                 };
                 prevDetails.netBalance= Math.abs(prevDetails.debit-prevDetails.credit);
