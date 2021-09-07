@@ -64,7 +64,7 @@
         {
             if (mysqli_select_db($con,$defaultDatabaseName) )
             {
-                $q="SELECT distinct  databaseHost,databaseName from auth;" ;
+                $q="SELECT distinct  databaseHost,databaseName from auth order by  databaseHost,databaseName;" ;
                 if($res= mysqli_query($con,$q))
                 {
                         if(($count=mysqli_num_rows($res))>0)
@@ -98,18 +98,26 @@
                                                         
                             foreach($records as $row)
                             {
-                                    echo $newline . $row["databaseName"] . '@' .  $row["databaseHost"]  . $newline ;
                                     $error=0;
                                     $to = $row["email"];
                                     $message = "";
                                     $databaseHost=$row["databaseHost"];                               
                                     $databaseName=$row["databaseName"];
-                                    $backupFile= $backUpPath  . date("d-m-Y",time()) . hash("sha256",$databaseName ."salt".time());
+                                    if ( $environment == 'production')
+                                              $backupDir=$backUpPath.$databaseName.'/'; 
+                                    else
+                                              $backupDir=$backUpPath.$databaseName.'\\'; 
+                                    
+                                    if (! (is_dir($backupDir)) )
+                                            mkdir($backupDir, 0755, true);
+                                    
+                                    
+                                    $backupFile= $backupDir  . date("d-m-Y",time()) . hash("sha256",$databaseName ."salt".time());
                                     $zipFile= $backupFile . ".gz";
                                     $encryptedFile= $zipFile . ".enc";
                                     
                                     if ( $environment == 'production')
-                                        $cmd="/usr/bin/mysqldump  --defaults-file=/home/cqjkgznz/sqldump.ini  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile"; 
+                                        $cmd="/usr/bin/mysqldump  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile"; 
                                     else //Development,Test  Environment
                                         $cmd="C:\\xampp\mysql\bin\mysqldump.exe  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile";  
                                     system($cmd,$ret);
@@ -131,7 +139,7 @@
                                         }
                                         else
                                         {   
-                                            $cmd='"c:\Program Files\\7-Zip\\7z.exe"  a ' .  $zipFile . ' ' . $backupFile;
+                                            $cmd='"c:\Program Files\\7-Zip\\7z.exe "  a ' .  $zipFile . ' ' . $backupFile . ' > NUL:';
                                             
                                         }
                                         
