@@ -4,10 +4,11 @@ header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
 
   $u=new User(); 
-   if(!$u->initUserConnection() || ! $u->authWithCookies()){
-    header("Location: ../index.php");
-    exit();
-    }
+  $u->initConnection() ;
+  if(! $u->authWithCookies() || !$u->initUserConnection() ){
+        header("Location: ../index.php");
+        exit();
+  }
  
 
 ?>

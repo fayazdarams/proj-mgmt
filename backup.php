@@ -106,7 +106,7 @@
                                     if ( $environment == 'production')
                                               $backupDir=$backUpPath.$databaseName.'/'; 
                                     else
-                                              $backupDir=$backUpPath.$databaseName.'\\'; 
+                                              $backupDir=$backUpPath.$databaseName.'\\\\'; 
                                     
                                     if (! (is_dir($backupDir)) )
                                             mkdir($backupDir, 0755, true);
@@ -115,7 +115,7 @@
                                     $backupFile= $backupDir  . date("d-m-Y",time()) . hash("sha256",$databaseName ."salt".time());
                                     $zipFile= $backupFile . ".gz";
                                     $encryptedFile= $zipFile . ".enc";
-                                    
+                                                                      
                                     if ( $environment == 'production')
                                         $cmd="/usr/bin/mysqldump  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile"; 
                                     else //Development,Test  Environment
@@ -188,6 +188,7 @@
                                                         
                                                         
                                                         $q="INSERT INTO backups VALUES($str)";
+                                                        
                                                         
                                                         if(!(mysqli_query($con,$q)))
                                                         {
