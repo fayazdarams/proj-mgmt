@@ -363,7 +363,20 @@ break;
          $sale=$u->rawQuery("SELECT  DATE_FORMAT(sales.dateTimestamp, '%d-%m-%Y') as date, sales.* FROM sales WHERE id=$vno");
             if($sale && $sale=mysqli_fetch_array($sale,MYSQLI_ASSOC)){
                $accountId=$sale["accountId"];
-               $party=$u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
+               $party=$u->rawQuery("
+                  SELECT 
+                  IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
+                  IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
+                  IFNULL(CEIL(SUM(lastpayment.amount)),0) AS 'lastPayment', 
+                  accounts.* FROM accounts
+                  LEFT JOIN 
+                  account_ledger 
+                  ON accounts.id = account_ledger.accountId
+                  LEFT JOIN 
+                  lastpayment
+                  ON accounts.id=lastpayment.accountId    
+                  WHERE 
+                  accounts.id=$accountId");
                if($party && mysqli_num_rows($party)>0)
                    $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
                $salesDetail=$u->query("
@@ -642,11 +655,15 @@ case "accountdetails":
        //  if(!isSet($_REQUEST["type"]))
          $q="SELECT 
          IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
-         IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit', 
+         IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
+         IFNULL(CEIL(SUM(lastpayment.amount)),0) AS 'lastPayment', 
          accounts.* FROM accounts
          LEFT JOIN 
          account_ledger 
-         ON accounts.id = account_ledger.accountId 
+         ON accounts.id = account_ledger.accountId
+         LEFT JOIN 
+         lastpayment
+         ON accounts.id=lastpayment.accountId    
          WHERE accounts.name LIKE '%$key%' GROUP BY id ORDER BY accounts.name LIMIT 10";
          $rs= $u->query($q); 
         // $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;"); 
@@ -706,39 +723,27 @@ case "accountdetails":
 
 
    case  'updatepassword':
-      $id=$_COOKIE['usr_i'];
+     // $id=$_COOKIE['usr_i'];
       $oldPassword=$_REQUEST["oldPswd"];
       $newPassword=$_REQUEST["newPswd"];
       $confirmPassword=$_REQUEST["confirmPswd"];
-        
-       if ( strcmp( $newPassword, $confirmPassword)){
-            echo '{"success":false,"message":"New Password does not match with confirm password"}';
-         }
-         else if(! strcmp( $oldPassword, $newPassword))
-         echo '{"success":false,"message":"New Password and Old password can\'t be same"}';
-       else
-       {
-         $oldPassword = hash("sha256", $oldPassword);
-         $newPassword = hash("sha256", $newPassword);
-            $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."';";
-             $err= $u->rawQuery($q);
-              $ct=mysqli_affected_rows($u->getConnection());
-           if(!$err) {
-            echo $u->error();
-            return;
-           }
-               
-            if($ct==1){
-               $u->clearCookies();
-               echo '{"success":true ,"message":"Password changed successfully!"}';
-            }    
-            else
-                  echo '{"success":false ,"message":"Invalid password"}';
-       }
+      echo $u->updatePassword( $oldPassword, $newPassword,$confirmPassword);
+   
      break;
 
   case "backupslist":
-    echo  $u->query("SELECT * FROM backups;");
+    echo  $u->query("SELECT * FROM backups ORDER BY date DESC;");
+
+   break;
+   case "downloadfile":
+      $path= $_REQUEST["link"];  //"backups/my.zip";
+      $fileName=basename($path);
+      header("Content-Type: application/octet-stream");
+      header("Content-Transfer-Encoding: Binary");
+      header('Content-disposition: attachment; filename="file.gzip"'); 
+      header("fileName:$fileName"); 
+     // echo "path:" . $path;
+      echo readfile($path);
 
    break;
 

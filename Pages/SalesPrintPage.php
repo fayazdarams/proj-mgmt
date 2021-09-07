@@ -33,13 +33,26 @@
 
 </style>
 
-<table style="box-sizing:border-box; border:1px solid #707070;" width="100%" border="0" cellspacing="0" cellpadding="0">
+<table style="box-sizing:border-box; border:1px solid #707070;font-family:sans-serif;" width="100%"  cellspacing="0" cellpadding="0">
+    <colgroup>
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+        <col width="5%"><col width="5%">
+    </colgroup>
+
 <thead>
-<tr>
-    <td height="" style="text-align:center;" colspan="2">
-          <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
-        </td>
-  </tr>
+ <tr>
+    <td style="text-align:center;" colspan="20">
+      <strong  style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
+    </td>
+ </tr>
      <!--
        <tr>
             <td style="text-align:center;" colspan="2" >
@@ -51,10 +64,10 @@
   
 
   <tr>
-    <td width="61%" height="28">
-        <table style="box-sizing:border-box;margin:10px;font-size:1.2em;" width="60%" border="0" cellspacing="0" cellpadding="0">
+    <td colspan="10" height="28">
+      <table style="box-sizing:border-box;margin:10px;font-size:1.2em;" width="60%" border="0" cellspacing="0" cellpadding="0">
         <tr>
-        <td  width="40%" height="25"><strong>Party Details: </strong></td>  <td width="75%"></td>
+        <td height="25" colspan="2"><strong>Party Details: </strong></td>
       </tr>
         <tr>
         <td  width="40%" height="25"><strong>Name :</strong></td>  <td width="75%" data-id="partyName">Samsung</td>
@@ -67,7 +80,7 @@
         <td  width="40%" height="25"><strong>Cell :</strong></td>  <td width="75%" data-id="partyCell">4567</td>
       </tr>  
     </table></td>
-    <td width="39%" align="right">
+    <td colspan="10" align="right">
         <table style="box-sizing:border-box; margin:10px;font-size:1.2em;" width="70%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                  <td height="25" align="left" ><strong>Invoice No : </strong></td>
@@ -87,83 +100,78 @@
 </thead>
 
 
-
-
   
-  <tr>
-    <td style="padding:0px;" height="28" colspan="2">
-    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+   <!-- 
+       <table  style="table-layout: fixed;" width="100%" border="0" cellspacing="0" cellpadding="0">
+-->   
     <thead>
-    <tr colspan="2" width="100%" data-id="headerkkk">
-        <td width="6%" height="28" class="invoice-item-heading"><strong>S.NO</strong></td>
-        <td width="35%" class="invoice-item-heading"><strong>ITEM DESCRIPTION </strong></td>
-        <td width="8%" class="invoice-item-heading"><strong>QUANTITY</strong></td>
-        <td width="7%" class="invoice-item-heading"><strong>UNIT</strong></td>
-        <td width="9%" class="invoice-item-heading"><strong>PRICE</strong></td>
-        <td width="10%" class="invoice-item-heading"><strong>AMOUNT</strong></td>
+    <tr data-id="headerkkk">
+        <td colspan="1"  height="28" class="invoice-item-heading"><strong>S.NO</strong></td>
+        <td colspan="8"  class="invoice-item-heading"><strong>ITEM DESCRIPTION </strong></td>
+        <td colspan="2"  class="invoice-item-heading"><strong>QUANTITY</strong></td>
+        <td colspan="2" class="invoice-item-heading"><strong>UNIT</strong></td>
+        <td colspan="3"  class="invoice-item-heading"><strong>PRICE</strong></td>
+        <td colspan="4"  class="invoice-item-heading"><strong>AMOUNT</strong></td>
       </tr>
-</thead>
-   
+     </thead>
+  
     <tr data-id="header">
-         </tr>
-     
+      </tr>
       <tr data-id="footer" height="35">
-          <td width="100%" colspan="4" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
-          
-          <td colspan="2" class="invoice-item-heading"><strong data-id="total">86767</strong></td>
+          <td  colspan="13" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
+          <td colspan="7" class="invoice-item-heading"><strong data-id="total">86767</strong></td>
      </tr> 
 
-     
-    </table>
+   <!-- </table>
+-->
        
-    </td>
-  </tr>
+   
   <tr>
-    <td style="padding:10px" height="28" ;>
+    <td colspan="12" style="padding:10px">
        <div style=font-size:1.2em;>Total Payable Amount:</div>
        <div data-id="amountInFigures"></div> 
      </td>
-    <td style="padding:5px;" height="28";>
+    <td colspan="8" style="padding:5px;">
             <table  style= font-size:1.4em width="100%" border="0" cellspacing="0" cellpadding="0">
-            <tr>
-                <td height="29">Discount </td>
-                <td align="left" data-id="discount">200</td>
+              <tr>
+                <td >Discount </td><td align="left" data-id="discount">200</td>
               </tr> 
               <tr>
-                <td height="29">Net Amount </td>
-                <td align="left" data-id="netAmount">200</td>
+                <td >Net Amount </td><td align="left" data-id="netAmount">200</td>
               </tr> 
-            <tr>
-                <td height="29">GST </td>
-                <td align="left" data-id="gst">200</td>
-              </tr>
-             
               <tr>
-                <td height="29">Grand Total</td>
-                <td align="left" data-id="grandAmount">200</td>
+                <td>GST </td><td align="left" data-id="gst">200</td>
               </tr>
-
-            
+              <tr>
+                <td >Grand Total</td> <td align="left" data-id="grandAmount">200</td>
+              </tr>
             </table>
-  </td>
+     </td>
   </tr>
-  <tr style="border-top:1px solid #c8c8c8">
-    <td height="28" rowspan="2" colspan="1">
-         <u class="ml-1">Terms and Conditions</u><br>
-          <span class="ml-2">E.& O.E.</span> 
-        <ul>
-         <li>Goods once sold will not be taken back.</li>
-         <li>Subject to 'Anantnag' Jurisdiction only.</li>
-       </ul>
-
-    </td>
-    <td style="border-left:1px solid #c8c8c8" rowspan="1" colspan="1">------------</td> 
+  <tr style="border-top:1px solid #c8c8c8;">
+        <td colspan="8">
+            <u class="ml-1">Terms and Conditions</u><br>
+              <span class="ml-2">E.& O.E.</span> 
+            <ul>
+            <li>Goods once sold will not be taken back.</li>
+            <li>Subject to 'Anantnag' Jurisdiction only.</li>
+          </ul>
+        </td>
+        <td colspan="12" style="border-left:1px solid #c8c8c8;">
+          <div class="row">
+            <div class="col text-center offset-0" data-id="lastPayment"> 
+            </div>
+            <div class="col text-center offset-0" data-id="lastBalance"> 
+            </div>
+           <!-- <div class="col text-center offset-0" data-id="thisBill"> 
+            </div> -->
+            <div class="col text-center offset-0" data-id="netBalance"> 
+            </div> 
+          </div> 
+          <div class="p-1 text-center" style="border-top:1px solid #c8c8c8;">Authorised Signatory </div>  
+        </td> 
   </tr>
-   <tr>
-   <td style="border-left:1px solid #c8c8c8"  rowspan="1" colspan="1" align="center">Authorised Signatory</td>   
-</tr>
  
-  
 </table>
 </div>
 
@@ -186,11 +194,12 @@ SalesPrintPage.init=function(){
 
 SalesPrintPage.populate=function(obj){
 
-  var party,sale,salesDetail,salesSundry;
+  var party,sale,salesDetail,salesSundry,prevDetails;
       party=obj.party;  
       sale=obj.sale;
       salesDetail=obj.salesDetail;
-      salesSundry=obj.salesSundry;    
+      salesSundry=obj.salesSundry;
+      prevDetails=obj.prevDetails;    
                                
    this.header;
  var total=0;  
@@ -278,12 +287,12 @@ SalesPrintPage.populate=function(obj){
               }
               var tr=document.createElement("TR");
               tr.setAttribute("class","invoice-item_temp");
-              str='<td align="center" class="invoice-item">'+ sno +'</td>';
-              str+='<td class="invoice-item">'+ row.printName+"</td>";
-              str+='<td align="center" class="invoice-item">'+ row.quantity+"</td>";
-              str+='<td align="center" class="invoice-item">'+ row.unitName+"</td>";
-              str+='<td align="center" class="invoice-item">'+ row.price+"</td>";
-              str+='<td class="invoice-item">'+ row.amount+"</td>"; 
+              str='<td colspan="1" align="center" class="invoice-item">'+ sno +'</td>';
+              str+='<td colspan="8" class="invoice-item">'+ row.printName+"</td>";
+              str+='<td colspan="2" align="center" class="invoice-item">'+ row.quantity+"</td>";
+              str+='<td colspan="2" align="center" class="invoice-item">'+ row.unitName+"</td>";
+              str+='<td colspan="3" align="center" class="invoice-item">'+ row.price+"</td>";
+              str+='<td colspan="4" class="invoice-item">'+ row.amount+"</td>"; 
               tr.innerHTML=str;
               SalesPrintPage.header.parentNode.insertBefore(tr,SalesPrintPage.footer);
               //document.body.appendChild(tr);
@@ -320,7 +329,19 @@ SalesPrintPage.populate=function(obj){
    SalesPrintPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
    SalesPrintPage.amountInFigures.innerHTML="<b>Rupees " + numToString(Math.round(grandTotal))+" Only</b>";
    
-   
+   this.lastPayment.innerHTML="";
+   this.lastBalance.innerHTML="";
+   this.netBalance.innerHTML="";
+   if(prevDetails && !prevDetails.isCash){
+      if(prevDetails.newSale){
+        this.lastPayment.innerHTML="[Last Payment]<br> "+prevDetails.lastPayment;
+        var lBalance= Math.abs((prevDetails.debit-Math.round(grandTotal))-prevDetails.credit);
+        var lBalanceSign=(prevDetails.debit-Math.round(grandTotal))>prevDetails.credit?" Dr": " Cr";
+        this.lastBalance.innerHTML="[Last Balance]<br> "+lBalance+lBalanceSign;
+       // this.thisBill.innerHTML="[This Bill]<br> "+Math.round(grandTotal);
+      }
+      this.netBalance.innerHTML="[Net Balance]<br> "+prevDetails.netBalance+prevDetails.netBalanceSign;
+   }
 
 };
     SalesPrintPage.show=function(){

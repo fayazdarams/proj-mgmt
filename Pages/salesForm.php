@@ -114,13 +114,14 @@
          Indicates a successful action
        </div>   
        <div class="text-center m-0">
-      <button data-id="save" type="button" class="btn btn-success">Save</button>
-      <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-      <!--
-      <button data-id="transfer" type="button" class="btn  btn-dark" data-toggle="modal" data-target="#tranferBill">Transfer</button>
-      -->
-      <button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
-      
+         
+          <button data-id="save" type="button" class="btn btn-success">Save</button>
+          <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+          <!--
+          <button data-id="transfer" type="button" class="btn  btn-dark" data-toggle="modal" data-target="#tranferBill">Transfer</button>
+          -->
+          <button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
+        
     </div>
   </div>
    
@@ -201,12 +202,32 @@ SalesForm.onSaveInstanceState=function(){
   this.sundryTable.redraw(true);
 }
 SalesForm.onPrint=function(){
+ 
+  var partyData=SalesForm.account.selectedAutocompleteData;   
+  if(!partyData)
+     return;
   var vno=this.invoice.value;
+  var isNewSale=SalesForm.transferOption._isHidden();
   this.queryServer("../functions.php?action=getsale&vno="+vno)
              .then(function(response){
                 response=JSON.parse(response);
+                var prevDetails={
+                  "isCash" : partyData.name.toLowerCase()=="cash",
+                  "newSale" : isNewSale,
+                  "credit":Number(response.party.credit)+Number(response.party.openingBalanceCr),
+                  "debit": Number(response.party.debit)+Number(response.party.openingBalanceDr),
+                  "lastPayment" :  Number(response.party.lastPayment)
+                };
+                prevDetails.netBalance= Math.abs(prevDetails.debit-prevDetails.credit);
+                prevDetails.netBalanceSign=prevDetails.debit>prevDetails.credit?" Dr":" Cr";
+                response.prevDetails=prevDetails; 
                  showSalesPrintPage(response);
              });
+};
+
+SalesForm.onTransfer=function(){
+    if(this.transferOption._isVisible())
+    $("#tranferBill").modal('show');
 };
 
 SalesForm.onSave=function(){
@@ -224,10 +245,11 @@ SalesForm.onSave=function(){
       // SalesForm.account.selectedAutocompleteData=null;
        this.save.innerHTML="save";
         this.title.innerHTML="NEW SALES VOUCHER";
-        SalesForm.delete_.style.display="none";
+        SalesForm.delete_._hide();
       //  SalesForm.transfer.style.display="none";
-      if(this.account.hasAttribute("disabled"))
-       this.account.removeAttribute("disabled");
+       this.account._enable();
+     // if(this.account.hasAttribute("disabled"))
+     //  this.account.removeAttribute("disabled");
       // if(this.dateTime.hasAttribute("disabled"))
       // this.dateTime.removeAttribute("disabled");
    
@@ -759,11 +781,7 @@ SalesForm.saveSale=function(){
               SalesForm.showSuccess(res.message);
               var vno= SalesForm.invoice.value;
           if(confirm("Print voucher?")){
-            DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
-             .then(function(response){
-                response=JSON.parse(response);
-                 showSalesPrintPage(response);
-             });
+            SalesForm.onPrint();
              }
              SalesForm.clearForm();
               SalesForm.newSale(); 
@@ -849,11 +867,12 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
                 showSalesForm(response);
                 SalesForm.showSuccess(res.message);
                 if(confirm("Print voucher?")){
-            DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
-             .then(function(response){
-                response=JSON.parse(response);
-                 showSalesPrintPage(response);
-             });
+            // DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
+            //  .then(function(response){
+            //     response=JSON.parse(response);
+            //      showSalesPrintPage(response);
+            //  });
+            SalesForm.onPrint();
              }
 
                  
@@ -878,7 +897,7 @@ SalesForm.transferSale=function(party)
       return;
       var vno=this.invoice.value; 
       var accountId=party.id;   
-      console.log(party);
+     // console.log(party);
                 
          SalesForm.sendJSON("../functions.php?action=transfersale&vno="+vno + "&accountId=" + accountId)
          .then(function(res)

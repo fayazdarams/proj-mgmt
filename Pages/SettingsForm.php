@@ -1,4 +1,4 @@
-<div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-1">
+<div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-1" style="min-height:550px;">
     <div class="row p-0">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em;">  <b data-id="title">SETTINGS </b> </div>
     </div>
@@ -12,15 +12,17 @@
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Backups</a>
         </li>
+       <!-- 
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false">Contact</a>
         </li>
+        -->
     </ul>
  
 </div>
 <div >
-<div class="tab-content" id="myTabContent" style="border:1px solid #dee2e6; border-top:0px solid transparent;">
-  <div class="tab-pane fade show active p-2" id="home" role="tabpanel" aria-labelledby="home-tab">
+<div class="tab-content" id="myTabContent" style="border:1px solid #3080FF; border-top:0px solid transparent; ">
+  <div class="tab-pane fade show active p-4" id="home" role="tabpanel" aria-labelledby="home-tab">
   
               <div class="row m-1 mt-0">
                       <div class="col">Old Password</div>
@@ -37,13 +39,15 @@
                     <div class="col-9"><input data-id="confirmPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
               </div>
               <div class="text-center pt-4 pr-4">
-            <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
-            <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+             
+                <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
+                <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+           
         </div>
     
     </div>
-    <div class="tab-pane fade p-2" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-      <div class="" id="backupsTableContainer" style="max-width:500px; margin:auto;">
+    <div class="tab-pane fade p-4" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+      <div class="backupscontainer" data-id="backupsTableContainer" style="">
     </div>
 
    </div>
@@ -107,6 +111,63 @@
          
        
 </div>
+<style type="text/css">
+.nav-tabs {
+    border-bottom: 1px solid #5080FF;
+}
+
+.nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+    color: #3080FF;
+    background-color: #fff;
+    border-color: #5080FF #5080FF #fff;
+   text-shadow: 0px 1px 1px black;
+}
+.nav-link {
+    color: #3080FF;
+}
+.nav-link:hover  {
+  color: #3080FF;
+  border:1px solid transparent;
+}
+
+.my {
+color:#0050EF;
+background-color:rgb(235,235,250);
+font-size:1em;
+border-bottom: 1px solid #C0D0FF;
+margin-top: 0px;
+padding:5px 8px 5px 8px;
+cursor:default;
+    }
+ .my:nth-child(odd) {
+    background-color:rgb(240,240,250);
+}
+
+.my:nth-child(even) {
+    background-color:rgb(245,245,250);
+}   
+.my:hover {
+    background-color:rgb(230,240,250);
+}
+  .my .download {
+    color:#3080FF;
+     padding:3px 8px 3px 8px;
+     display:inline-block;
+     float:right; 
+  }  
+  .my .download:hover {
+    color:red;   
+  }
+  .backupscontainer {
+   border: 1px solid #A0B0FF;
+    height:300px;
+     overflow:auto;
+    padding:0px;
+    border-radius: 5px;
+    max-width:500px; 
+   
+    }
+ </style>
 <script>
 
 
@@ -116,28 +177,28 @@ SettingsForm.init = function()
     this.tabRef=SideBar.settings;
     this.cancel.onclick=function(){eventStack.restoreState();};
 
-    this.table = new Tabulator("#backupsTableContainer",{
-       placeholder: "No Data",
-      //ajaxURL:"../functions.php?action=getallitems",
-           // data:tabledata, //load initial data into table
-            //layout:"fitData", //fit columns to width of table (optional)
-              layout:"fitColumns",      //fit columns to width of table
-            //responsiveLayout:"hide",  //hide columns that dont fit on the table
-           // tooltips:true,            //show tool tips on cells
-          //  addRowPos:"top",          //when adding a new row, add it to the top of the table
-           //  autoColumns:true,
-           // pagination:"local",       //paginate the data
-            paginationSize:15,         //allow 7 rows per page of data 
-           height:390,
-           
-      columns:[ //Define Table Columns
-              {title:"Date", field:"Date",sorter:"date"},   //width:890
-              {title:"", field:"link", sorter:"string" },
-              
-              
-            ]
+    this.backupsTableContainer.innerHTML="";
+
+     this.sendJSON("../functions.php?action=backupslist",{})
+     .then(function(response){
+        
+         response.forEach(function(row){
+            console.log(row.link);
+             var el=document.createElement("DIV");
+             el.setAttribute("class","my");
+             var dw=document.createElement("DIV");
+              dw.setAttribute("class","download");
+              dw.innerHTML='<i class="fa fa-download fw"></i>';
+              dw.onclick=function(e){
+                SettingsForm.download("../functions.php?action=downloadfile&link="+row.link);   
+              };  
+              el.innerHTML=row.date;
+              el.appendChild(dw);
+            SettingsForm.backupsTableContainer.appendChild(el);
+         });
 
      });
+   
 
 };
 

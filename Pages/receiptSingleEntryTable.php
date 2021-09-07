@@ -109,7 +109,7 @@ ReceiptSingleEntryTable.onSaveInstanceState=function(){
      this.toDate._onselect=function(){ReceiptSingleEntryTable.refresh(function(){})}; 
      this.fromDate._onselect=function(){ReceiptSingleEntryTable.refresh(function(){})}; 
      this.table.setRowSelectListener(function(row){
-      showReceiptSingleEntryForm(row.getData().vchNo);
+      showReceiptSingleEntryForm(row.getData().vchrNo);
       // console.log(row);
      });
   };
