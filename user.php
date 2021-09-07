@@ -294,6 +294,9 @@ function error(){
   return mysqli_error($this->con);
 }
 
+function errno(){
+  return mysqli_errno($this->con);
+}
 
    function getConnection(){
      return $this->con;

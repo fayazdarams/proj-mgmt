@@ -67,7 +67,7 @@
     <div class="row m-1">
             <div class="col">Email</div>
               <div class="col-8">
-              <input data-id="email" data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="">
+              <input data-id="email" data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="me@example.com">
                </div>  
     </div>
     <div class="row m-1">
@@ -80,7 +80,7 @@
     <div class="row m-1">
             <div class="col">WhatsApp</div>
               <div class="col-8">
-              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="tel" class="form-control form-control-sm" placeholder="">
+              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
     <div class="col-8"> 
@@ -122,9 +122,14 @@ var NewUserForm=new DataForm("NewUserForm");
   
 NewUserForm.init=function(){
   this.focus();
+  
+this.mobile.onkeyup=function(e)
+{
+  NewUserForm.whatsApp.value=NewUserForm.mobile.value; 
+};
 };
 
-NewUserForm.init();
+NewUserForm.init()
 
 
 
@@ -170,11 +175,18 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Enter a Valid Mobile Number !");
        this.mobile.focus();
      }
+     else if(NewUserForm.whatsApp.value.length<10){
+       rval=false;
+        NewUserForm.showError("Enter a Valid whatsapp Number !");
+       this.mobile.focus();
+     }
 
  
    return rval;                  
                    
 }
+
+
 
 
 NewUserForm.submitForm=function(){

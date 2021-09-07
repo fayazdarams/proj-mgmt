@@ -711,10 +711,19 @@ case "accountdetails":
             $response["success"]=true;
             $response["message"]="Account created successfully!";
          }
-         else{
-         $response["success"]=false;
-         $response["message"]=$u->error();
-      }
+         else
+         {
+            if ( $u->errno() == 1062 )   //Duplicate Entry 
+            {
+               $response["success"]=false;
+               $response["message"]="User already exists!!";
+            }
+            else
+            {
+                  $response["success"]=false;
+                  $response["message"]=$u->error();
+            }
+         }
          echo json_encode($response);
 
  
