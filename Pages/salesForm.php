@@ -913,10 +913,12 @@ SalesForm.transferSale=function(party)
           if(res.success)
           { 
                       SalesForm.showSuccess(res.message);
-                      SalesForm.editSale(vno);
+                     // SalesForm.editSale(vno);
                       $('#tranferBill').modal('hide');
                       SalesForm.transferAccount.value="";
                        SalesForm.transferAccount.selectedAutocompleteData=null;
+                       SalesForm.account.selectedAutocompleteData=party;
+                       SalesForm.account.value=party.name;
                    /*   
                       DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
                       .then(function(response)

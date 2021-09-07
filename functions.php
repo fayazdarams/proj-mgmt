@@ -367,7 +367,7 @@ break;
                   SELECT 
                   IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
                   IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
-                  IFNULL(CEIL(SUM(lastpayment.amount)),0) AS 'lastPayment', 
+                  IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
                   accounts.* FROM accounts
                   LEFT JOIN 
                   account_ledger 
@@ -656,7 +656,7 @@ case "accountdetails":
          $q="SELECT 
          IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
          IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
-         IFNULL(CEIL(SUM(lastpayment.amount)),0) AS 'lastPayment', 
+         IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
          accounts.* FROM accounts
          LEFT JOIN 
          account_ledger 
