@@ -7,15 +7,16 @@
 
         $today = '"' . date("Y-m-d",time()) . '"';    
         
-        $environment="test";
-        $newline='</br>'; 
-        $configFile="C:\\xampp\htdocs\busy\user.ini";
         
-        if (file_exists("/home/cqjkgznz/user.ini"))  // Production Environment
+        $configFile="/home/cqjkgznz/user.ini";
+        $environment="production";
+        $newline="\n";
+        
+        if (! (file_exists($configFile) ))  // Production Environment
         {    
-            $environment="production";
-            $newline="\n";
-            $configFile="/home/cqjkgznz/user.ini";
+            $environment="test";
+            $newline='</br>'; 
+            $configFile="C:\\xampp\htdocs\busy\user.ini";    
         }
         if (! ($config = parse_ini_file($configFile) ) )
         {        
@@ -71,11 +72,11 @@
                             while($record = mysqli_fetch_array($res,MYSQLI_ASSOC))
                             {
                                 $q="select distinct email from auth where databaseHost = '" . $record["databaseHost"] . "' and databaseName = '" . $record["databaseName"] ."';";
-                                if($res= mysqli_query($con,$q))
+                                if($result= mysqli_query($con,$q))
                                 {
                                     $first=0;
                                     $emailAddresses = "";
-                                    while ($email = mysqli_fetch_array($res,MYSQLI_ASSOC))
+                                    while ($email = mysqli_fetch_array($result,MYSQLI_ASSOC))
                                     {
                                         if  ($first)
                                             $emailAddresses = $emailAddresses . ',';
@@ -83,21 +84,23 @@
                                         $first++;
                                         
                                     }
+                                    $record["email"]=$emailAddresses;
+                                    array_push($records,$record);
                                 }
-                                $record["email"]=$emailAddresses;
-                                array_push($records,$record);
+                                
                               
                             }
+                            $subject = "Backup";
+                            $header = "From:backupmanager@billsoft.xyz \r\n";
+                            $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
+                            $header .= "MIME-Version: 1.0\r\n";
+                            $header .= "Content-type: text\r\n";
                                                         
                             foreach($records as $row)
                             {
+                                    echo $newline . $row["databaseName"] . '@' .  $row["databaseHost"]  . $newline ;
                                     $error=0;
                                     $to = $row["email"];
-                                    $subject = "Backup";
-                                    $header = "From:backupmanager@billsoft.xyz \r\n";
-                                    $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
-                                    $header .= "MIME-Version: 1.0\r\n";
-                                    $header .= "Content-type: text\r\n";
                                     $message = "";
                                     $databaseHost=$row["databaseHost"];                               
                                     $databaseName=$row["databaseName"];
@@ -116,8 +119,9 @@
                                     {
                                         
                                         echo  $newline . 'backup of ' .   $databaseName . '@'  . $databaseHost  . ' failed!! error code: ' . $ret ;
-                                        $message = 'backup of ' .   $databaseName . '@'  . $databaseHost  . ' failed!! error code: ' . $ret ;
+                                        $message = 'backup failed!! error code: ' . $ret ;
                                         $error++;
+                                        unlink($backupFile); //Remove residue
                                     }
                                     else
                                     {
@@ -136,8 +140,10 @@
                                         if ($ret) 
                                         {
                                             echo $newline . 'Compression failed for ' .  $backupFile . ' for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret ;
-                                            $message= 'Compression failed for ' .  $backupFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret ;
+                                            $message= 'Compression failed. error code: ' . $ret ;
                                             $error++;
+                                            unlink($backupFile); //Remove any residue
+                                            unlink($zipFile); //Remove any residue
                                         }
                                         else
                                         {
@@ -153,8 +159,10 @@
                                             if ($ret) 
                                             {
                                                 echo $newline . 'Encryption failed for ' .  $zipFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret;
-                                                $message='Encryption failed for ' .  $zipFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret;
+                                                $message='Encryption failed. error code: ' . $ret;
                                                 $error++;
+                                                unlink($backupFile); //Remove any residue
+                                                unlink($zipFile); //Remove any residue
                                             
                                             }
                                             else    //All went Ok 
@@ -166,9 +174,13 @@
                                                 {
                                                     if (mysqli_select_db($con,$databaseName) )
                                                     { 
+                                                        $str="";
                                                         $file='"' . $encryptedFile . '"';
                                                         $str.=$today . "," . $file ; 
+                                                        
+                                                        
                                                         $q="INSERT INTO backups VALUES($str)";
+                                                        
                                                         if(!(mysqli_query($con,$q)))
                                                         {
                                                             echo $newline . 'Insert Failed...' .mysqli_error($con);
@@ -189,14 +201,14 @@
                                                     else
                                                     {
                                                             echo $newline . 'Failed to select database: ' . $databaseName;
-                                                            $message='Failed to select database: ' . $databaseName;
+                                                            $message='Failed to select database: ' ;
                                                             $error++;
                                                     }
                                                 }
                                                 else
                                                 {
                                                     echo $newline . 'Failed to connect ' . $databaseName . '@'  . $databaseHost  . '. error code: '  . mysqli_connect_errno();
-                                                    $message='Failed to connect ' . $databaseName . '@'  . $databaseHost  . '. error code: '  . mysqli_connect_errno();
+                                                    $message='Failed to connect. error code: '  . mysqli_connect_errno();
                                                     $error++;
                                                 }
                                                     
