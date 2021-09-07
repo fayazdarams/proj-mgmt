@@ -127,11 +127,11 @@
        
    
   <tr>
-    <td colspan="10" style="padding:10px">
+    <td colspan="12" style="padding:10px">
        <div style=font-size:1.2em;>Total Payable Amount:</div>
        <div data-id="amountInFigures"></div> 
      </td>
-    <td colspan="10" style="padding:5px;">
+    <td colspan="8" style="padding:5px;">
             <table  style= font-size:1.4em width="100%" border="0" cellspacing="0" cellpadding="0">
               <tr>
                 <td >Discount </td><td align="left" data-id="discount">200</td>
@@ -149,7 +149,7 @@
      </td>
   </tr>
   <tr style="border-top:1px solid #c8c8c8;">
-        <td colspan="4">
+        <td colspan="8">
             <u class="ml-1">Terms and Conditions</u><br>
               <span class="ml-2">E.& O.E.</span> 
             <ul>
@@ -157,7 +157,7 @@
             <li>Subject to 'Anantnag' Jurisdiction only.</li>
           </ul>
         </td>
-        <td colspan="16" style="border-left:1px solid #c8c8c8;">
+        <td colspan="12" style="border-left:1px solid #c8c8c8;">
           <div class="row">
             <div class="col text-center offset-0" data-id="lastPayment"> 
             </div>
@@ -168,7 +168,7 @@
             <div class="col text-center offset-0" data-id="netBalance"> 
             </div> 
           </div> 
-          <div class="p-1 text-center" style="border-top:1px dashed #c8c8c8;">Authorised Signatory </div>  
+          <div class="p-1 text-center" style="border-top:1px solid #c8c8c8;">Authorised Signatory </div>  
         </td> 
   </tr>
  
