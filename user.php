@@ -30,8 +30,10 @@ public $defaultDatabaseName;
       $databasePasswd=User::decrypt($_COOKIE["d_p"]);  
       $databaseName=User::decrypt($_COOKIE["d_n"]); 
 
-    if( ( $this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) ) or die ("Can not connect to the default database server: " ))
-      mysqli_select_db($this->con,$databaseName) or die ("Can not select default Database!" );
+    if( ! ($this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) ) )
+        return false;
+      if (! (mysqli_select_db($this->con,$databaseName)) ) 
+        return false;
       return true;
     }
   else 
