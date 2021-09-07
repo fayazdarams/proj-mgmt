@@ -230,6 +230,14 @@ SalesForm.onTransfer=function(){
     $("#tranferBill").modal('show');
 };
 
+SalesForm.onShowAccountLedger=function(){
+  var partyData=SalesForm.account.selectedAutocompleteData;   
+  //if(!partyData)
+  //   return;
+  showAccountLedger(partyData); 
+
+}
+
 SalesForm.onSave=function(){
    this.save.click();
 };

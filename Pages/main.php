@@ -514,6 +514,10 @@ class EventStack{
                 break;
                 case 76:   // L
                      captureEvent(e);
+                     if(dataForm.onShowAccountLedger)
+                     dataForm.onShowAccountLedger();
+                     else
+                      showAccountLedger();
                     // showItem();  Ledger
                 break;
 
@@ -891,11 +895,13 @@ function showAllItems(){
   ItemsTable.refresh();
   SideBar.selectTab(ItemsTable.tabRef); 
 }
-function showAccountLedger(){
+function showAccountLedger(party){
   eventStack.saveState(); 
  clearMainContainer();
    mainContainer.appendChild(AccountLedger.getRoot());
-   AccountLedger.refresh();  
+   AccountLedger.refresh(); 
+   if(party)
+   AccountLedger.showLedgerOf(party);
    SideBar.selectTab(AccountLedger.tabRef); 
 
 }

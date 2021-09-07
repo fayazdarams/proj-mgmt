@@ -40,7 +40,7 @@ AccountLedger.onSaveInstanceState=function(){
  AccountLedger.onRestoreInstanceState=function(){
   this.table.redraw(true);
    if(this.partyName.selectedAutocompleteData){
-       this.showLedgerOf(this.partyName.selectedAutocompleteData.id,function(){
+       this.showLedgerOf(this.partyName.selectedAutocompleteData,function(){
         AccountLedger.table.restoreScroll(); 
        })
    }
@@ -52,9 +52,11 @@ AccountLedger.onPrint=function(){
 this.print.click();
 };
 
-AccountLedger.showLedgerOf=function(id,callback){
-  if(id && id!=undefined && id>=0)
-        AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+id)
+AccountLedger.showLedgerOf=function(party,callback){
+  if(party && party.id!=undefined && party.id>=0) {
+    AccountLedger.partyName.selectedAutocompleteData=party;
+    AccountLedger.partyName.value=party.name;
+        AccountsTable.queryServer("../functions.php?action=accountledger&accountId="+party.id)
                         .then(function(response) {
                           response=JSON.parse(response);
                           AccountLedger.print.printData=response;
@@ -66,6 +68,7 @@ AccountLedger.showLedgerOf=function(id,callback){
                             callback();
                           }
                         });
+  }                     
 }
 
 AccountLedger.init = function(){
@@ -76,7 +79,7 @@ AccountLedger.init = function(){
     };
 
     this.partyName._onselect=function(p){
-           AccountLedger.showLedgerOf(p.id);   
+           AccountLedger.showLedgerOf(p);   
 
         };
 AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
@@ -152,6 +155,7 @@ AccountLedger.refresh=function(){
   AccountLedger.total.innerHTML="";
   this.focus();
  // this.table.s
+  
     return ;
  
   };
