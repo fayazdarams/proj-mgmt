@@ -202,15 +202,17 @@ SalesForm.onSaveInstanceState=function(){
   this.sundryTable.redraw(true);
 }
 SalesForm.onPrint=function(){
-  if(!SalesForm.account.selectedAutocompleteData)
-     return;
+ 
   var partyData=SalesForm.account.selectedAutocompleteData;   
+  if(!partyData)
+     return;
   var vno=this.invoice.value;
   var isNewSale=SalesForm.transferOption._isHidden();
   this.queryServer("../functions.php?action=getsale&vno="+vno)
              .then(function(response){
                 response=JSON.parse(response);
                 var prevDetails={
+                  "isCash" : partyData.name.toLowerCase()=="cash",
                   "newSale" : isNewSale,
                   "credit":Number(response.party.credit)+Number(response.party.openingBalanceCr),
                   "debit": Number(response.party.debit)+Number(response.party.openingBalanceDr),

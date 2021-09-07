@@ -329,7 +329,10 @@ SalesPrintPage.populate=function(obj){
    SalesPrintPage.grandAmount.innerHTML="<b>"+Number(grandTotal).toFixed(2)+"</b>";
    SalesPrintPage.amountInFigures.innerHTML="<b>Rupees " + numToString(Math.round(grandTotal))+" Only</b>";
    
-   if(prevDetails){
+   this.lastPayment.innerHTML="";
+   this.lastBalance.innerHTML="";
+   this.netBalance.innerHTML="";
+   if(prevDetails && !prevDetails.isCash){
       if(prevDetails.newSale){
         this.lastPayment.innerHTML="[Last Payment]<br> "+prevDetails.lastPayment;
         var lBalance= Math.abs((prevDetails.debit-Math.round(grandTotal))-prevDetails.credit);
