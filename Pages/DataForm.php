@@ -28,7 +28,14 @@ class DataForm{
      Object.defineProperty(el,"_isEnabled",{value:function(){return !el.hasAttribute("disabled");},writable:false});
      Object.defineProperty(el,"_isDisabled",{value:function(){return el.hasAttribute("disabled");},writable:false}); 
      Object.defineProperty(el,"_show",{value:function(){el.style.display="";},writable:false}); 
-     Object.defineProperty(el,"_hide",{value:function(){el.style.display="none";},writable:false});   
+     Object.defineProperty(el,"_hide",{value:function(){el.style.display="none";},writable:false}); 
+     Object.defineProperty(el,"_isVisible",{value:function(){
+       var rect=this.getBoundingClientRect();
+       return rect.width>0 || rect.height>0;
+     },writable:false});
+     Object.defineProperty(el,"_isHidden",{value:function(){ return !this._isVisible();},writable:false});
+     
+
 
     });
     var len=this.focusFields.length-1;
@@ -45,16 +52,17 @@ class DataForm{
             }
 
            var nxt=e.target.nextFocusField;
-           while(nxt.hasAttribute("disabled") && nxt.nextFocusField)
-                nxt=nxt.nextFocusField;
-          if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
-             ref.focusOnTable(nxt);
-          else{
-            nxt.focus();
-            if(nxt.nodeName.toLowerCase()=="input")
-            nxt.select();
-          }  
-             
+           if(nxt){
+              while(nxt.hasAttribute("disabled") && nxt.nextFocusField)
+                    nxt=nxt.nextFocusField;
+              if(nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name")=="table")
+                ref.focusOnTable(nxt);
+              else{
+                nxt.focus();
+                if(nxt.nodeName.toLowerCase()=="input")
+                nxt.select();
+              }  
+           } 
          
         }
          
@@ -325,6 +333,47 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
     complete:function(){
       _this.LOCKED=false;
        // console.log("complete ");
+    }
+   });
+  }
+
+
+  DataForm.prototype.download=function(urlToSend) {
+     var req = new XMLHttpRequest();
+     req.open("GET", urlToSend, true);
+     req.responseType = "blob";
+     req.onload = function (event) {
+     // console.log(event);
+     // console.log(req.getAllResponseHeaders());
+      // return;
+
+         var blob = req.response;
+         var fileName = req.getResponseHeader("fileName") //if you have the fileName header available
+         var link=document.createElement('a');
+         link.href=window.URL.createObjectURL(blob);
+         link.download=fileName;
+         link.click();
+     };
+
+     req.send();
+ }
+
+  DataForm.prototype.downloadFile=function(_url){
+    var _this=this;
+   return $.ajax({
+    url: _url,
+    type: 'POST',
+    dataType: 'blob',
+    beforeSend:function(){
+        if(_this.LOCKED){
+          console.warn("LOCKED");
+          return false;
+        }
+        _this.LOCKED=true;
+        return true;
+    },
+    complete:function(){
+      _this.LOCKED=false;
     }
    });
   }

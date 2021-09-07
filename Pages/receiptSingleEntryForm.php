@@ -61,13 +61,14 @@
   }
 
 ReceiptSingleEntryForm.editReceipt=function(data){
+   
     if(!(data instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo="+data)
              .then(function(response){
                 response=JSON.parse(response);
                 ReceiptSingleEntryForm.editReceipt(response);
              });
-      // console.log("returning");      
+           
         return;
      }
 

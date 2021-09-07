@@ -493,27 +493,46 @@ class EventStack{
        e.preventDefault();
     };
 
-    document.addEventListener("keydown",
+    document.body.addEventListener("keydown",
     function(e){
 
      function performShortcutKey(e){
         var element=_this.getMainContainerDataForm();
         var dataForm=null;
-         if(e.ctrlKey && element._getForm())
+         if(!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
              dataForm=element._getForm();
           else
           return;   
               switch(e.which){
+                case 65:   // A
+                     captureEvent(e);
+                     showAccount();
+                break;
+                case 73:   // I
+                     captureEvent(e);
+                     showItem();
+                break;
+                case 76:   // L
+                     captureEvent(e);
+                    // showItem();  Ledger
+                break;
+
                 case 80:   // P
                   if(dataForm.onPrint){
                      captureEvent(e);
                      dataForm.onPrint();
                     } 
                 break;
-                case 83:   // P
+                case 83:   // S
                   if(dataForm.onSave){
                      captureEvent(e);
                      dataForm.onSave();
+                    } 
+                break;
+                case 84:   // T   
+                  if(dataForm.onTransfer){
+                     captureEvent(e);
+                     dataForm.onTransfer();
                     } 
                 break;
               }
@@ -523,12 +542,17 @@ class EventStack{
 
       switch(e.which){
         case 27:   // ESC
-          _this.restoreState();
+           // restore the previous state only if the event is not fired from a Modal  
+           if(!(e.target.classList.contains("modal")))  
+           _this.restoreState();
         break;
+        case 65: // A
+        case 73:  /// I
+        case 76:  /// L
         case 80:   /// P
         case 83: /// S
+        case 84:  /// T
           performShortcutKey(e);
-          
         break;
         case 91: // F1    Add Account
           showAccount();
