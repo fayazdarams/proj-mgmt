@@ -74,20 +74,43 @@
                 </div>
 
                 <div    class="row m-1">
-                        <div    class="wrapper">  
-                                <div>Allow Overwriting Price</div>
-                                <div    class="custom-control custom-switch ml-3">   
-                                        <input type="checkbox" class="custom-control-input" id="priceOverride" data-field="_1">
-                                        <label class="custom-control-label " for="priceOverride"></label>  
+                        <div    class="wrapper">   
+                                <div>Allow Override price </div>
+                                <div    class="custom-control custom-switch ml-2">   
+                                        <input type="checkbox" class="custom-control-input" id="overridePrice" data-field="_1">
+                                        <label class="custom-control-label " for="overridePrice"></label>  
                                 </div> 
 
-                                <div    class="ml-4">Show Currency Notes</div>
-                                        <div    class="custom-control custom-switch ml-5 ">   
-                                                <input type="checkbox" class="custom-control-input " id="currency" data-field="">
-                                                <label class="custom-control-label " for="currency  "></label>  
-                                        </div>
+                                <div    class="ml-4">show Currency Notes</div>
+                                        <div    class="custom-control custom-switch ml-2">   
+                                                <input type="checkbox" class="custom-control-input " id="showCurrencyNotes" data-field="">
+                                                <label class="custom-control-label " for="showCurrencyNotes"></label>  
+                                        </div> 
+                                </div> 
+                </div>
+
+                <div    class="row m-1">
+                        
+                                <div class="col-3">Delete backup before</div>
+                                <div    class="col">
+                                        <input min="-1" max="999" data-focus=" " data-field="deleteBackup" data-id="deleteBackup" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
+                                </div>
+                                
+                                <div    class="col-3">Delete Cash bills before</div>
+                                <div    class="col">      
+                                        <input min="-1" max="999" data-focus=" " data-field="deleteCash" data-id="deleteCash" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
+                                </div> 
+                        
+                </div>
+
+                <div    class="row m-1">
+                        
+                                <div class="col-3">Items per page</div>
+                                <div    class="col">
+                                        <input min="1" max="46" data-focus=" " data-field="itemsPerPage" data-id="itemsPerPage" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
                                 </div>
                 </div>
+
 
 
                 <div    class="row m-1">
@@ -186,16 +209,35 @@ cursor:default;
 var SettingsForm=new DataForm("SettingsForm"); 
 SettingsForm.init = function()
 {
+    var linesPerPage = 0 ;
     this.tabRef=SideBar.settings;
     this.cancel.onclick=function(){eventStack.restoreState();};
-
+    this.sendJSON("../functions.php?action=getsettings",{})
+    .then(function(response)
+    {
+        SettingsForm.settings=response;
+        console.log(response);
+      //  this.LOCKED=false;
+        SettingsForm.queryServer("../functions.php?action=init&days="+response.cashHistory)
+        .then(function(response)
+        {
+                console.log(response );
+        
+        })  .catch(function(e){       console.log(e);     });
+        
+        SettingsForm.getBackupFiles();
+               
+    })    .catch(function(e){       console.log(e);     });
     this.backupsTableContainer.innerHTML="";
+};
 
+SettingsForm.getBackupFiles=function() {
+this.LOCKED=false;
      this.sendJSON("../functions.php?action=backupslist",{})
      .then(function(response){
         
          response.forEach(function(row){
-            console.log(row.link);
+            
              var el=document.createElement("DIV");
              el.setAttribute("class","my");
              var dw=document.createElement("DIV");
@@ -210,9 +252,9 @@ SettingsForm.init = function()
          });
 
      });
-   
+}
 
-};
+
 
 SettingsForm.onSaveInstanceState=function(){
   

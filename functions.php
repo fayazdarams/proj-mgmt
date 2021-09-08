@@ -1194,25 +1194,56 @@ break;
         break;
 
         case "getsettings":
-         $linesPerPage	=$u->query("SELECT  linesPerPage FROM settings");
-         $autoApplyGst	=$u->query("SELECT  autoApplyGst FROM settings");
-         $autoApplyDiscount	=$u->query("SELECT  autoApplyDiscount FROM settings");
-         $overridenPrice	=$u->query("SELECT  overridenPrice FROM settings");
-         $showCurrencyNotes	=$u->query("SELECT  showCurrencyNotes FROM settings");
-         $fontSize	=$u->query("SELECT  fontSize FROM settings");
-         $menuPosition	=$u->query("SELECT  menuPosition FROM settings");
-         echo '{
-                        "linesPerPage":      ' .$linesPerPage.' ,
-                        "autoApplyGst":      ' .$autoApplyGst.' , 
-                        "autoApplyDiscount": ' .$autoApplyDiscount.' ,
-                        "overridenPrice":    ' .$overridenPrice.' ,
-                        "showCurrencyNotes": ' .$showCurrencyNotes.' ,
-                        "fontSize":          ' .$fontSize.' ,
-                        "menuPosition":      ' .$menuPosition.'
-               }';
+               //Default Value
+               $response=[
+               "linesPerPage"     =>  46, // Maximum number of items to be printed on a page
+               "autoApplyGst"	   =>  0, // 0->Manually calculate and process gst. 1->Automatic  
+               "autoApplyDiscount"=>  0, // 0->Manually calculate and process discount. 1->Automatic  
+               "overridenPrice"    =>  1, // 1 ->Allow overwriting price of items in sale form.   0-> Do not allow 
+               "showCurrencyNotes" =>  0, // 0-> Do not show currency notes in sales form. 1->Show
+               "fontSize"	         =>  5,
+               "menuPosition"     =>  0,  // 0 ->Left ,  1->Right ,  2->Top
+               "cashHistory"   	=>  -1  //Never Delete Cash History
+
+               ];
                
-           break;
-   
+               $settings=$u->rawQuery("SELECT  * from settings");
+               
+               if($settings )
+               {
+
+                  while  ( $row=mysqli_fetch_array($settings,MYSQLI_ASSOC) ) 
+                  {
+                     $k=$row["optionName"];
+                     $response[$k]= $row["value"];
+                    
+                  }
+               
+               }
+               echo json_encode($response);
+           
+         break;
+        
+         case "init":
+            $response=[
+               "success"     =>  false, // Maximum number of items to be printed on a page
+               "message" => ""
+                ];
+            
+            if ($_REQUEST["days"] >= 0 ) // 0 Delete all record except of today
+            {
+               $q="delete from sales where datetimestamp <  DATE_SUB(CURDATE(), INTERVAL '" . $_REQUEST["days"] . "' DAY) and exists ( select 1 from accounts where upper(name)='CASH' and id=sales.accountId )";
+               $response["success"] = $u->rawQuery($q) ;
+               $response["message"] = mysqli_affected_rows($u->getConnection()) ;
+            }
+            else
+            {
+               $response["success"] = false;
+               $response["message"] = "Deletion not executed.";
+            }
+            echo json_encode($response);;
+         break;
+
         case "saveitem":
          $data=$_REQUEST['data'];
             // $str=getParams($data); 
