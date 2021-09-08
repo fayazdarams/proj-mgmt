@@ -219,7 +219,10 @@ SalesForm.onPrint=function(){
                   "lastPayment" :  Number(response.party.lastPayment)
                 };
                 prevDetails.netBalance= Math.abs(prevDetails.debit-prevDetails.credit);
-                prevDetails.netBalanceSign=prevDetails.debit>prevDetails.credit?" Dr":" Cr";
+              //  if(prevDetails.netBalance==0)
+              //    prevDetails.netBalanceSign="";
+              //  else
+                prevDetails.netBalanceSign=prevDetails.netBalance==0?"":prevDetails.debit>prevDetails.credit?" Dr":" Cr";
                 response.prevDetails=prevDetails; 
                  showSalesPrintPage(response);
              });
@@ -247,7 +250,7 @@ SalesForm.onSave=function(){
 };
 
 SalesForm.onCancel=function(){
-  if(this.hasChanges() && confirm("Save Changes")){
+  if(this.hasChanges() && confirm("Save Changes?")){
       if(this.isNewSale()){
           this.saveSale(function(){eventStack.restoreState()});
         }
@@ -265,7 +268,12 @@ SalesForm.hasChanges=function(){
 var res=false;
  // if(this.account.selectedAutocompleteData==null)
  //     return res;
-   if(Object.keys(SalesForm.salesDetailsDeleted).length>0)   /// Deleted rows
+   if(Object.keys(SalesForm.salesDetailsDeleted).length>0
+      ||
+      SalesForm.getEditedSalesTableData().length>0
+      ||
+      SalesForm.getEditedSundryTableData().length>0
+      )   /// Deleted rows
       return true; 
 
  function rowChanged(row){
@@ -612,19 +620,13 @@ this.cancel.onclick=function(){
                      p.setAttribute("class","text-danger pl-1");
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                      p.onclick=function(e){
+                       if(SalesForm.getFilledSalesTableDataCount()<=1){
+                        SalesForm.deleteSale();
+                        return;
+                       }
                        if(rowData.serialNumber){
                          SalesForm.salesDetailsDeleted[rowData.serialNumber]=rowData.serialNumber;
-                        /*
-                         if(confirm("Delte entry?"))
-                          DataForm.prototype.queryServer("../functions.php?action=deletesaledetail&serialNumber="+rowData.serialNumber)
-                               .then(function(response){
-                                      response=JSON.parse(response);
-                                       if(response.success){
-                                        cell.getTable().deleteRow(cell.getRow());
-                                         cell.getTable().addRow({filled:false,name:""});
-                                       }
-                                      
-                             });  */
+                       
                        }//else {
                         cell.getTable().deleteRow(cell.getRow());
                        cell.getTable().addRow({filled:false,name:""});
@@ -737,7 +739,7 @@ var sundryEditorParams={
                         return "";  
                     }},
                    
-              {title:"Amount(Rs)", field:"amount",  headerSort:false, sorter:"string",formatter:function(cell){
+              {title:"Amount", field:"amount",  headerSort:false, sorter:"string",formatter:function(cell){
                   if(cell.getRow().getData().filled)
                     return SalesForm.number(cell.getValue());
                     else
@@ -772,6 +774,16 @@ SalesForm.getFilledSalesTableData=function(){
                 _data.push(row);
               }
     return _data;     
+}
+
+SalesForm.getFilledSalesTableDataCount=function(){
+  var currentData=SalesForm.table.getData();
+  var count=Number(0);   
+     currentData.forEach(function(row){
+       if(row.filled)
+          count++;
+     });
+    return count;     
 }
 
 
@@ -858,6 +870,24 @@ SalesForm.saveSale=function(callback){
 
    }
 
+SalesForm.getEditedSalesTableData=function(){
+  return this.getEditedTableData(this.table);
+}
+
+SalesForm.getEditedSundryTableData=function(){
+return this.getEditedTableData(this.sundryTable);
+}
+
+SalesForm.getEditedTableData=function(table){
+var rows=[];
+var editedCells= table.getEditedCells();
+ editedCells.forEach(function(cell){
+      var row=cell.getRow().getData();
+     if(!rows.includes(row)  && row.filled)
+        rows.push(row);
+ });
+ return rows;
+}
 
 SalesForm.updateSale= function(callback){
   if(SalesForm.LOCKED)
@@ -1104,20 +1134,15 @@ SalesForm.getTotalAmountOfSalesTable=function(){
     }  
 
   SalesForm.deleteSale=function(vno){
-   // el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-    //var vno=row.getData()["Vch/Bill No"];
     if(confirm("Delete Sale?"))
    this.queryServer("../functions.php?action=deletesale&id="+vno)
    .then(function(response){
     var obj=JSON.parse(response);
               if(obj.success){
-                alert("Deleted....");
                 SalesForm.cancel.click();
               }
-             // SalesTable.table.deleteRow(row);
               else {
                 alert("Failed to Delete....");
-             // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
               }
    }).
    catch(function(err){console.log(err)});
