@@ -12,6 +12,9 @@
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Backups</a>
         </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="options-tab" data-toggle="tab" href="#options" role="tab" aria-controls="options" aria-selected="false">OPTIONS</a>
+        </li>
        <!-- 
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false">Contact</a>
@@ -51,62 +54,71 @@
     </div>
 
    </div>
+
+<div    class="tab-pane fade p-4" id="options" role="tabpanel" aria-labelledby="options-tab">
+        <div    class="optionscontainer" data-id="optionsContainer" style="">
+                <div    class="row m-1">
+                        <div    class="wrapper">   
+                                <div>Apply Gst automatically</div>
+                                <div    class="custom-control custom-switch ml-2">   
+                                        <input type="checkbox" class="custom-control-input" id="gst" data-field="_1">
+                                        <label class="custom-control-label " for="gst"></label>  
+                                </div> 
+
+                                <div    class="ml-4">Apply Discount automatically</div>
+                                        <div    class="custom-control custom-switch ml-2">   
+                                                <input type="checkbox" class="custom-control-input " id="discount" data-field="">
+                                                <label class="custom-control-label " for="discount"></label>  
+                                        </div> 
+                                </div> 
+                </div>
+
+                <div    class="row m-1">
+                        <div    class="wrapper">  
+                                <div>Allow Overwriting Price</div>
+                                <div    class="custom-control custom-switch ml-3">   
+                                        <input type="checkbox" class="custom-control-input" id="priceOverride" data-field="_1">
+                                        <label class="custom-control-label " for="priceOverride"></label>  
+                                </div> 
+
+                                <div    class="ml-4">Show Currency Notes</div>
+                                        <div    class="custom-control custom-switch ml-5 ">   
+                                                <input type="checkbox" class="custom-control-input " id="currency" data-field="">
+                                                <label class="custom-control-label " for="currency  "></label>  
+                                        </div>
+                                </div>
+                </div>
+
+
+                <div    class="row m-1">
+                        <div    class="wrapper">  
+                                <label for="Fontsize" class="form-label" >Font Size</label>
+                                <input type="range" class="form-range" min="0" max="5" step="1" data-id="fontsize" data-field="_5">       
+                                <label  class="ml-4 form-check-label" >Reposition Menu at</label>
+                                        <div    class="form-check form-check-inline" style="border:solid 1px;">
+                                                <label class="form-check-label col px-md-3" >Left</label>     
+                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="left" value="1">
+                                                <label class="form-check-label" for="left"></label>
+                                                <label class="form-check-label col px-md-3" style="Margin:5;" >Right</label>     
+                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="right" value="1">
+                                                <label class="form-check-label" for="right"></label>
+                                                <label class="form-check-label col px-md-3" style="Margin:5;" >Top</label>     
+                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="top" value="1">
+                                                <label class="form-check-label" for="top"></label>
+                                        </div>
+                        </div>
+                </div>
+    </div>
+
+   </div>
+
+
   <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">...</div>
 </div> 
 </div>    
 
 
-       <!--<fieldset class="card px-2 pb-2" style="">
-            <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> General Settings </legend>     
-            <div class="row m-1">
-                <label class="form-check-label" style="width:180px">Apply Gst automatically</label> 
-                <div class="custom-control custom-switch">
-                    <input type="checkbox" class="custom-control-input" data-id="gst" data-field="_1">
-                    <label class="custom-control-label" for="gst"></label>   
-                 </div>
-            </div>
-            <div class="row m-1">
-                <label class="form-check-label" style="width:180px">Apply Discount automatically</label> 
-                <div class="custom-control custom-switch">
-                    <input type="checkbox" class="custom-control-input" data-id="discount" data-field="_2">
-                    <label class="custom-control-label" for="discount"></label>
-                </div>
-            </div>
-            <div class="row m-1">
-                <label class="form-check-label" style="width:180px">Allow Overwriting Price</label> 
-                <div class="custom-control custom-switch">
-                    <input type="checkbox" class="custom-control-input" data-id="priceOverride" data-field="_3">
-                    <label class="custom-control-label" for="priceOverride"></label>
-                </div>
-            </div>
-            <div class="row m-1">
-                <label class="form-check-label" style="width:180px">Show Currency Notes</label> 
-                <div class="custom-control custom-switch">
-                     <input type="checkbox" class="custom-control-input" data-id="showCurrencyNotes" data-field="_4">
-                     <label class="custom-control-label" for="showCurrencyNotes"></label>
-                </div>
-            </div>
-            
-            <div class="row m-1">
-                <label for="Fontsize" class="form-label" style="width:180px;">Font Size</label>
-                <input type="range" class="form-range" min="0" max="5" step="1" data-id="fontsize" data-field="_5">       
-            </div>
-            
-            <div class="row m-1">
-                <label class="form-check-label" style="width:180px;">Reposition Menu at</label>
-                <div class="form-check form-check-inline" style="border:solid 1px;">
-                     <label class="form-check-label col px-md-3" >Left</label>     
-                     <input class="form-check-input" type="radio" name="Menuposition" data-id="left" value="1">
-                     <label class="form-check-label" for="left"></label>
-                     <label class="form-check-label col px-md-3" style="Margin:5;" >Right</label>     
-                     <input class="form-check-input" type="radio" name="Menuposition" data-id="right" value="1">
-                     <label class="form-check-label" for="right"></label>
-                     <label class="form-check-label col px-md-3" style="Margin:5;" >Top</label>     
-                     <input class="form-check-input" type="radio" name="Menuposition" data-id="top" value="1">
-                     <label class="form-check-label" for="top"></label>
-                 </div>
-            </div>
-        </fieldset>  -->
+      
         <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>        
          
        

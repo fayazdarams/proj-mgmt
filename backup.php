@@ -20,7 +20,7 @@
         }
         if (! ($config = parse_ini_file($configFile) ) )
         {        
-            echo $newline . 'Error reading file user.ini'; // On production this will send  mail to admin only
+            echo $newline . 'Error reading file ' . $configFile; // On production this will send  mail to admin only
             return;
         }
        
@@ -126,8 +126,8 @@
                                     if ($ret) 
                                     {
                                         
-                                        echo  $newline . 'backup of ' .   $databaseName . '@'  . $databaseHost  . ' failed!! error code: ' . $ret ;
-                                        $message = 'backup failed!! error code: ' . $ret ;
+                                        $adminmessage = 'backup failed!! error: ' . $ret ;
+                                        $clientmessage = 'backup failed!! error : ' . $ret ;
                                         $error++;
                                         unlink($backupFile); //Remove residue
                                     }
@@ -147,8 +147,8 @@
                                         
                                         if ($ret) 
                                         {
-                                            echo $newline . 'Compression failed for ' .  $backupFile . ' for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret ;
-                                            $message= 'Compression failed. error code: ' . $ret ;
+                                            $adminmessage=  'Compression failed for ' .  $backupFile . '. error: ' . $ret ;
+                                            $clientmessage= 'Compression failed. error: ' . $ret ;
                                             $error++;
                                             unlink($backupFile); //Remove any residue
                                             unlink($zipFile); //Remove any residue
@@ -166,8 +166,8 @@
                                             system($cmd,$ret);
                                             if ($ret) 
                                             {
-                                                echo $newline . 'Encryption failed for ' .  $zipFile . 'for ' .  $databaseName . '@'  . $databaseHost . '.error code: ' . $ret;
-                                                $message='Encryption failed. error code: ' . $ret;
+                                                $adminmessage= 'Encryption failed for ' .  $zipFile .  '. error: ' . $ret;
+                                                $clientmessage='Encryption failed. error: ' . $ret;
                                                 $error++;
                                                 unlink($backupFile); //Remove any residue
                                                 unlink($zipFile); //Remove any residue
@@ -192,32 +192,42 @@
                                                         
                                                         if(!(mysqli_query($con,$q)))
                                                         {
-                                                            echo $newline . 'Insert Failed...' .mysqli_error($con);
-                                                            $message='Insert Failed...' .mysqli_error($con);
+                                                            $adminmessage= 'Insert Failed.error: ' . mysqli_error($con);
+                                                            $clientmessage= 'Insert Failed.error: ' . mysqli_error($con);
                                                             $error++;
                                                         }
-                                                            
-                                                            
-                                                            
-                                                        $q="delete from backups where date <  DATE_SUB(CURDATE(), INTERVAL $ExpireDays DAY) ;";
-                                                        if(!(mysqli_query($con,$q)))
+                                                        else
                                                         {
-                                                            echo $newline . 'Could not delete records before ' . $ExpireDays . ' days. Error Code: ' . mysqli_error($con);
-                                                            $message='Could not delete records before ' . $ExpireDays . ' days. Error Code: ' . mysqli_error($con);
-                                                            $error++;
+                                                                $q="select value from settings where lower(optionName)='backuphistory'";
+                                                                
+                                                                if($rlt=mysqli_query($con,$q))
+                                                                {    
+                                                                    if(($count=mysqli_num_rows($rlt))>0)
+                                                                    {
+                                                                        $val = mysqli_fetch_array($rlt, MYSQLI_ASSOC);
+                                                                        $q="delete from backups where date <  DATE_SUB(CURDATE(), INTERVAL '" . $val["value"] . "' DAY) ;";
+                                                                        if(!(mysqli_query($con,$q)))
+                                                                        {
+                                                                            $adminmessage='Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);
+                                                                            $clientmessage='Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);
+                                                                            $error++;
+                                                                        }
+                                                                    }
+                                                                }
                                                         }
+                                                                        
                                                     }
                                                     else
                                                     {
-                                                            echo $newline . 'Failed to select database: ' . $databaseName;
-                                                            $message='Failed to select database: ' ;
-                                                            $error++;
+                                                            $adminmessage= 'Failed to select database. ' ;
+                                                            $clientmessage= 'Failed to select database. ' ;
+                                                             $error++;
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    echo $newline . 'Failed to connect ' . $databaseName . '@'  . $databaseHost  . '. error code: '  . mysqli_connect_errno();
-                                                    $message='Failed to connect. error code: '  . mysqli_connect_errno();
+                                                    $adminmessage= 'Failed to connect. error code: '  . mysqli_connect_errno();
+                                                    $clientmessage='Failed to connect. error code: '  . mysqli_connect_errno();
                                                     $error++;
                                                 }
                                                     
@@ -230,10 +240,20 @@
                                     
                                     if(!$error)
                                     {
-                                        $message="your database backup is successfull";
-                                        echo $newline . $message;
-                                        if ( $environment == 'production')
-                                            mail($to,$subject,$message,$header);
+                                        $subject = 'your database backup is successfull';
+                                        $message='Enjoy your day!';
+                                        echo $newline . 'Backup of ' . $databaseName . '@'  . $databaseHost . ' is successfull';
+                                         if ( $environment == 'production')
+                                                mail($to,$subject,$message,$header);
+                                      
+                                    }
+                                    else
+                                    {
+                                        $subject = 'your database backup failed!';
+                                        $message='Reason: ' .  $clientmessage;
+                                        echo $newline . 'Backup of ' .  $databaseName . '@'  . $databaseHost . ' failed.' . $newline . 'Reason: ' . $adminmessage;
+                                         if ( $environment == 'production')
+                                                mail($to,$subject,$message,$header);
                                     }
                                 
                             }
