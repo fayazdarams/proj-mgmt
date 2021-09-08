@@ -621,7 +621,8 @@ this.cancel.onclick=function(){
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                      p.onclick=function(e){
                        if(SalesForm.getFilledSalesTableDataCount()<=1){
-                        SalesForm.deleteSale();
+                       // SalesForm.deleteSale();
+                        SalesForm.delete_.click(); // Delete sale
                         return;
                        }
                        if(rowData.serialNumber){
