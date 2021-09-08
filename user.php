@@ -256,7 +256,7 @@ function getAllReceiptPromotions(){
     return $res;
 }
 
-   function query($q){          // ToDo  Fix JSon encoding
+ function query($q){          // ToDo  Fix JSon encoding
     $res="";
     if($result = mysqli_query($this->con,$q)){
         $sz= mysqli_num_rows($result);
