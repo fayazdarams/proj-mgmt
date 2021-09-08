@@ -207,7 +207,7 @@ SalesForm.onPrint=function(){
   if(!partyData)
      return;
   var vno=this.invoice.value;
-  var isNewSale=SalesForm.transferOption._isHidden();
+  var isNewSale=SalesForm.isNewSale();
   this.queryServer("../functions.php?action=getsale&vno="+vno)
              .then(function(response){
                 response=JSON.parse(response);
@@ -219,11 +219,18 @@ SalesForm.onPrint=function(){
                   "lastPayment" :  Number(response.party.lastPayment)
                 };
                 prevDetails.netBalance= Math.abs(prevDetails.debit-prevDetails.credit);
-                prevDetails.netBalanceSign=prevDetails.debit>prevDetails.credit?" Dr":" Cr";
+              //  if(prevDetails.netBalance==0)
+              //    prevDetails.netBalanceSign="";
+              //  else
+                prevDetails.netBalanceSign=prevDetails.netBalance==0?"":prevDetails.debit>prevDetails.credit?" Dr":" Cr";
                 response.prevDetails=prevDetails; 
                  showSalesPrintPage(response);
              });
 };
+
+SalesForm.isNewSale=function(){
+   return SalesForm.transferOption._isHidden();
+}
 
 SalesForm.onTransfer=function(){
     if(this.transferOption._isVisible())
@@ -242,6 +249,63 @@ SalesForm.onSave=function(){
    this.save.click();
 };
 
+SalesForm.onCancel=function(){
+  if(this.hasChanges() && confirm("Save Changes?")){
+      if(this.isNewSale()){
+          this.saveSale(function(){eventStack.restoreState()});
+        }
+      else {
+        this.updateSale(function(){eventStack.restoreState()});
+        }
+   return false;
+  }
+  else
+     return true;
+  
+};
+
+SalesForm.hasChanges=function(){
+var res=false;
+ // if(this.account.selectedAutocompleteData==null)
+ //     return res;
+   if(Object.keys(SalesForm.salesDetailsDeleted).length>0
+      ||
+      SalesForm.getEditedSalesTableData().length>0
+      ||
+      SalesForm.getEditedSundryTableData().length>0
+      )   /// Deleted rows
+      return true; 
+
+ function rowChanged(row){
+   if(row.serialNumber)
+      row.serialNumber=row.serialNumber.trim();
+  return (row.filled && !row.serialNumber && row.serialNumber.length==0)  // new ROw
+       ; 
+ }
+
+ var data=this.table.getData(); // SalesTableData
+ var _row;
+  for(var i=0;i<data.length;i++){
+       _row=data[i];
+       if(rowChanged(_row)){
+         res=true;
+         break;
+       }
+    }
+  if(!res && data.length>0){
+     data=this.sundryTable.getData();
+     for(var i=0;i<data.length;i++) {
+         _row=data[i];
+          if(rowChanged(_row)){
+            res=true;
+            break;
+          } 
+      }
+  }
+
+ return res; 
+}
+
 
  SalesForm.newSale=function(){
       // this.clear();
@@ -254,13 +318,8 @@ SalesForm.onSave=function(){
        this.save.innerHTML="save";
         this.title.innerHTML="NEW SALES VOUCHER";
         SalesForm.delete_._hide();
-      //  SalesForm.transfer.style.display="none";
        this.account._enable();
-     // if(this.account.hasAttribute("disabled"))
-     //  this.account.removeAttribute("disabled");
-      // if(this.dateTime.hasAttribute("disabled"))
-      // this.dateTime.removeAttribute("disabled");
-   
+
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     SalesForm.cancel=function(){
       SalesForm.clearForm();
@@ -561,19 +620,14 @@ this.cancel.onclick=function(){
                      p.setAttribute("class","text-danger pl-1");
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                      p.onclick=function(e){
+                       if(SalesForm.getFilledSalesTableDataCount()<=1){
+                       // SalesForm.deleteSale();
+                        SalesForm.delete_.click(); // Delete sale
+                        return;
+                       }
                        if(rowData.serialNumber){
                          SalesForm.salesDetailsDeleted[rowData.serialNumber]=rowData.serialNumber;
-                        /*
-                         if(confirm("Delte entry?"))
-                          DataForm.prototype.queryServer("../functions.php?action=deletesaledetail&serialNumber="+rowData.serialNumber)
-                               .then(function(response){
-                                      response=JSON.parse(response);
-                                       if(response.success){
-                                        cell.getTable().deleteRow(cell.getRow());
-                                         cell.getTable().addRow({filled:false,name:""});
-                                       }
-                                      
-                             });  */
+                       
                        }//else {
                         cell.getTable().deleteRow(cell.getRow());
                        cell.getTable().addRow({filled:false,name:""});
@@ -686,7 +740,7 @@ var sundryEditorParams={
                         return "";  
                     }},
                    
-              {title:"Amount(Rs)", field:"amount",  headerSort:false, sorter:"string",formatter:function(cell){
+              {title:"Amount", field:"amount",  headerSort:false, sorter:"string",formatter:function(cell){
                   if(cell.getRow().getData().filled)
                     return SalesForm.number(cell.getValue());
                     else
@@ -711,20 +765,30 @@ SalesForm.getFilledSalesTableData=function(){
       var row;
       var currentData=SalesForm.table.getData();
       var rowsCount= currentData.length;
-      var serialNumber=1;
+     // var serialNumber=1;
         for(var i=0;i<rowsCount;i++)
               if(currentData[i].filled){
                 row={};
                 Object.assign(row, currentData[i]);
-                row.serialNumber=""; //serialNumber++;
+               // row.serialNumber=""; //serialNumber++;
                 row.transactionType=1;
                 _data.push(row);
               }
     return _data;     
 }
 
+SalesForm.getFilledSalesTableDataCount=function(){
+  var currentData=SalesForm.table.getData();
+  var count=Number(0);   
+     currentData.forEach(function(row){
+       if(row.filled)
+          count++;
+     });
+    return count;     
+}
 
-SalesForm.saveSale=function(){
+
+SalesForm.saveSale=function(callback){
         if(SalesForm.LOCKED)
              return; 
        var partyData=SalesForm.account.selectedAutocompleteData;
@@ -791,9 +855,10 @@ SalesForm.saveSale=function(){
           if(confirm("Print voucher?")){
             SalesForm.onPrint();
              }
-             SalesForm.clearForm();
+              SalesForm.clearForm();
               SalesForm.newSale(); 
-              
+              if(callback)
+                  callback();
          
           }
            else
@@ -806,8 +871,26 @@ SalesForm.saveSale=function(){
 
    }
 
+SalesForm.getEditedSalesTableData=function(){
+  return this.getEditedTableData(this.table);
+}
 
-SalesForm.updateSale= function(){
+SalesForm.getEditedSundryTableData=function(){
+return this.getEditedTableData(this.sundryTable);
+}
+
+SalesForm.getEditedTableData=function(table){
+var rows=[];
+var editedCells= table.getEditedCells();
+ editedCells.forEach(function(cell){
+      var row=cell.getRow().getData();
+     if(!rows.includes(row)  && row.filled)
+        rows.push(row);
+ });
+ return rows;
+}
+
+SalesForm.updateSale= function(callback){
   if(SalesForm.LOCKED)
              return; 
              
@@ -875,14 +958,10 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
                 showSalesForm(response);
                 SalesForm.showSuccess(res.message);
                 if(confirm("Print voucher?")){
-            // DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
-            //  .then(function(response){
-            //     response=JSON.parse(response);
-            //      showSalesPrintPage(response);
-            //  });
-            SalesForm.onPrint();
+                  SalesForm.onPrint();
+                  if(callback)
+                  callback();  
              }
-
                  
              }).
              catch(function(e){alert(e)}) ; 
@@ -919,31 +998,7 @@ SalesForm.transferSale=function(party)
                        SalesForm.transferAccount.selectedAutocompleteData=null;
                        SalesForm.account.selectedAutocompleteData=party;
                        SalesForm.account.value=party.name;
-                   /*   
-                      DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
-                      .then(function(response)
-                      {
-                            response=JSON.parse(response);
-                            showSalesForm(response);
-                            SalesForm.transferAccount.value="";
-                            SalesForm.transferAccount.selectedAutocompleteData=null;
-
-                            $('#tranferBill').modal('hide');
-                            
-                            if(confirm("Print voucher?"))
-                            {
-                                  DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+vno)
-                                 .then(function(response)
-                                  {
-                                      response=JSON.parse(response);
-
-                                      showSalesPrintPage(response);
-                                  });
-                              }
-
-                          
-                      }).catch(function(e){alert(e)}) ; 
-                   */   
+                    
             }
             else
                   SalesForm.showError(res.message); 
@@ -1002,7 +1057,7 @@ SalesForm.getFilledSundryTableData=function(){
               if(currentData[i].filled){
                 row={};
                 Object.assign(row, currentData[i]);
-                row.serialNumber=""; //serialNumber++;
+              //  row.serialNumber=""; //serialNumber++;
                 //row.transactionType=1;
                 _data.push(row);
               }
@@ -1080,20 +1135,15 @@ SalesForm.getTotalAmountOfSalesTable=function(){
     }  
 
   SalesForm.deleteSale=function(vno){
-   // el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-    //var vno=row.getData()["Vch/Bill No"];
     if(confirm("Delete Sale?"))
    this.queryServer("../functions.php?action=deletesale&id="+vno)
    .then(function(response){
     var obj=JSON.parse(response);
               if(obj.success){
-                alert("Deleted....");
                 SalesForm.cancel.click();
               }
-             // SalesTable.table.deleteRow(row);
               else {
                 alert("Failed to Delete....");
-             // el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
               }
    }).
    catch(function(err){console.log(err)});

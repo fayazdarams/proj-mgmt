@@ -623,6 +623,13 @@ EventStack.prototype.restoreState=function(){
            obj=this.pop(); 
            }
       if(obj){
+        var df=this.getMainContainerDataForm()._getForm();
+          if(df.onCancel && !df.onCancel()){
+              this.disableTabOf(obj);
+              this.push(obj);
+
+              return;
+          }
         clearMainContainer(); 
         mainContainer.appendChild(obj.dataForm);
         restoreInstanceState(obj.dataForm._getForm());
