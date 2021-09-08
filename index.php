@@ -26,9 +26,9 @@ header("Cache-Control: no-cache");
 
 </head>
 
-<body id="LoginPage" class="bg-gradient-primary">
+<body  class="bg-gradient-primary">
 
-  <div class="container">
+  <div class="container" id="LoginPage">
 
     <!-- Outer Row -->
     <div class="row justify-content-center">
@@ -61,7 +61,11 @@ header("Cache-Control: no-cache");
                     <div data-id="messageBox" style="" class="medium"></div>
                   </div> 
                 </form>
-               <a href="NewUserForm.php">NewUser</a>
+                <div class="input-group-append" data-id="newUserOption">
+                    <a  data-toggle="modal" data-backdrop="static"  data-target="#_NewUserForm" href="#"></i> NewUser</a>
+                
+
+                </div>
                 </div>
               </div>
             </div>
@@ -71,8 +75,137 @@ header("Cache-Control: no-cache");
       </div>
 
     </div>
+    <div class="balance-banner" data-id="balanceBanner" style=""></div>
 
+           
   </div>
+<!--------  MODAL
+-->
+
+
+<div class="modal fade mt-4" id="_NewUserForm" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                           
+                            <div class="modal-bodyyyyy mx-10">
+                            <!--  BODY-->   
+                            
+
+     <div style="max-width:600px;" class="container shadow card px-4 pb-0 pt-1">
+<div class="row p-2">
+<div class="col-12 text-center  text-primary" style="font-size:1.2em;">
+   <b data-id="title">Registration Form for a new user </b>
+   <hr>
+  </div>
+ </div>
+
+    <fieldset class="cardb px-2 pb-2" style="">
+    <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  </legend>
+   
+
+              <div class="col-8"> 
+              <input  data-id="id" type="hidden"  data-field="id"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div>  
+    <div class="row m-1">
+            <div class="col">Username</div>
+              <div class="col-8"> 
+              <input  data-id="userName"  data-focus=" " data-first-focus=" " data-field="userName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div>  
+    </div>
+
+    <div class="row m-1">
+            <div class="col">Password</div>
+              <div class="col-8">
+              <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+    <div class="row m-1">
+            <div class="col">Confirm Password</div>
+              <div class="col-8">
+              <input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+    <div class="col-8"> 
+              <input  data-id="role" type="hidden"  data-field="role" value="0" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div>  
+     <div class="col-8"> 
+              <input  data-id="validUpTo" type="hidden"  data-field="validUpTo"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+       <div class="col-8"> 
+              <input  data-id="loggedIn" type="hidden" value="0" data-field="loggedIn"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+         <div class="col-8"> 
+              <input  data-id="storeNumber" type="hidden" value="0"  data-field="storeNumber"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+
+    <div class="row m-1">
+            <div class="col">Store Name  </div>
+              <div class="col-8">
+              <input  data-focus="3" data-id="storeName"  data-field="storeName" autocomplete="google-stop-doing-this" type="text" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+    <div class="row m-1">
+            <div class="col">Email</div>
+              <div class="col-8">
+              <input data-id="email" data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="me@example.com">
+               </div>  
+    </div>
+    <div class="row m-1">
+            <div class="col">Mobile</div>
+              <div class="col-8">
+              <input data-id="mobile" data-focus="2"  data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+  
+    <div class="row m-1">
+            <div class="col">WhatsApp</div>
+              <div class="col-8">
+              <input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
+               </div>  
+    </div>
+    <div class="col-8"> 
+              <input  data-id="databaseUser" type="hidden"  data-field="databaseUser"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+      <div class="col-8"> 
+              <input  data-id="databasePassword" type="hidden"  data-field="databasePassword"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+       <div class="col-8"> 
+              <input  data-id="databaseName" type="hidden"  data-field="databaseName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+       <div class="col-8"> 
+              <input  data-id="databaseHost" type="hidden"  data-field="databaseHost"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              </div> 
+<hr>
+   <div class="row mt-2 mr-2">
+     <div class="col-6">
+        </div>  
+        <div class="col-6"> 
+        <button data-dismiss="modal" data-id="_cancel" class="btn btn-warning">Cancel</button>           
+       <button onclick="NewUserForm.submitForm()" data-focus=" "  data-id="submit" type="submit" class="btn btn-success">Submit</button>
+      </div>
+</div>
+<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+       Indicates a successful action
+    </div>        
+
+
+    </fieldset>
+</div>
+
+
+                            
+ <!--  BODY END-->   
+                  </div>
+
+
+                            
+                      </div>
+                </div>
+   </div>
+
+
+<!--------  MODAL END -->
+
   <?php
 
 include "pages/DataForm.php";
@@ -99,6 +232,9 @@ LoginPage.pswd.onkeyup=function(){
 
 })();
 
+
+
+
 function adjustPassword(){
   if(LoginPage.uname.value.length>4)
      LoginPage.pswd._enable();
@@ -114,6 +250,11 @@ function adjustLogin(){
       LoginPage.loginBtn._disable();
 
 }
+
+// NewUserForm.onNewUser=function(){
+//     if(this.newUserForm._isVisible())
+//     $("#newUserForm").modal('show');
+// };
 
 function login()
 {
@@ -138,14 +279,112 @@ LoginPage.sendJSON( "../busy/functions.php?action=login",LoginPage.getDataFields
 
 }
 
+var NewUserForm=new DataForm("_NewUserForm");
+  
+NewUserForm.init=function(){
+      this.focus();
+      
+    this.mobile.onkeyup=function(e)
+    {
+      NewUserForm.whatsApp.value=NewUserForm.mobile.value; 
+    };
+    };
+
+NewUserForm.init();
+
+NewUserForm.validate=function(){
+  var rval=true;
+  
+     if(NewUserForm.userName.value.length==0){
+       rval=false;
+        NewUserForm.showError("Empty user name");
+       this.userName.focus();
+     }
+    else if(NewUserForm.password.value.length==0){
+       rval=false;
+        NewUserForm.showError("Empty password");
+       this.password.focus();
+     }
+    else if(NewUserForm.password.value.length<5){
+     rval=false;
+      NewUserForm.showError("Password must be more than 4 characters");
+      this.password.focus();
+    }
+  else if(this.password.value!=this.cnfrmPassword.value) {
+   rval=false;
+    NewUserForm.showError("Password and confirm password must be same");
+     this. cnfrmPassword.focus();                   
+   }
+   else if(NewUserForm.storeName.value.length==0){
+       rval=false;
+        NewUserForm.showError("Specify store name or company name");
+       this.storeName.focus();
+     }
+     else if(NewUserForm.email.value.length<5 || !(NewUserForm.email.validity.valid))
+    {     rval=false;
+        NewUserForm.showError("Enter a Valid E-mail address !");
+         this.email.focus();
+    }
+    else if(NewUserForm.mobile.value.length<10){
+       rval=false;
+        NewUserForm.showError("Enter a Valid Mobile Number !");
+       this.mobile.focus();
+     }
+     else if(NewUserForm.whatsApp.value.length<10){
+       rval=false;
+        NewUserForm.showError("Enter a Valid whatsapp Number !");
+       this.mobile.focus();
+     }
+
+ 
+   return rval;                  
+                   
+}
+
+
+
+
+NewUserForm.submitForm=function(){
+  if(!this.validate())
+  return;
+  var obj={
+          data:this.getDataFieldsAsObject()
+         };
+    NewUserForm.sendJSON("functions.php?action=newuser",obj)
+                    .then(function(res)
+                    {
+                     // console.log(res);
+                         if(res.success)
+                         {
+                               
+                                NewUserForm.showSuccess(res.message) ;
+                               // alert ("Your demo ends on ---------");
+                               // window.location="../index.php";
+                                window.location="index.php";
+                                //SettingsForm.showSuccess("Password updated Successfully");
+                                
+                         }
+                         else
+                         NewUserForm.showError(res.message) ;
+                         
+                    } )
+                    .catch(function(e){
+                      console.log(e);
+                      NewUserForm.showError(e);
+                    });
+                
+    }
+
 
 
 
 </script>
   <!-- Bootstrap core JavaScript-->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-
+ <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script> -->
+ <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
  
   -->
 </body>
