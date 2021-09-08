@@ -690,13 +690,13 @@ case "accountdetails":
         // $data["storeNumber"]=("select IFNULL(max(storeNumber+1), 50000) AS storeNumber from auth where storeNumber >=50000");
          $data["databaseUser"]=getenv("DEFAULT_DATABASE_USER");
          $data["databasePassword"]=getenv("DEFAULT_DATABASE_PASSWORD");
-         $data["databaseName"]=getenv("DEFAULT_DATABASE_NAME");
+         $data["databaseName"]="demo";
          $data["databaseHost"]=getenv("DEFAULT_DATABASE_HOST");
          $data["password"]= hash("sha256",$data["password"]);
           //  echo var_dump($data);
 
         //  $rs="";  
-          if($rs=$u->rawQuery("select IFNULL(max(storeNumber+1), 50000) AS storeNumber from auth where storeNumber >=50000;")){
+          if($rs=$u->rawQuery("select IFNULL ( (max(storeNumber) + 1 ) , 50000) AS storeNumber from auth where storeNumber >=50000;")){
              if(mysqli_num_rows($rs)>0){
                 $row=mysqli_fetch_array($rs,MYSQLI_ASSOC);
                 $data["storeNumber"]=$row["storeNumber"];

@@ -62,7 +62,7 @@ header("Cache-Control: no-cache");
                   </div> 
                 </form>
                 <div class="input-group-append" data-id="newUserOption">
-                    <a  data-toggle="modal" data-backdrop="static"  data-target="#_NewUserForm" href="#"></i> NewUser</a>
+                    <a  data-toggle="modal" data-backdrop="static"  data-target="#_NewUserForm" href="#"></i> Register as Demo User</a>
                 
 
                 </div>
@@ -154,7 +154,7 @@ header("Cache-Control: no-cache");
             <div class="col">Mobile</div>
               <div class="col-8">
               <input data-id="mobile" data-focus="2"  data-field="mobile" autocomplete="google-stop-doing-this"  type="number" class="form-control form-control-sm" placeholder="">
-               </div>  
+              </div>  
     </div>
   
     <div class="row m-1">
@@ -190,6 +190,22 @@ header("Cache-Control: no-cache");
 
 
     </fieldset>
+
+    <style>
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+</style>
+
+
 </div>
 
 
