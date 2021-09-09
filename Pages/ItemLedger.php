@@ -1,4 +1,4 @@
-<div id="ItemLedger" class="container shadow card  py-1 my-1"> 
+<div id="ItemLedger" class="container shadow card  py-1 my-4"> 
 <div class="row my-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ITEM LEDGER </b> </div>
     </div>
