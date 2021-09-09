@@ -93,7 +93,7 @@
                         
                                 <div class="col-3">Delete backup before</div>
                                 <div    class="col">
-                                        <input min="-1" max="999" data-focus=" " data-field="deleteBackup" data-id="deleteBackup" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
+                                        <input min="-1" max="999" data-focus=" " data-field="deleteBackup" data-id="deleteBackup" style="max-width:80px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
                                 </div>
                                 
                                 <div    class="col-3">Delete Cash bills before</div>
@@ -209,6 +209,68 @@ cursor:default;
 var SettingsForm=new DataForm("SettingsForm"); 
 SettingsForm.init = function()
 {
+
+     this.deleteBackup.addEventListener("keydown",function(e){
+        // console.log(e.which);
+         // 38 40
+         var target=e.target;
+         switch(e.which){
+             case 38:
+             case 40:
+               
+                var val=Number(target.value);
+                var sVal= target.value.toLowerCase();
+                if(val==0)
+                    val=1;
+                if(e.which==38){ 
+                        if(isNaN(val)){
+                            if(sVal=="never")
+                                val="Today";
+                            else  if(sVal=="today")
+                                val=1;    
+                        }
+                        
+                          else
+                          val++;
+                }
+                else if(e.which==40){
+                    if(isNaN(val)){
+                       // var sValue= target.value.toLowerCase();
+                            if(sVal=="today")
+                                val="Never"; 
+                             else  if(sVal=="never")
+                                val="Never";      
+                        }
+                        else if(val==1)
+                           val="Today";
+                          else
+                          val--;
+                }
+                target.value=val;
+               // console.log("as");
+             e.preventDefault();  
+             e.stopPropagation();  
+             break;
+             case 48: //0
+             case 49: //1
+             case 50:
+             case 51:
+             case 52:   
+             case 53:
+             case 54:
+             case 55:
+             case 56:
+             case 57: // 9
+             case 8: // Backspace  
+             break;
+             default:
+             e.preventDefault();  
+             e.stopPropagation(); 
+
+         }
+     });
+
+    ///////////////////////////////////////
     var linesPerPage = 0 ;
     this.tabRef=SideBar.settings;
     this.cancel.onclick=function(){eventStack.restoreState();};

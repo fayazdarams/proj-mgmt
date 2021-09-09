@@ -217,7 +217,7 @@ SalesPrintPage.populate=function(obj){
     var j=0;
     var totalItemsToPrint=salesDetail.length;
     var NumberOfItemsPerpage=SalesPrintPage.NumberOfItemsPerpage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
-    var NumberOfItemsWithFooter=35; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
+    var NumberOfItemsWithFooter=33; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
     var NumberOfItemsWithoutFooter=46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
     var pageLength=NumberOfItemsWithoutFooter;
     var length=0;
@@ -343,6 +343,8 @@ SalesPrintPage.populate=function(obj){
    }
 
 };
+  
+  
     SalesPrintPage.show=function(){
     this.getRoot().style.display="block";
     }      
