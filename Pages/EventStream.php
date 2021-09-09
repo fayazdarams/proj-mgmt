@@ -6,7 +6,7 @@ header("Cache-Control: no-cache");
 header("Content-Type: text/event-stream");
 $u=new User();
 $u->initConnection();
-$counter = rand(1, 10);
+$counter = 0;
 while (true) {
   // Every second, send a "ping" event.
  if ( connection_aborted() )
@@ -37,20 +37,24 @@ if(!$res){
   flush();
   break;
 }
- echo "event: ping\n";  
- // echo 'data: {"p":"1"}'  ;
-  echo "\n\n";
-  
-  if (ob_get_length()){
-		ob_end_flush();
-	}
-  //ob_end_flush();
-  flush();
- 
-  
- 
 
   sleep(2);
+  $counter++;
+
+  if($counter>=4){
+    $counter=0;
+   // echo "event: retry\n";  
+   // echo "data: 2000\n";  
+   // echo "\n\n";
+   //  if (ob_get_length()){
+   //    ob_end_flush();
+   //  }
+   //  flush();
+     break;
+  }
+
+
+   
 }
 
 if (ob_get_length()){

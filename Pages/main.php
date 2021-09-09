@@ -1,7 +1,7 @@
 <?php
-include "../user.php";
 header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
+include "../user.php";
 
   $u=new User(); 
   $u->initConnection() ;
@@ -390,10 +390,11 @@ document.addEventListener("visibilitychange", event => {
 
   var source = new EventSource("EventStream.php");
   source.onmessage = function(event) {
-   // console.log(event);
+    //console.log(event);
      // return;
+       if(!event.data)
+          return;
       var res=JSON.parse(event.data);
-    
      if(!res.loggedIn){
        document.body.innerHTML="";
         this.close();
@@ -401,8 +402,9 @@ document.addEventListener("visibilitychange", event => {
        }
    // document.getElementById("myDIV").innerHTML = event.origin;
   };
+  
   source.onopen=function(e){console.log("E stream opened")};
-  source.onerror=function(e){console.log("E stream Err")};
+  //source.onerror=function(e){console.log("E stream Err")};
 
 
 
@@ -554,7 +556,7 @@ class EventStack{
         case 65: // A
         case 73:  /// I
         case 76:  /// L
-        case 80:   /// P
+        case 80:  /// P
         case 83: /// S
         case 84:  /// T
           performShortcutKey(e);
@@ -615,6 +617,11 @@ EventStack.prototype.restoreState=function(){
         if(df instanceof DataForm && df.onRestoreInstanceState)
           df.onRestoreInstanceState();  
       } 
+
+      var df=this.getMainContainerDataForm()._getForm();
+     if(df.onCancel && !df.onCancel()){
+              return false;
+          }   
     var obj=this.pop(); //remove the last saved state
       if(obj && obj.dataForm==this.getMainContainerDataForm()){
           // console.warn("Can't restore the same state!");
@@ -623,19 +630,13 @@ EventStack.prototype.restoreState=function(){
            obj=this.pop(); 
            }
       if(obj){
-        var df=this.getMainContainerDataForm()._getForm();
-          if(df.onCancel && !df.onCancel()){
-              this.disableTabOf(obj);
-              this.push(obj);
-
-              return;
-          }
         clearMainContainer(); 
         mainContainer.appendChild(obj.dataForm);
         restoreInstanceState(obj.dataForm._getForm());
         SideBar.selectTab(obj.dataForm._getForm().tabRef); 
         this.enableTabOf(obj);    
       }
+      return true;
  
 }
 EventStack.prototype.enableTabOf=function(obj){
