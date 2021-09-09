@@ -1199,7 +1199,7 @@ break;
                "linesPerPage"     =>  46, // Maximum number of items to be printed on a page
                "autoApplyGst"	   =>  0, // 0->Manually calculate and process gst. 1->Automatic  
                "autoApplyDiscount"=>  0, // 0->Manually calculate and process discount. 1->Automatic  
-               "overridenPrice"    =>  1, // 1 ->Allow overwriting price of items in sale form.   0-> Do not allow 
+               "overridePrice"    =>  1, // 1 ->Allow overwriting price of items in sale form.   0-> Do not allow 
                "showCurrencyNotes" =>  0, // 0-> Do not show currency notes in sales form. 1->Show
                "fontSize"	         =>  5,
                "menuPosition"     =>  0,  // 0 ->Left ,  1->Right ,  2->Top
@@ -1230,7 +1230,7 @@ break;
                "message" => ""
                 ];
             
-            if ($_REQUEST["days"] >= 0 ) // 0 Delete all record except of today
+            if ($_REQUEST["days"] >= 0 ) // 0 Delete all records except of today
             {
                $q="delete from sales where datetimestamp <  DATE_SUB(CURDATE(), INTERVAL '" . $_REQUEST["days"] . "' DAY) and exists ( select 1 from accounts where upper(name)='CASH' and id=sales.accountId )";
                $response["success"] = $u->rawQuery($q) ;
