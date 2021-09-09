@@ -614,8 +614,7 @@ var validate = function(cell,value)
                      p.setAttribute("class","text-danger pl-1");
                      p.innerHTML='<i class="fa fa-trash fa-fw"></i>';
                      p.onclick=function(e){
-                       if(SalesForm.getFilledSalesTableDataCount()<=1){
-                       // SalesForm.deleteSale();
+                       if(SalesForm.getFilledSalesTableDataCount()<=1 && rowData.serialNumber){
                         SalesForm.delete_.click(); // Delete sale
                         return;
                        }
