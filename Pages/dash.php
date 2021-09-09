@@ -1,5 +1,5 @@
 <div id="Dashboard"> 
-      <div class = "row m-0">            
+      <div class = "row m-0 my-2">            
           <div class="col-md-4">
                  <!-- Total Account Count -->
                  <div  class="card border-left-danger shadow h-60 py-2 m-3">

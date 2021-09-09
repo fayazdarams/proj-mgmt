@@ -1,4 +1,4 @@
-<div id="PaymentSingleEntryTable" class="container shadow card  pb-1 pt-1 my-1 ">
+<div id="PaymentSingleEntryTable" class="container shadow card  pb-1 pt-1 my-4 ">
       <div  class="row mb-1" style="">
             <div  class="col-12 text-center  text-primary" style="font-size:1.2em; ">  
                 <b>PAYMENT </b> 

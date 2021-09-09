@@ -321,10 +321,7 @@ var res=false;
        this.account._enable();
 
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
-    SalesForm.cancel=function(){
-      SalesForm.clearForm();
-      eventStack.restoreState();
-      };
+    
     this.queryServer("../functions.php?action=newsaledetails")
       .then(function(response){
           //console.log(response);
@@ -443,7 +440,10 @@ this.account._onselect=function(e){
    SalesForm.balanceBanner._show();
 
 }
-
+SalesForm.cancel.onclick=function(){
+      if(eventStack.restoreState())
+      SalesForm.clearForm();
+      };
 
 var validate = function(cell,value)
 {
@@ -461,12 +461,6 @@ var validate = function(cell,value)
     return true;
           
 }
-
-
-this.cancel.onclick=function(){
-  SalesForm.clearForm();
-  eventStack.restoreState();
-  };   
     
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
                  var  rowData=cell.getRow().getData();
