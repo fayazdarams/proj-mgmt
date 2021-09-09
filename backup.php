@@ -25,41 +25,12 @@
         }
        
         $defaultDatabaseHost=$config['DEFAULT_DATABASE_HOST'];
-        $backupDatabaseUser=$config['BACKUP_DATABASE_USER'];
-        $backupDatabasePassword=$config['BACKUP_DATABASE_PASSWORD'];
+        $databaseUser=$config['user'];
+        $databasePassword=$config['password'];
         $defaultDatabaseName=$config['DEFAULT_DATABASE_NAME'];
         $backUpPath=$config['BACKUP_PATH'];
-        $ExpireDays=$config['EXPIRE_DAYS'];
-        
-        $fileExpireDays='-' . $ExpireDays . 'DAYS';
-        $backupfile="";
         $records=array();
-
-        //Start Remove old files
-        $expire = strtotime($fileExpireDays);
-
-        $files = glob($backUpPath . '/*');
-
-        foreach ($files as $file)
-        {
-            
-
-            // Skip anything that is not a file
-            if (!is_file($file)) 
-                continue;
-            
-
-            // Skip any files that have not expired
-            if (filemtime($file) > $expire)
-                continue;
-        unlink($file);
-        echo  $newline . $file . ' deleted!'; //On production this will send  mail to admin only
-        
-        } //END Remove old files
-
-
-
-        $con=mysqli_connect($defaultDatabaseHost,$backupDatabaseUser,$backupDatabasePassword); // default Database , Will all databases have same user name  / password ???
+        $con=mysqli_connect($defaultDatabaseHost,$databaseUser,$databasePassword); // default Database , Will all databases have same user name  / password ???
         if($con)
         {
             if (mysqli_select_db($con,$defaultDatabaseName) )
@@ -113,23 +84,21 @@
                                     
                                     
                                     $backupFile= $backupDir  . date("d-m-Y",time()) . hash("sha256",$databaseName ."salt".time());
+                                    $errorFile=$backupDir . 'error.log';
                                     $zipFile= $backupFile . ".gz";
                                     $encryptedFile= $zipFile . ".enc";
                                                                       
                                     if ( $environment == 'production')
                                         $cmd="/usr/bin/mysqldump  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile"; 
                                     else //Development,Test  Environment
-                                        $cmd="C:\\xampp\mysql\bin\mysqldump.exe  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile";  
+                                        $cmd="C:\\xampp\mysql\bin\mysqldump.exe  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile 2>$errorFile";  
                                     system($cmd,$ret);
-                                    
-                                    
                                     if ($ret) 
                                     {
-                                        
-                                        $adminmessage = 'backup failed!! error: ' . $ret ;
-                                        $clientmessage = 'backup failed!! error : ' . $ret ;
+                                         
+                                        $adminmessage = file_get_contents($errorFile) ;
+                                        $clientmessage = 'backup failed!!'  . $ret ;
                                         $error++;
-                                        unlink($backupFile); //Remove residue
                                     }
                                     else
                                     {
@@ -150,8 +119,7 @@
                                             $adminmessage=  'Compression failed for ' .  $backupFile . '. error: ' . $ret ;
                                             $clientmessage= 'Compression failed. error: ' . $ret ;
                                             $error++;
-                                            unlink($backupFile); //Remove any residue
-                                            unlink($zipFile); //Remove any residue
+                                            
                                         }
                                         else
                                         {
@@ -169,15 +137,11 @@
                                                 $adminmessage= 'Encryption failed for ' .  $zipFile .  '. error: ' . $ret;
                                                 $clientmessage='Encryption failed. error: ' . $ret;
                                                 $error++;
-                                                unlink($backupFile); //Remove any residue
-                                                unlink($zipFile); //Remove any residue
-                                            
+                                                
                                             }
                                             else    //All went Ok 
                                             {
-                                                unlink($backupFile); //Remove the intermediatory  file 
-                                                unlink($zipFile); //Remove the intermediatory  file 
-                                                $con=mysqli_connect($databaseHost,$backupDatabaseUser,$backupDatabasePassword); 
+                                                $con=mysqli_connect($databaseHost,$databaseUser,$databasePassword); 
                                                 if($con)
                                                 {
                                                     if (mysqli_select_db($con,$databaseName) )
@@ -198,7 +162,7 @@
                                                         }
                                                         else
                                                         {
-                                                                $q="select value from settings where lower(optionName)='backuphistory'";
+                                                                $q="select value from settings where lower(optionName)='backuphistory' and value >= 0";
                                                                 
                                                                 if($rlt=mysqli_query($con,$q))
                                                                 {    
@@ -211,6 +175,26 @@
                                                                             $adminmessage='Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);
                                                                             $clientmessage='Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);
                                                                             $error++;
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                              //Start Remove old files  
+                                                                                $fileExpireDays='-' . $val["value"] . 'DAYS';
+                                                                                $expire = strtotime($fileExpireDays);
+                                                                                $files = glob($backupDir . '*');
+                                                                                foreach ($files as $file)
+                                                                                {
+                                                                                    // Skip anything that is not a file
+                                                                                    if (!is_file($file)) 
+                                                                                        continue;
+                                                                                    
+                                                                                    // Skip any files that have not expired
+                                                                                    if (filemtime($file) > $expire)
+                                                                                        continue;
+                                                                                unlink($file);
+                                                                                echo  $newline . $file . ' deleted!'; //On production this will send  mail to admin only
+
+                                                                                } //END Remove old files
                                                                         }
                                                                     }
                                                                 }
@@ -255,7 +239,13 @@
                                          if ( $environment == 'production')
                                                 mail($to,$subject,$message,$header);
                                     }
-                                
+                                    //Remove any residue
+                                    if (file_exists($backupFile))
+                                            unlink($backupFile); 
+                                    if (file_exists($zipFile))
+                                            unlink($zipFile);
+                                    if (file_exists($errorFile))
+                                            unlink($errorFile);
                             }
                             
                         }
