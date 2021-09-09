@@ -438,10 +438,18 @@ function NumberFormat(n){
    <div>
    <?php  include "sidebar.php";?>
    </div>
-   <div id="mainContainer" style="width:100%; height:100%;background-color:#d0d0ff;" class="">
-     <?php include "dash.php"; ?>
+   <div id="rootContainer" style="width:100%; height:100%;background-color:#d0d0ff;" class="">
+    <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
+          abcd 
+        </div>
+       
+     <div id="mainContainer" style="width:100%; height:100%;background-color:#d0d0ff;" class="">
+       <?php include "dash.php"; ?>
+     </div>
    </div>
-</div>
+
+
+  </div>
 
 
 <!--END OF MAIN CONTAINER-->
