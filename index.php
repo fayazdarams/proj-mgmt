@@ -341,14 +341,14 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Enter a Valid E-mail address !");
          this.email.focus();
     }
-    else if(NewUserForm.mobile.value.length<10){
+    else if(NewUserForm.mobile.value.length!=10){
        rval=false;
-        NewUserForm.showError("Enter a Valid Mobile Number !");
+        NewUserForm.showError("Enter a Valid 10 digit Mobile Number !");
        this.mobile.focus();
      }
-     else if(NewUserForm.whatsApp.value.length<10){
+     else if(NewUserForm.whatsApp.value.length!=10){
        rval=false;
-        NewUserForm.showError("Enter a Valid whatsapp Number !");
+        NewUserForm.showError("Enter a Valid 10 digit whatsapp Number !");
        this.mobile.focus();
      }
 
