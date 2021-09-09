@@ -1,4 +1,4 @@
-<div id="Dashboard"> 
+<div id="Dashboard" class="container"> 
       <div class = "row m-0 my-2">            
           <div class="col-md-4">
                  <!-- Total Account Count -->

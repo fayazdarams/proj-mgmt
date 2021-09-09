@@ -448,7 +448,7 @@ function NumberFormat(n){
    <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
               abcd 
         </div>
-   <div id="mainContainer"  class="">
+   <div id="mainContainer"  class="" style="height:100%">
      <?php include "dash.php"; ?>
    </div>
       <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
