@@ -434,22 +434,31 @@ function NumberFormat(n){
 <div class="mobileHeader">
 <div class="menu" onclick="toggleSidebar()" style=""><i class="fas fa-bars fa-fw"></i></div>
 </div>
+<!--
+<div style="background-color:#7f44f5;color:#FFFFFF;" class="">
+              abcd 
+            </div>
+-->
 <div id="mainWrapper" class="wrapper" style="height:100%;">
    <div>
    <?php  include "sidebar.php";?>
    </div>
-   <div id="rootContainer" style="width:100%; height:100%;background-color:#d0d0ff;" class="">
-    <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
-          abcd 
+
+   <div style="width:100%; height:100%;background-color:#d0d0ff;">
+   <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
+              abcd 
         </div>
-       
-     <div id="mainContainer" style="width:100%; height:100%;background-color:#d0d0ff;" class="">
-       <?php include "dash.php"; ?>
-     </div>
+   <div id="mainContainer"  class="">
+     <?php include "dash.php"; ?>
    </div>
+      <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
+              abcd 
+        </div>
+</div>
+
+</div>
 
 
-  </div>
 
 
 <!--END OF MAIN CONTAINER-->
