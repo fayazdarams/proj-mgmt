@@ -104,7 +104,7 @@ header("Cache-Control: no-cache");
    
 
               <div class="col-8"> 
-              <input  data-id="id" type="hidden"  data-field="id"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="id" type="hidden"  data-field="id"  class="form-control form-control-sm" placeholder="">
               </div>  
     <div class="row m-1">
             <div class="col">Username</div>
@@ -116,6 +116,7 @@ header("Cache-Control: no-cache");
     <div class="row m-1">
             <div class="col">Password</div>
               <div class="col-8">
+              <input  data-id="id" type="hidden"  data-field="usernameEnc" class="form-control form-control-sm" placeholder="">
               <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
                </div>  
     </div>
