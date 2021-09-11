@@ -584,14 +584,9 @@ var validate = function(cell,value)
 
                       if (rowData.filled && cell.getValue()> 0 )        
                             cell.nav().next();
-<<<<<<< HEAD
-                      else
-                       cell.getElement().focus();
-=======
                       
                       else 
                             cell.getElement().focus();
->>>>>>> 1f0338535e5cfe85a62f39304babc00ab1ff1ae3
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
