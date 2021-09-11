@@ -252,11 +252,26 @@ li[disabled]  {
     include "Editors.php"; //   JS 
   ?>  
 
-  <script>
+<script>
     var SETTINGS={};
-    Array.prototype.insert = function ( index, item ) {
+Array.prototype.insert = function ( index, item ) {
     this.splice( index, 0, item );
-};
+    };
+
+
+Object.equals = function(obj1,obj2){
+  var keys1 = Object.keys(obj1);
+  var keys2 = Object.keys(obj2);
+  if (keys1.length !== keys2.length) 
+    return false;  
+  for(var key in keys1) {
+    if (obj1[key] !== obj2[key]) 
+        return false;
+   }
+  return true;
+  
+}  
+
 
 document.addEventListener("visibilitychange", event => {
   if (document.visibilityState == "visible") {
