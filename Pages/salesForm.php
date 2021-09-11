@@ -483,7 +483,7 @@ var validate = function(cell,value)
                               
                           });
                           quantity=quantity  + diffValue;
-                          if (k.stockBalance <= (quantity + Number(k.minStockLevel)) )  // Dar If more than one records were eneterd for this item , then quantity must be added up first. Currently it is using on the quantity of the current row Number(value)
+                          if (k.stockBalance <= (quantity + Number(k.minStockLevel)) )  
                           {
                             SalesForm.showWarning("Item is running out of stock. Threshhold =" +   k.minStockLevel + " Remaining stock=" + (k.stockBalance  - quantity));  
                           }
