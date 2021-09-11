@@ -699,7 +699,7 @@ case "accountdetails":
          $data["databaseName"]="demo";
          $data["databaseHost"]=getenv("DEFAULT_DATABASE_HOST");
          $data["password"]= hash("sha256",$data["password"]);
-         $data["usernameEnc"]= hash("sha256",$data["username"]);
+         $data["usernameEnc"]= hash("sha256",$data["userName"]);
           //  echo var_dump($data);
 
         //  $rs="";  
