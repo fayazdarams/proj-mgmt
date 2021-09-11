@@ -317,6 +317,11 @@ NewUserForm.validate=function(){
         NewUserForm.showError("Empty user name");
        this.userName.focus();
      }
+     else if(NewUserForm.userName.value.length<5){
+       rval=false;
+        NewUserForm.showError("username must be more than 4 characters");
+       this.userName.focus();
+     }
     else if(NewUserForm.password.value.length==0){
        rval=false;
         NewUserForm.showError("Empty password");

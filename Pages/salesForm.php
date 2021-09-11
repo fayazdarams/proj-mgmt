@@ -462,18 +462,31 @@ var validate = function(cell,value)
           if (SETTINGS.stockAlerts == true) //If the user has set stock alerts on.
           {
               var name=cell.getRow().getData().name;
+              diffValue=value-cell.getValue();
+
+
               var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+              
               items.forEach(function(k)
               {
                     if(k.name==name)
                     {  
+                      
                         if (k.minStockLevel ) //If the minimum stock level is defined for this item
                         {
-                            
-                            if (k.stockBalance <= (Number(value) + Number(k.minStockLevel)) )  // Dar If more than one records were eneterd for this item , then quantity must be added up first. Currently it is using on the quantity of the current row Number(value)
-                            {
-                              SalesForm.showError("Item stock reached threshhold");  
-                            }
+                          var quantity=0;
+                          var data=SalesForm.getFilledSalesTableData();
+                          data.forEach(function(row)
+                          {  
+                            if (row.name == name) 
+                               quantity = quantity + Number(row.quantity);
+                              
+                          });
+                          quantity=quantity  + diffValue;
+                          if (k.stockBalance <= (quantity + Number(k.minStockLevel)) )  
+                          {
+                            SalesForm.showWarning("Item is running out of stock. Threshhold =" +   k.minStockLevel + " Remaining stock=" + (k.stockBalance  - quantity));  
+                          }
                         }
                     } 
               })
@@ -545,10 +558,7 @@ var validate = function(cell,value)
                   //  console.log("data changed");  
                     //data - the updated table data
                   // }, 
-                  rowUpdated:function(data){
-                    console.log(data);  
-                    //data - the updated table data
-                   },       
+                       
                // selectable:true,        
            // movableColumns:true,  
       columns:[ //Define Table Columns
