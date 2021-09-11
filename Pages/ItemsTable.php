@@ -1,6 +1,4 @@
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<div id="ItemsTable" class="container shadow card  pb-1 pt-1 my-4">
+<div id="ItemsTable" class="container shadow card  pb-1 pt-1 my-0">
 <div class="row mb-1">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ITEMS </b> </div>
     </div>  

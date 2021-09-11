@@ -66,6 +66,7 @@ function loginWithUsernamePassword($uname,$pswd){
     "expiryAlert" => false
    ]; 
           $hash = hash("sha256",$pswd);
+          $uname= hash("sha256",$uname);
         //  $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
         //  $s= mysqli_query($this->con,$q);
          // $ct = mysqli_affected_rows($this->con);
@@ -76,7 +77,7 @@ function loginWithUsernamePassword($uname,$pswd){
           databaseUser,
           databasePassword,
           databaseName
-          from auth WHERE username='" .$uname. "' AND password='" . $hash ."';";
+          from auth WHERE usernameEnc='" .$uname. "' AND password='" . $hash ."';";
            if($res= mysqli_query($this->con,$q)){
             if(($count=mysqli_num_rows($res))>0){
               $row = mysqli_fetch_array($res, MYSQLI_ASSOC);

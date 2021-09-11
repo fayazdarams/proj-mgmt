@@ -508,7 +508,7 @@ var validate = function(cell,value)
       };
   
  SalesForm.nameEditorParams= nameEditorParams;
-
+   var bl=function(){};
     this.table = new Tabulator(this.tableContainer,{
              //  layout:"fitData",
               layout:"fitColumns",      //fit columns to width of table
@@ -520,9 +520,14 @@ var validate = function(cell,value)
            // paginationSize:16,         //allow 10 rows per page of data
             headerSort:false,
             //cellEditCancelled:function(cell){ },
-                    dataChanged:function(data){
+                  //  dataChanged:function(data){
+                  //  console.log("data changed");  
                     //data - the updated table data
-                   },  
+                  // }, 
+                  rowUpdated:function(data){
+                    console.log(data);  
+                    //data - the updated table data
+                   },       
                // selectable:true,        
            // movableColumns:true,  
       columns:[ //Define Table Columns
@@ -544,6 +549,7 @@ var validate = function(cell,value)
                   }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60,bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
+                
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
@@ -554,13 +560,25 @@ var validate = function(cell,value)
                       Editors.paintRow(cell.getRow(),cell); 
                       if (rowData.filled && cell.getValue()> 0 )        
                             cell.nav().next();
-                      else cell.getElement().focus();
+                      else
+                       cell.getElement().focus();
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
                       /// Paints row
                  //  cell.getTable().redrawRow(cell);
-                  },editorParams:{min:1,properties:{type:"number",min:1}}},
+                  },cellEditCancelled:function(){
+                    console.log("cancelled");
+                  },editorParams:{onBlur:function(cell,value){
+                   // cell.getRow().update({quantity:value})
+                   // .then(function(){
+                   //   console.log(SalesForm.getFilledSalesTableData());
+                   // })
+                   
+                  
+                  },min:1,properties:{type:"number",min:1}}
+                
+                 },
 
                   {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
                      editorParams:{      

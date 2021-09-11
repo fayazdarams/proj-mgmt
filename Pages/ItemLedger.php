@@ -28,55 +28,35 @@
 
 <script>
 var ItemLedger= new DataForm("ItemLedger"); 
-function filterItemPromotion(el){
-  //  var filtername=document.getElementById("filterName");
 
- // ItemLedger.table.setFilter("DESCRIPTION","like",el.value);
 
+ItemLedger.onSaveInstanceState=function(){
+   this.table.saveScroll();
+ }
+
+ ItemLedger.onRestoreInstanceState=function(){
+  this.refresh(function(){
+    ItemLedger.table.restoreScroll();
+    ItemLedger.table.focus();
+  });
+ // this.table.setVerticalScroll(Number(this.vs));
 }
-//traceChildren(ItemLedger,ItemLedger,ItemLedger);
+
+ItemLedger.onPrint=function(){
+    this.print.click();
+}
 
 ItemLedger.init = function(){
      this.tabRef=SideBar.itemLedger;
     this.print.onclick=function(e){
           if(ItemLedger.itemName.selectedAutocompleteData)
          showItemLedgerPrintPage(this.printData);
-    };
+       };
 
     this.itemName._onselect=function(p){
-                if(p && p!="undefined")
-       ItemLedger.queryServer("../functions.php?action=itemledger&itemId="+p.id)
-                        .then(function(response) {
-                        
-                         
-                          response=JSON.parse(response);
-                          var newObj={};
-                          Object.assign(newObj,response);
-                          ItemLedger.print.printData=response;
-                          response=newObj;
-                          var item=response.item[0];
-                         
-                          var qIn=0,qOut=0;
-                          var ledger=[];
-                          ledger.insert(0,{
-                              type:"Opening Quantity",
-                              quantityIn: item.openingStockQuantity,
-                              quantityOut:""
-                          });
-                          response.itemLedger.forEach(function(row){
-                             ledger.push(Object.assign({},row));
-                          });
-                          ledger.forEach(function(row){ 
-                              qIn+=Number(row.quantityIn);
-                             qOut+=Number(row.quantityOut);
-                          });
-                         
-
-                          ItemLedger.total.innerHTML="<b>Available Quantity:&nbsp;&nbsp; "+(qIn-qOut)+"</b>";
-                         
-                          ItemLedger.table.setData(ledger);
-                        });
-
+               ItemLedger.refresh(function(){
+               ItemLedger.table.focus();
+               });
         };
 ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
       //ajaxURL:"../functions.php?action=getallitems",
@@ -93,6 +73,7 @@ ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
             height:480,
             placeholder:"No Data!..",  
            headerSort:false,
+           selectable:1,
       columns:[ //Define Table Columns
               {title:"Date", field:"date", sorter:"string"},   //width:890
               {title:"Type", field:"type", sorter:"string"},
@@ -104,15 +85,59 @@ ItemLedger.table = new Tabulator("#ItemLedgerContainer",{
             ]
 
      });
+
+
+     this.table.setRowSelectListener(function(row){
+          var rowData=row.getData();
+          var type=rowData.type.toLowerCase();
+          if(type=="sale")
+            showSalesForm(rowData.vchrNo);
+           else if(type=="purchase")
+            showPurchaseForm(rowData.vchrNo);
+            else  if(type=="opening quantity"){   // account
+              showItem(ItemLedger.itemName.selectedAutocompleteData.id); 
+            }
+
+        });
+
   };
 
-ItemLedger.refresh=function(){
+ItemLedger.refresh=function(callback){
   ItemLedger.table.clearData();
-  ItemLedger.itemName.selectedAutocompleteData=null;
-  ItemLedger.itemName.value="";
+ // ItemLedger.itemName.selectedAutocompleteData=null;
+ // ItemLedger.itemName.value="";
   ItemLedger.total.innerHTML="";
  // this.table.s
-    return ;
+ var item=this.itemName.selectedAutocompleteData;
+ if(item)
+ ItemLedger.queryServer("../functions.php?action=itemledger&itemId="+item.id)
+    .then(function(response) {                     
+      response=JSON.parse(response);
+        var newObj={};
+        Object.assign(newObj,response);
+        ItemLedger.print.printData=response;
+         response=newObj;
+         var item=response.item[0];
+         var qIn=0,qOut=0;
+          var ledger=[];
+         ledger.insert(0,{
+           type:"Opening Quantity",
+           quantityIn: item.openingStockQuantity,
+           quantityOut:""
+               });
+         response.itemLedger.forEach(function(row){
+           ledger.push(Object.assign({},row));
+              });
+         ledger.forEach(function(row){ 
+                 qIn+=Number(row.quantityIn);
+                 qOut+=Number(row.quantityOut);
+                });
+           ItemLedger.total.innerHTML="<b>Available Quantity:&nbsp;&nbsp; "+(qIn-qOut)+"</b>";
+            ItemLedger.table.setData(ledger);
+         if(callback)
+             callback();   
+       });
+
  
   };
 

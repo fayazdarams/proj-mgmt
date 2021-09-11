@@ -443,17 +443,17 @@ function NumberFormat(n){
    <div>
    <?php  include "sidebar.php";?>
    </div>
-
-   <div style="width:100%; height:100%;background-color:#d0d0ff;">
-   <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
-              abcd 
-        </div>
-   <div id="mainContainer"  class="" style="height:100%">
+   <div style="width:100%; height:100%;background-color:#7f44f5;">
+    <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
+               abcd 
+      </header>
+   <section id="mainContainer"  class="" style="overflow:hidden; height: calc(100% - (22px));">
      <?php include "dash.php"; ?>
-   </div>
-      <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
-              abcd 
-        </div>
+    </section>
+   <!-- <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
+               abcd 
+      </header>  
+-->      
 </div>
 
 </div>

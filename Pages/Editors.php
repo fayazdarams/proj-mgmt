@@ -71,7 +71,7 @@ if(editorParams.properties){
       keys.forEach(function(k){
           editor.setAttribute(k,editorParams.properties[k]);
       });
-}
+ }
 
 
 onRendered(function(){
@@ -84,20 +84,20 @@ onRendered(function(){
 editor.addEventListener("keydown", function(e){  //  change
  
      if(e.keyCode==13 || e.keyCode==9){ 
-    validate(e);
+     // e.stopPropagation();  
+     // e.preventDefault();
+     validate(e);
     }
     else 
     e.stopPropagation(); 
-   
     
 });
 
-editor.addEventListener("change", function(e){  //  change
+//editor.addEventListener("change", function(e){  //  change
    // success(editor.value); 
-});
+//});
 
 function validate(e){
-  //e.target.value
           success(editor.value);   
            cell.nav().next();
 }
@@ -105,6 +105,8 @@ editor.addEventListener("blur",  function(e){   // blur
   //  console.log("blur");
                // validate(e);
               // cancel();
+              if(editorParams.onBlur)
+             editorParams.onBlur(cell,editor.value);
                success(editor.value);  
 
 
