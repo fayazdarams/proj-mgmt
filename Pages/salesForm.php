@@ -447,19 +447,40 @@ SalesForm.cancel.onclick=function(){
 
 var validate = function(cell,value)
 {
+    var field = cell.getField();
     
     if (cell.getRow().getData().filled && Number(value) < 1 )  
     { 
-      var field = cell.getField();
-      
       str= field + " can't be empty or zero";
         SalesForm.showError(str);  
        // cell.getElement().focus();
         return false;
     }
-   
-    return true;
+    
+    if (field == "quantity")
+    {
+          if (SETTINGS.stockAlerts == true) //If the user has set stock alerts on.
+          {
+              var name=cell.getRow().getData().name;
+              var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+              items.forEach(function(k)
+              {
+                    if(k.name==name)
+                    {  
+                        if (k.minStockLevel ) //If the minimum stock level is defined for this item
+                        {
+                            
+                            if (k.stockBalance <= (Number(value) + Number(k.minStockLevel)) )  // Dar If more than one records were eneterd for this item , then quantity must be added up first. Currently it is using on the quantity of the current row Number(value)
+                            {
+                              SalesForm.showError("Item stock reached threshhold");  
+                            }
+                        }
+                    } 
+              })
+          }
+    }
           
+    return true;
 }
     
   var clearNotFilledFormatter=function(cell, formatterParams, onRendered){
@@ -547,14 +568,19 @@ var validate = function(cell,value)
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
+                         
                          if(!rowData.filled)
                            cell.getRow().update({quantity:0});
                           else
                           cell.getRow().update({amount:rowData.price*rowData.quantity}); 
-                      Editors.paintRow(cell.getRow(),cell); 
+                          Editors.paintRow(cell.getRow(),cell); 
+                          
+
                       if (rowData.filled && cell.getValue()> 0 )        
                             cell.nav().next();
-                      else cell.getElement().focus();
+                      
+                      else 
+                            cell.getElement().focus();
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
@@ -1028,8 +1054,9 @@ SalesForm.autoFillSalesRow=function(cell){
                                 ac:""
 
                               }
+                              
                               );
-
+                             
                            } 
                         });
                      
@@ -1156,3 +1183,9 @@ SalesForm.getTotalAmountOfSalesTable=function(){
        return "Balance: 0.00";
 };
 </script>
+
+
+
+
+
+
