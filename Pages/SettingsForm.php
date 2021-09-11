@@ -105,10 +105,16 @@
 
                 <div    class="row m-1">
                         
-                                <div class="col-3">Items per page</div>
+                                <div class="col-2">Items per page</div>
                                 <div    class="col">
-                                        <input min="1" max="46" data-focus=" " data-field="itemsPerPage" data-id="itemsPerPage" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
+                                        <input min="1" max="46" data-focus=" " data-field="itemsPerPage" data-id="itemsPerPage" style="max-width:40px;" type="number" value="46" class="form-control form-control-sm" placeholder="">
                                 </div>
+                                
+                                <div    class="ml-2">Check Stock Level</div>
+                                        <div    class="custom-control custom-switch ml-2">   
+                                                <input type="checkbox" class="custom-control-input " id="checkStockLevel" data-field="">
+                                                <label class="custom-control-label " for="checkStockLevel"></label>  
+                                        </div> 
                 </div>
 
 
@@ -277,13 +283,14 @@ SettingsForm.init = function()
     this.sendJSON("../functions.php?action=getsettings",{})
     .then(function(response)
     {
-        SettingsForm.settings=response;
-        console.log(response);
+        
+        SETTINGS=response;
+        
       //  this.LOCKED=false;
         SettingsForm.queryServer("../functions.php?action=init&days="+response.cashHistory)
         .then(function(response)
         {
-                console.log(response );
+                null;
         
         })  .catch(function(e){       console.log(e);     });
         

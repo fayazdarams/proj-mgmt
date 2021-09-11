@@ -352,8 +352,14 @@ break;
          break;
     case "itemlistname":
          $key= $_REQUEST["key"];
-        $rs= $u->query("SELECT * from items where name LIKE '%$key%' ORDER BY name LIMIT 50;");
+        // $rs= $u->query("SELECT * from items where name LIKE '%$key%' ORDER BY name LIMIT 50;");
+        
+        $rs= $u->query("SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
+         items.* FROM items LEFT JOIN   item_ledger 
+         ON items.id = item_ledger.itemId
+         where items.name LIKE  '%$key%' GROUP BY items.id ORDER BY items.name LIMIT 10;");
         echo '{"values":'. $rs .'}';
+        
       break;
 
       case "getsale":

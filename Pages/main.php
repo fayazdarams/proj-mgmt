@@ -253,6 +253,7 @@ li[disabled]  {
   ?>  
 
   <script>
+    var SETTINGS={};
     Array.prototype.insert = function ( index, item ) {
     this.splice( index, 0, item );
 };
@@ -589,7 +590,7 @@ class EventStack{
 
         break;
          default:
-          console.log(e.which);
+//          console.log(e.which);
       }
       return false;
       
