@@ -1,4 +1,4 @@
-<div id="AccountLedger" class="container shadow card  pb-1 pt-1 my-0">
+<div id="AccountLedger" class="container shadow card  pb-1 pt-1 my-2">
 <div class="row mb-0 mt-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNT LEDGER </b> </div>
     </div>
@@ -94,7 +94,7 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
            // history:true,             //allow undo and redo actions on the table
            // pagination:"local",       //paginate the data
             paginationSize:14,         //allow 7 rows per page of data
-            height:450,
+            height:480,
             placeholder:"No Data!..",  
            headerSort:false,
            selectable:1,

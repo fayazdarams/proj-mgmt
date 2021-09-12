@@ -1,6 +1,5 @@
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<div id="ReceiptPromotionTable" class="container shadow card  pb-4 pt-3 my-4">
+<div id="ReceiptPromotionTable" class="container shadow card  pb-4 pt-3 my-2">
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group mb-1">
     <div class="input-group-prepend">

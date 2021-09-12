@@ -218,6 +218,18 @@ input[type=number] {
 
    var AccountForm=new DataForm("AccountForm"); 
    
+
+   AccountForm.onCancel=function(){
+      if(this.hasChanges()){
+        if(confirm("Save Changes?")){
+           this.save.click();
+          return false;   
+        }
+        else
+        return true;
+      }
+      return true;
+   }
    AccountForm.init = function(){
     this.tabRef=SideBar.account;
     AccountForm.openingBalanceCrDr.onchange=function(r){
@@ -241,9 +253,7 @@ input[type=number] {
            
        // $('#name').tooltip({trigger:"manual",placement:"top"});
         
-       this.openingBalance.onfocus=function(e)
-       {
-        
+      this.openingBalance.onfocus=function(e) {
         if (this.value == 0 ) 
          this.select();
                     
@@ -274,40 +284,39 @@ input[type=number] {
         this.save.innerHTML="Save"; 
          this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus();
+        this.previousFields=this.getDataFieldsAsObject(); 
        }
+
  AccountForm.editAccount=function(obj){
   if(!(obj instanceof Object)){
     this.queryServer("../functions.php?action=accountdetails&id="+obj)
-                        .then(function(response) {
-                          response=JSON.parse(response);
-                          AccountForm.editAccount(response[0]);
-                        });     
+     .then(function(response) {
+     response=JSON.parse(response);
+     AccountForm.editAccount(response[0]);
+      });     
         return;
      }
-
- 
 
 
   AccountForm.group.onchange=function(e){};  /// Must be empty 
   AccountForm.openingBalanceCrDr.setAttribute("disabled","true");
   AccountForm.group.setAttribute("disabled","true");
+  AccountForm.clear();
+  AccountForm.openingBalance.value="";
+   this.populateWith(obj);
+   this.adjustCrDr(obj);
+   this.save.onclick=function(){ 
+         AccountForm.updateAccount();
+       };
+  this.save.innerHTML="Update";          
+  this.setTitle("Update Account"); 
+  this.cancel.onclick= function(){eventStack.restoreState();};
+  this.focus();  
+  this.previousFields=this.getDataFieldsAsObject();       
+   }
 
- // if(AccountForm.openingBalanceCrDr.hasAttribute("disabled"))
-  // AccountForm.openingBalanceCrDr.removeAttribute("disabled");
-
-            AccountForm.clear();
-           
-            AccountForm.openingBalance.value="";
-           // AccountForm.account=obj;
-            this.populateWith(obj);
-            this.adjustCrDr(obj);
-            this.save.onclick=function(){ 
-               AccountForm.updateAccount();
-                      };
-            this.save.innerHTML="Update";          
-            this.setTitle("Update Account"); 
-            this.cancel.onclick= function(){eventStack.restoreState();};
-             this.focus();      
+AccountForm.hasChanges=function(){
+    return !Object.equals(this.previousFields,this.getDataFieldsAsObject());
    }
  AccountForm.setTitle= function(t){
            this.title.innerHTML=t;
@@ -359,6 +368,7 @@ input[type=number] {
                 AccountForm.clear(); 
                 AccountForm.openingBalance.value=0;
                 AccountForm.name.focus();
+                AccountForm.previousFields=AccountForm.getDataFieldsAsObject(); 
               }
                
               else
@@ -376,7 +386,7 @@ input[type=number] {
      
 }
 
-AccountForm.updateAccount=function(){
+AccountForm.updateAccount=function(callback){
 
   if(!this.validate())
           return;
@@ -386,12 +396,11 @@ AccountForm.updateAccount=function(){
   };
     AccountForm.sendJSON("../functions.php?action=updateaccount",obj)
      .then(function(res){
-     // console.log(res);
-       //   res=JSON.parse(res);
            if(res.success)
            {
                 AccountForm.showSuccess(res.message);
                 AccountForm.name.focus();
+                AccountForm.previousFields=AccountForm.getDataFieldsAsObject(); 
            }
             else
             AccountForm.showError(res.message);

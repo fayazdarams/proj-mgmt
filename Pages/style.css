@@ -74,7 +74,7 @@ a:focus {
 }
 
 #sidebar ul.components {
-    padding: 5px 0;
+    padding: 0px 0;
     border-bottom: 1px solid #47748b;
 }
 
@@ -83,24 +83,28 @@ a:focus {
     padding: 10px;
 }
 
-#sidebar ul li a {
+#sidebar>ul>li>a, #sidebar>ul>li>ul>li>a {
     padding: 10px;
     font-size: 1.1em;
     display: block;
     cursor:default;
 }
 
-#sidebar ul li a:hover {
+#sidebar > ul > li > a:hover , #sidebar > ul > li > ul > li > a:hover  {
     color: #fff;
     background: #6d7fcc;
     cursor:default;
 }
 
-#sidebar ul li.active>a
+#sidebar>ul>li.active>a, #sidebar>ul>li>ul>li.active>a 
 /*,
 a[aria-expanded="true"] */ {
     color: #7386D5;
     background: #fff;
+}
+#sidebar > ul > li > ul {
+       padding-left:15px;
+    cursor:default;
 }
 
 a[data-toggle="collapse"] {

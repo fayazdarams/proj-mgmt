@@ -29,9 +29,9 @@
                 <li>
                 <a  data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
-                             <li data-id="accountLedger" ><a href="#"> Account Ledger</a></li>
-                             <li data-id="itemLedger"><a href="#"> Item Ledger</a></li>
-                             <li data-id="transactions"><a href="#"> Transactions</a></li>
+                             <li data-id="accountLedger" ><a href="#"><i class="fas fa-circle fa-fw"></i> Account Ledger</a></li>
+                             <li data-id="itemLedger"><a href="#"><i class="fas fa-circle fa-fw"></i> Item Ledger</a></li>
+                             <li data-id="transactions"><a href="#"><i class="fas fa-circle fa-fw"></i> Transactions</a></li>
                     </ul>
                 </li> 
                <!--
@@ -45,7 +45,7 @@
                 </li> 
                 -->
                 <li  data-id="settings" onmousedown="showSettings()"> 
-		            <a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-wrench fa-fw"></i> Settings</a>     
+		            <a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</a>     
                     
                 </li> 
                    

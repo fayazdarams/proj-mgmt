@@ -51,7 +51,8 @@ include "../user.php";
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   
   <script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
-  <link rel="stylesheet" href="style.css?a=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css?a=2">
   
  
 <style type="text/css">
@@ -264,11 +265,16 @@ Object.equals = function(obj1,obj2){
   var keys2 = Object.keys(obj2);
   if (keys1.length !== keys2.length) 
     return false;  
-  for(var key in keys1) {
-    if (obj1[key] !== obj2[key]) 
-        return false;
-   }
-  return true;
+  var key;
+  var rval=true;
+  for(var i=0;i<keys1.length;i++){
+      key=keys1[i];
+    if (obj1[key] != obj2[key]) {
+      rval=false;
+      break;
+    }
+  }
+  return rval;
   
 }  
 
@@ -459,11 +465,12 @@ function NumberFormat(n){
    <div>
    <?php  include "sidebar.php";?>
    </div>
-   <div style="width:100%; height:100%;background-color:#7f44f5;">
-    <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
+   <div style="width:100%; height:100%;">
+   <!-- <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
                abcd 
       </header>
-   <section id="mainContainer"  class="" style="overflow:hidden; height: calc(100% - (22px));">
+-->
+   <section id="mainContainer"  class="" style="overflow:hidden; height: calc(100% - (0px));">
      <?php include "dash.php"; ?>
     </section>
    <!-- <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
