@@ -562,6 +562,9 @@ var validate = function(cell,value)
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
+            //  {title:"type", field:"111",headerSort:false,width:50,editor:"select", editorParams:{
+             //  "Sale":"Sale", "Ret":"Return"}
+             // },
               {title:"Product Name", field:"name",editor:"autocomplete",cellEdited:function(cell){
                   SalesForm.autoFillSalesRow(cell)
                    Editors.paintRow(cell.getRow(),cell);
@@ -579,7 +582,6 @@ var validate = function(cell,value)
                   }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60,bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
-                
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
@@ -599,22 +601,10 @@ var validate = function(cell,value)
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
-                      /// Paints row
-                 //  cell.getTable().redrawRow(cell);
-                  },cellEditCancelled:function(){
-                    console.log("cancelled");
-                  },editorParams:{onBlur:function(cell,value){
-                   // cell.getRow().update({quantity:value})
-                   // .then(function(){
-                   //   console.log(SalesForm.getFilledSalesTableData());
-                   // })
-                   
-                  
-                  },min:1,properties:{type:"number",min:1}}
-                
-                 },
+                },min:1,properties:{type:"number",min:1}
+                },
 
-                  {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
+               /*   {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
                      editorParams:{      
                         values:[
                               {value:1,label:"PC"},
@@ -641,7 +631,7 @@ var validate = function(cell,value)
                                       
                            return rval;
                        
-                      }},
+                      }},*/
               {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}},formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
