@@ -470,10 +470,10 @@ var validate = function(cell,value)
                     if(k.name==name)
                     {  
                       
-                        if (k.minStockLevel ) //If the minimum stock level is defined for this item
+                        if ( k.minStockLevel ) //If the minimum stock level is defined for this item
                         {
                           quantity=0;
-                          diffValue=value-cell.getValue();
+                          diffValue=value-cell.getValue();// (New value - Old value)
                           var data=SalesForm.getFilledSalesTableData();
                           data.forEach(function(row)
                           {  
