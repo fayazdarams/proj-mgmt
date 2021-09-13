@@ -462,9 +462,7 @@ var validate = function(cell,value)
           if (SETTINGS.stockAlerts == true) //If the user has set stock alerts on.
           {
               var name=cell.getRow().getData().name;
-              diffValue=value-cell.getValue();
-
-
+             
               var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
               
               items.forEach(function(k)
@@ -474,7 +472,8 @@ var validate = function(cell,value)
                       
                         if (k.minStockLevel ) //If the minimum stock level is defined for this item
                         {
-                          var quantity=0;
+                          quantity=0;
+                          diffValue=value-cell.getValue();
                           var data=SalesForm.getFilledSalesTableData();
                           data.forEach(function(row)
                           {  
