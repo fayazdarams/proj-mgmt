@@ -451,6 +451,9 @@ function NumberFormat(n){
      else
      sidebar.style.marginLeft="0px";
   }
+  function adjustHeight(){
+
+  }
 </script>
 
 
@@ -548,11 +551,13 @@ class EventStack{
 
     document.body.addEventListener("keydown",
     function(e){
-
+     // console.log(e);
      function performShortcutKey(e){
         var element=_this.getMainContainerDataForm();
         var dataForm=null;
-         if(!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
+        if( (e.altKey) && element._getForm)
+             dataForm=element._getForm();
+          else if(!($(e.target).is('input,textarea')) && ( e.ctrlKey || e.shiftKey) && element._getForm)
              dataForm=element._getForm();
           else
           return;   
@@ -596,12 +601,13 @@ class EventStack{
              
          }
 
-
+        // console.log(e);
       switch(e.which){
         case 27:   // ESC
            // restore the previous state only if the event is not fired from a Modal  
            if(!(e.target.classList.contains("modal")))  
            _this.restoreState();
+           
         break;
         case 65: // A
         case 73:  /// I
@@ -622,7 +628,7 @@ class EventStack{
 
         break;
          default:
-//          console.log(e.which);
+        // console.log(e.which);
       }
       return false;
       

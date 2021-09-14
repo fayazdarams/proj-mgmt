@@ -601,7 +601,7 @@ var validate = function(cell,value)
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
-                },min:1,properties:{type:"number",min:1}
+                },editorParams:{properties:{type:"number",min:1}}
                 },
 
                /*   {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
