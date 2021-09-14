@@ -462,9 +462,7 @@ var validate = function(cell,value)
           if (SETTINGS.stockAlerts == true) //If the user has set stock alerts on.
           {
               var name=cell.getRow().getData().name;
-              diffValue=value-cell.getValue();
-
-
+             
               var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
               
               items.forEach(function(k)
@@ -472,9 +470,10 @@ var validate = function(cell,value)
                     if(k.name==name)
                     {  
                       
-                        if (k.minStockLevel ) //If the minimum stock level is defined for this item
+                        if ( k.minStockLevel ) //If the minimum stock level is defined for this item
                         {
-                          var quantity=0;
+                          quantity=0;
+                          diffValue=value-cell.getValue();// (New value - Old value)
                           var data=SalesForm.getFilledSalesTableData();
                           data.forEach(function(row)
                           {  
@@ -563,6 +562,9 @@ var validate = function(cell,value)
            // movableColumns:true,  
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
+            //  {title:"type", field:"111",headerSort:false,width:50,editor:"select", editorParams:{
+             //  "Sale":"Sale", "Ret":"Return"}
+             // },
               {title:"Product Name", field:"name",editor:"autocomplete",cellEdited:function(cell){
                   SalesForm.autoFillSalesRow(cell)
                    Editors.paintRow(cell.getRow(),cell);
@@ -580,7 +582,6 @@ var validate = function(cell,value)
                   }, editorParams:nameEditorParams},   
               {title:"Qty.", field:"quantity",width:60,bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
-                
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
@@ -600,22 +601,10 @@ var validate = function(cell,value)
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
-                      /// Paints row
-                 //  cell.getTable().redrawRow(cell);
-                  },cellEditCancelled:function(){
-                    console.log("cancelled");
-                  },editorParams:{onBlur:function(cell,value){
-                   // cell.getRow().update({quantity:value})
-                   // .then(function(){
-                   //   console.log(SalesForm.getFilledSalesTableData());
-                   // })
-                   
-                  
-                  },min:1,properties:{type:"number",min:1}}
-                
-                 },
+                },min:1,properties:{type:"number",min:1}
+                },
 
-                  {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
+               /*   {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
                      editorParams:{      
                         values:[
                               {value:1,label:"PC"},
@@ -642,7 +631,7 @@ var validate = function(cell,value)
                                       
                            return rval;
                        
-                      }},
+                      }},*/
               {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}},formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
