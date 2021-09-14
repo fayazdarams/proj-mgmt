@@ -160,12 +160,23 @@ body {
 .tabulator .tabulator-header .tabulator-col{
   background:#d0d0f0;
 }
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title{
+ color:#0404a0;
+}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title {
+    padding-right: 5px;
+    color:#0404a0;
+}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{
+  border-bottom-color:#218832;;
+}
+
 .tabulator .tabulator-footer {
       background:#d0d0f0;  
-     }
-    .tabulator-footer .tabulator-paginator .tabulator-page {
+ }
+.tabulator-footer .tabulator-paginator .tabulator-page {
       background-color:#a0a0f0!;
-    }
+}
 .tabulator .tabulator-loader {
  background-color:  rgba(255,255,2555,.7);
 }
@@ -238,7 +249,6 @@ body {
 
 
 li[disabled]  {
-  opacity: 0.8;
   color:yellow;
 }
 

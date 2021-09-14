@@ -156,7 +156,7 @@ DataForm.prototype.showError=function(msg){
         this.pushTimeoutEvent(this); 
         this.beep();
         this.messageBox.setAttribute("class","alert alert-danger mt-2 p-2");
-        this.messageBox.innerHTML=msg;
+        this.messageBox.innerHTML='<i class="fas fa-times-circle fa-fw"></i> '+msg;
         this.messageBox.style.visibility="visible";
         
       }
@@ -166,7 +166,7 @@ DataForm.prototype.showSuccess=function(msg){
     this.pushTimeoutEvent(this); 
     this.beep();
         this.messageBox.setAttribute("class","alert alert-success mt-2 p-2");
-        this.messageBox.innerHTML=msg;
+        this.messageBox.innerHTML='<i class="fas fa-check-circle fa-fw"></i> '+msg;
         this.messageBox.style.visibility="visible";
      }     
 };
@@ -175,7 +175,7 @@ DataForm.prototype.showInfo=function(msg){
     this.beep();
     this.pushTimeoutEvent(this); 
         this.messageBox.setAttribute("class","alert alert-info mt-2 p-2");
-        this.messageBox.innerHTML=msg;
+        this.messageBox.innerHTML='<i class="fas fa-info-circle fa-fw"></i> '+msg;
         this.messageBox.style.visibility="visible";
      }     
  };  
@@ -193,7 +193,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
     this.pushTimeoutEvent(this); 
     this.beep();
         this.messageBox.setAttribute("class","alert alert-warning mt-2 p-2");
-        this.messageBox.innerHTML=msg;
+        this.messageBox.innerHTML='<i class="fas fa-exclamation-triangle fa-fw"></i> '+msg;
         this.messageBox.style.visibility="visible";
      }     
  };  
