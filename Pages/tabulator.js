@@ -8729,7 +8729,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	//default setup options
 
 	Tabulator.prototype.defaultOptions = {
-
+		onRowContextMenu:true,   // Nadeem
 		height: false, //height of tabulator
 
 		minHeight: false, //minimum height of tabulator
@@ -16626,6 +16626,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 							title: editorParams.listItemFormatter ? editorParams.listItemFormatter(key, inputValues[key]) : inputValues[key],
 							value: key
 						};
+						
 
 						itemList.push(item);
 					}
@@ -16654,7 +16655,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				var current = false;
 
 				clearList();
-
 				displayItems = items;
 
 				displayItems.forEach(function (item) {
@@ -16700,14 +16700,21 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 					setCurrentItem(false);
 				}
 			}
-
+			function _selectItem(key){ // Custom
+				console.log("key:"+ key);	
+				for(let val of editorParams.values){
+					 console.log(val);
+				}
+			}
 			function chooseItem() {
 				hideList();
-
+				//console.log(editorParams.values);  //Nadeem
+				
 				if (currentItem) {
 					if (initialValue !== currentItem.value) {
 						initialValue = currentItem.value;
 						input.value = currentItem.title;
+						_selectItem(input.value);
 						success(currentItem.value);
 					} else {
 						cancel();
@@ -16715,10 +16722,12 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				} else {
 					if (editorParams.freetext) {
 						initialValue = input.value;
+						_selectItem(input.value);
 						success(input.value);
 					} else {
 						if (editorParams.allowEmpty && input.value === "") {
 							initialValue = input.value;
+							_selectItem(input.value);
 							success(input.value);
 						} else {
 							cancel();
@@ -21806,7 +21815,14 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		var _this73 = this;
 
 		var touch = !(e instanceof MouseEvent);
-
+		////////////////////////////////////////////////////// Nadeem
+		var onRowContextMenu=component.table.options.onRowContextMenu;
+		if (onRowContextMenu && typeof onRowContextMenu == "function") {
+			e.preventDefault();
+			if(!onRowContextMenu(e,component.getComponent()))
+			    return false;
+		}
+		//////////////////////////////////////////////////////
 		var menuEl = document.createElement("div");
 		menuEl.classList.add("tabulator-menu");
 

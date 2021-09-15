@@ -33,7 +33,7 @@ include "../user.php";
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
   -->
   
-<script type="text/javascript" src="tabulator.js?a=7"></script>
+<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
   
 	
 
@@ -551,7 +551,7 @@ class EventStack{
 
     document.body.addEventListener("keydown",
     function(e){
-     // console.log(e);
+    //console.log(e);
      function performShortcutKey(e){
         var element=_this.getMainContainerDataForm();
         var dataForm=null;
