@@ -113,8 +113,8 @@ AccountLedger.table = new Tabulator("#AccountLedgerContainer",{
               {title:"Vch No.", field:"vchrNo", sorter:"string"},   //width:890
               {title:"Particulars", field:"particulars", sorter:"string"},   //width:890
               {title:"Narration", field:"narration", sorter:"string" },
-              {title:"Debit", field:"debit", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2} },
-              {title:"Credit", field:"credit", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2} },
+              {title:"Debit", field:"debit", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2} }, // #ffebeb
+              {title:"Credit", field:"credit", sorter:"string", bottomCalc:"sum", bottomCalcParams :{ precision:2}},
               {title:"Balance", field:"balance" }
               
               

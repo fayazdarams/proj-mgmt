@@ -33,7 +33,7 @@ include "../user.php";
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
   -->
   
-<script type="text/javascript" src="tabulator.js?a=7"></script>
+<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
   
 	
 
@@ -160,12 +160,23 @@ body {
 .tabulator .tabulator-header .tabulator-col{
   background:#d0d0f0;
 }
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title{
+ color:#0404a0;
+}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title {
+    padding-right: 5px;
+    color:#0404a0;
+}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{
+  border-bottom-color:#218832;;
+}
+
 .tabulator .tabulator-footer {
       background:#d0d0f0;  
-     }
-    .tabulator-footer .tabulator-paginator .tabulator-page {
+ }
+.tabulator-footer .tabulator-paginator .tabulator-page {
       background-color:#a0a0f0!;
-    }
+}
 .tabulator .tabulator-loader {
  background-color:  rgba(255,255,2555,.7);
 }
@@ -238,7 +249,6 @@ body {
 
 
 li[disabled]  {
-  opacity: 0.8;
   color:yellow;
 }
 
@@ -441,6 +451,9 @@ function NumberFormat(n){
      else
      sidebar.style.marginLeft="0px";
   }
+  function adjustHeight(){
+
+  }
 </script>
 
 
@@ -538,11 +551,13 @@ class EventStack{
 
     document.body.addEventListener("keydown",
     function(e){
-
+    //console.log(e);
      function performShortcutKey(e){
         var element=_this.getMainContainerDataForm();
         var dataForm=null;
-         if(!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
+        if( (e.altKey) && element._getForm)
+             dataForm=element._getForm();
+          else if(!($(e.target).is('input,textarea')) && ( e.ctrlKey || e.shiftKey) && element._getForm)
              dataForm=element._getForm();
           else
           return;   
@@ -586,12 +601,13 @@ class EventStack{
              
          }
 
-
+        // console.log(e);
       switch(e.which){
         case 27:   // ESC
            // restore the previous state only if the event is not fired from a Modal  
            if(!(e.target.classList.contains("modal")))  
            _this.restoreState();
+           
         break;
         case 65: // A
         case 73:  /// I
@@ -612,7 +628,7 @@ class EventStack{
 
         break;
          default:
-//          console.log(e.which);
+        // console.log(e.which);
       }
       return false;
       

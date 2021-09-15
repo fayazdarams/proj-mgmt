@@ -268,7 +268,7 @@ SalesForm.hasChanges=function(){
 var res=false;
  // if(this.account.selectedAutocompleteData==null)
  //     return res;
-   if(Object.keys(SalesForm.salesDetailsDeleted).length>0
+   if( Object.keys(SalesForm.salesDetailsDeleted).length>0
       ||
       SalesForm.getEditedSalesTableData().length>0
       ||
@@ -347,8 +347,8 @@ var res=false;
     SalesForm.salesSundryDeleted={};
   };
 
-   SalesForm.fillDummyData=function(){
-   
+
+SalesForm.fillDummyData=function(){   
     var rows=[];
        for(var i=1;i<101;i++)
           rows.push({serialNumber:"", name: "",quantity: 0,unit: 1,price:0,amount: 0,ac:"",id: "",filled:false });
@@ -559,14 +559,40 @@ var validate = function(cell,value)
                   // }, 
                        
                // selectable:true,        
-           // movableColumns:true,  
+           // movableColumns:true,
+           /*
+           onRowContextMenu:function(e,row){
+             var rowData=row.getData();
+             return rowData.filled && !rowData.serialNumber;
+           },  
+           rowContextMenu:[
+              {
+                  label:"Return",
+                  action:function(e, row){
+                     var rowData= row.getData();
+                     // row.delete();
+                     if(rowData.filled){
+                       if(rowData.type==1)
+                       rowData.type=2;
+                       else
+                       rowData.type=1;
+                     row.update({type:rowData.type,name:rowData.name,amount:-Math.abs(rowData.amount)});
+                     row.reformat();
+                     }
+                  }
+              },
+          ],
+          */
       columns:[ //Define Table Columns
               {title:"#", field:"serialNumber",headerSort:false,width:50,formatter:"rownum"},
+            //  {title:"type", field:"111",headerSort:false,width:50,editor:"select", editorParams:{
+             //  "Sale":"Sale", "Ret":"Return"}
+             // },
               {title:"Product Name", field:"name",editor:"autocomplete",cellEdited:function(cell){
                   SalesForm.autoFillSalesRow(cell)
                    Editors.paintRow(cell.getRow(),cell);
                    cell.nav().next();
-                   var rowData=cell.getRow().getData();
+                  // var rowData=cell.getRow().getData();
                     //  if(!rowData.filled && rowData.serialNumber.length==0)
                     //      cell.getRow().reformat();
                        
@@ -576,10 +602,15 @@ var validate = function(cell,value)
                        cell.nav().next();
                 
                       
-                  }, editorParams:nameEditorParams},   
+                  }, editorParams:nameEditorParams,formatter:function(cell, formatterParams, onRendered){
+                     var rowData= cell.getRow().getData();
+                      if(rowData.type==2)
+                         return '<span style="color:red">'+cell.getValue()+ "</span>";
+                         else
+                         return  cell.getValue();
+                  }},   
               {title:"Qty.", field:"quantity",width:60,bottomCalc:"sum", headerSort:false, editor:Editors.input,formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
-                
                 cellEdited:function(cell){
                     var  rowData=cell.getRow().getData();
                          rowData.amount=rowData.price*rowData.quantity;
@@ -591,57 +622,20 @@ var validate = function(cell,value)
                           Editors.paintRow(cell.getRow(),cell); 
                           
 
-                      if (rowData.filled && cell.getValue()> 0 )        
-                            cell.nav().next();
+                     // if (rowData.filled && cell.getValue()> 0 )        
+                      //      cell.nav().next();
                       
-                      else 
-                            cell.getElement().focus();
+                    // else  
+                    //        cell.getElement().focus();
+                      // if(!rowData.filled)
+                      // cell.getElement().focus();
 
                       SalesForm.updateSundryTable();
                      SalesForm.updateUi();
-                      /// Paints row
-                 //  cell.getTable().redrawRow(cell);
-                  },cellEditCancelled:function(){
-                    console.log("cancelled");
-                  },editorParams:{onBlur:function(cell,value){
-                   // cell.getRow().update({quantity:value})
-                   // .then(function(){
-                   //   console.log(SalesForm.getFilledSalesTableData());
-                   // })
-                   
-                  
-                  },min:1,properties:{type:"number",min:1}}
-                
-                 },
+                },editorParams:{properties:{type:"number",min:1}}
+                },
 
-                  {title:"Unit", field:"unit", width:80, headerSort:false, //editor:"select",
-                     editorParams:{      
-                        values:[
-                              {value:1,label:"PC"},
-                              {value:2,label:"KG"},
-                              {value:3,label:"Strips"},
-                              {value:4,label:"Dozen"},
-                              {value:5,label:"Ltr"}
-                              ]
-                      },
-                    
-                      formatter: function(cell, formatterParams, onRendered){
-                        var rowData=cell.getRow().getData();
-                        var rval="";
-                        if(!rowData.filled)
-                           return rval;
-                           var value=cell.getValue();
-                           var columnDefinitions=cell.getTable().getColumnDefinitions()[3].editorParams.values;
-                            var len=columnDefinitions.length;
-                             for(var i=0;i<len;i++)
-                                 if(columnDefinitions[i].value==value){
-                                    rval=columnDefinitions[i].label;
-                                   break;
-                                 }
-                                      
-                           return rval;
-                       
-                      }},
+              
               {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}},formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
@@ -649,12 +643,12 @@ var validate = function(cell,value)
                     if(!rowData.filled)
                       return "";
                       rowData.amount=rowData.price*rowData.quantity;
-                       cell.getRow().update({amount:rowData.amount});
+                      cell.getRow().update({amount:rowData.amount});
                       Editors.paintRow(cell.getRow(),cell); 
-                      if (cell.getValue()> 0 )       
-                       cell.nav().next();
-                      else 
-                      cell.getElement().focus();
+                     // if (cell.getValue()> 0 )       
+                     //  cell.nav().next();
+                     // else 
+                     // cell.getElement().focus();
                 
                      SalesForm.updateSundryTable();
                      SalesForm.updateUi();
@@ -1059,7 +1053,7 @@ SalesForm.autoFillSalesRow=function(cell){
                     var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
                     var rval=null;
                     rowData.filled=false;
-                    rval= cell.getRow().update({filled:false});
+                   // rval= cell.getRow().update({filled:false});
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
                            // rowData.quantity=1;  

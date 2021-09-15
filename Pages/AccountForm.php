@@ -123,10 +123,8 @@ input[type=number] {
               <?php
             $rs=$u->rawQuery("SELECT * FROM account_types");
              while($row = mysqli_fetch_row($rs)){
-               echo "<option value=$row[0]>" . $row[1] . "</option>"; 
+               echo "<option value=$row[0] creditDebit=$row[2]>" . $row[1] . "</option>"; 
              }
-         
-            
           ?>
             </select>
                </div>  
@@ -232,45 +230,49 @@ input[type=number] {
    }
    AccountForm.init = function(){
     this.tabRef=SideBar.account;
+
+    AccountForm.group.onchange=function(e){
+            //var val=Number(e.target.value);
+            var creditDebit =Number(AccountForm.group.selectedOptions[0].getAttribute("creditdebit"));
+              // if(val==6)   // Debit
+              // AccountForm.openingBalanceCrDr.value=2;
+              // else if(val==7)   /// CRedit
+              // AccountForm.openingBalanceCrDr.value=1;
+               if(!(creditDebit==1 || creditDebit==2))
+                   console.error("Invalid creditDebit field value -> AccountForm.newAccount()");
+               AccountForm.openingBalanceCrDr.value=creditDebit;  // 1 or 2
+
+        }; 
     AccountForm.openingBalanceCrDr.onchange=function(r){
       AccountForm.openingBalanceCr.value=AccountForm.openingBalanceDr.value="0";
-      if(r.target.value==1)
+      if(r.target.value==1)   /// 
       AccountForm.openingBalanceCr.value= AccountForm.openingBalance.value;
       else
       AccountForm.openingBalanceDr.value= AccountForm.openingBalance.value;
       } ;
     this.name.onkeyup=function(e){
-           AccountForm.printName.value=AccountForm.name.value;
-          // console.log(e);
-            };
+       AccountForm.printName.value=AccountForm.name.value;
+       };
 
-
-          this.mobile.onkeyup=function(e){
-           AccountForm.whatsapp.value=AccountForm.mobile.value; 
-          // console.log(e);
-            };
-
+     this.mobile.onkeyup=function(e){
+        AccountForm.whatsapp.value=AccountForm.mobile.value; 
+        };
+    this.cancel.onclick=function(){eventStack.restoreState();};
            
        // $('#name').tooltip({trigger:"manual",placement:"top"});
-        
+      /*  
       this.openingBalance.onfocus=function(e) {
         if (this.value == 0 ) 
          this.select();
                     
        };
+       */
 
    };
        
 
  AccountForm.newAccount = function(){
-        AccountForm.group.onchange=function(e){
-            var val=Number(e.target.value);
-               if(val==6)   // Debit
-               AccountForm.openingBalanceCrDr.value=2;
-               else if(val==7)   /// CRedit
-               AccountForm.openingBalanceCrDr.value=1;
-
-        }; 
+       
         AccountForm.group.value=6;
         AccountForm.openingBalanceCrDr.setAttribute("disabled","true");
         AccountForm.openingBalanceCrDr.value=2;
@@ -282,7 +284,6 @@ input[type=number] {
         AccountForm.openingBalance.value=0;
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
-         this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus();
         this.previousFields=this.getDataFieldsAsObject(); 
        }
@@ -298,9 +299,9 @@ input[type=number] {
      }
 
 
-  AccountForm.group.onchange=function(e){};  /// Must be empty 
-  AccountForm.openingBalanceCrDr.setAttribute("disabled","true");
-  AccountForm.group.setAttribute("disabled","true");
+  //AccountForm.group.onchange=function(e){};  /// Must be empty 
+  AccountForm.openingBalanceCrDr._disable();
+  AccountForm.group._disable();
   AccountForm.clear();
   AccountForm.openingBalance.value="";
    this.populateWith(obj);
@@ -310,7 +311,6 @@ input[type=number] {
        };
   this.save.innerHTML="Update";          
   this.setTitle("Update Account"); 
-  this.cancel.onclick= function(){eventStack.restoreState();};
   this.focus();  
   this.previousFields=this.getDataFieldsAsObject();       
    }
@@ -414,15 +414,16 @@ AccountForm.adjustCrDr=function(obj){
       var _dr=Number(obj.openingBalanceDr);
       AccountForm.openingBalance.value=Math.max(_cr,_dr);
 
-       if(Number(obj.type)==6)   // sale
-          AccountForm.openingBalanceCrDr.value=2; // Dr
-       else if(Number(obj.type)==7)   // purchase
-         AccountForm.openingBalanceCrDr.value=1; // Cr
+      // if(Number(obj.type)==6)   // sale
+      //    AccountForm.openingBalanceCrDr.value=2; // Dr
+      // else if(Number(obj.type)==7)   // purchase
+      //   AccountForm.openingBalanceCrDr.value=1; // Cr
+         this.group.onchange();
         
-       if(_cr>0)
-        AccountForm.openingBalanceCrDr.value=1;  // CR
-       else if(_dr>0)
-        AccountForm.openingBalanceCrDr.value=2;  // DR
+     //  if(_cr>0)
+     //   AccountForm.openingBalanceCrDr.value=1;  // CR
+    //   else if(_dr>0)
+     //   AccountForm.openingBalanceCrDr.value=2;  // DR
              
     }
     else{  
