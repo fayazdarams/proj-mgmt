@@ -185,6 +185,17 @@ var ItemForm=new DataForm("ItemForm");
 
 (
  function(){
+  ItemForm.onCancel=function(){
+      if(this.hasChanges()){
+        if(confirm("Save Changes?")){
+           this.save.click();
+          return false;   
+        }
+        else
+        return true;
+      }
+      return true;
+   }
    
 ItemForm.init = function(){
         this.tabRef=SideBar.items;
@@ -212,7 +223,9 @@ ItemForm.init = function(){
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save"; 
         this.cancel.onclick=function(){eventStack.restoreState();};
-        this.focus();   
+        this.focus(); 
+        this.previousFields=this.getDataFieldsAsObject(); 
+  
        }
   ItemForm.editItem=function(obj){
             this.clear();
@@ -233,8 +246,13 @@ ItemForm.init = function(){
             this.save.innerHTML="Update";          
             this.setTitle("Update Item");  
             this.cancel.onclick= function(){eventStack.restoreState();};   
-            this.focus();      
+            this.focus();
+            this.previousFields=this.getDataFieldsAsObject();       
+      
        }
+       ItemForm.hasChanges=function(){
+    return !Object.equals(this.previousFields,this.getDataFieldsAsObject());
+   }
        ItemForm.setTitle= function(t){
            this.title.innerHTML=t;
        };
@@ -296,6 +314,8 @@ ItemForm.init = function(){
             ItemForm.showSuccess(res.message);
             else
             ItemForm.showError(res.message);
+           ItemForm.previousFields=ItemForm.getDataFieldsAsObject(); 
+
      })
      .catch(function(e){console.log(e)});
 
@@ -320,7 +340,7 @@ ItemForm.init = function(){
             },
             function(errCode){ItemForm.showError("Failed"); }
           );
-    
+    ItemForm.previousFields=ItemForm.getDataFieldsAsObject(); 
 }
 
         ItemForm.toggleThreshold=function(ch){

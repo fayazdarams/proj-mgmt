@@ -63,7 +63,8 @@ header("Cache-Control: no-cache");
                 </form>
                 <div class="input-group-append" data-id="newUserOption">
                     <a  data-toggle="modal" data-backdrop="static"  data-target="#_NewUserForm" href="#"></i> Register as Demo User</a>
-                
+                    <a  data-toggle="modal" style="margin-left:120px" data-target="#_ForgotPassword" href="#"></i> Forgot password</a>
+
 
                 </div>
                 </div>
@@ -222,8 +223,43 @@ input[type=number] {
 
 
 <!--------  MODAL END -->
+<!------------------------------------MODAL 2 START------------------>
 
-  <?php
+<div class="modal fade mt-4" id="_ForgotPassword" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                           
+                            <div class="modal-bodyyyyy mx-10">
+                            <!--  BODY 2-->   
+                            
+
+     <div style="max-width:600px;" class="container shadow card px-4 pb-0 pt-1">
+<div class="row p-2">
+<div class="col-12 text-center  text-primary" style="font-size:1.2em;">
+   <b data-id="title">Forgot Password </b>
+   <hr>
+  </div>
+ </div>
+
+    <!--<fieldset class="cardb px-2 pb-2" style="">-->
+  <!---  <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  </legend>-->
+ 
+    <input  data-id="userName" onblur="ForgotPassword.checkUsername()" style="margin-bottom:10px" data-focus=" " data-first-focus=" " data-field="userName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="enter your username">
+    <input  data-id="verificationCode" style="margin-bottom:60px" data-focus=" "  data-field="verificationCode"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="enter verification code">
+       
+<!--  BODY 2 END-->   
+<div class="right">
+<a style="margin-left:390px" href="#" >Next</a>
+</div>
+
+
+</fieldset>
+</div>
+</div>
+ <!------------------------------------MODAL 2 END------------------>
+
+ 
+ <?php
 
 include "pages/DataForm.php";
 ?>
@@ -397,7 +433,29 @@ NewUserForm.submitForm=function(){
                 
     }
 
+    var ForgotPassword=new DataForm("_ForgotPassword");
+(function(){
 
+   adjustverificationCode();
+   
+  })();
+
+
+
+    ForgotPassword.checkUsername=function(){
+   
+
+      }
+    
+
+      function adjustverificationCode(){
+  if(ForgotPassword.userName.value.length>4)
+  ForgotPassword.verificationCode._enable();
+   else
+   ForgotPassword.verificationCode._disable();
+
+}
+   
 
 
 </script>
@@ -408,16 +466,6 @@ NewUserForm.submitForm=function(){
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   
  
-  -->
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
