@@ -16604,7 +16604,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 			function parseItems(inputValues) {
 				var itemList = [];
-
+					//console.log("list");
+					//console.log(inputValues);
 				if (Array.isArray(inputValues)) {
 					inputValues.forEach(function (value) {
 
@@ -16617,7 +16618,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 							item.title = editorParams.listItemFormatter ? editorParams.listItemFormatter(value, value) : value;
 							item.value = value;
 						}
-
+						item.ref=value;  // Nad
 						itemList.push(item);
 					});
 				} else {
@@ -16627,11 +16628,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 							value: key
 						};
 						
-
+							
 						itemList.push(item);
 					}
 				}
-
+				
 				return itemList;
 			}
 
@@ -16700,12 +16701,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 					setCurrentItem(false);
 				}
 			}
-			function _selectItem(key){ // Custom
-				console.log("key:"+ key);	
-				for(let val of editorParams.values){
-					 console.log(val);
-				}
-			}
+			
 			function chooseItem() {
 				hideList();
 				//console.log(editorParams.values);  //Nadeem
@@ -16714,20 +16710,22 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 					if (initialValue !== currentItem.value) {
 						initialValue = currentItem.value;
 						input.value = currentItem.title;
-						_selectItem(input.value);
+						//_selectItem(input.value);
+						//console.log("Setting");
+					//	console.log(currentItem);
+						editorParams.selectedItem=currentItem.ref;
 						success(currentItem.value);
+						
 					} else {
 						cancel();
 					}
 				} else {
 					if (editorParams.freetext) {
 						initialValue = input.value;
-						_selectItem(input.value);
 						success(input.value);
 					} else {
 						if (editorParams.allowEmpty && input.value === "") {
 							initialValue = input.value;
-							_selectItem(input.value);
 							success(input.value);
 						} else {
 							cancel();

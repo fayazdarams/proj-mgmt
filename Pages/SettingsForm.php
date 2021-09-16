@@ -44,11 +44,10 @@
                     <div class="col-9"><input data-id="confirmPswd"  data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div> 
               </div>
               <div class="text-center pt-4 pr-4">
-             
                 <button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
                 <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
            
-        </div>
+             </div>
     
     </div>
     <div class="tab-pane fade p-4" id="profile" role="tabpanel" aria-labelledby="profile-tab">
@@ -57,88 +56,97 @@
 
    </div>
 
-<div    class="tab-pane fade p-4" id="options" role="tabpanel" aria-labelledby="options-tab">
-        <div    class="optionscontainer" data-id="optionsContainer" style="">
-                <div    class="row m-1">
-                        <div    class="wrapper">   
-                                <div>Apply Gst automatically</div>
-                                <div    class="custom-control custom-switch ml-2">   
-                                        <input type="checkbox" class="custom-control-input" id="gst" data-field="_1">
-                                        <label class="custom-control-label " for="gst"></label>  
+<div class="tab-pane fade p-4" id="options" role="tabpanel" aria-labelledby="options-tab">
+        <div    class="optionscontainer" data-id="optionsContainer" style="color:#1d4db7;">
+                <div class="row m-3">
+                       <!-- <div class="wrapper"> -->   
+                                <div class="col-4">Apply Gst automatically</div>
+                                <div class="col-1 custom-control custom-switch">   
+                                        <input data-id="applyGst" type="checkbox" class="custom-control-input" id="applyGst" data-field="applyGst">
+                                        <label class="custom-control-label " for="applyGst"></label>  
                                 </div> 
 
-                                <div    class="ml-4">Apply Discount automatically</div>
-                                        <div    class="custom-control custom-switch ml-2">   
-                                                <input type="checkbox" class="custom-control-input " id="discount" data-field="">
-                                                <label class="custom-control-label " for="discount"></label>  
+                                <div class="col-4">Apply Discount automatically</div>
+                                        <div class="col-1 custom-control custom-switch">   
+                                                <input data-id="applyDiscount" data-field="applyDiscount" type="checkbox" class="custom-control-input " id="applyDiscount" data-field="">
+                                                <label class="custom-control-label " for="applyDiscount"></label>  
                                         </div> 
-                                </div> 
+                         <!-- </div> -->
                 </div>
 
-                <div    class="row m-1">
-                        <div    class="wrapper">   
-                                <div>Allow Override price </div>
-                                <div    class="custom-control custom-switch ml-2">   
-                                        <input type="checkbox" class="custom-control-input" id="overridePrice" data-field="_1">
+                <div    class="row m-3">
+                       <!-- <div    class="wrapper">    -->
+                                <div class="col-4">Allow Override price </div>
+                                <div class="col-1 custom-control custom-switch">   
+                                        <input type="checkbox" class="custom-control-input" id="overridePrice" data-id="overridePrice" data-field="overridePrice">
                                         <label class="custom-control-label " for="overridePrice"></label>  
                                 </div> 
 
-                                <div    class="ml-4">show Currency Notes</div>
-                                        <div    class="custom-control custom-switch ml-2">   
-                                                <input type="checkbox" class="custom-control-input " id="showCurrencyNotes" data-field="">
+                                <div class="col-4">show Currency Notes</div>
+                                        <div class="col-1 custom-control custom-switch">   
+                                                <input type="checkbox" class="custom-control-input " data-id="showCurrencyNotes" data-field="showCurrencyNotes" id="showCurrencyNotes" data-field="">
                                                 <label class="custom-control-label " for="showCurrencyNotes"></label>  
                                         </div> 
-                                </div> 
+                      <!-- </div>  -->
                 </div>
-
-                <div    class="row m-1">
+                    <hr />
+                <div    class="row m-3">
                         
-                                <div class="col-3">Delete backup before</div>
-                                <div    class="col">
+                                <div class="col-4">Delete backup before</div>
+                                <div class="col-1">
                                         <input min="-1" max="999" data-focus=" " data-field="deleteBackup" data-id="deleteBackup" style="max-width:80px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
                                 </div>
                                 
-                                <div    class="col-3">Delete Cash bills before</div>
-                                <div    class="col">      
+                                <div    class="col-4">Delete Cash bills before</div>
+                                <div    class="col-1">      
                                         <input min="-1" max="999" data-focus=" " data-field="deleteCash" data-id="deleteCash" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
                                 </div> 
                         
                 </div>
 
-                <div    class="row m-1">
+                <div    class="row m-3">
                         
-                                <div class="col-2">Items per page</div>
-                                <div    class="col">
+                                <div class="col-4">Items per page</div>
+                                <div class="col-1">
                                         <input min="1" max="46" data-focus=" " data-field="itemsPerPage" data-id="itemsPerPage" style="max-width:40px;" type="number" value="46" class="form-control form-control-sm" placeholder="">
                                 </div>
                                 
-                                <div    class="ml-2">Check Stock Level</div>
-                                        <div    class="custom-control custom-switch ml-2">   
-                                                <input type="checkbox" class="custom-control-input " id="checkStockLevel" data-field="">
+                                <div class="col-4">Check Stock Level</div>
+                                        <div class="col-1 custom-control custom-switch ">   
+                                                <input type="checkbox" class="custom-control-input " data-id="checkStockLevel" id="checkStockLevel" data-field="checkStockLevel">
                                                 <label class="custom-control-label " for="checkStockLevel"></label>  
                                         </div> 
                 </div>
 
+        <div    class="row m-3">
+                        <label for="Fontsize" class="form-label col-3" >Font Size</label>
+                          <input type="range" class="form-range col-2" min="0" max="5" step="1" data-id="fontSize" data-field="fontSize">       
+                                
+        </div>   
 
-
-                <div    class="row m-1">
-                        <div    class="wrapper">  
-                                <label for="Fontsize" class="form-label" >Font Size</label>
-                                <input type="range" class="form-range" min="0" max="5" step="1" data-id="fontsize" data-field="_5">       
-                                <label  class="ml-4 form-check-label" >Reposition Menu at</label>
-                                        <div    class="form-check form-check-inline" style="border:solid 1px;">
-                                                <label class="form-check-label col px-md-3" >Left</label>     
-                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="left" value="1">
+          <div class="row m-3">
+                        
+                                <label  class="col-3 form-check-label" >Reposition Menu at</label>
+                                        <div  class="col-4 form-check form-check-inline" style="border:solid 1px;">
+                                                <label class="form-check-label col px-md-3" for="menuPositionLeft">Left</label>     
+                                                <input class="form-check-input" type="radio" name="Menuposition" id="menuPositionLeft" data-id="left" value="1">
                                                 <label class="form-check-label" for="left"></label>
-                                                <label class="form-check-label col px-md-3" style="Margin:5;" >Right</label>     
-                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="right" value="1">
+                                                <label class="form-check-label col px-md-3" style="Margin:5;" for="menuPositionRight">Right</label>     
+                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="right" id="menuPositionRight" value="1">
                                                 <label class="form-check-label" for="right"></label>
-                                                <label class="form-check-label col px-md-3" style="Margin:5;" >Top</label>     
-                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="top" value="1">
+                                                <label class="form-check-label col px-md-3" style="Margin:5;" for="menuPositionTop" >Top</label>     
+                                                <input class="form-check-input" type="radio" name="Menuposition" data-id="top" id="menuPositionTop" value="1">
                                                 <label class="form-check-label" for="top"></label>
                                         </div>
-                        </div>
-                </div>
+                        
+          </div>
+
+          <div class="text-center pt-4 pr-4">
+                <button data-focus="" onclick="SettingsForm.updateOptions()" data-id="saveOptions" type="button" class="btn btn-success">Save</button>
+                <button data-id="cancelOptions" type="button" class="btn btn-warning">Cancel</button>
+           
+         </div>
+                
     </div>
 
    </div>

@@ -514,7 +514,9 @@ var validate = function(cell,value)
                       values
                          .forEach(function(o){
                           if(o.name.toLowerCase().indexOf(term.toLowerCase())>=0){  /// FIX
-                              matches.push(o.name);
+                              o.value=o.name;
+                              o.label=o.name;
+                              matches.push(o);
                           }
                       });
                         if(SalesForm.prevTerm!=term){
@@ -524,6 +526,9 @@ var validate = function(cell,value)
                                var obj=JSON.parse(response);  
                                   if(obj.values.length>0){
                                  // _this.values=obj.values;
+                                 obj.values.forEach(function(r){
+                                   r.value=r.name;
+                                 });
                                   _this.refreshList(obj.values);
                                  // SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
                                   }
@@ -1050,10 +1055,26 @@ SalesForm.autoFillSalesRow=function(cell){
                    var val=cell.getValue();
                     var rowData=cell.getRow().getData();
                     var cells=cell.getRow().getCells();
-                    var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+                   // var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
                     var rval=null;
+                    var selectedItem=cell.getColumn().getDefinition().editorParams.selectedItem;
+                    console.log(selectedItem);
                     rowData.filled=false;
                    // rval= cell.getRow().update({filled:false});
+                   rval= cell.getRow().update(
+                              {
+                                quantity:1,
+                                unit:parseInt(selectedItem.unitId),
+                                price:selectedItem.salesPrice,
+                                filled:true,
+                                amount:selectedItem.salesPrice*1,
+                                itemId:selectedItem.id,
+                                ac:""
+
+                              }
+                              
+                              );
+    /*
                         items.forEach(function(k){
                            if(k.name==val){  /// K represents Item table Row
                            // rowData.quantity=1;  
@@ -1076,10 +1097,11 @@ SalesForm.autoFillSalesRow=function(cell){
                               }
                               
                               );
+
                              
                            } 
                         });
-                     
+                     */
                         SalesForm.updateSundryTable();
                         SalesForm.updateUi();
                         return rval;
