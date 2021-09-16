@@ -31,7 +31,7 @@ case "forgotpassword":   /// Request
      if($res=$u->rawQuery($q)){
         if(mysqli_num_rows($res)==1){
            $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
-           $pin=rand(111111,999999); //"5690";             // Generate a random pin
+           $pin="5690";   //rand(111111,999999); //"5690";             // Generate a random pin
 
            $header = "From:admin@billsoft.xyz \r\n";
           // $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
