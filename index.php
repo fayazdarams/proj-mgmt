@@ -63,7 +63,8 @@ header("Cache-Control: no-cache");
                 </form>
                 <div class="input-group-append" data-id="newUserOption">
                     <a  data-toggle="modal" data-backdrop="static"  data-target="#_NewUserForm" href="#"></i> Register as Demo User</a>
-                
+                    <a  data-toggle="modal" style="margin-left:120px" data-target="#_ForgotPassword" onclick="ForgotPassword.refresh(),(ForgotPassword.userName.value=LoginPage.uname.value)" href="#"></i> Forgot password</a>
+
 
                 </div>
                 </div>
@@ -222,8 +223,51 @@ input[type=number] {
 
 
 <!--------  MODAL END -->
+<!------------------------------------MODAL 2 START------------------>
 
-  <?php
+<div class="modal fade mt-4" id="_ForgotPassword" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                           
+                            <div class="modal-bodyyyyy mx-10">
+                            <!--  BODY 2-->   
+                            
+
+<div style="max-width:600px;"  class="container shadow card px-4 pb-0 pt-1">
+<div class="row p-2">
+<div class="col-12 text-center  text-primary" style="font-size:1.2em;">
+   <b data-id="title">Forgot Password </b>
+   <hr>
+  </div>
+ </div>
+
+    <!--<fieldset class="cardb px-2 pb-2" style="">-->
+  <!---  <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  </legend>-->
+  <input  data-id="newPassword"  data-focus=" " data-first-focus=" " data-field="newPassword" autocomplete="google-stop-doing-this"  type="password" class="form-control mb-3" placeholder="Create new Password">
+    <input  data-id="confirmNewPassword"  data-focus=" "  data-field="confirmNewPassword" autocomplete="google-stop-doing-this"  type="password" class="form-control mb-3" placeholder="Confirm new Password">
+    
+    <input  data-id="userName" onblur="ForgotPassword.checkUsername()" data-focus=" " data-first-focus=" " data-field="userName" autocomplete="google-stop-doing-this"  type="text" class="form-control mb-3" placeholder="enter your username">
+    <input  data-id="verificationCode"  data-focus=" "  data-field="verificationCode" autocomplete="google-stop-doing-this"  type="text" class="form-control mb-3" placeholder="enter verification code">
+    <input type="hidden" data-id="pn"  data-field="pn" value="">
+    <input type="hidden" data-id="usernameEnc"  data-field="usernameEnc" value="">
+    <div class="row mb-4">
+      <div class="col-8">
+         <div data-id="messageBox"></div>
+     </div>
+      <div class="col-4">
+         <button  data-focus=" " style="float:right;" data-id="next" class="btn btn-primary mr-2" >Next</button>
+      </div>
+    </div> 
+
+<!--  BODY 2 END-->   
+
+
+</div>
+</div>
+ <!------------------------------------MODAL 2 END------------------>
+
+ 
+ <?php
 
 include "pages/DataForm.php";
 ?>
@@ -397,6 +441,89 @@ NewUserForm.submitForm=function(){
                 
     }
 
+    var ForgotPassword=new DataForm("_ForgotPassword");
+
+    ForgotPassword.init=function(){
+      this.refresh();
+
+    }
+ForgotPassword.refresh=function(){
+      this.newPassword._hide();
+      this.confirmNewPassword._hide();
+      this.verificationCode._hide();
+      this.userName._show();
+      this.userName._enable();
+      this.next._show();
+     this.clear();
+     this.next.onclick=function(){ ForgotPassword.requestPin(); }
+    }
+
+ForgotPassword.requestPin=function(){
+    ForgotPassword.sendJSON("functions.php?action=forgotpassword",ForgotPassword.getDataFieldsAsObject())
+            .then(function(response){
+               // console.log(response);
+                 if(response.success){
+                  ForgotPassword.pn.value=response.pn;
+                  ForgotPassword.usernameEnc.value=response.un;
+                  ForgotPassword.showInfo(response.message);
+                  ForgotPassword.userName._disable();
+                  ForgotPassword.verificationCode._show();
+                  ForgotPassword.next.onclick=function(){ ForgotPassword.verifyPin(); } 
+
+                 }else
+                 ForgotPassword.showError(response.message);
+            })
+            .catch(function(e){console.log(e);});
+   };
+
+ForgotPassword.verifyPin=function(){
+      ForgotPassword.sendJSON("functions.php?action=verifypin",ForgotPassword.getDataFieldsAsObject())
+            .then(function(response){
+               // console.log(response);
+                if(response.success){
+                //  ForgotPassword.pn.value=response.pn;
+                //  ForgotPassword.usernameEnc.value=response.un;
+                 // ForgotPassword.showInfo(response.message);
+                  ForgotPassword.userName._hide();
+                  ForgotPassword.verificationCode._hide();
+                  ForgotPassword.newPassword._show();
+                  ForgotPassword.confirmNewPassword._show();
+                  ForgotPassword.next.onclick=function(){ ForgotPassword.resetPassword(); } 
+                 }else
+                 ForgotPassword.showError(response.message);
+                 
+            }).catch(function(e){console.log(e)});
+
+
+    };
+
+    ForgotPassword.resetPassword=function(){
+      ForgotPassword.sendJSON("functions.php?action=resetpassword",ForgotPassword.getDataFieldsAsObject())
+            .then(function(response){
+               // console.log(response);
+                if(response.success){
+                  ForgotPassword.showInfo(response.message);
+                  ForgotPassword.next._hide();
+                  setTimeout(() => {
+                    $("#_ForgotPassword").modal("hide");
+                  }, 2000);
+                 }else
+                 ForgotPassword.showError(response.message);
+                 
+            }).catch(function(e){console.log(e)});
+
+
+    };
+
+
+
+
+
+    ForgotPassword.checkUsername=function(){
+   
+
+      }
+      ForgotPassword.init();
 
 
 
@@ -408,16 +535,6 @@ NewUserForm.submitForm=function(){
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   
  
-  -->
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-

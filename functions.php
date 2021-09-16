@@ -7,7 +7,7 @@ if(isset($_REQUEST["action"])){
 $action=$_REQUEST["action"];
 
 $u=new User(false);
-if($action=="login" || $action=="logout" || $action=="newuser")
+if($action=="login" || $action=="logout" || $action=="newuser" || $action=="forgotpassword" || $action=="verifypin" || $action=="resetpassword")
    $u->initConnection();
 else
 $u->initUserConnection();
@@ -16,7 +16,121 @@ $u->initUserConnection();
        //  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
       break;
 
-///////////////////////////////////////////////////////
+///////////////////////////////////////////////////////  F O R G O T   P A S S W O R D /////////////////////////////////
+case "forgotpassword":   /// Request
+    $userName=$_REQUEST['userName'];
+    $response=[
+       "success" => false,
+       "message" => "",
+       "pn"=>"",
+       "un"=>""
+    ];
+
+    $q="select email,usernameEnc from auth where usernameEnc='".hash("sha256",$userName)."';";
+
+     if($res=$u->rawQuery($q)){
+        if(mysqli_num_rows($res)==1){
+           $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
+           $pin="5690";   //rand(111111,999999); //"5690";             // Generate a random pin
+
+           $header = "From:admin@billsoft.xyz \r\n";
+          // $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
+           $header .= "MIME-Version: 1.0\r\n";
+           $header .= "Content-type: text\r\n";
+            $message="PIN: ".$pin;             /// 
+       //  mail($row['email'],"PASSWORD PIN",$message,$header);
+         $response["pn"]=hash("sha256",$pin . "mySalt");     /// u may add date instead of salt
+         $response["un"]=$row['usernameEnc'];  
+         $response["success"]=true;     
+         $response["message"]="Enter the verification code sent to your Email address.";  //$row['email'];  
+        }
+        else{
+         $response["message"]="Username not found!";  
+        }
+
+     }
+
+    echo json_encode($response);
+ break;
+
+//////////////////////////////// V E R I F Y    P A S S W O R D //////////////////////////
+case "verifypin":
+   $response=[
+      "success" => false,
+      "message" => "Error!"
+   ];
+  
+
+  $pn=$_REQUEST['pn'];  // hashed pin
+  $un=$_REQUEST['usernameEnc'];   // encrypted uname
+  $verificationCode=$_REQUEST['verificationCode']; 
+  $verificationCode=hash("sha256",$verificationCode . "mySalt");
+   if(strcmp($verificationCode,$pn)==0){
+      $q="select 1 from auth where usernameEnc='".$un."';";
+      if($res=$u->rawQuery($q)){
+         if(mysqli_num_rows($res)){
+         $response["success"]=true;
+        
+       } 
+         else {
+         $response["success"]=false; 
+        // $response["message"]="Error"; 
+       }
+      }
+      else
+      $response["success"]=false; 
+     
+   }
+   else {
+      $response["message"]="Invalid PIN"; 
+   }
+
+   echo json_encode($response);
+  break;
+  //////////////////////////////////////////////////////////////////////////////////////////
+  case "resetpassword":
+  $un=$_REQUEST['usernameEnc'];   // encrypted uname
+  $newPassword=$_REQUEST['newPassword'];
+  $confirmNewPassword=$_REQUEST['confirmNewPassword'];
+  $response=[
+            "success" => false,
+            "message" => "Error!"
+         ];
+
+  $newPassword=hash("sha256",$newPassword);
+  $confirmNewPassword=hash("sha256",$confirmNewPassword);
+  if(strcmp($newPassword,$confirmNewPassword)==0){
+   $res=$u->rawQuery("SELECT 1 from auth where usernameEnc= '".$un."';");
+     if($res && mysqli_num_rows($res)>0){
+      $q="update auth set password= '". $newPassword."' where usernameEnc= '".$un."';";
+            if($res=$u->rawQuery($q)){
+               $response["success"]=true;
+               $response["message"]="Passwords changed successfully!"; 
+               }
+               else {
+                  $response["success"]=false; 
+               }
+     }
+     else{
+      $response["message"]="Err invalid session"; //  usernameEnc key changed
+     }
+    
+     
+   }
+   else {
+      $response["message"]="Passwords must be same!"; 
+   }
+
+   echo json_encode($response);
+  break;
+  
+  
+
+
+
+////////////////////////////////////////////////////////////////////////
+
+
 
 case "newsaledetails":
    // $u->initConnection();
