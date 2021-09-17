@@ -161,7 +161,7 @@
                 </div>
             </div>
            
-
+            
 
 
   </div>
@@ -319,7 +319,7 @@ var res=false;
         this.title.innerHTML="NEW SALES VOUCHER";
         SalesForm.delete_._hide();
        this.account._enable();
-
+      
     SalesForm.save.onclick=function(){SalesForm.saveSale()};
     
     this.queryServer("../functions.php?action=newsaledetails")
@@ -433,6 +433,8 @@ SalesForm.editSale=function(obj){
 */
 this.tabRef=SideBar.sales;
 SalesForm.balanceBanner._hide();
+
+this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+P : Print # Alt+I : Add Item # Alt+A : Add new Party"); 
 this.account._onselect=function(e){
    if(!e)
       return;   /// May return null 

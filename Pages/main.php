@@ -99,7 +99,7 @@ body {
   display:flex;
 }
 
- .balance-banner {
+ .balance-banner,.shortcut-banner {
   box-shadow: -1px 1px 3px #A0A0A0;
    display:inline-block; 
    max-width:320px;
@@ -108,6 +108,17 @@ body {
   padding:3px;
   font-size:0.9em;
  }
+ .shortcut-banner {
+  border-left: 4px solid #ff7349;
+  max-width:820px;
+   position:absolute;
+   bottom:0px;
+   left:1px;
+ }
+ .pipe {
+  color:#ff7349;
+ }
+
  .input-group-prepend,.input-group-text{
   background-color:#D0D0FF; 
  }

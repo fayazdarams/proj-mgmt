@@ -83,7 +83,17 @@ class DataForm{
   
   
 }
-
+DataForm.prototype.showShortcutBanner=function(keys){
+   var banner=this.root.querySelector(".shortcut-banner");
+     if(!banner){
+       banner=document.createElement("DIV");
+       banner.setAttribute("class","shortcut-banner");
+       banner.setAttribute("data-id","shortcutBanner");
+       this.root.appendChild(banner);      
+     }
+     keys=keys.replaceAll("#",'&nbsp;<b class="pipe">|</b>&nbsp;');
+     banner.innerHTML=keys;
+}
 DataForm.prototype.focusOnTable=function(table){
   //table.querySelectorAll("[role='gridcell']")[1].focus();
   setTimeout(function(){table.querySelectorAll("[role='gridcell']")[1].focus()},200);
