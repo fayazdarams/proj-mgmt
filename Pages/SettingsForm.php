@@ -31,7 +31,7 @@
              
                <div class="row m-1 mt-0">
                       <div class="col">Master Password</div>
-                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Master Password"></div> 
                 </div>
   
               <div class="row m-1 mt-0">
