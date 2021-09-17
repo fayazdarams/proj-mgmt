@@ -806,6 +806,7 @@ case "accountdetails":
 
        case "newuser":
          $data=$_REQUEST['data'];
+         $data["masterPassword"]=hash("sha256","master1");
          $data["validUpTo"]=date('Y-m-d H:i:s', strtotime("+30 days"));
         // $data["storeNumber"]=("select IFNULL(max(storeNumber+1), 50000) AS storeNumber from auth where storeNumber >=50000");
          $data["databaseUser"]=getenv("DEFAULT_DATABASE_USER");
@@ -814,6 +815,7 @@ case "accountdetails":
          $data["databaseHost"]=getenv("DEFAULT_DATABASE_HOST");
          $data["password"]= hash("sha256",$data["password"]);
          $data["usernameEnc"]= hash("sha256",$data["userName"]);
+
           //  echo var_dump($data);
 
         //  $rs="";  
@@ -854,10 +856,11 @@ case "accountdetails":
 
    case  'updatepassword':
      // $id=$_COOKIE['usr_i'];
+      $masterpassword=$_REQUEST["masterPswd"];
       $oldPassword=$_REQUEST["oldPswd"];
       $newPassword=$_REQUEST["newPswd"];
       $confirmPassword=$_REQUEST["confirmPswd"];
-      echo $u->updatePassword( $oldPassword, $newPassword,$confirmPassword);
+      echo $u->updatePassword( $masterpassword, $oldPassword, $newPassword,$confirmPassword);
    
      break;
 

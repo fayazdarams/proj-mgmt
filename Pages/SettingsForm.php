@@ -28,10 +28,15 @@
 <div >
 <div class="tab-content" id="myTabContent" style="border:1px solid #3080FF; border-top:0px solid transparent; ">
   <div class="tab-pane fade show active p-4" id="home" role="tabpanel" aria-labelledby="home-tab">
+             
+               <div class="row m-1 mt-0">
+                      <div class="col">Master Password</div>
+                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                </div>
   
               <div class="row m-1 mt-0">
                       <div class="col">Old Password</div>
-                      <div class="col-9"><input data-focus="" data-first-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
+                      <div class="col-9"><input data-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div> 
                 </div>
 
                 <div class="row m-1">
@@ -354,7 +359,8 @@ SettingsForm.updatePassword=function()
                     var obj={
                        "oldPswd": SettingsForm.oldPswd.value,
                        "newPswd": SettingsForm.newPswd.value,
-                       "confirmPswd": SettingsForm.confirmPswd.value
+                       "confirmPswd": SettingsForm.confirmPswd.value,
+                       "masterPswd" : SettingsForm.masterPswd.value
                     };
                     SettingsForm.sendJSON("../functions.php?action=updatepassword",obj)
                     .then(function(res)

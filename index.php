@@ -119,7 +119,9 @@ header("Cache-Control: no-cache");
               <div class="col-8">
               <input  type="hidden"  data-field="usernameEnc" class="form-control form-control-sm" placeholder="" value="">
               <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
-               </div>  
+              <input  data-field="masterPassword" type="hidden" value="">
+              
+            </div>  
     </div>
     <div class="row m-1">
             <div class="col">Confirm Password</div>

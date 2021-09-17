@@ -135,11 +135,11 @@ function logout(){
       $response["success"]=true;
       $response["redirect"]="https://www.google.com";
     }
-    echo json_encode($response);
+    return json_encode($response);
 
 }
 
-function updatePassword( $oldPassword, $newPassword, $confirmPassword){
+function updatePassword($masterPassword, $oldPassword, $newPassword, $confirmPassword){
   $id=$_COOKIE['usr_i'];
   $id=User::decrypt($id);
  // $oldPassword=$_REQUEST["oldPswd"];
@@ -155,20 +155,30 @@ function updatePassword( $oldPassword, $newPassword, $confirmPassword){
    {
      $oldPassword = hash("sha256", $oldPassword);
      $newPassword = hash("sha256", $newPassword);
-        $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."';";
-         $err= $this->rawQuery($q);
-          $ct=mysqli_affected_rows($this->getConnection());
-       if(!$err) {
-        return $this->error();
-        
+     $masterPassword = hash("sha256", $masterPassword);
+      //// Check if the master password is valid
+        if($res= $this->rawQuery("SELECT 1 FROM auth WHERE id='$id' AND masterPassword='$masterPassword'")){
+            if(mysqli_num_rows($res)==0)
+            return '{"success":false ,"message":"Invalid Master Password"}';
+        }else
+        return '{"success":false ,"message":"Q err"}';
+
+
+        $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."' AND masterPassword='".$masterPassword."';";
+         $res= $this->rawQuery($q);
+        $ct=mysqli_affected_rows($this->getConnection());
+       if($res) {  // If query succ
+              if($ct==1){
+                $this->logout();
+                return '{"success":true ,"message":"Password changed successfully!"}';
+               }    
+              else
+                return '{"success":false ,"message":"Invalid Old password"}';
        }
+       else 
+       return $this->error();
            
-        if($ct==1){
-           $this->logout();
-           return '{"success":true ,"message":"Password changed successfully!"}';
-        }    
-        else
-           return '{"success":false ,"message":"Invalid password"}';
+       
    }
 
 }
