@@ -439,8 +439,19 @@ document.addEventListener("visibilitychange", event => {
   //source.onerror=function(e){console.log("E stream Err")};
 
 
+  window.addEventListener('online',  function(){online();});
+  window.addEventListener('offline', function(){offline();});
+  function online(){
+    $(".offline").remove();
+  }
+  function offline(){
+    var offlineTag=document.createElement("DIV");
+    offlineTag.setAttribute("style","width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; z-index:9999;");
+    offlineTag.setAttribute("class","offline d-flex justify-content-center");
+    offlineTag.innerHTML='<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
 
-
+    document.body.appendChild(offlineTag);
+  }
 function NumberFormat(n){
  return Number(n).toFixed(2);
 }
