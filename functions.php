@@ -49,6 +49,8 @@ case "forgotpassword":   /// Request
         }
 
      }
+     else
+     $response["message"]=$u->error();  
 
     echo json_encode($response);
  break;
