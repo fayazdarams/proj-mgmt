@@ -110,14 +110,14 @@ header("Cache-Control: no-cache");
     <div class="row m-1">
             <div class="col">Username</div>
               <div class="col-8"> 
-              <input  data-id="userName"  data-focus=" " data-first-focus=" " data-field="userName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="userName"  data-focus=" " data-first-focus=" " data-field="userName" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
               </div>  
     </div>
 
     <div class="row m-1">
             <div class="col">Password</div>
               <div class="col-8">
-              <input  type="hidden"  data-field="usernameEnc" class="form-control form-control-sm" placeholder="" value="">
+              <input  type="hidden"  data-field="usernameEnc" value="">
               <input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this"  type="password" class="form-control form-control-sm" placeholder="">
               <input  data-field="masterPassword" type="hidden" value="">
               
@@ -130,16 +130,16 @@ header("Cache-Control: no-cache");
                </div>  
     </div>
     <div class="col-8"> 
-              <input  data-id="role" type="hidden"  data-field="role" value="0" autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="role" type="hidden"  data-field="role" value="0">
               </div>  
      <div class="col-8"> 
-              <input  data-id="validUpTo" type="hidden"  data-field="validUpTo"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="validUpTo" type="hidden"  data-field="validUpTo">
               </div> 
        <div class="col-8"> 
-              <input  data-id="loggedIn" type="hidden" value="0" data-field="loggedIn"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="loggedIn" type="hidden" value="0" data-field="loggedIn">
               </div> 
          <div class="col-8"> 
-              <input  data-id="storeNumber" type="hidden" value="0"  data-field="storeNumber"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="storeNumber" type="hidden" value="0"  data-field="storeNumber">
               </div> 
 
     <div class="row m-1">
