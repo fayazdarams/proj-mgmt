@@ -1358,7 +1358,7 @@ break;
             
             if ($_REQUEST["days"] >= 0 ) // 0 Delete all records except of today
             {
-               $q="delete from sales where datetimestamp <  DATE_SUB(CURDATE(), INTERVAL '" . $_REQUEST["days"] . "' DAY) and exists ( select 1 from accounts where upper(name)='CASH' and id=sales.accountId )";
+               $q="delete from sales where datetimestamp <  DATE_SUB(CURDATE(), INTERVAL " . $_REQUEST["days"] . " DAY) and exists ( select 1 from accounts where upper(name)='CASH' and id=sales.accountId )";
                $response["success"] = $u->rawQuery($q) ;
                $response["message"] = mysqli_affected_rows($u->getConnection()) ;
             }

@@ -292,7 +292,7 @@ var res=false;
          break;
        }
     }
-  if(!res && data.length>0){
+  if(!res){
      data=this.sundryTable.getData();
      for(var i=0;i<data.length;i++) {
          _row=data[i];

@@ -67,14 +67,14 @@
                        <!-- <div class="wrapper"> -->   
                                 <div class="col-4">Apply Gst automatically</div>
                                 <div class="col-1 custom-control custom-switch">   
-                                        <input data-id="applyGst" type="checkbox" class="custom-control-input" id="applyGst" data-field="applyGst">
-                                        <label class="custom-control-label " for="applyGst"></label>  
+                                        <input data-id="autoApplyGst" type="checkbox" class="custom-control-input" id="autoApplyGst" data-field="autoApplyGst">
+                                        <label class="custom-control-label " for="autoApplyGst"></label>  
                                 </div> 
 
                                 <div class="col-4">Apply Discount automatically</div>
                                         <div class="col-1 custom-control custom-switch">   
-                                                <input data-id="applyDiscount" data-field="applyDiscount" type="checkbox" class="custom-control-input " id="applyDiscount" data-field="">
-                                                <label class="custom-control-label " for="applyDiscount"></label>  
+                                                <input data-id="autoApplyDiscount" data-field="autoApplyDiscount" type="checkbox" class="custom-control-input " id="autoApplyDiscount" data-field="">
+                                                <label class="custom-control-label " for="autoApplyDiscount"></label>  
                                         </div> 
                          <!-- </div> -->
                 </div>
@@ -99,33 +99,33 @@
                         
                                 <div class="col-4">Delete backup before</div>
                                 <div class="col-1">
-                                        <input min="-1" max="999" data-focus=" " data-field="deleteBackup" data-id="deleteBackup" style="max-width:80px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
+                                        <input  data-focus=" " data-field="backupHistory" data-id="backupHistory" style="width:65px" type="text" value="1" class="form-control form-control-sm" placeholder="">
                                 </div>
                                 
                                 <div    class="col-4">Delete Cash bills before</div>
                                 <div    class="col-1">      
-                                        <input min="-1" max="999" data-focus=" " data-field="deleteCash" data-id="deleteCash" style="max-width:40px;" type="number" value="1" class="form-control form-control-sm" placeholder="">
+                                        <input  data-focus=" " data-field="cashHistory" data-id="cashHistory" style="width:65px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
                                 </div> 
                         
                 </div>
 
                 <div    class="row m-3">
                         
-                                <div class="col-4">Items per page</div>
+                                <div class="col-4">Lines per page</div>
                                 <div class="col-1">
-                                        <input min="1" max="46" data-focus=" " data-field="itemsPerPage" data-id="itemsPerPage" style="max-width:40px;" type="number" value="46" class="form-control form-control-sm" placeholder="">
+                                        <input min="1" max="46" data-focus=" " data-field="linesPerPage" data-id="linesPerPage" style="max-width:40px;" type="number" value="46" class="form-control form-control-sm" placeholder="">
                                 </div>
                                 
                                 <div class="col-4">Check Stock Level</div>
                                         <div class="col-1 custom-control custom-switch ">   
-                                                <input type="checkbox" class="custom-control-input " data-id="checkStockLevel" id="checkStockLevel" data-field="checkStockLevel">
-                                                <label class="custom-control-label " for="checkStockLevel"></label>  
+                                                <input type="checkbox" class="custom-control-input " data-id="stockAlerts" id="stockAlerts" data-field="stockAlerts">
+                                                <label class="custom-control-label " for="stockAlerts"></label>  
                                         </div> 
                 </div>
 
         <div    class="row m-3">
                         <label for="Fontsize" class="form-label col-3" >Font Size</label>
-                          <input type="range" class="form-range col-2" min="0" max="5" step="1" data-id="fontSize" data-field="fontSize">       
+                          <input type="range"  value="0" class="form-range col-2" min="0.4" max="2.0" step="0.1" data-id="fontSize" data-field="fontSize">       
                                 
         </div>   
 
@@ -228,19 +228,15 @@ cursor:default;
 
 
 var SettingsForm=new DataForm("SettingsForm"); 
-SettingsForm.init = function()
-{
-
-     this.deleteBackup.addEventListener("keydown",function(e){
-        // console.log(e.which);
-         // 38 40
+var keyDownFormatter=function(e){
          var target=e.target;
+         var sVal= target.value.toLowerCase();
          switch(e.which){
              case 38:
              case 40:
                
                 var val=Number(target.value);
-                var sVal= target.value.toLowerCase();
+               
                 if(val==0)
                     val=1;
                 if(e.which==38){ 
@@ -268,7 +264,6 @@ SettingsForm.init = function()
                           val--;
                 }
                 target.value=val;
-               // console.log("as");
              e.preventDefault();  
              e.stopPropagation();  
              break;
@@ -282,15 +277,47 @@ SettingsForm.init = function()
              case 55:
              case 56:
              case 57: // 9
+                break;
              case 8: // Backspace  
+                 if(sVal=="never" || sVal=="today"){
+                    e.preventDefault();  
+                    e.stopPropagation(); 
+                 }
              break;
              default:
              e.preventDefault();  
              e.stopPropagation(); 
 
          }
-     });
+     };
+   var setValueFormatter=function(val){
+        //val=val.toLowerCase();
+        if(val==-1 || val=="-1")
+           val="Never";
+         else if(val==0 || val=="0")
+         val="Today";
+        this.value=val;
+   } 
 
+   var getValueFormatter=function(){
+        var val=this.value.toLowerCase();
+        if(val=="never")
+           return -1;
+         else if(val=="today")
+         return 0;
+         else
+        return this.value;
+   }  
+
+SettingsForm.init = function()
+{
+
+     this.backupHistory.addEventListener("keydown",keyDownFormatter);
+    this.cashHistory.addEventListener("keydown",keyDownFormatter);
+     this.backupHistory.setValue=setValueFormatter;
+     this.cashHistory.setValue=setValueFormatter;
+     this.backupHistory.getValue=getValueFormatter;
+     this.cashHistory.getValue=getValueFormatter;
     ///////////////////////////////////////
     var linesPerPage = 0 ;
     this.tabRef=SideBar.settings;
@@ -300,12 +327,13 @@ SettingsForm.init = function()
     {
         
         SETTINGS=response;
-        
-      //  this.LOCKED=false;
+        SettingsForm.populateWith(SETTINGS);
+        SettingsForm.backupHistory.setValue(SETTINGS.backupHistory);
+        SettingsForm.cashHistory.setValue(SETTINGS.cashHistory);
         SettingsForm.queryServer("../functions.php?action=init&days="+response.cashHistory)
         .then(function(response)
         {
-                null;
+              //  null;
         
         })  .catch(function(e){       console.log(e);     });
         
@@ -382,6 +410,41 @@ SettingsForm.updatePassword=function()
                     });
                 
     }
+
+SettingsForm.updateOptions=function(){
+
+    var obj={
+        autoApplyGst:this.autoApplyGst.checked?1:0,
+        autoApplyDiscount:this.autoApplyDiscount.checked?1:0,
+        overridePrice:this.overridePrice.checked?1:0,
+        showCurrencyNotes:this.showCurrencyNotes.checked?1:0,
+        backupHistory:this.backupHistory.getValue(),    /// Must invoke custome getValue function
+        cashHistory:this.cashHistory.getValue(),
+        fontSize: this.fontSize.value,
+        linesPerPage:this.linesPerPage.value,
+        menuPosition:"",
+        stockAlerts:this.stockAlerts.checked?1:0 
+
+    }
+   console.log(obj); 
+
+   SettingsForm.sendJSON("../functions.php?action=updateoptions",obj)
+                    .then(function(res) {
+                         if(res.success) {
+                             SETTINGS=obj;
+                            SettingsForm.showSuccess("Settings updated Successfully");
+                          }
+                         else
+                         SettingsForm.showError(res.message);
+                         
+                    } )
+                    .catch(function(e){
+                         console.log(e);
+                    });
+
+   
+
+}
 
 </script>
 
