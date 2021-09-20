@@ -168,16 +168,16 @@ header("Cache-Control: no-cache");
                </div>  
     </div>
     <div class="col-8"> 
-              <input  data-id="databaseUser" type="hidden"  data-field="databaseUser"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="databaseUser" type="hidden"  data-field="databaseUser">
               </div> 
       <div class="col-8"> 
-              <input  data-id="databasePassword" type="hidden"  data-field="databasePassword"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="databasePassword" type="hidden"  data-field="databasePassword">
               </div> 
        <div class="col-8"> 
-              <input  data-id="databaseName" type="hidden"  data-field="databaseName"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="databaseName" type="hidden"  data-field="databaseName">
               </div> 
        <div class="col-8"> 
-              <input  data-id="databaseHost" type="hidden"  data-field="databaseHost"autocomplete="google-stop-doing-this"  type="text" class="form-control form-control-sm" placeholder="">
+              <input  data-id="databaseHost" type="hidden"  data-field="databaseHost">
               </div> 
 <hr>
    <div class="row mt-2 mr-2">
