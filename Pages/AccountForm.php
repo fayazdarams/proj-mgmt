@@ -1,5 +1,5 @@
-
-<div id="AccountForm" class="container shadow card px-4 pb-4 pt-1 my-4">
+<div id="AccountForm" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 <div class="row p-2">
 <div class="col-12 text-center  text-primary" style="">
    <b data-id="title">ADD NEW Account </b>
@@ -207,7 +207,7 @@ input[type=number] {
 </div>
 
 
-
+            </div>
 
 
 <script>
@@ -285,10 +285,12 @@ input[type=number] {
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
         this.focus();
+        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
         this.previousFields=this.getDataFieldsAsObject(); 
        }
 
  AccountForm.editAccount=function(obj){
+  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
   if(!(obj instanceof Object)){
     this.queryServer("../functions.php?action=accountdetails&id="+obj)
      .then(function(response) {

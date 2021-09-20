@@ -103,8 +103,9 @@ body {
   box-shadow: -1px 1px 3px #A0A0A0;
    display:inline-block; 
    max-width:320px;
+   color:#FFFFFF;
   border-left: 4px solid #8080FF;
-  background-color:#C0C0FF; 
+  background-color:#3d40a9; 
   padding:3px;
   font-size:0.9em;
  }

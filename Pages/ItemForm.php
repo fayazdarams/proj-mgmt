@@ -1,4 +1,5 @@
-<div id="ItemForm" class="container shadow card px-4 pb-4 pt-1 my-4">
+<div id="ItemForm" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 <div class="row p-0">
 <div class="col-12 text-center  text-primary" style="">
    <b data-id="title">ADD NEW ITEM </b>
@@ -180,6 +181,10 @@
     
   </div>
 </div>
+
+
+          </div>
+
 <script>
 var ItemForm=new DataForm("ItemForm");  
 
@@ -221,7 +226,8 @@ ItemForm.init = function(){
         this.save.onclick=function(){ItemForm.saveItem();};
         this.clear(); 
         this.setTitle("Add New Item"); 
-        this.save.innerHTML="Save"; 
+        this.save.innerHTML="Save";
+        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
         this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus(); 
         this.previousFields=this.getDataFieldsAsObject(); 
@@ -229,6 +235,7 @@ ItemForm.init = function(){
        }
   ItemForm.editItem=function(obj){
             this.clear();
+            this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
       if(!(obj instanceof Object)){
         this.queryServer("../functions.php?action=itemdetails&id="+obj)
               .then(function(response) {

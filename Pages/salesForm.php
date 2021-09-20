@@ -14,7 +14,9 @@
         <div style="display:inline-block; width:250px; position:relative;">
         <input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Party Name">
         </div>
-      
+        <div class="input-group-prepend ml-3">
+        <div class="balance-banner" data-id="balanceBanner" style=""></div>
+          </div>
      <div class="input-group-append" data-id="transferOption">
     <div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
     <i class="fa fa-angle-down fa-fw"></i>
@@ -126,9 +128,6 @@
   </div>
    
 </div>
-
-
-<div class="balance-banner" data-id="balanceBanner" style=""></div>
 
       
 <div class="modal fade mt-4" id="tranferBill" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
