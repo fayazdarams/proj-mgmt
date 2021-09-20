@@ -46,7 +46,8 @@
  PaymentSingleEntryForm.newPayment=function(){
     this.save.innerHTML="Save"; 
     this.clear();  
-    this._delete._hide();     
+    this._delete._hide();  
+    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");        
     this.title.innerHTML="New Payment Voucher";
     PaymentSingleEntryForm.mode=0/// new payment mode 
              
@@ -65,7 +66,7 @@
   }
 
   PaymentSingleEntryForm.editPayment=function(data){
-
+    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
     if(!(data instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo="+data)
              .then(function(response){

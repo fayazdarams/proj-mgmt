@@ -45,6 +45,7 @@
 
  ReceiptSingleEntryForm.newReceipt=function(){
     this.save._enable();
+    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
     this._delete._hide();
     this.save.innerHTML="Save";          
     this.title.innerHTML="New Receipt Voucher";
@@ -61,7 +62,7 @@
   }
 
 ReceiptSingleEntryForm.editReceipt=function(data){
-   
+    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
     if(!(data instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo="+data)
              .then(function(response){

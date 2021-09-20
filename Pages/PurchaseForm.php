@@ -119,6 +119,7 @@ input[type=number] {
  PurchaseForm.newPurchase=function(){
      this.clearForm();
      this.focus();
+     this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
      this.save.innerHTML="save";
      this.title.innerHTML="NEW PURCHASE VOUCHER";
     this.delete_.style.display="none";   
@@ -172,6 +173,7 @@ input[type=number] {
 
 
  PurchaseForm.editPurchase=function(obj){
+  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
   if(!(obj instanceof Object)){
    
       DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+obj)
