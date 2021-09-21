@@ -249,7 +249,7 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
                case  "input":
                  var type=node.getAttribute("type").toLowerCase();
                     if(type=="checkbox" || type=="radio")
-                        node.checked=val;
+                        node.checked=Number(val);
                       else
                       node.value=val;    
                 break;

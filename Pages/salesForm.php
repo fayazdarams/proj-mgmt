@@ -265,8 +265,8 @@ SalesForm.onCancel=function(){
 
 SalesForm.hasChanges=function(){
 var res=false;
- // if(this.account.selectedAutocompleteData==null)
- //     return res;
+  if(this.DELETED)   //  If the sale is deleted 
+      return res;
    if( Object.keys(SalesForm.salesDetailsDeleted).length>0
       ||
       SalesForm.getEditedSalesTableData().length>0
@@ -291,7 +291,7 @@ var res=false;
          break;
        }
     }
-  if(!res && data.length>0){
+  if(!res){
      data=this.sundryTable.getData();
      for(var i=0;i<data.length;i++) {
          _row=data[i];
@@ -334,6 +334,7 @@ var res=false;
    }
 
   SalesForm.clearForm=function(){
+    this.DELETED=false;
     SalesForm.balanceBanner._hide();
     SalesForm.account.selectedAutocompleteData=null;
     SalesForm.account.value="";
@@ -371,6 +372,7 @@ SalesForm.editSale=function(obj){
       // console.log("returning");      
         return;
      }
+
     this.clear();
     SalesForm.clearForm();
     SalesForm.transferOption._show();
@@ -1204,6 +1206,7 @@ SalesForm.getTotalAmountOfSalesTable=function(){
    .then(function(response){
     var obj=JSON.parse(response);
               if(obj.success){
+                SalesForm.clearForm();
                 SalesForm.cancel.click();
               }
               else {

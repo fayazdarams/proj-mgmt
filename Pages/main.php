@@ -159,6 +159,7 @@ body {
   padding:8px 4px;
 }
 
+
 .tabulator-edit-select-list{
   border: 1px solid rgba(34,36,38,.5);
   box-shadow: 0px 0px 2px black; 
