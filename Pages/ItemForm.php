@@ -227,7 +227,7 @@ ItemForm.init = function(){
         this.clear(); 
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save";
-        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
+        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
         this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus(); 
         this.previousFields=this.getDataFieldsAsObject(); 
@@ -235,7 +235,7 @@ ItemForm.init = function(){
        }
   ItemForm.editItem=function(obj){
             this.clear();
-            this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+            this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");    
       if(!(obj instanceof Object)){
         this.queryServer("../functions.php?action=itemdetails&id="+obj)
               .then(function(response) {

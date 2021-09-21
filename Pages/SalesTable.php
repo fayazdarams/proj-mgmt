@@ -69,15 +69,15 @@ var SalesTable= new DataForm("SalesTable");
               {title:"Item", field:"Item Name", sorter:"string" },
               {title:"Quantity", field:"quantity", sorter:"string"},
               {title:"SalePrice", field:"overridenAmount", sorter:"string"},
-              {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
-                   if(!cell.getRow().getData().isParent)
-                      return "";
-                   var p=document.createElement("hr");
-                   return SalesTable.getActionField(cell, formatterParams, onRendered); 
+            //  {title:"Action", field:"id", formatter:function(cell, formatterParams, onRendered){
+               //    if(!cell.getRow().getData().isParent)
+               //       return "";
+                //   var p=document.createElement("hr");
+                //   return SalesTable.getActionField(cell, formatterParams, onRendered); 
                   
                   
                 
-              } }
+           //   } }
               
             ]
 
@@ -96,7 +96,7 @@ var SalesTable= new DataForm("SalesTable");
      });
      
   };
-  SalesTable.getActionField=function(cell,formatterParams, onRendered){
+ /* SalesTable.getActionField=function(cell,formatterParams, onRendered){
      var div=document.createElement("div");
      var edit=document.createElement("span");
      var print=document.createElement("span");
@@ -134,13 +134,13 @@ var SalesTable= new DataForm("SalesTable");
           
        };
 
-     /*  del.onclick=function(e){
+       del.onclick=function(e){
              e.stopPropagation();
              if(confirm("Delete Sale?")){  
              SalesTable.deleteSale(cell.getRow(),this);
              
              }
-       };*/
+       };
       // del.setAttribute("class","text-danger pl-3");
        edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
        print.innerHTML='<i class="fa fa-print fa-fw"></i>';
@@ -150,7 +150,7 @@ var SalesTable= new DataForm("SalesTable");
       // div.appendChild(del);
        return div;
      };
-
+*/
  
 
 SalesTable.refresh=function(callback)

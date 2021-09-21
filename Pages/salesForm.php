@@ -310,7 +310,7 @@ var res=false;
       // this.clear();
       SalesForm.clearForm();
        this.focus();
-       this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+       this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+R: New Receipt");    
        this.transferOption._hide();
       // SalesForm.balanceBanner._hide();
        SalesForm.nameEditorParams.values=[];
@@ -362,7 +362,7 @@ SalesForm.fillDummyData=function(){
    }
 
 SalesForm.editSale=function(obj){
-  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+P : Print # Alt+I : Add Item # Alt+A : Add new Party # Alt+T : Transfer"); 
+  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+P : Print # Alt+I : Add Item # Alt+A : Add new Party # Alt+T : Transfer # Alt+R: New Receipt"); 
      if(!(obj instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+obj)
              .then(function(response){
