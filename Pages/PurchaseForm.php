@@ -16,7 +16,9 @@
         <div style="display:inline-block; width:250px; position:relative;">
         <input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name"  data-autocomplete-url="../functions.php?action=accountlistname&key="  autocomplete="google-stop-doing-this" style="max-width:300px;"  type="text" class="form-control form-control-sm" placeholder="Party Name">
         </div>
-
+        <div class="input-group-prepend ml-2">
+        <div class="balance-banner" data-id="balanceBanner" style=""></div>
+       </div>
         <div class="input-group-prepend ml-2">
         <span class="input-group-text"><i class="fa fa-receipt fa-fw"></i></span>
         </div>
@@ -76,7 +78,6 @@
 </div>
 
 
-<div class="balance-banner" data-id="balanceBanner" style=""></div>
 
 </div>
 
