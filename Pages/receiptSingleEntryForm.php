@@ -1,5 +1,5 @@
 <div id="ReceiptSingleEntryForm" style="min-height:100%;  min-width:100%; " class="container shadow card  p-0 m-0 pt-1 ">
-    <div class="row-1  m-0">
+    <div class="row-1 container">
         <fieldset class="cardb px-2 py-1 pb-2">
             <div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark data-id="title">ADD Receipt Voucher</b> </div>
             <div class="col-8">

@@ -191,7 +191,7 @@ input[type=number] {
 
 var SalesForm=new DataForm("SalesForm"); 
 
-SalesForm.onSaveInstanceState=function(){
+SalesForm.onSInstanceState=function(){
    this.vs=this.table.getVerticalScroll();
  }
 
@@ -244,7 +244,7 @@ SalesForm.onShowAccountLedger=function(){
 
 }
 
-SalesForm.onSave=function(){
+SalesForm.onS=function(){
    this.save.click();
 };
 
