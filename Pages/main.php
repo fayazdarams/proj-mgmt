@@ -608,12 +608,24 @@ class EventStack{
                      dataForm.onPrint();
                     } 
                 break;
-                case 83:   // S
-                  if(dataForm.onSave){
-                     captureEvent(e);
-                     dataForm.onSave();
-                    } 
+                case 82:  //R
+                  captureEvent(e);
+                  if(dataForm.onR){
+                     dataForm.onR();
+                  }
+                  else
+                showReceiptSingleEntryForm();
                 break;
+
+                case 83:   // S
+                  captureEvent(e);
+                  if(dataForm.onS){
+                     dataForm.onS();
+                  }
+                  else
+                  showSalesForm(); 
+                break;
+
                 case 84:   // T   
                   if(dataForm.onTransfer){
                      captureEvent(e);
@@ -636,6 +648,7 @@ class EventStack{
         case 73:  /// I
         case 76:  /// L
         case 80:  /// P
+        case 82:  ///R
         case 83: /// S
         case 84:  /// T
           performShortcutKey(e);

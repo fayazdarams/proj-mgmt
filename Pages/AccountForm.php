@@ -285,12 +285,12 @@ input[type=number] {
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
         this.focus();
-        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+S : New Sale # Alt+R: New Receipt");    
         this.previousFields=this.getDataFieldsAsObject(); 
        }
 
  AccountForm.editAccount=function(obj){
-  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");    
   if(!(obj instanceof Object)){
     this.queryServer("../functions.php?action=accountdetails&id="+obj)
      .then(function(response) {
