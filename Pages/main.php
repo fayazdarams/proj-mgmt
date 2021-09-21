@@ -99,22 +99,29 @@ body {
   display:flex;
 }
 
- .balance-banner,.shortcut-banner {
-  box-shadow: -1px 1px 3px #A0A0A0;
-   display:inline-block; 
+ .balance-banner {
+  box-shadow: -1px 1px 2px #A0A0A0;
+   display:flex; 
    max-width:320px;
-   color:#FFFFFF;
+   color:#304576;
   border-left: 4px solid #8080FF;
-  background-color:#3d40a9; 
+  background-color:#d0d0ff; 
   padding:3px;
   font-size:0.9em;
+  
  }
  .shortcut-banner {
-  border-left: 4px solid #ff7349;
+  box-shadow: -1px 1px 3px #A0A0A0;
+  display:inline-block;
   max-width:820px;
-   position:absolute;
-   bottom:0px;
-   left:1px;
+  color:#1d0404;
+  border-left: 4px solid #ff7349;
+  background-color:#fffca7; 
+  padding:3px;
+  position:absolute;
+  bottom:2px;
+  left:2px;
+  font-size:0.9em;
  }
  .pipe {
   color:#ff7349;
@@ -282,8 +289,33 @@ Array.prototype.insert = function ( index, item ) {
     this.splice( index, 0, item );
     };
 
+Object.arrayEquals=function(arr1,arr2){
+  var eq=true;
+    if(Array.isArray(arr1) && Array.isArray(arr2)){
+        var length=arr1.length;
+        if(arr1.length!=arr2.length)
+          return false;
+          
+         for(var i=0;i<length;i++){
+              if(!Object.equals(arr1[i],arr2[i])){
+                  eq=false;
+                  break;
+              }
+         } 
+
+    }
+    else
+     return false;
+  return eq;   
+}
 
 Object.equals = function(obj1,obj2){
+    if(typeof obj1 != "object" && typeof obj2 != "object"){
+        if(obj1==obj2)
+         return true;
+         else
+         return false;
+    }
   var keys1 = Object.keys(obj1);
   var keys2 = Object.keys(obj2);
   if (keys1.length !== keys2.length) 

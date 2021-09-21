@@ -322,6 +322,13 @@ SettingsForm.init = function()
     var linesPerPage = 0 ;
     this.tabRef=SideBar.settings;
     this.cancel.onclick=function(){eventStack.restoreState();};
+    this.cancelOptions.onclick=function(){
+        SettingsForm.populateWith(SETTINGS);
+        SettingsForm.backupHistory.setValue(SETTINGS.backupHistory);
+        SettingsForm.cashHistory.setValue(SETTINGS.cashHistory);
+        eventStack.restoreState();
+        
+        };
     this.sendJSON("../functions.php?action=getsettings",{})
     .then(function(response)
     {
