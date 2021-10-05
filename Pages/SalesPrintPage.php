@@ -179,16 +179,6 @@
 var SalesPrintPage=new DataForm("SalesPrintPage");
 SalesPrintPage.init=function(){
 
-  this.queryServer("../functions.php?action=getsettings")
-    .then(function(response){
-                
-                var obj=JSON.parse(response);
-                SalesPrintPage.NumberOfItemsPerpage=obj.linesPerPage.length>0?obj.linesPerPage[0]["linesPerPage"]:46;
-                
-    })
-    .catch(function(e){ 
-      console.log(e);
-     });
 };
 
 SalesPrintPage.populate=function(obj){
@@ -216,7 +206,7 @@ SalesPrintPage.populate=function(obj){
     var i=0;
     var j=0;
     var totalItemsToPrint=salesDetail.length;
-    var NumberOfItemsPerpage=SalesPrintPage.NumberOfItemsPerpage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
+    var NumberOfItemsPerpage=SETTINGS.linesPerPage;//SalesPrintPage.NumberOfItemsPerpage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
     var NumberOfItemsWithFooter=33; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
     var NumberOfItemsWithoutFooter=46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
     var pageLength=NumberOfItemsWithoutFooter;
@@ -225,7 +215,7 @@ SalesPrintPage.populate=function(obj){
     var serialnumber=0;
 
     
-   if  ( ( SalesPrintPage.NumberOfItemsPerpage < 1 )  || ( NumberOfItemsPerpage > NumberOfItemsWithoutFooter ) )
+   if  ( ( NumberOfItemsPerpage < 1 )  || ( NumberOfItemsPerpage > NumberOfItemsWithoutFooter ) )
         NumberOfItemsPerpage = NumberOfItemsWithoutFooter //Default
    
    if (totalItemsToPrint >= NumberOfItemsPerpage) // Bill will be printed on more than one page

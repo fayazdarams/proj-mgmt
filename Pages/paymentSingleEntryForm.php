@@ -18,7 +18,7 @@
             </div>
             <div class="text-center m-2 row">
                 <div class="col-8">
-                    <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
+                    <div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
      
                 </div>   
                 <div class="col-4">
@@ -40,14 +40,19 @@
 
 <script>
         
-        var PaymentSingleEntryForm=new DataForm("PaymentSingleEntryForm"); 
-        PaymentSingleEntryForm.numberOfRows=20;
-
+var PaymentSingleEntryForm=new DataForm("PaymentSingleEntryForm"); 
+PaymentSingleEntryForm.numberOfRows=20;
+  PaymentSingleEntryForm.onS=function(){
+      this.save.onclick();
+  } 
  PaymentSingleEntryForm.newPayment=function(){
     this.save.innerHTML="Save"; 
     this.clear();  
     this._delete._hide();  
-    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");        
+    //this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");        
+    this.showShortcutBanner({
+        "Alt + S":"Save"
+    },"new payment");
     this.title.innerHTML="New Payment Voucher";
     PaymentSingleEntryForm.mode=0/// new payment mode 
              
@@ -66,7 +71,10 @@
   }
 
   PaymentSingleEntryForm.editPayment=function(data){
-    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
+   // this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
+   this.showShortcutBanner({
+        "Alt + S":"Update"
+    });
     if(!(data instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo="+data)
              .then(function(response){

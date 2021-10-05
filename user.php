@@ -138,6 +138,28 @@ function logout(){
     return json_encode($response);
 
 }
+/*
+function getExpiryDate(){
+  $id=$_COOKIE['usr_i'];
+  $id=User::decrypt($id);
+  if($res= $this->rawQuery("SELECT validUpTo FROM auth WHERE id='$id'")){
+    if(mysqli_num_rows($res)>0)
+    return  mysqli_fetch_array($res,MYSQLI_ASSOC)["validUpTo"];
+  }
+  else
+     return "";
+}
+*/
+function getAuthData(){
+  $id=$_COOKIE['usr_i'];
+  $id=User::decrypt($id);
+  if($res= $this->rawQuery("SELECT * FROM auth WHERE id='$id'")){
+    if(mysqli_num_rows($res)>0)
+    return  mysqli_fetch_array($res,MYSQLI_ASSOC);
+  }
+  else
+     return "";
+}
 
 function updatePassword($masterPassword, $oldPassword, $newPassword, $confirmPassword){
   $id=$_COOKIE['usr_i'];
@@ -227,14 +249,14 @@ function authWithCookies(){
    public static $ciphering = "AES-128-CTR";
    public static $encryption_iv = '1234567891011121';
    public static $encryption_key = '_cookiesKey_';
-   function encrypt($str){
+   public static function encrypt($str){
    // $iv_length = openssl_cipher_iv_length($ciphering);
     $options = 0;
     $encryption = openssl_encrypt($str, User::$ciphering,User::$encryption_key, $options,  User::$encryption_iv);
     return $encryption;
     }
     
-    function decrypt($str){
+    public static function decrypt($str){
     //$iv_length = openssl_cipher_iv_length($ciphering);
     $options = 0;
     $encryption = openssl_decrypt($str,  User::$ciphering, User::$encryption_key, $options,  User::$encryption_iv);
@@ -281,6 +303,15 @@ function getAllReceiptPromotions(){
      }
    return  '[' . $res . "]";  
  }
+
+function queryObject($q){          // Perfect
+  $arr=[];
+  if($result = mysqli_query($this->con,$q))
+     while($row=mysqli_fetch_array($result,MYSQLI_ASSOC)) 
+      array_push($arr,(object)$row);
+  return $arr;              // RETURNS an array of Objects
+  }
+
 
  function rawQuery($q){
     return  mysqli_query($this->con,$q);

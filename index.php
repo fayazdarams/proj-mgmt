@@ -17,13 +17,52 @@ header("Cache-Control: no-cache");
   <meta name="author" content="">
 
   <title></title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
-  <!-- Custom fonts for this template-->
-  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
-  <!-- Custom styles for this template-->
-  <link href="sb-admin-2.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   
+   
 
+  <!-- Custom styles for this template
+  <link href="sb-admin-2.min.cssd" rel="stylesheet">
+  -->
+
+  <script>
+     window.addEventListener('online',  function(){online();});
+     window.addEventListener('offline', function(){offline();});
+      function online(){
+        $(".offline").remove();
+      }
+      function offline(){
+        var offlineTag=document.createElement("DIV");
+        offlineTag.setAttribute("style","width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; top:0px; z-index:9999;");
+        offlineTag.setAttribute("class","offline d-flex justify-content-center");
+        offlineTag.innerHTML='<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
+
+        document.body.appendChild(offlineTag);
+        offlineTag.focus();
+      }
+  </script>  
+
+<style type="text/css">
+  form.user .form-control-user {
+    font-size: .8rem;
+    border-radius: 10rem;
+    padding: 1.5rem 1rem;
+}
+form.user .btn-user {
+    font-size: .8rem;
+    border-radius: 10rem;
+    padding: .75rem 1rem;
+}
+body {
+  background-color:#4e73df;
+}
+</style>  
 </head>
 
 <body  class="bg-gradient-primary">
@@ -41,12 +80,11 @@ header("Cache-Control: no-cache");
             <div class=" shadow">
              
               <div class="">
-                <div class="p-5">
-                  <div class="text-center">
-                  
-                    <h1 class="h4 text-gray-900 mb-4" style="width:350px; display:block;"></h1>
-                    
+              <div data-id="progress" class="progress" style="visibility:hidden;border-radius:0px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
                   </div>
+                <div class="p-5">
+                 
                   <form class="user" role="form" action="processlogin.php" method="post">
                     <div class="form-group">
                         <input data-first-focus=" " data-focus=" " data-field="uname" data-id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
@@ -57,7 +95,7 @@ header("Cache-Control: no-cache");
                     
                     <button disabled="true" data-focus=" " data-id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
                     <hr>
-                   <div class="text-center">
+                   <div>
                     <div data-id="messageBox" style="" class="medium"></div>
                   </div> 
                 </form>
@@ -321,9 +359,10 @@ function adjustLogin(){
 
 function login()
 {
-
+LoginPage.progress._visible();
 LoginPage.sendJSON( "../busy/functions.php?action=login",LoginPage.getDataFieldsAsObject())
 .then(function(response){
+  LoginPage.progress._invisible();
   var obj=response; 
        if(obj.verified){
            if(obj.expiryAlert)
@@ -337,7 +376,9 @@ LoginPage.sendJSON( "../busy/functions.php?action=login",LoginPage.getDataFields
 
 })
 .catch(function(ex){
-    console.log(ex);
+  LoginPage.progress._invisible();
+  console.log(ex);
+  LoginPage.showError(ex.statusText);
 });
 
 }
@@ -530,11 +571,7 @@ ForgotPassword.verifyPin=function(){
 
 
 </script>
-  <!-- Bootstrap core JavaScript-->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
- <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script> -->
- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
   
  
 </body>

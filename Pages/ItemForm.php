@@ -190,6 +190,9 @@ var ItemForm=new DataForm("ItemForm");
 
 (
  function(){
+  ItemForm.onS=function(){
+     this.save.onclick();
+  } 
   ItemForm.onCancel=function(){
       if(this.hasChanges()){
         if(confirm("Save Changes?")){
@@ -222,20 +225,27 @@ ItemForm.init = function(){
 
      
      }
-       ItemForm.newItem= function(){
+ ItemForm.newItem= function(){
         this.save.onclick=function(){ItemForm.saveItem();};
         this.clear(); 
         this.setTitle("Add New Item"); 
         this.save.innerHTML="Save";
-        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
+       // this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
+        this.showShortcutBanner({
+          "Alt + S":"Save"      // Include
+
+        },"new item");          // Exclude
         this.cancel.onclick=function(){eventStack.restoreState();};
         this.focus(); 
         this.previousFields=this.getDataFieldsAsObject(); 
   
        }
   ItemForm.editItem=function(obj){
-            this.clear();
-            this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");    
+       this.clear();
+       this.showShortcutBanner({
+          "Alt + S":"Update"      
+
+        }); 
       if(!(obj instanceof Object)){
         this.queryServer("../functions.php?action=itemdetails&id="+obj)
               .then(function(response) {

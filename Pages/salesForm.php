@@ -117,7 +117,7 @@
        </div>   
        <div class="text-center m-0">
          
-          <button data-id="save" type="button" class="btn btn-success">Save</button>
+          <button data-id="save" <?= $expiryDays>0?"":'disabled="true"';?> type="button" class="btn btn-success">Save</button>
           <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
           <!--
           <button data-id="transfer" type="button" class="btn  btn-dark" data-toggle="modal" data-target="#tranferBill">Transfer</button>
@@ -200,7 +200,7 @@ SalesForm.onSInstanceState=function(){
   this.table.setVerticalScroll(Number(this.vs));
   this.sundryTable.redraw(true);
 }
-SalesForm.onPrint=function(){
+SalesForm.onP=function(){
  
   var partyData=SalesForm.account.selectedAutocompleteData;   
   if(!partyData)
@@ -227,22 +227,25 @@ SalesForm.onPrint=function(){
              });
 };
 
-SalesForm.isNewSale=function(){
-   return SalesForm.transferOption._isHidden();
-}
 
-SalesForm.onTransfer=function(){
+
+SalesForm.onS=function(){   /// Save
+   this.save.click();
+};
+
+SalesForm.onT=function(){
     if(this.transferOption._isVisible())
     $("#tranferBill").modal('show');
 };
 
-SalesForm.onShowAccountLedger=function(){
+SalesForm.onL=function(){
   var partyData=SalesForm.account.selectedAutocompleteData;   
   //if(!partyData)
   //   return;
   showAccountLedger(partyData); 
 
 }
+
 
 SalesForm.onS=function(){
    this.save.click();
@@ -305,12 +308,18 @@ var res=false;
  return res; 
 }
 
-
+SalesForm.isNewSale=function(){
+   return SalesForm.transferOption._isHidden();
+}
  SalesForm.newSale=function(){
       // this.clear();
       SalesForm.clearForm();
        this.focus();
-       this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+R: New Receipt");    
+      // this.addKeyConfigurationFunction("new sale");
+       this.showShortcutBanner({
+          "Alt + S":"Save",
+          "Alt + L": "Account Legder"  
+       },"new sale");    
        this.transferOption._hide();
       // SalesForm.balanceBanner._hide();
        SalesForm.nameEditorParams.values=[];
@@ -362,7 +371,12 @@ SalesForm.fillDummyData=function(){
    }
 
 SalesForm.editSale=function(obj){
-  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+P : Print # Alt+I : Add Item # Alt+A : Add new Party # Alt+T : Transfer # Alt+R: New Receipt"); 
+ // this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+P : Print # Alt+I : Add Item # Alt+A : Add new Party # Alt+T : Transfer # Alt+R: New Receipt"); 
+  this.showShortcutBanner({
+          "Alt + S":"Update",
+          "Alt + P" :"Print",
+          "Alt + L": "Account Legder"  
+       });
      if(!(obj instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getsale&vno="+obj)
              .then(function(response){
@@ -442,6 +456,7 @@ this.account._onselect=function(e){
       return;   /// May return null 
    SalesForm.balanceBanner.innerHTML=SalesForm.getBalance(e);
    SalesForm.balanceBanner._show();
+  
 
 }
 SalesForm.cancel.onclick=function(){
@@ -532,6 +547,7 @@ var validate = function(cell,value)
                                  // _this.values=obj.values;
                                  obj.values.forEach(function(r){
                                    r.value=r.name;
+                                   r.label=r.name;
                                  });
                                   _this.refreshList(obj.values);
                                  // SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
@@ -627,7 +643,7 @@ var validate = function(cell,value)
                          if(!rowData.filled)
                            cell.getRow().update({quantity:0});
                           else
-                          cell.getRow().update({amount:rowData.price*rowData.quantity}); 
+                            cell.getRow().update({amount:rowData.price*rowData.quantity}); 
                           Editors.paintRow(cell.getRow(),cell); 
                           
 
@@ -644,7 +660,6 @@ var validate = function(cell,value)
                 },editorParams:{properties:{type:"number",min:1}}
                 },
 
-              
               {title:"Price(Rs)", field:"price",width:120, headerSort:false,editor:Editors.input,editorParams:{min:1,properties:{min:1,type:"number"}},formatter:clearNotFilledFormatter,
                 validator: [ { type:validate } ],
                 cellEdited:function(cell){
@@ -896,13 +911,14 @@ SalesForm.saveSale=function(callback){
     
     SalesForm.sendJSON("../functions.php?action=savesales",totalData)
     .then(function(res){
-        res=JSON.parse(res);
+        //res=JSON.parse(res);
           if(res.status){
               SalesForm.showSuccess(res.message);
-              var vno= SalesForm.invoice.value;
+               SalesForm.invoice.value=res.vno;
           if(confirm("Print voucher?")){
-            SalesForm.onPrint();
-             }
+            SalesForm.onP();
+        
+         }
               SalesForm.clearForm();
               SalesForm.newSale(); 
               if(callback)
@@ -1006,8 +1022,9 @@ SalesForm.sendJSON("../functions.php?action=updatesales",totalData)
                 showSalesForm(response);
                 SalesForm.showSuccess(res.message);
                 if(confirm("Print voucher?")){
-                  SalesForm.onPrint();
-                  if(callback)
+                  SalesForm.onP();
+        
+              if(callback)
                   callback();  
              }
                  
@@ -1062,7 +1079,7 @@ SalesForm.autoFillSalesRow=function(cell){
                    // var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
                     var rval=null;
                     var selectedItem=cell.getColumn().getDefinition().editorParams.selectedItem;
-                    console.log(selectedItem);
+                   // console.log(selectedItem);
                     rowData.filled=false;
                    // rval= cell.getRow().update({filled:false});
                    rval= cell.getRow().update(

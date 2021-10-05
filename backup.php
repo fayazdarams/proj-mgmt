@@ -169,7 +169,7 @@
                                                                     if(($count=mysqli_num_rows($rlt))>0)
                                                                     {
                                                                         $val = mysqli_fetch_array($rlt, MYSQLI_ASSOC);
-                                                                        $q="delete from backups where date <  DATE_SUB(CURDATE(), INTERVAL '" . $val["value"] . "' DAY) ;";
+                                                                        $q="delete from backups where date <=  DATE_SUB(CURDATE(), INTERVAL '" . $val["value"] . "' DAY) ;";
                                                                         if(!(mysqli_query($con,$q)))
                                                                         {
                                                                             $adminmessage='Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);

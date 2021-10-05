@@ -106,7 +106,9 @@ input[type=number] {
 
 
  var PurchaseForm=new DataForm("PurchaseForm"); 
-
+ PurchaseForm.onS=function(){
+    this.save.onclick();
+ }
  PurchaseForm.onSaveInstanceState=function(){
    this.vs=this.table.getVerticalScroll();
  }
@@ -120,16 +122,17 @@ input[type=number] {
  PurchaseForm.newPurchase=function(){
      this.clearForm();
      this.focus();
-     this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+     //this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+     this.showShortcutBanner({
+        "Alt + S":"Save"
+    },"new purchase");
      this.save.innerHTML="save";
      this.title.innerHTML="NEW PURCHASE VOUCHER";
     this.delete_.style.display="none";   
     // PurchaseForm.account.selectedAutocompleteData=null;
     this.nameEditorParams.values=[];
     this.account._enable();
-    // if(this.dateTime.hasAttribute("disabled"))
-    // this.dateTime.removeAttribute("disabled");
-
+   
   PurchaseForm.save.onclick=function(){PurchaseForm.savePurchase()};
   PurchaseForm.cancel=function(){
     PurchaseForm.clearForm();
@@ -174,7 +177,10 @@ input[type=number] {
 
 
  PurchaseForm.editPurchase=function(obj){
-  this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+ // this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");    
+  this.showShortcutBanner({
+        "Alt + S":"Update"
+    });
   if(!(obj instanceof Object)){
    
       DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno="+obj)

@@ -28,15 +28,15 @@ class DataForm{
      Object.defineProperty(el,"_isEnabled",{value:function(){return !el.hasAttribute("disabled");},writable:false});
      Object.defineProperty(el,"_isDisabled",{value:function(){return el.hasAttribute("disabled");},writable:false}); 
      Object.defineProperty(el,"_show",{value:function(){el.style.display="";},writable:false}); 
-     Object.defineProperty(el,"_hide",{value:function(){el.style.display="none";},writable:false}); 
+     Object.defineProperty(el,"_hide",{value:function(){el.style.display="none";},writable:false});
+     Object.defineProperty(el,"_visible",{value:function(){this.style.visibility="visible";},writable:false}); 
+     Object.defineProperty(el,"_invisible",{value:function(){this.style.visibility="hidden";},writable:false});  
      Object.defineProperty(el,"_isVisible",{value:function(){
        var rect=this.getBoundingClientRect();
        return rect.width>0 || rect.height>0;
      },writable:false});
      Object.defineProperty(el,"_isHidden",{value:function(){ return !this._isVisible();},writable:false});
      
-
-
     });
     var len=this.focusFields.length-1;
      for(var i=0;i<len;i++){
@@ -83,17 +83,107 @@ class DataForm{
   
   
 }
-DataForm.prototype.showShortcutBanner=function(keys){
-   var banner=this.root.querySelector(".shortcut-banner");
-     if(!banner){
-       banner=document.createElement("DIV");
-       banner.setAttribute("class","shortcut-banner");
-       banner.setAttribute("data-id","shortcutBanner");
-       this.root.appendChild(banner);      
+
+DataForm.emptyFunction=function(){};
+
+DataForm.prototype.addKeyConfigurationFunction=function(keyFunctionality){
+  
+   var keyConfig= this.getKeyConfiguarationOf(keyFunctionality);
+     if(keyConfig){
+       var methodName=this.getKeyConfigurationFunctionName(keyConfig);
+        if(!this[methodName]){
+           this[methodName]=DataForm.emptyFunction;   // new Fun
+        }
      }
-     keys=keys.replaceAll("#",'&nbsp;<b class="pipe">|</b>&nbsp;');
-     banner.innerHTML=keys;
+
 }
+DataForm.prototype.clearKeyConfigFunctions=function(){
+  var methodName;
+   for(var code=65;code<91;code++){
+     methodName="on"+String.fromCharCode(code).toUpperCase();
+     if(this[methodName]===DataForm.emptyFunction)
+         delete this[methodName];
+   }
+}
+DataForm.prototype.getKeyConfiguarationOf=function(name){
+  name=name.toLowerCase().trim();
+  var res=null;
+    if(SettingsForm.DATA && Array.isArray(SettingsForm.DATA.keyConfiguration)){
+      var keys=SettingsForm.DATA.keyConfiguration;
+       for(var i=0;i<keys.length;i++){
+            if(keys[i].functionality.toLowerCase().indexOf(name)>=0){
+                 res=keys[i]; 
+                 break;
+            }
+        }
+
+    }
+   return res; 
+   
+}
+
+DataForm.prototype.getKeyConfigurationFunctionName=function(keyConfig){
+  var methodName="on"+String.fromCharCode(keyConfig.keyCode).toUpperCase();
+    return methodName;
+}
+
+DataForm.prototype.keyCodeToMethod=function(keyCode){
+ return  "on"+String.fromCharCode(keyCode).toUpperCase();
+}
+
+DataForm.prototype.showShortcutBanner=function(overridenKeys,clearKeys){
+  var _this=this;
+  this.clearKeyConfigFunctions();
+   if(clearKeys){
+     if(!Array.isArray(clearKeys))
+     clearKeys=[clearKeys]; 
+     clearKeys.forEach(function(k){
+        _this.addKeyConfigurationFunction(k);
+     });    
+  }
+     if(arguments.length==0 ){
+      overridenKeys={};
+     }
+    if(typeof overridenKeys !="object"){
+      console.error(_this.getRoot().id+" Shortcut Banner: Mismatching parameter type");
+      return;
+    }
+    
+  var allKeys=[];
+  var keys=Object.keys(overridenKeys);
+   keys.forEach(function(r){
+    allKeys.push({"key":r,"functionality":overridenKeys[r]});
+   });
+   if(SettingsForm.DATA && SettingsForm.DATA.keyConfiguration){
+       var keyConfiguration =SettingsForm.DATA.keyConfiguration;
+       keyConfiguration.forEach(function(r){
+             var k=r.key.trim();
+           //  console.log(eventStack.keyCodeToMethod(r.keyCode)+" "+r.key+!(_this[eventStack.keyCodeToMethod(r.keyCode)]));
+            if(!keys.includes(k) && !(_this[eventStack.keyCodeToMethod(r.keyCode)]))
+             allKeys.push(r);  
+       });
+   }
+   if(allKeys.length>0){
+      var  banner=this.root.querySelector(".shortcut-banner");
+       if(!banner){
+        banner=document.createElement("DIV");
+        banner.setAttribute("class","shortcut-banner");
+        banner.setAttribute("data-id","shortcutBanner");
+       }
+       var inner="";
+       var index=0;
+        allKeys.forEach(function(r){
+             if(index++!=0)
+                inner+='&nbsp;<b class="pipe">|</b>&nbsp;';
+            inner+='<span style="font-weight:500;">'+r.key+"</span> : "+r.functionality; 
+        });
+        banner.innerHTML=inner;    
+       this.root.appendChild(banner);  
+      // console.log(inner);
+   }
+ 
+}
+
 DataForm.prototype.focusOnTable=function(table){
   //table.querySelectorAll("[role='gridcell']")[1].focus();
   setTimeout(function(){table.querySelectorAll("[role='gridcell']")[1].focus()},200);
@@ -353,10 +443,6 @@ DataForm.prototype.snd=new Audio("data:audio/wav;base64,//uQRAAAAWMSLwUIYAAsYkXg
      req.open("GET", urlToSend, true);
      req.responseType = "blob";
      req.onload = function (event) {
-     // console.log(event);
-     // console.log(req.getAllResponseHeaders());
-      // return;
-
          var blob = req.response;
          var fileName = req.getResponseHeader("fileName") //if you have the fileName header available
          var link=document.createElement('a');
