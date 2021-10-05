@@ -341,7 +341,8 @@ var validateAmount = function(cell,value)
                             values:
                             [ { label:"Cash",value:0}, 
                              { label:"Bank", value:1},
-                              { label:"Cheque", value:2} 
+                              { label:"Cheque", value:2},
+                              { label:"Waive off", value:3}
                               ]  
                               
                         },

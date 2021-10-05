@@ -1057,7 +1057,7 @@ case "updatereceipt":
 
          $rs= $u->query("
          select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
-         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
          from  receipts a 
          left join accounts b 
          ON a.accountid = b.id
@@ -1083,7 +1083,7 @@ case "updatereceipt":
             $accountId= $_REQUEST["accountId"];  
             // DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
             $payment=$u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.paymentdate, '%d/%m/%Y') 'paymentDate',
-            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
             from  payments a  WHERE accountId =$accountId");
                if($payment ){
                   $party=$u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
