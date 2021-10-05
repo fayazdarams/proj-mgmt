@@ -1,3 +1,8 @@
+<?php
+    if(!isset($include_all)){
+      exit();
+    }
+?>
 <div id="AccountForm" class="card" style="height:100%;background-color:initial">
 <div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 <div class="row p-2">

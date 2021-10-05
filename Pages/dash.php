@@ -1,21 +1,43 @@
-<div id="Dashboard" class="container my-2" style=""> 
-      <div class = "row m-0 my-0">            
+<div id="dashboard" class="card" style="height:100%;background-color:initial">
+<div  class="container shadow card pb-4 my-4" style="border-color:#766dff;height:80%"> 
+      <div class="row mb-1 global-title">
+        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>DASHBOARD</b> </div>
+    </div>
+      <div class = "row m-0 my-3">            
           <div class="col-md-4">
-                 <!-- Total Account Count -->
-                 <div  class="card border-left-danger shadow h-60 py-2 m-3">
-                   <div  class="card-body">
-                   <h5  class="card-title">Accounts</h5>     
-                     <div  class="row no-gutters align-items-center">
-                         <div  class="col mr-0">       
-                             <div  data-id="accountsCount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>
-                        </div>
-                    </div>
+                 <!-- Total Sales Count and amount-->
+                 <div  class="card border-left-danger h-60 py-2 m-3 dashboard-items" >
+                       <div  class="card-body">
+                           <h5 class="card-title">Sales</h5>
+                             <div  class="row no-gutters align-items-center">
+                                   <div  class="col mr-0">
+                                         <div  data-id="salesCount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>      
+                                   </div>
+                                        <div  data-id="salesAmount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>
+                             </div>
+                       </div>
                   </div>
-                 </div>
+                
             </div>
             <div class="col-md-4">
-                  <!-- Total Products Count -->
-                 <div  class="card border-left-danger shadow h-60 py-2 m-3">
+                   <!-- Total Purchase Count and amount-->
+                 <div  class="card border-left-danger h-60 py-2 m-3 dashboard-items">
+                       <div  class="card-body">
+                             <h5 class="card-title">Purchase</h5>
+                             <div  class="row no-gutters align-items-center">
+                                   <div  class="col mr-0">
+                                         <div  data-id="purchaseCount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>      
+                                   </div>
+                                        <div  data-id="purchaseAmount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>
+                            </div>
+                      </div>
+                </div>
+                  
+            </div>
+    
+        <div class="col-md-4">
+                 <!-- Total Products Count -->
+             <div  class="card border-left-danger h-60 py-2 m-3 dashboard-items" >
                        <div  class="card-body">
                            <h5 class="card-title">Products</h5>
                              <div  class="row no-gutters align-items-center">
@@ -28,30 +50,14 @@
             </div>
 
 
-            <div class="col-md-4">
-                 <!-- Total Sales Count and amount-->
-                 <div  class="card border-left-danger shadow h-60 py-2 m-3">
-                       <div  class="card-body">
-                           <h5 class="card-title">Sales</h5>
-                             <div  class="row no-gutters align-items-center">
-                                   <div  class="col mr-0">
-                                         <div  data-id="salesCount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>      
-                                   </div>
-                                        <div  data-id="salesAmount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>
-                             </div>
-                       </div>
-                  </div>
-            </div>
-
-
       </div>
     
       
           
       <div class ="row m-0">
            <div class="col-md-4">
-                 <!-- Total Sales Count and amount-->
-                 <div  class="card border-left-danger shadow h-60 py-2 m-3">
+                 <!-- Total Receipts Count and amount-->
+                 <div  class="card border-left-danger  h-60 py-2 m-3 dashboard-items">
                        <div  class="card-body">
                             <h5 class="card-title">Receipts<span style="float:right" data-id="receiptCount"></span></h5>
                                <table width="100%" border="0">
@@ -65,8 +71,8 @@
             </div>
 
             <div class="col-md-4">
-                 <!-- Total Sales Count and amount-->
-                 <div  class="card border-left-danger shadow h-60 py-2 m-3">
+                 <!-- Total Payments Count and amount-->
+                 <div  class="card border-left-danger  h-60 py-2 m-3 dashboard-items">
                        <div  class="card-body">
                             <h5 class="card-title">Payments<span style="float:right" data-id="paymentCount"></span></h5>
                                <table width="100%" border="0">
@@ -79,39 +85,52 @@
                   </div>
             </div>
 
-            <div class="col-md-4">
-              <!-- Total Purchase Count and amount-->
-                 <div  class="card border-left-danger shadow h-60 py-2 m-3 ">
-                       <div  class="card-body">
-                             <h5 class="card-title">purchase</h5>
-                             <div  class="row no-gutters align-items-center">
-                                   <div  class="col mr-0">
-                                         <div  data-id="purchaseCount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>      
-                                   </div>
-                                        <div  data-id="purchaseAmount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>
-                            </div>
-                      </div>
-                </div>
+            <div class="col-md-4 my-3">
+                   <!-- Total Account Count -->
+                 <div  class="card border-left-danger h-60 py-2 m-3 dashboard-items">
+                   <div  class="card-body">
+                   <h5  class="card-title">Accounts</h5>     
+                     <div  class="row no-gutters align-items-center">
+                         <div  class="col mr-0">       
+                             <div  data-id="accountsCount" class="h6 mb-0 font-weight-bold text-gray-800"><i class="fa fa-spinner fa-pulse"></i></div>
+                        </div>
+                    </div>
+                  </div>
+                 </div>
+            
           </div>
 
 
-  
+
             
       </div>
            
 
-    
-
+      <style type="text/css">
+           .dashboard-items{
+                  background-color:#ddddff;
+                  border-radius:15px;
+                  border-color: #5985ff;
+                  border-left:6px solid  #5985ff;
+                  color:#000000;
+                  box-shadow: 0px 0px 1px blue;
+                  background-image: linear-gradient(-130deg,#ffffff, #edeff8);
+                 
+               }
+       </style>
          
-  <script>
-  var Dashboard=new DataForm("Dashboard");
-  Dashboard.init=function(){
-      this.tabRef=SideBar.dashBoard;
-    };
-    Dashboard.onRestoreInstanceState=function(){
-          this.refresh();
-    }
+            <script>
+             var Dashboard=new DataForm("dashboard");
+            Dashboard.init=function(){
+                  this.tabRef=SideBar.dashBoard;
+                  this.showShortcutBanner();
+            };
+            Dashboard.onRestoreInstanceState=function(){
+                  this.refresh();
+                 // this.showShortcutBanner();
+            }
     Dashboard.refresh=function(){
+                this.showShortcutBanner(); 
                 this.productsCount.innerHTML='<i class="fa fa-spinner fa-pulse"></i>';
                 this.queryServer("../functions.php?action=dashboardinfo")
                 .then(function(response){
@@ -166,6 +185,6 @@
 
           </div>
           
-  
+            </div>
   
          

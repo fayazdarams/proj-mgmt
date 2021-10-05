@@ -490,7 +490,7 @@ SettingsForm.init = function()
         .then(function(response){
         
         })  .catch(function(e){       console.log(e);     });
-        
+        Dashboard.showShortcutBanner({});
         SettingsForm.populateBackupFiles();
         SettingsForm.populateKeyConfiguration();
                

@@ -3,6 +3,7 @@ header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
 include "../user.php";
 
+$include_all=true;
   $u=new User(); 
   $u->initConnection() ;
   $row=null;
@@ -156,15 +157,26 @@ body {
   display:flex;
 }
 
+.progress {
+  height:5px;
+  border-radius:0px;
+}
+
+ .global-title {
+  background-image: linear-gradient(#ffffff, #f0f1ff);
+  padding: 5px 2px;
+  border-radius: 5px 5px 0px 0px;
+ }
  .balance-banner {
   box-shadow: -1px 1px 2px #A0A0A0;
    display:flex; 
    max-width:320px;
-   color:#FFFFFF;
+   color:#101d7a;
   border-left: 4px solid #8080FF;
-  background-color:#3d40a9; 
+  background-color:#d0d0ff; 
   padding:3px;
   font-size:0.9em;
+  align-items: center;
   
  }
  .shortcut-banner,.expiration-banner {
@@ -246,10 +258,17 @@ body {
 
 
 .tabulator .tabulator-header {
-  background:#d0d0f0; 
+  background:#d0d0f0;
+  background-image: linear-gradient(#e2e2fc, #c8c8ff);   /* Tabulator header   */
 }
+
+
 .tabulator .tabulator-header .tabulator-col{
   background:#d0d0f0;
+  background-image: linear-gradient(#e2e2fc, #c8c8ff);   /* Tabulator header col  */
+}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content { 
+  padding:.82857em .77571em;
 }
 .tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title{
  color:#0404a0;
