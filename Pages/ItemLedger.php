@@ -1,3 +1,7 @@
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="ItemLedger" class="container shadow card  py-1 my-2"> 
 <div class="row my-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ITEM LEDGER </b> </div>
@@ -42,7 +46,7 @@ ItemLedger.onSaveInstanceState=function(){
  // this.table.setVerticalScroll(Number(this.vs));
 }
 
-ItemLedger.onPrint=function(){
+ItemLedger.onP=function(){
     this.print.click();
 }
 

@@ -1,3 +1,7 @@
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="AccountLedger" class="container shadow card  pb-1 pt-1 my-2">
 <div class="row mb-0 mt-0" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNT LEDGER </b> </div>
@@ -47,8 +51,7 @@ AccountLedger.onSaveInstanceState=function(){
  
 }
 
-AccountLedger.onPrint=function(){
-
+AccountLedger.onP=function(){
 this.print.click();
 };
 

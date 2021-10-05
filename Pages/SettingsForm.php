@@ -1,3 +1,7 @@
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-2" style="min-height:550px;">
     <div class="row p-0">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em;">  <b data-id="title">SETTINGS </b> </div>

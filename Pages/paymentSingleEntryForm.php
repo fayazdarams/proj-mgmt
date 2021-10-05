@@ -1,3 +1,7 @@
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="PaymentSingleEntryForm" style="min-height:100%;  min-width:100%; " class="container shadow card  p-0 m-0 pt-1 ">
     <div class="row-1 container">
         <fieldset class="cardb px-2 py-1 pb-2">

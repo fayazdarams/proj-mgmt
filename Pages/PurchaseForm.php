@@ -1,4 +1,7 @@
-
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="PurchaseForm" style="min-height:100%;  min-width:100%; " class="container shadow card px-4 pb-2 pt-1 m-0">
 
 

@@ -1,3 +1,7 @@
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="dashboard" class="card" style="height:100%;background-color:initial">
 <div  class="container shadow card pb-4 my-4" style="border-color:#766dff;height:80%"> 
       <div class="row mb-1 global-title">

@@ -1,3 +1,7 @@
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <!--Menu-->
 <nav onclick="sidebar.style.marginLeft='';" id="sidebar" style="height:100%">
           

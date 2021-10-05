@@ -1,4 +1,8 @@
 
+<?php
+    if(!isset($include_all))
+      exit();
+?>
 <div id="ItemLedgerPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 <style type="text/css">
