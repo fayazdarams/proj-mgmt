@@ -1,10 +1,11 @@
-<div id="ReceiptSingleEntryTable" class="container shadow card  pb-1 pt-1 my-2">
+<div id="ReceiptSingleEntryTable" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
     <div class="row mb-1" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>RECEIPT </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group btn-group-sm input-group-sm mb-0">
-<button onclick="eventStack.saveState(),showReceiptSingleEntryForm()" data-id="vbv" type="button" style="" class="btn btn-success"> New Receipt</button>
+<button <?= $expiryDays<-5?'disabled="true"':""; ?> onclick="eventStack.saveState(),showReceiptSingleEntryForm()" data-id="vbv" type="button" style="" class="btn btn-success"> New Receipt</button>
     <div  class="input-group-prepend ml-1">
                               <span class="input-group-text">From</span>
                         </div>
@@ -177,6 +178,7 @@ ReceiptSingleEntryTable.onSaveInstanceState=function(){
 
 
 ReceiptSingleEntryTable.refresh=function(callback){
+  ReceiptSingleEntryTable.showShortcutBanner();
   var from=ReceiptSingleEntryTable.fromDate.value;  
   var to=ReceiptSingleEntryTable.toDate.value;  
   this.queryServer("../functions.php?action=receiptsingleentrylist&from="+from +"&to="+to)
@@ -199,4 +201,5 @@ ReceiptSingleEntryTable.refresh=function(callback){
 
   
 </script>
+</div>
 </div>

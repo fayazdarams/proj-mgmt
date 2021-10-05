@@ -1,4 +1,5 @@
-<div id="ItemsTable" class="container shadow card  pb-1 pt-1 my-2">
+<div id="ItemsTable" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 <div class="row mb-1">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ITEMS </b> </div>
     </div>  
@@ -129,6 +130,7 @@ ItemsTable.onSaveInstanceState=function(){
        return div;
      };
   ItemsTable.refresh=function(callback){
+    ItemsTable.showShortcutBanner();
       this.table.setData("../functions.php?action=getallitems")
       .then(function(e){
          if(callback)
@@ -161,4 +163,5 @@ ItemsTable.onSaveInstanceState=function(){
 </script>
 
 
+</div>
 </div>

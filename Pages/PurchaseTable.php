@@ -1,10 +1,11 @@
-<div id="PurchaseTable" class="container shadow card  pb-1 pt-1 my-2 ">
+<div id="PurchaseTable" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
     <div class="row mb-1" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>PURCHASE </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group-sm  btn-group-sm mb-0">
-<button onclick="eventStack.saveState(),showPurchaseForm()" data-id="vbv" type="button" class="btn btn-success"> New Purchase</button>
+<button <?= $expiryDays<-10?'disabled="true"':""; ?> onclick="eventStack.saveState(),showPurchaseForm()" data-id="vbv" type="button" class="btn btn-success"> New Purchase</button>
 <div  class="input-group-prepend ml-2">
           <span class="input-group-text">From</span>
             </div>
@@ -147,6 +148,7 @@ PurchaseTable.onSaveInstanceState=function(){
      };
 
 PurchaseTable.refresh=function(callback){
+  PurchaseTable.showShortcutBanner();
     var from=PurchaseTable.fromDate.value;  
       var to=PurchaseTable.toDate.value;  
       this.queryServer("../functions.php?action=purchaselist&from="+from +"&to="+to)
@@ -219,4 +221,5 @@ PurchaseTable.refresh=function(callback){
 </script>
 
 
+</div>
 </div>

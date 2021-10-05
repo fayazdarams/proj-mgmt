@@ -1,10 +1,11 @@
-<div id="SalesTable" class="container shadow card  pb-1 pt-1 my-2">
+<div id="SalesTable" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
     <div class="row mb-1" style="">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>SALES </b> </div>
     </div>  
 <div id="tabulator-controls" class="table-controls  hidden-xs">
 <div class="input-group input-group-sm  btn-group-sm mb-0">
-<button onclick="eventStack.saveState(),showSalesForm()" data-id="vbv" type="button" class="btn btn-success"> New Sale</button>
+<button <?= $expiryDays<-15?'disabled="true"':""; ?> onclick="eventStack.saveState(),showSalesForm()" data-id="vbv" type="button" class="btn btn-success"> New Sale</button>
 <div  class="input-group-prepend ml-2">
           <span class="input-group-text">From</span>
             </div>
@@ -157,6 +158,7 @@ SalesTable.refresh=function(callback)
 {
  // this.focus();
  // this.reload();
+ SalesTable.showShortcutBanner();
   var from=SalesTable.fromDate.value;  
       var to=SalesTable.toDate.value;  
       this.queryServer("../functions.php?action=saleslist&from="+from +"&to="+to)
@@ -209,4 +211,5 @@ SalesTable.refresh=function(callback)
 </script>
 
 
+</div>
 </div>

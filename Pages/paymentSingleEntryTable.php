@@ -1,4 +1,5 @@
-<div id="PaymentSingleEntryTable" class="container shadow card  pb-1 pt-1 my-2">
+<div id="PaymentSingleEntryTable" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
       <div  class="row mb-1" style="">
             <div  class="col-12 text-center  text-primary" style="font-size:1.2em; ">  
                 <b>PAYMENT </b> 
@@ -8,7 +9,7 @@
 
       <div  id="tabulator-controls" class="table-controls  hidden-xs">
                   <div  class="input-group input-group-sm  btn-group-sm mb-0">
-                        <button onclick="eventStack.saveState(),showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"><i class="fas fa-box fa-fw"></i> New Payment</button>
+                        <button <?= $expiryDays<0?'disabled="true"':""; ?> onclick="eventStack.saveState(),showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"><i class="fas fa-box fa-fw"></i> New Payment</button>
                         <div  class="input-group-prepend ml-2">
                               <span class="input-group-text">From</span>
                         </div>
@@ -191,6 +192,7 @@ this.search._onselect=function(){
 
 
 PaymentSingleEntryTable.refresh=function(callback){
+  PaymentSingleEntryTable.showShortcutBanner();
   var from=PaymentSingleEntryTable.fromDate.value;  
   var to=PaymentSingleEntryTable.toDate.value;  
   this.queryServer("../functions.php?action=paymentsingleentrylist&from="+from +"&to="+to)
@@ -214,4 +216,5 @@ PaymentSingleEntryTable.refresh=function(callback){
 
   
 </script>
+</div>
 </div>

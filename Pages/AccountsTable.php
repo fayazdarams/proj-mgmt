@@ -1,4 +1,5 @@
-<div id="AccountsTable" class="container shadow card  pb-1 pt-1 my-2">
+<div id="AccountsTable" class="card" style="height:100%;background-color:initial">
+<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 <div class="row mb-1">
         <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>ACCOUNTS </b> </div>
     </div>   
@@ -123,6 +124,7 @@ AccountsTable.onSaveInstanceState=function(){
        return div;
      };
 AccountsTable.refresh=function(callback){
+  AccountsTable.showShortcutBanner();
       this.table.setData("../functions.php?action=getallaccounts")
           .then(function(e){
                 if(callback)
@@ -154,4 +156,5 @@ AccountsTable.refresh=function(callback){
 </script>
 
 
+</div>
 </div>
