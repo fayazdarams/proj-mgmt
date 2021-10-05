@@ -160,9 +160,9 @@ body {
   box-shadow: -1px 1px 2px #A0A0A0;
    display:flex; 
    max-width:320px;
-   color:#304576;
+   color:#FFFFFF;
   border-left: 4px solid #8080FF;
-  background-color:#d0d0ff; 
+  background-color:#3d40a9; 
   padding:3px;
   font-size:0.9em;
   
