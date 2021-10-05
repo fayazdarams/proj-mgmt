@@ -9,8 +9,11 @@ $action=$_REQUEST["action"];
 $u=new User(false);
 if($action=="login" || $action=="logout" || $action=="newuser" || $action=="forgotpassword" || $action=="verifypin" || $action=="resetpassword")
    $u->initConnection();
-else
-$u->initUserConnection();
+else if(!($u->initUserConnection())){   // request from an unauth user
+   header("HTTP/1.0 404 Not Found");
+   //echo "PHP continues.\n";
+      die();
+}
  switch($action){
     case "test":
        //  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
@@ -135,44 +138,14 @@ case "verifypin":
 
 
 case "newsaledetails":
-   // $u->initConnection();
-     $rs=$u->rawQuery("select MAX(id) from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-       if($rs && mysqli_num_rows($rs)>0){
-          $row = mysqli_fetch_array($rs);
-           if($row && $row[0]>0){
-              $vno=$row[0];
-              $vno=substr($vno,8);
-              $vno++;  
-           }
-       }
- 
-      if(!isSet($vno))
-        $vno=date("Ymd",time()) . "1";
-       else 
-       $vno=date("Ymd",time()) . $vno;
-        echo '{"voucherNo":"' . $vno . '","date":"'. date("d/m/Y",time()).' '.date("H:i",time()).'"}';
-      //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
-      
+   $vno=getNewSaleNumber($u);
+   echo '{"voucherNo":"' . $vno . '","date":"'. date("d/m/Y",time()).' '.date("H:i",time()).'"}';
+  
     break;
     case "newpurchasedetails":
-       // $u->initConnection();
-         $rs=$u->rawQuery("select MAX(id) from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-           if($rs && mysqli_num_rows($rs)>0){
-              $row = mysqli_fetch_array($rs);
-               if($row && $row[0]>0){
-                  $vno=$row[0];
-                  $vno=substr($vno,8);
-                  $vno++;  
-               }
-           }
-     
-          if(!isSet($vno))
-            $vno=date("Ymd",time()) . "1";
-           else 
-           $vno=date("Ymd",time()) . $vno;
-            echo '{"voucherNo":"' . $vno . '","date":"'. date("d/m/Y",time()).' '.date("H:i",time()).'"}';
-          //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
-          
+      $vno= getNewPurchaseNumber($u);
+      echo '{"voucherNo":"' . $vno . '","date":"'. date("d/m/Y",time()).' '.date("H:i",time()).'"}';
+   
         break;
 
 
@@ -238,19 +211,27 @@ case "newsaledetails":
 
 
     case "savesales":
-
+      $vno=getNewSaleNumber($u);
       $sales=json_decode($_POST['sales']);
+      $sales->id= $vno;
       $salesDetails= json_decode($_POST['salesDetails']);
       $salesSundry= json_decode($_POST['salesSundry']);
-      $sales->dateTimestamp= date("Y-m-d H:i:s");;
+      $sales->dateTimestamp= date("Y-m-d H:i:s");
       $err=false;
       $q1="INSERT INTO sales VALUES";
       $q1.=getParams( $sales) . ";";
      // $q.=";";
       $q2="INSERT INTO sales_detail VALUES";
+
+        $response=[
+           "status"=>false,
+           "message"=>"",
+           "vno"=>$vno
+        ];
       $index=0;
       $str="";
      foreach ($salesDetails as $row){
+         $row->transactionId=$vno;
          if($index>0)
           $str.=",";
           $str.= getParams($row); 
@@ -261,6 +242,7 @@ case "newsaledetails":
    $str="INSERT INTO sales_sundry VALUES";
       $index=0;
      foreach ($salesSundry  as $row){
+      $row->transactionId=$vno;
          if($index>0)
           $str.=",";
           $str.= getParams($row); 
@@ -279,55 +261,19 @@ case "newsaledetails":
            if(isset($q3))
            $u->rawQuery($q3);
          $u->commit();
-         echo json_encode('{"status":"true", "message":"Done!"}');
+         $response["status"]=true;
+         $response["message"]="Done!";
+         echo json_encode($response);
        }
        catch(Exception $exception){
          $u->rollback();
-         echo json_encode('{"status":false, "message":"' . $exception->getMessage(). '"}'); 
+         $response["message"]=$exception->getMessage();  // EXCe
+         echo json_encode($response);
        }
 
        break;
-      /*
-         $sales=json_decode($_POST['sales']);
-         $salesDetails= json_decode($_POST['salesDetails']);
-         $salesSundry= json_decode($_POST['salesSundry']);
-         $sales->dateTimestamp= date("Y-m-d H:i:s");;
-         $err=false;
-         $str=getParams($sales);
-           $u->rawQuery("INSERT INTO sales VALUES$str;");
-
-        
-         $index=0;
-         $str="";
-        foreach ($salesDetails as $row){
-            if($index>0)
-             $str.=",";
-             $str.= getParams($row); 
-             $index++;             
-        }
-
-        if(! $u->rawQuery("INSERT INTO sales_detail VALUES$str;")){
-         $err=true;
-   
-         }
-          $str="";  
-        
-        //dar This is not Bulk Insert
-          foreach ($salesSundry as $row){
-         $str= getParams($row);
-          if(! $u->rawQuery("INSERT INTO sales_sundry VALUES$str;")){
-            $err=true;
-          }
-        }
-         if($err)
-            echo json_encode('{"status":"false", "message":"' . $u->error() . $str . '"}');
-          else
-          echo json_encode('{"status":"true", "message":"Done!"}');
-       //  var_dump( $salesDetails[0]);
-
-      break;
-
-*/
+     
+  
      case "updatesales":
       $sales=json_decode($_POST['sales']);
       $salesDetails= json_decode($_POST['salesDetails']);
@@ -865,7 +811,32 @@ case "accountdetails":
       echo $u->updatePassword( $masterpassword, $oldPassword, $newPassword,$confirmPassword);
    
      break;
-
+     case 'updatecontact':
+      $storeName=$_REQUEST["storeName"];
+      $email=$_REQUEST["email"];
+      $contact=$_REQUEST["contact"];
+      $whatsApp=$_REQUEST["whatsApp"];
+      $response=[
+         "success"=>false,
+         "message"=>""
+      ]; 
+      $id=$_COOKIE['usr_i'];
+      $id=User::decrypt($id);
+      $q="UPDATE auth SET 
+        storeName='$storeName' , 
+        email='$email' ,
+        mobile='$contact' ,
+        whatsApp='$whatsApp' WHERE id='$id'; ";
+         if($res=$u->rawQuery($q)){
+            $response["success"]=true;
+            $response["message"]="Contacts updated successfully!"; 
+            }
+            else {
+               $response["success"]=false; 
+               $response["message"]=$u->error();
+            }
+         echo json_encode($response);   
+      break;
   case "backupslist":
     echo  $u->query("SELECT * FROM backups ORDER BY date DESC;");
 
@@ -1114,8 +1085,7 @@ case "updatereceipt":
             $payment=$u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.paymentdate, '%d/%m/%Y') 'paymentDate',
             case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
             from  payments a  WHERE accountId =$accountId");
-               if($payment )
-               {
+               if($payment ){
                   $party=$u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
                   if($party && mysqli_num_rows($party)>0)
                          $party=mysqli_fetch_array($party,MYSQLI_ASSOC); 
@@ -1175,15 +1145,15 @@ case "updatereceipt":
               echo '{"success":false,"message":"' . $u->error() . '"}'; 
         break;
               
-            case "deleteaccount":
-                    $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
-                    if($rs)
-                       echo '{"success":true,"message":"Account deleted successfuly!"}';
-                    else
-                       echo '{"success":false,"message":"'. $u->error().'"}';
-                    break;
+    case "deleteaccount":
+          $rs= $u->rawQuery("DELETE FROM accounts WHERE id = ". $_REQUEST["id"] .";");
+           if($rs)
+            echo '{"success":true,"message":"Account deleted successfuly!"}';
+            else
+           echo '{"success":false,"message":"'. $u->error().'"}';
+        break;
         
-           case "updateaccount":
+    case "updateaccount":
                $data=$_REQUEST['data'];
                $id = $data["id"];     
                 $name = $data["name"]; 
@@ -1321,6 +1291,7 @@ break;
 
         case "getsettings":
                //Default Value
+            /*   
                $response=[
                "linesPerPage"     =>  46, // Maximum number of items to be printed on a page
                "autoApplyGst"	   =>  0, // 0->Manually calculate and process gst. 1->Automatic  
@@ -1337,7 +1308,6 @@ break;
                
                if($settings )
                {
-
                   while  ( $row=mysqli_fetch_array($settings,MYSQLI_ASSOC) ) 
                   {
                      $k=$row["optionName"];
@@ -1346,6 +1316,14 @@ break;
                   }
                
                }
+                 */ 
+               if($keys= $u->queryObject("SELECT * FROM `key_configuration`"))
+                $response["keyConfiguration"]=$keys;
+               if($backups= $u->queryObject("SELECT * FROM backups ORDER BY date DESC;"))
+                $response["backups"]=$backups;
+                if($settings= $u->queryObject("SELECT * FROM settings;"))
+                $response["settings"]=$settings;
+
                echo json_encode($response);
            
          break;
@@ -1445,15 +1423,81 @@ break;
             $u->closeConnection();  
        break; 
 
-    
+ case "updatekeyconfiguration":
+         $options=$_REQUEST['keys'];
+         $str="";
+         $index=0;
+         foreach ($options as $row){    /// Fix 
+             if($index>0)
+              $str.=",";
+              $str.= getParams($row); 
+              $index++;             
+         }
+       
+         $q="
+         INSERT into `key_configuration` 
+         VALUES $str 
+        ON DUPLICATE KEY UPDATE
+         functionalityCode= VALUES(functionalityCode),
+         functionality= VALUES( functionality);
+         ";
+       $response=[
+          "success" => false,
+          "message" => ""
+       ];  
+         if($u->rawQuery($q)){
+            $response["success"]=true;
+            $response["message"]="Config Updated successfully!";
+            }
+         else 
+          $response["message"]=$u->error();
+         echo json_encode($response);
+   break;
+
+ case "updateoptions":
+     
+         $options=$_REQUEST['options'];
+        // $options=$_REQUEST['options'];
+         
+         $str="";
+         $index=0;
+         foreach ($options as $row){
+             if($index>0)
+              $str.=",";
+              
+              $str.= getParams($row); 
+              $index++;             
+         }
+       
+         $q="
+         INSERT into `settings` 
+         VALUES $str 
+        ON DUPLICATE KEY UPDATE
+       optionName= VALUES(optionName),
+       value = VALUES(value);
+         ";
+        
+       $response=[
+          "success" => false,
+          "message" => ""
+       ];  
+         if($u->rawQuery($q)){
+          $response["success"]=true;
+          $response["message"]="Settings Updated successfully!";
+         }
+         else 
+         $response["message"]=$u->error();
+         
+         echo json_encode($response);
+ 
+   break;
           
          
 
 
                //dar This is not Bulk Insert
    
- 
-               case "savepayment":
+  case "savepayment":
                   $payment=json_decode($_POST['paymentData']);
                   // echo  $salesDetails[0]->;
                   $str="";
@@ -1642,4 +1686,32 @@ break;
  return $str;
  }
   
+
+  function getNewSaleOrPurchaseNumber($u,$tableName){
+         $rs=$u->rawQuery("select MAX(id) from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
+         if($rs && mysqli_num_rows($rs)>0){
+            $row = mysqli_fetch_array($rs);
+            if($row && $row[0]>0){
+               $vno=$row[0];
+               $vno=substr($vno,8);
+               $vno++;  
+            }
+         }
+
+      if(!isSet($vno))
+         $vno=date("Ymd",time()) . "1";
+         else 
+         $vno=date("Ymd",time()) . $vno;
+         return $vno;
+  }
+  
+  function getNewSaleNumber($u){
+    return getNewSaleOrPurchaseNumber($u,"sales");
+  }
+  function getNewPurchaseNumber($u){
+   return getNewSaleOrPurchaseNumber($u,"purchase");
+  }
+
+  
+
 ?>
