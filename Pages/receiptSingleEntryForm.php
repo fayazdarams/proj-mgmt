@@ -18,7 +18,7 @@
             </div>
             <div class="text-center m-2 row">
                 <div class="col-8">
-                    <div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
+                    <div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
      
                 </div>   
                 <div class="col-4">
@@ -40,12 +40,17 @@
 
 <script>
         
-        var ReceiptSingleEntryForm=new DataForm("ReceiptSingleEntryForm"); 
-        const numberOfRows=20;
-
+  var ReceiptSingleEntryForm=new DataForm("ReceiptSingleEntryForm"); 
+  const numberOfRows=20;
+  ReceiptSingleEntryForm.onS=function(){
+      this.save.onclick();
+  } 
  ReceiptSingleEntryForm.newReceipt=function(){
     this.save._enable();
-    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale");     
+   // this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale");     
+    this.showShortcutBanner({
+        "Alt + S":"Save"
+    },"new receipt");
     this._delete._hide();
     this.save.innerHTML="Save";          
     this.title.innerHTML="New Receipt Voucher";
@@ -62,7 +67,10 @@
   }
 
 ReceiptSingleEntryForm.editReceipt=function(data){
-    this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R : New Receipt");     
+   // this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R : New Receipt");     
+   this.showShortcutBanner({
+        "Alt + S":"Update"
+    });
     if(!(data instanceof Object)){
       DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo="+data)
              .then(function(response){

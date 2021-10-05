@@ -95,7 +95,7 @@
           </div>
 
 
-
+  
             
       </div>
            
@@ -103,11 +103,14 @@
     
 
          
-            <script>
-             var Dashboard=new DataForm("Dashboard");
-            Dashboard.init=function(){
-                  this.tabRef=SideBar.dashBoard;
-            };
+  <script>
+  var Dashboard=new DataForm("Dashboard");
+  Dashboard.init=function(){
+      this.tabRef=SideBar.dashBoard;
+    };
+    Dashboard.onRestoreInstanceState=function(){
+          this.refresh();
+    }
     Dashboard.refresh=function(){
                 this.productsCount.innerHTML='<i class="fa fa-spinner fa-pulse"></i>';
                 this.queryServer("../functions.php?action=dashboardinfo")

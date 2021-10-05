@@ -6,32 +6,32 @@
                     <a href="#"><i class="fa fa-home fa-fw"></i> Dashboard</a>
                 </li>
 
-               <li data-id="account">
+               <li style="display:none;" data-id="account">
                    <a href="#" ><i class="fas fa-users fa-fw"></i> Account</a>
                 </li>
-                <li data-id="items">
+                <li style="display:none;" data-id="items">
                     <a href="#"><i class="fas fa-table fa-fw"></i> Items</a>
                 </li>
-                <li data-id="sales" >
+                <li style="display:none;" data-id="sales" >
                    <a href="#"><i class="fas fa-box fa-fw"></i> Sales</a>
                 </li>   
-                <li  data-id="purchase">
+                <li style="display:none;" data-id="purchase">
                    <a href="#"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
                 </li>
                     
                 </li>
-                <li  data-id="payment" >
+                <li style="display:none;" data-id="payment" >
                     <a href="#"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
                 </li>
-                <li  data-id="receipt" >
+                <li style="display:none;" data-id="receipt" >
                     <a href="#"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
                 </li>
                 <li>
                 <a  data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
                     <ul class="collapse list-unstyled" id="homeSubmenuReports">
-                             <li data-id="accountLedger" ><a href="#"><i class="fas fa-circle fa-fw"></i> Account Ledger</a></li>
-                             <li data-id="itemLedger"><a href="#"><i class="fas fa-circle fa-fw"></i> Item Ledger</a></li>
-                             <li data-id="transactions"><a href="#"><i class="fas fa-circle fa-fw"></i> Transactions</a></li>
+                             <li style="display:none;" data-id="accountLedger" ><a href="#"><i class="fas fa-circle fa-fw"></i> Account Ledger</a></li>
+                             <li style="display:none;" data-id="itemLedger"><a href="#"><i class="fas fa-circle fa-fw"></i> Item Ledger</a></li>
+                             <li style="display:none;" data-id="transactions"><a href="#"><i class="fas fa-circle fa-fw"></i> Transactions</a></li>
                     </ul>
                 </li> 
                <!--
@@ -98,7 +98,20 @@
             showTransactions();
         }
 
-
+           
+            AccountsTable?this.account._show():this.account._hide();
+            ItemsTable?this.items._show():this.items._hide();
+            SalesTable?this.sales._show():this.sales._hide();
+            PurchaseTable?this.purchase._show():this.purchase._hide();
+            PaymentSingleEntryTable?this.payment._show():this.payment._hide();
+            ReceiptSingleEntryTable?this.receipt._show():this.receipt._hide();
+            AccountLedger?this.accountLedger._show():this.accountLedger._hide();
+            ItemLedger?this.itemLedger._show():this.itemLedger._hide();
+            Transactions?this.transactions._show():this.transactions._hide();
+            if(AccountLedger || ItemLedger || Transactions)
+                this.reports._show();
+             else
+             this.reports._hide();  
    }
    SideBar.selectTab=function(tab){
        
@@ -118,6 +131,13 @@
 
        });
    } 
+   SideBar.NavigateRight=function(){
+    mainWrapper.appendChild(SideBar.getRoot());
+   }
+   SideBar.NavigateLeft=function(){
+    mainWrapper.appendChild(mainContainer);
+   }
+
 
   </script>        
 </nav>

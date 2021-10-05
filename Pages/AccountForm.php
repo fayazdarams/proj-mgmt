@@ -228,6 +228,9 @@ input[type=number] {
       }
       return true;
    }
+   AccountForm.onS=function(){
+    this.save.onclick();
+   }
    AccountForm.init = function(){
     this.tabRef=SideBar.account;
 
@@ -285,7 +288,11 @@ input[type=number] {
         this.setTitle("Add New Account"); 
         this.save.innerHTML="Save"; 
         this.focus();
-        this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+S : New Sale # Alt+R: New Receipt");    
+        eventStack.addKeyConfigurationMethod(this,"new account");
+        //"Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+S : New Sale # Alt+R: New Receipt"
+        this.showShortcutBanner({
+          "Alt + S":"Save"
+        });    
         this.previousFields=this.getDataFieldsAsObject(); 
        }
 
@@ -299,7 +306,7 @@ input[type=number] {
       });     
         return;
      }
-
+  
 
   //AccountForm.group.onchange=function(e){};  /// Must be empty 
   AccountForm.openingBalanceCrDr._disable();
@@ -314,6 +321,10 @@ input[type=number] {
   this.save.innerHTML="Update";          
   this.setTitle("Update Account"); 
   this.focus();  
+  eventStack.addKeyConfigurationMethod(this,"new account");
+        this.showShortcutBanner({
+          "Alt + S":"Update"
+        });
   this.previousFields=this.getDataFieldsAsObject();       
    }
 

@@ -9072,7 +9072,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 		movableRowsElementDrop: function movableRowsElementDrop() {},
 
-		scrollToRowPosition: "top",
+		scrollToRowPosition: "middle",    //Nadeem  "top"
 
 		scrollToRowIfVisible: true,
 
@@ -16858,14 +16858,37 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				autoSelect();
 			}	
 			var autoSelect=function(){
-				var index = displayItems.indexOf(currentItem);
 
+				  if(!currentItem){   //Nadeem
+					  var _in=-1;
+					  var _index=0;
+					  displayItems.forEach(function(e){
+						  if(e.title==input.value){
+							_in=_index;
+							//console.log(e.title+" : "+input.value); 
+							}
+							_index++;
+					  });
+					  if(_in==-1)
+					     _in=0;
+					  setCurrentItem(displayItems[_in]);
+					 // console.log("index: "+_in); 
+				  }else{
+					var index = displayItems.indexOf(currentItem);
+					setCurrentItem(displayItems[index]);
+					console.log("inddd"+index);
+				  }
+				  return;
+				var index = displayItems.indexOf(currentItem);
+				  console.log(displayItems);
+				  console.log(currentItem);
+					
 				if (vertNav == "editor" || vertNav == "hybrid" && index < displayItems.length - 1) {
 					//if (index < displayItems.length - 1) {
 						if (index == -1 && Number(input.value.length)>0) {
 							setCurrentItem(displayItems[0]);
 						} else {
-							//setCurrentItem(displayItems[index + 1]);
+							setCurrentItem(displayItems[index + 1]);
 						}
 					//}
 				}
@@ -16910,6 +16933,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				showList();
 				input.value = value;
 				filterList(value, true);
+				autoSelect();
+
 			});
 
 			onRendered(function () {
@@ -16917,6 +16942,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				input.style.height = "100%";
 				input.focus({ preventScroll: true });
 				input.select();	
+				autoSelect();
 			});
 
 			if (editorParams.mask) {

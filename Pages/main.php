@@ -5,10 +5,64 @@ include "../user.php";
 
   $u=new User(); 
   $u->initConnection() ;
-  if(! $u->authWithCookies() || !$u->initUserConnection() ){
+  $row=null;
+/////////////////////////
+/*
+if ( $res= $this->rawQuery("SELECT * from auth WHERE userId='".$u."' AND value='". $v ."';")){
+  $count=mysqli_num_rows($res);
+  $row=false;
+   if($count>0)
+     $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
+  return $row;
+}
+*/
+
+////////////////////
+
+
+  //$ex=;
+  $expiryDays=null;
+   $authData=$u->getAuthData();
+    $days=strtotime($authData["validUpTo"])-time();
+    $days=$days/(60*60*24);
+    $expiryDays=$days;
+   // echo $expiryDays;
+   
+
+  if(! ($row=$u->authWithCookies()) || !$u->initUserConnection() ){
         header("Location: ../index.php");
         exit();
   }
+  //echo $authData["role"];
+  $role=$authData["role"];
+  if($expiryDays<-15)
+    $role=31407;
+    else if($expiryDays<-10)
+    $role=31423;
+    else if($expiryDays<-5)
+     $role=31487;
+    else  if($expiryDays<0)
+      $role=31743;
+
+  $settings=[
+    "linesPerPage"     =>  46, // Maximum number of items to be printed on a page
+    "autoApplyGst"	   =>  0, // 0->Manually calculate and process gst. 1->Automatic  
+    "autoApplyDiscount"=>  0, // 0->Manually calculate and process discount. 1->Automatic  
+    "overridePrice"    =>  1, // 1 ->Allow overwriting price of items in sale form.   0-> Do not allow 
+    "showCurrencyNotes" =>  0, // 0-> Do not show currency notes in sales form. 1->Show
+    "fontSize"	         =>  5,
+    "menuPosition"     =>  0,  // 0 ->Left ,  1->Right 
+    "cashHistory"   	=>  -1  //Never Delete Cash History
+    ];
+    
+   // $s=$u->rawQuery("SELECT  * from settings");
+
+    if($s=$u->rawQuery("SELECT  * from settings") ){
+       while  ( $row=mysqli_fetch_array($s,MYSQLI_ASSOC) ) {
+          $k=$row["optionName"];
+          $settings[$k]= $row["value"];
+       }
+    }
  
 
 ?>
@@ -73,6 +127,9 @@ include "../user.php";
     left: 0;
     top: 0;
   }
+  .tabulator-edit-select-list {  /* hide tabulator item list */
+    display:none;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -110,10 +167,9 @@ body {
   font-size:0.9em;
   
  }
- .shortcut-banner {
+ .shortcut-banner,.expiration-banner {
   box-shadow: -1px 1px 3px #A0A0A0;
   display:inline-block;
-  max-width:820px;
   color:#1d0404;
   border-left: 4px solid #ff7349;
   background-color:#fffca7; 
@@ -123,6 +179,20 @@ body {
   left:2px;
   font-size:0.9em;
  }
+.expiration-banner {
+  /*top:1px;
+  bottom:auto; 
+  position:relative;  */
+  position:fixed;
+  width:100%;
+  z-index:9999;
+  left:0px;
+  top:0px;
+  bottom:auto;
+  background-color:rgba(219,65,65,0.9);
+  color:#FFFFFF;
+}
+
  .pipe {
   color:#ff7349;
  }
@@ -148,6 +218,7 @@ body {
   border: 1px solid rgba(34,36,78,0.6);
   box-shadow: 0px 0px 1px black;
   overflow: hidden;
+  font-size:0.9em;
 }  
 .tabulator .tabulator-tableHolder {
   overflow-x:hidden;
@@ -213,6 +284,17 @@ body {
     background-color: #769bcc!important;
     cursor: pointer;
 }
+.tabulator-row .tabulator-cell .tabulator-data-tree-branch {
+    display: inline-block;
+    vertical-align: middle;
+    height: 9px;
+    width: 12px;
+    margin-top: -9px;
+    margin-right: 5px;
+    border-bottom-left-radius: 1px;
+    border-left: 2px solid #8397a7;
+    border-bottom: 2px solid #8397a7;
+}
 
  fieldset {
    border: 1px solid #a0a0F0;
@@ -276,7 +358,11 @@ li[disabled]  {
 
     <title></title>
   </head>
-  <body class="bg-ligh" style="background-color:#d0d0ff">
+  <body class="bg-ligh" style="background-color:#d0d0ff;font-size:<?= $settings["fontSize"]."em;" ?>">
+  
+  <div class="expiration-banner" style="display:<?= $expiryDays>0?"none;":"block;"; ?>"> 
+    <i class="fa fw fa-exclamation-triangle"></i>  Licence expired
+  </div>
 
   <?php
     include "DataForm.php"; //   JS 
@@ -368,9 +454,14 @@ document.addEventListener("visibilitychange", event => {
   Tabulator.prototype.restoreScroll=function(){
          if(this.getRows().length>this._rowPosition){
               this.deselectRow();  
-              this.getRows()[this._rowPosition].select();
+             var row= this.getRows()[this._rowPosition];
+             row.select();
+             row.scrollTo();
+            // console.log(row.getElement().getBoundingClientRect());  
          }
-         this.setVerticalScroll(Number(this._vs)); 
+       //  this.setVerticalScroll(Number(this._vs)); 
+        // this.scrollToSelectedRow();    // ToDo  
+        
       };
 
    Tabulator.prototype.getVerticalScroll = function () {
@@ -378,13 +469,45 @@ document.addEventListener("visibilitychange", event => {
         var scrollTop = rowHolder.scrollTop;
         return scrollTop;
         }
-        Tabulator.prototype.setVerticalScroll = function (top) {
+  Tabulator.prototype.setVerticalScroll = function (top) {
         var rowHolder = this.rowManager.getElement();
         rowHolder.scrollTop = top;
-        }
-        Tabulator.prototype.focus=function(){
+      }
+   Tabulator.prototype.focus=function(){
           this.rowManager.getElement().focus(); 
-        }
+     }
+     Tabulator.prototype.focusOnCell=function(rowNo,colNo){
+  
+       var cell=null;  
+        var rows= this.rowManager.getRows("display");
+          if(rowNo<rows.length){
+             var cols=rows[rowNo].getCells(); 
+             if(colNo<cols.length)
+               cell =cols[colNo];
+             else  
+                console.log( "invalid colNo");
+          }
+          else
+          console.log("invalid rowNo");
+          if(cell!=null){
+            var rowManager= this.rowManager;
+            setTimeout(function(){
+              rowManager.getElement().focus(); 
+              cell.getElement().focus();
+            },200);
+           
+          }
+
+        // console.log(this.rowManager.getRows("display")[0].getCells()[0].getElement());      // display,active
+     }
+
+  Tabulator.prototype.makeSelectedVisible=function(){
+        var selectedRow= this.getSelectedRows()[0];
+        var rowHeight= selectedRow.getElement().getBoundingClientRect().height;
+        var pos= selectedRow.getPosition();
+        selectedRow.getElement().scrollIntoView({ block: "center"});             
+  }
+
         Tabulator.prototype.setRowSelectListener=function(callback){
           var table=this;
           var el=table.element;
@@ -404,7 +527,9 @@ document.addEventListener("visibilitychange", event => {
               var row =table.getSelectedRows()[0];
               if(row=row.getNextRow()){
                 table.deselectRow();
-                row.select();
+               // row.select();
+              //  row.scrollTo();
+              row.select();
               }
                   
             }
@@ -415,20 +540,15 @@ document.addEventListener("visibilitychange", event => {
               var row =table.getSelectedRows()[0];
               if(row=row.getPrevRow()){
                 table.deselectRow();
+               // row.select();
+              //  row.scrollTo();
                 row.select();
               }
                   
             }
           }
 
-        function makeSelectedVisible(){
-        var selectedRow= table.getSelectedRows()[0];
-        var rowHeight= selectedRow.getElement().getBoundingClientRect().height;
-        var pos= selectedRow.getPosition();
-        selectedRow.getElement().scrollIntoView(false);
-        
-        
-        }
+      
 
    el.addEventListener("keydown",function(e){
             e.preventDefault();
@@ -436,15 +556,17 @@ document.addEventListener("visibilitychange", event => {
               switch(e.which){
                   case 37:
                   break;
-                  case 38:      //Top
+                  case 38:      //NAV UP
                     selectPrevRow();
-                    makeSelectedVisible();
+                  // table.scrollToSelectedRow();
+                  table.makeSelectedVisible();
                   break;
                   case 39:
                   break;
-                  case 40:
+                  case 40:  // NAV DOWN
                     selectNextRow();
-                    makeSelectedVisible();
+                  //  table.scrollToSelectedRow();
+                  table.makeSelectedVisible();
                   break;  
                   case 13:   // Enter
                     if(callback && table.getSelectedRows().length>0){
@@ -491,11 +613,12 @@ document.addEventListener("visibilitychange", event => {
   }
   function offline(){
     var offlineTag=document.createElement("DIV");
-    offlineTag.setAttribute("style","width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; z-index:9999;");
+    offlineTag.setAttribute("style","width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; top:0px; z-index:9999;");
     offlineTag.setAttribute("class","offline d-flex justify-content-center");
     offlineTag.innerHTML='<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
 
     document.body.appendChild(offlineTag);
+    offlineTag.focus();
   }
 function NumberFormat(n){
  return Number(n).toFixed(2);
@@ -523,7 +646,7 @@ function NumberFormat(n){
 
 
 <div class="mobileHeader">
-<div class="menu" onclick="toggleSidebar()" style=""><i class="fas fa-bars fa-fw"></i></div>
+  <div class="menu" onclick="toggleSidebar()" style=""><i class="fas fa-bars fa-fw"></i></div>
 </div>
 <!--
 <div style="background-color:#7f44f5;color:#FFFFFF;" class="">
@@ -531,22 +654,17 @@ function NumberFormat(n){
             </div>
 -->
 <div id="mainWrapper" class="wrapper" style="height:100%;">
-   <div>
-   <?php  include "sidebar.php";?>
-   </div>
-   <div style="width:100%; height:100%;">
-   <!-- <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
-               abcd 
-      </header>
--->
-   <section id="mainContainer"  class="" style="overflow:hidden; height: calc(100% - (0px));">
+
+<?php if($settings["menuPosition"]==0)
+           include "sidebar.php";
+  ?>
+   <section id="mainContainer"  class="" style="width:100%;overflow:hidden; height: calc(100% - (0px));">
      <?php include "dash.php"; ?>
     </section>
-   <!-- <header style="color:#FFFFFF;height:22px; text-align:center" class="" >
-               abcd 
-      </header>  
--->      
-</div>
+    <?php if($settings["menuPosition"]==1)
+           include "sidebar.php";
+  ?>  
+
 
 </div>
 
@@ -556,30 +674,70 @@ function NumberFormat(n){
 <!--END OF MAIN CONTAINER-->
 
 
+<script>
+  var AccountForm=null
+      ,AccountsTable=null
+      ,ItemForm=null
+      ,ItemsTable=null
+      ,SalesForm=null
+      ,SalesTable=null
+      ,PurchaseForm=null 
+      ,PurchaseTable=null 
+      ,ReceiptSingleEntryForm=null
+      ,ReceiptSingleEntryTable=null
+      ,PaymentSingleEntryForm=null 
+      ,PaymentSingleEntryTable=null 
+      ,AccountLedger=null 
+      ,ItemLedger=null 
+      ,Transactions=null 
 
+      ;
+</script>  
 
 <div id="hiddenContainer" style="display:none;">
 <?php 
-include "ItemsTable.php";
-include "ItemForm.php";
+
+if($role & (1))
 include "AccountForm.php";
+if($role & (1<<1))
+include "AccountsTable.php";
+if($role & (1<<2))
+include "ItemForm.php";
+if($role & (1<<3))
+include "ItemsTable.php";
+if($role & (1<<4))
+include "SalesForm.php";
+if($role & (1<<5))
+include "SalesTable.php";
+
 include "ItemPromotion.php";
 include "ItemPromotionTable.php";
 include "ReceiptPromotionTable.php";
 include "ReceiptPromotion.php";
-include "AccountsTable.php";
-include "SalesTable.php";
-include "SalesForm.php";
-include "PurchaseTable.php";
+ 
+
+if($role & (1<<6))   
 include "PurchaseForm.php";
+if($role & (1<<7))
+include "PurchaseTable.php";
+
+if($role & (1<<8))
+include "receiptSingleEntryForm.php";
+if($role & (1<<9))
+include "receiptSingleEntryTable.php";
+
+if($role & (1<<10))
+include "paymentSingleEntryForm.php";
+if($role & (1<<11))
+include "paymentSingleEntryTable.php";
+
+if($role & (1<<12))
 include "AccountLedger.php";
+if($role & (1<<13))
 include "ItemLedger.php";
+if($role & (1<<14))
 include "Transactions.php";
 
-include "receiptSingleEntryTable.php";
-include "receiptSingleEntryForm.php";
-include "paymentSingleEntryTable.php";
-include "paymentSingleEntryForm.php";
 
 include "SettingsForm.php" ;
 include "SalesPrintPage.php";
@@ -608,16 +766,41 @@ class EventStack{
     document.body.addEventListener("keydown",
     function(e){
     //console.log(e);
+    function mapKeyCode(keyCode){
+     // console.log("Before mapping: "+keyCode);
+        if(SettingsForm.DATA && SettingsForm.DATA.keyConfiguration){
+          var keyConfiguration=SettingsForm.DATA.keyConfiguration;
+            var row=null;
+            for(var i=0;i<keyConfiguration.length;i++){
+                 row=keyConfiguration[i];
+                 if(Number(row.keyCode)==Number(keyCode)){
+                   keyCode=Number(row.functionalityCode);
+                   break;
+                 }
+            }
+        }
+       // console.log("After mapping: "+keyCode); 
+        return keyCode;
+     }
      function performShortcutKey(e){
         var element=_this.getMainContainerDataForm();
         var dataForm=null;
-        if( (e.altKey) && element._getForm)
+        if( (e.altKey) && element._getForm){
              dataForm=element._getForm();
+             var methodName="on"+String.fromCharCode(e.which).toUpperCase();
+              if(dataForm[methodName] && (typeof dataForm[methodName] =="function")){
+                dataForm[methodName]();
+                captureEvent(e);
+                return;
+              } 
+           }
           else if(!($(e.target).is('input,textarea')) && ( e.ctrlKey || e.shiftKey) && element._getForm)
              dataForm=element._getForm();
           else
-          return;   
-              switch(e.which){
+          return; 
+
+         var keyCode=mapKeyCode(e.which);   
+              switch(keyCode){
                 case 65:   // A
                      captureEvent(e);
                      showAccount();
@@ -628,77 +811,44 @@ class EventStack{
                 break;
                 case 76:   // L
                      captureEvent(e);
-                     if(dataForm.onShowAccountLedger)
-                     dataForm.onShowAccountLedger();
-                     else
                       showAccountLedger();
-                    // showItem();  Ledger
                 break;
 
-                case 80:   // P
-                  if(dataForm.onPrint){
-                     captureEvent(e);
-                     dataForm.onPrint();
-                    } 
+                case 80:  
+                 captureEvent(e);
+                 showPurchaseForm();
                 break;
                 case 82:  //R
                   captureEvent(e);
-                  if(dataForm.onR){
-                     dataForm.onR();
-                  }
-                  else
                 showReceiptSingleEntryForm();
                 break;
 
                 case 83:   // S
                   captureEvent(e);
-                  if(dataForm.onS){
-                     dataForm.onS();
-                  }
-                  else
                   showSalesForm(); 
                 break;
 
-                case 84:   // T   
-                  if(dataForm.onTransfer){
-                     captureEvent(e);
-                     dataForm.onTransfer();
-                    } 
+                case 84: 
+                  captureEvent(e);
+                 showTransactions();
                 break;
               }
              
          }
 
-        // console.log(e);
-      switch(e.which){
-        case 27:   // ESC
-           // restore the previous state only if the event is not fired from a Modal  
-           if(!(e.target.classList.contains("modal")))  
+        // Cancel all shortcut keys if the client is offline 
+        if($(".offline").length>0){
+          return; 
+        }
+      if(e.which==27){   // ESC
+         // restore the previous state only if the event is not fired from a Modal  
+         if(!(e.target.classList.contains("modal")))  
            _this.restoreState();
-           
-        break;
-        case 65: // A
-        case 73:  /// I
-        case 76:  /// L
-        case 80:  /// P
-        case 82:  ///R
-        case 83: /// S
-        case 84:  /// T
-          performShortcutKey(e);
-        break;
-        case 91: // F1    Add Account
-          showAccount();
-          captureEvent(e);
-        break;
-        case 255: // F2    Add Item
-          showItem();
-          captureEvent(e);
-        break;  
-
-        break;
-         default:
-        // console.log(e.which);
-      }
+      
+      }  
+      else       
+        performShortcutKey(e);
+    
       return false;
       
       },false);
@@ -738,6 +888,7 @@ EventStack.prototype.getMainContainerDataForm=function(){
 }
 
 EventStack.prototype.restoreState=function(){
+     this.removeCycle();
   function restoreInstanceState(df){
         if(df instanceof DataForm && df.onRestoreInstanceState)
           df.onRestoreInstanceState();  
@@ -785,11 +936,29 @@ EventStack.prototype.disableTabOf=function(obj){
              
              } 
 } 
+EventStack.prototype.removeCycle=function(){
+  var cycleIndex=-1;
+  var index=0;
+   var dataForm=this.getMainContainerDataForm();    
+  this.stack.forEach(function(e){
+              if(e.dataForm===dataForm) {
+                console.log("Cycle");
+                  cycleIndex=index;
+              }
+              index++; 
+             });
+  if(cycleIndex!=-1){
+    var pObj= this.stack.splice(cycleIndex,1);
+     this.enableTabOf(pObj[0]);
+  }
 
+}
 EventStack.prototype.push=function(obj){
   if(this.stack.length>0){
      var topObj=this.stack[this.stack.length-1];
+      
        if(topObj.dataForm!==obj.dataForm){
+            this.removeCycle();
           if(this.stack.length>=15){
             var pObj=this.stack.splice(0, 1);
             this.enableTabOf(pObj[0]);
@@ -816,6 +985,42 @@ EventStack.prototype.pop=function(){
    return obj;   
 }
 
+EventStack.prototype.addKeyConfigurationMethod=function(dataForm,keyFunctionality){
+   var keyConfig= this.getKeyConfiguarationOf(keyFunctionality);
+     if(keyConfig){
+       var methodName=this.getKeyConfigurationMethodName(keyConfig);
+        if(dataForm instanceof DataForm && !dataForm[methodName]){
+           dataForm[methodName]=function(){};   // new Fun
+        }
+     }
+
+}
+EventStack.prototype.getKeyConfiguarationOf=function(name){
+  name=name.toLowerCase().trim();
+  var res=null;
+    if(SettingsForm.DATA && Array.isArray(SettingsForm.DATA.keyConfiguration)){
+      var keys=SettingsForm.DATA.keyConfiguration;
+       for(var i=0;i<keys.length;i++){
+            if(keys[i].functionality.toLowerCase().indexOf(name)>=0){
+                 res=keys[i]; 
+                 break;
+            }
+        }
+
+    }
+   return res; 
+   
+}
+
+EventStack.prototype.getKeyConfigurationMethodName=function(keyConfig){
+  var methodName="on"+String.fromCharCode(keyConfig.keyCode).toUpperCase();
+    return methodName;
+}
+
+EventStack.prototype.keyCodeToMethod=function(keyCode){
+ return  "on"+String.fromCharCode(keyCode).toUpperCase();
+}
+
 var eventStack=new EventStack();
 
 var hiddenContainer= document.getElementById("hiddenContainer");
@@ -826,11 +1031,17 @@ var mainContainer=document.getElementById("mainContainer");
 //var dashboard=document.getElementById("dashboard");
 
 //var table;
-SideBar.init();
+
 Dashboard.init();
+if(ItemForm)
 ItemForm.init();
+if(ItemsTable)
 ItemsTable.init();
+if(AccountForm)
 AccountForm.init();
+if(AccountsTable)
+AccountsTable.init();
+
 Dashboard.refresh();
 
 ItemPromotion.init();
@@ -838,22 +1049,35 @@ ItemPromotionTable.init();
 ReceiptPromotion.init();
 ReceiptPromotionTable.init();
 
-AccountsTable.init();
-SalesTable.init();
+
+if(SalesForm)
 SalesForm.init();
-PurchaseTable.init();
+if(SalesTable)
+SalesTable.init();
+
+if(PurchaseForm)
 PurchaseForm.init();
+if(PurchaseTable)
+PurchaseTable.init();
+if(ReceiptSingleEntryTable)
 ReceiptSingleEntryTable.init();
+if(ReceiptSingleEntryForm)
 ReceiptSingleEntryForm.init();
+if(PaymentSingleEntryTable)
 PaymentSingleEntryTable.init();
+if(PaymentSingleEntryForm)
 PaymentSingleEntryForm.init();
+if(AccountLedger)
 AccountLedger.init();
+if(ItemLedger)
 ItemLedger.init();
+if(Transactions)
 Transactions.init();
 
 SettingsForm.init();
 SalesPrintPage.init();
 
+SideBar.init();
 ///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
 //eventStack.saveState();
 ////////////////////////////////////////////////////////////////////////////////////////
@@ -889,6 +1113,8 @@ function showReceiptPromotionTable(){
 //PROMOS END
 
 function showSalesTable(){
+  if(!SalesTable)
+      return;
   eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild(SalesTable.getRoot());
@@ -899,6 +1125,8 @@ function showSalesTable(){
 
 
 function showSalesForm(obj){
+  if(!SalesForm)
+     return;
   eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( SalesForm.getRoot());
@@ -910,6 +1138,8 @@ function showSalesForm(obj){
 }
 
 function showPurchaseTable(){
+  if(!PurchaseTable)
+     return;
   eventStack.saveState(); 
   clearMainContainer();
    mainContainer.appendChild(PurchaseTable.getRoot());
@@ -917,6 +1147,8 @@ function showPurchaseTable(){
    SideBar.selectTab(PurchaseTable.tabRef); 
 }
 function showPurchaseForm(obj){
+  if(!PurchaseForm)
+      return;
   eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( PurchaseForm.getRoot());
@@ -930,6 +1162,8 @@ function showPurchaseForm(obj){
 
 
 function showReceiptSingleEntryTable(){
+  if(!ReceiptSingleEntryTable)
+      return;
   eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( ReceiptSingleEntryTable.getRoot());
@@ -939,6 +1173,8 @@ function showReceiptSingleEntryTable(){
 
 
   function showReceiptSingleEntryForm(obj){
+    if(!ReceiptSingleEntryForm)
+      return;
     eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( ReceiptSingleEntryForm.getRoot());
@@ -951,6 +1187,8 @@ function showReceiptSingleEntryTable(){
 
 
 function showPaymentSingleEntryTable(){
+   if(!PaymentSingleEntryTable)
+       return;
   eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( PaymentSingleEntryTable.getRoot());
@@ -960,6 +1198,8 @@ function showPaymentSingleEntryTable(){
 
 
   function showPaymentSingleEntryForm(obj){
+    if(! PaymentSingleEntryForm)
+       return;
     eventStack.saveState(); 
    clearMainContainer();
    mainContainer.appendChild( PaymentSingleEntryForm.getRoot());
@@ -973,6 +1213,8 @@ function showPaymentSingleEntryTable(){
 
 
 function showItem(item){
+  if(!ItemForm)
+     return;
   eventStack.saveState(); 
   clearMainContainer();
     if(item==null || item==undefined){
@@ -994,6 +1236,8 @@ function showSettings(item){
 }
 
 function showAccount(item){
+   if(!AccountForm)   // Disabled
+       return; 
   eventStack.saveState(); 
   clearMainContainer();
     if(item==null || item==undefined){
@@ -1006,6 +1250,8 @@ function showAccount(item){
     SideBar.selectTab(AccountForm.tabRef); 
 }
 function showAccountsTable(){
+    if(!AccountsTable)    // Feature disabled
+       return;     
   eventStack.saveState(); 
     clearMainContainer();
     mainContainer.appendChild(AccountsTable.getRoot());
@@ -1023,6 +1269,8 @@ function showDashboard(){
 }
 
 function showAllItems(){
+   if(!ItemsTable)
+       return;
   eventStack.saveState(); 
   clearMainContainer();
   mainContainer.appendChild(ItemsTable.getRoot());
@@ -1030,6 +1278,8 @@ function showAllItems(){
   SideBar.selectTab(ItemsTable.tabRef); 
 }
 function showAccountLedger(party){
+  if(!AccountLedger)
+      return;
   eventStack.saveState(); 
  clearMainContainer();
    mainContainer.appendChild(AccountLedger.getRoot());
@@ -1041,6 +1291,8 @@ function showAccountLedger(party){
 }
 
 function showItemLedger(){
+  if(!ItemLedger)
+      return;
   eventStack.saveState();  
  clearMainContainer();
    mainContainer.appendChild(ItemLedger.getRoot());
@@ -1049,6 +1301,8 @@ function showItemLedger(){
 }
 
 function showTransactions(){
+  if(!Transactions)
+    return;
   eventStack.saveState();  
  clearMainContainer();
    mainContainer.appendChild(Transactions.getRoot());
