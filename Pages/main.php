@@ -51,7 +51,7 @@ if ( $res= $this->rawQuery("SELECT * from auth WHERE userId='".$u."' AND value='
     "autoApplyDiscount"=>  0, // 0->Manually calculate and process discount. 1->Automatic  
     "overridePrice"    =>  1, // 1 ->Allow overwriting price of items in sale form.   0-> Do not allow 
     "showCurrencyNotes" =>  0, // 0-> Do not show currency notes in sales form. 1->Show
-    "fontSize"	         =>  5,
+    "fontSize"	         =>  1,
     "menuPosition"     =>  0,  // 0 ->Left ,  1->Right 
     "cashHistory"   	=>  -1  //Never Delete Cash History
     ];
@@ -166,6 +166,10 @@ body {
   background-image: linear-gradient(#ffffff, #f0f1ff);
   padding: 5px 2px;
   border-radius: 5px 5px 0px 0px;
+  display:flex;
+  flex-direction:row;
+  align-items: flex-start;
+  cursor:default;
  }
  .balance-banner {
   box-shadow: -1px 1px 2px #A0A0A0;
@@ -268,7 +272,7 @@ body {
   background-image: linear-gradient(#e2e2fc, #c8c8ff);   /* Tabulator header col  */
 }
 .tabulator .tabulator-header .tabulator-col .tabulator-col-content { 
-  padding:.82857em .77571em;
+  padding:.72857em .77571em;
 }
 .tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title{
  color:#0404a0;
