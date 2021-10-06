@@ -1270,6 +1270,11 @@ if (isset($_REQUEST["action"])) {
                
                }
                  */
+			$response = [
+				"backups" => [],
+				"settings" => [],
+				"keyConfiguration" => []
+			];
 			if ($keys = $u->queryObject("SELECT * FROM `key_configuration`"))
 				$response["keyConfiguration"] = $keys;
 			if ($backups = $u->queryObject("SELECT * FROM backups ORDER BY date DESC;"))
