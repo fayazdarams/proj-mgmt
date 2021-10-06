@@ -116,7 +116,7 @@ if (!isset($include_all))
 			<div class="col">
 
 				<!-- ACCOUNT OTHER DETAILS  -->
-				<fieldset class=" px-2  pb-2" style="">
+				<fieldset class=" px-2  pb-2">
 					<legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Other Details </legend>
 
 
