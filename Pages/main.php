@@ -92,7 +92,6 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 	<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
 
 
-
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/semantic-ui/tabulator_semantic-ui.min.css" />
 
 
@@ -109,6 +108,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="style.css?a=2">
+
 
 
 	<style type="text/css">
@@ -166,52 +166,53 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			border-radius: 0px;
 		}
 
-		.global-title {
-			background-image: linear-gradient(#ffffff, #f0f1ff);
-			padding: 5px 2px;
-			border-radius: 5px 5px 0px 0px;
-		}
-
-		.balance-banner {
-			box-shadow: -1px 1px 2px #A0A0A0;
-			display: flex;
-			max-width: 320px;
-			color: #101d7a;
-			border-left: 4px solid #8080FF;
-			background-color: #d0d0ff;
-			padding: 3px;
-			font-size: 0.9em;
-			align-items: center;
-
-		}
-
-		.shortcut-banner,
-		.expiration-banner {
-			box-shadow: -1px 1px 3px #A0A0A0;
-			display: inline-block;
-			color: #1d0404;
-			border-left: 4px solid #ff7349;
-			background-color: #fffca7;
-			padding: 3px;
-			position: absolute;
-			bottom: 2px;
-			left: 2px;
-			font-size: 0.9em;
-		}
-
-		.expiration-banner {
-			/*top:1px;
+	
+    .global-title {
+  background-image: linear-gradient(#ffffff, #f0f1ff);
+  padding: 5px 2px;
+  border-radius: 5px 5px 0px 0px;
+  display:flex;
+  flex-direction:row;
+  align-items: flex-start;
+  cursor:default;
+ }
+ .balance-banner {
+  box-shadow: -1px 1px 2px #A0A0A0;
+   display:flex; 
+   max-width:320px;
+   color:#101d7a;
+  border-left: 4px solid #8080FF;
+  background-color:#d0d0ff; 
+  padding:3px;
+  font-size:0.9em;
+  align-items: center;
+  
+ }
+ .shortcut-banner,.expiration-banner {
+  box-shadow: -1px 1px 3px #A0A0A0;
+  display:inline-block;
+  color:#1d0404;
+  border-left: 4px solid #ff7349;
+  background-color:#fffca7; 
+  padding:3px;
+  position:absolute;
+  bottom:2px;
+  left:2px;
+  font-size:0.9em;
+ }
+.expiration-banner {
+  /*top:1px;
   bottom:auto; 
   position:relative;  */
-			position: fixed;
-			width: 100%;
-			z-index: 9999;
-			left: 0px;
-			top: 0px;
-			bottom: auto;
-			background-color: rgba(219, 65, 65, 0.9);
-			color: #FFFFFF;
-		}
+  position:fixed;
+  width:100%;
+  z-index:9999;
+  left:0px;
+  top:0px;
+  bottom:auto;
+  background-color:rgba(219,65,65,0.9);
+  color:#FFFFFF;
+}
 
 		.pipe {
 			color: #ff7349;
@@ -284,9 +285,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			/* Tabulator header col  */
 		}
 
-		.tabulator .tabulator-header .tabulator-col .tabulator-col-content {
-			padding: .82857em .77571em;
-		}
+		.tabulator .tabulator-header .tabulator-col .tabulator-col-content { 
+    padding:.72857em .77571em;
+    }
 
 		.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
 			color: #0404a0;

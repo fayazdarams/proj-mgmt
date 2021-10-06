@@ -676,7 +676,9 @@ SettingsForm.updateContact=function(){
                          if(res.success){
                             SettingsForm.showSuccess("Contacts updated Successfully");
                             SettingsForm.saveContactState();
-                                
+                            if(Dashboard){
+                                Dashboard.storeName.innerText=SettingsForm.storeName.value;
+                            }    
                          }
                          else
                          SettingsForm.showError(res.message)    ;

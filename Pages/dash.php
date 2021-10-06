@@ -3,9 +3,10 @@
       exit();
 ?>
 <div id="dashboard" class="card" style="height:100%;background-color:initial">
-<div  class="container shadow card pb-4 my-4" style="border-color:#766dff;height:80%"> 
-      <div class="row mb-1 global-title">
-        <div class="col-12 text-center  text-primary" style="font-size:1.2em; ">  <b>DASHBOARD</b> </div>
+<div  class="container shadow card pb-4 my-4 px-0" style="border-color:#766dff;height:80%"> 
+      <div class=" mb-1 global-title">
+        <div class="ml-2 text-primary"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>    
+        <div class=" text-center  text-primary" style="flex-grow:1;font-size:1.2em; ">  <b>DASHBOARD</b> </div>
     </div>
       <div class = "row m-0 my-3">            
           <div class="col-md-4">
