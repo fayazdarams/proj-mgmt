@@ -198,7 +198,7 @@
 
  <div class="text-center pt-4 pr-4">
                 <button data-focus="" onclick="SettingsForm.updateContact()" data-id="saveContact" type="button" class="btn btn-success">Save</button>
-                <button data-id="cancelContact" onclick="SettingsForm.restoreContactState()," type="button" class="btn btn-warning">Cancel</button>
+                <button data-id="cancelContact" onclick="SettingsForm.restoreContactState()" type="button" class="btn btn-warning">Cancel</button>
            
          </div>
 </div>
