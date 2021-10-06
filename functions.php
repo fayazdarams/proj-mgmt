@@ -1348,7 +1348,7 @@ if (isset($_REQUEST["action"])) {
 			//  echo "Qr: "  . $q;    
 			break;
 
-		case "updatesettings":
+	/*	case "updatesettings":
 			$id = $_REQUEST["id"];
 			$gst = $_REQUEST["gst"];
 			$discount = $_REQUEST["discount"];
@@ -1376,7 +1376,7 @@ if (isset($_REQUEST["action"])) {
 			}
 			$u->closeConnection();
 			break;
-
+*/
 		case "updatekeyconfiguration":
 			$options = $_REQUEST['keys'];
 			$str = "";
@@ -1427,7 +1427,8 @@ if (isset($_REQUEST["action"])) {
          VALUES $str 
         ON DUPLICATE KEY UPDATE
        optionName= VALUES(optionName),
-       value = VALUES(value);
+       value = VALUES(value),
+	   info = VALUES(info);
          ";
 
 			$response = [
