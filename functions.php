@@ -1059,7 +1059,7 @@ if (isset($_REQUEST["action"])) {
 
 			$rs = $u->query("
             select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.paymentDate, '%d/%m/%Y') 'paymentDate',
-            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
             from  payments a 
             left join  accounts  b
             ON a.accountId=b.id
