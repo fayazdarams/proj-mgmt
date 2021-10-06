@@ -352,6 +352,3 @@ function errno(){
 
 
 }
-
-?>
-
