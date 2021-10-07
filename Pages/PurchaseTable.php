@@ -2,8 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="PurchaseTable" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+<div id="PurchaseTable" class="py-1" style="height:100%;">
+	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
 		<div class="row mb-1" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>PURCHASE </b> </div>
 		</div>
@@ -187,11 +187,11 @@ if (!isset($include_all))
 				PurchaseTable.showShortcutBanner();
 				var from = PurchaseTable.fromDate.value;
 				var to = PurchaseTable.toDate.value;
-				this.queryServer("../functions.php?action=purchaselist&from=" + from + "&to=" + to)
+				this.sendJSON("../functions.php?action=purchaselist&from=" + from + "&to=" + to,{})
 					.then(
 						function(response) {
 							// console.log(response);
-							var data = JSON.parse(response);
+							var data = response; //JSON.parse(response);
 							var rowsCount = data.length;
 							var vno = null;
 							var groups = [];

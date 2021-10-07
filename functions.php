@@ -3,7 +3,7 @@ include "user.php";
 date_default_timezone_set("Asia/Kolkata");
 if (isset($_REQUEST["action"])) {
 	$action = $_REQUEST["action"];
-	//sleep(2);
+	//sleep(1);
 	$action = $_REQUEST["action"];
 
 	$u = new User(false);

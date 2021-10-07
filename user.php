@@ -150,214 +150,207 @@ function getExpiryDate(){
      return "";
 }
 */
-	function getAuthData()
-	{
-		$id = $_COOKIE['usr_i'];
-		$id = User::decrypt($id);
-		if ($res = $this->rawQuery("SELECT * FROM auth WHERE id='$id'")) {
-			if (mysqli_num_rows($res) > 0)
-				return  mysqli_fetch_array($res, MYSQLI_ASSOC);
-		} else
-			return "";
-	}
+function getAuthData(){
+  if(!isset($_COOKIE['usr_i']))
+     return false;
+  $id=$_COOKIE['usr_i'];
+  $id=User::decrypt($id);
+  if($res= $this->rawQuery("SELECT * FROM auth WHERE id='$id'")){
+    if(mysqli_num_rows($res)>0)
+    return  mysqli_fetch_array($res,MYSQLI_ASSOC);
+  }
+  else
+     return false;
+}
 
-	function updatePassword($masterPassword, $oldPassword, $newPassword, $confirmPassword)
-	{
-		$id = $_COOKIE['usr_i'];
-		$id = User::decrypt($id);
-		// $oldPassword=$_REQUEST["oldPswd"];
-		// $newPassword=$_REQUEST["newPswd"];
-		// $confirmPassword=$_REQUEST["confirmPswd"];
-
-		if (strcmp($newPassword, $confirmPassword)) {
-			return '{"success":false,"message":"New Password does not match with confirm password"}';
-		} else if (!strcmp($oldPassword, $newPassword))
-			return '{"success":false,"message":"New Password and Old password can\'t be same"}';
-		else {
-			$oldPassword = hash("sha256", $oldPassword);
-			$newPassword = hash("sha256", $newPassword);
-			$masterPassword = hash("sha256", $masterPassword);
-			//// Check if the master password is valid
-			if ($res = $this->rawQuery("SELECT 1 FROM auth WHERE id='$id' AND masterPassword='$masterPassword'")) {
-				if (mysqli_num_rows($res) == 0)
-					return '{"success":false ,"message":"Invalid Master Password"}';
-			} else
-				return '{"success":false ,"message":"Q err"}';
-
-
-			$q = "update auth set password = '" . $newPassword . "'  WHERE id='" . $id . "' and  password = '" . $oldPassword . "' AND masterPassword='" . $masterPassword . "';";
-			$res = $this->rawQuery($q);
-			$ct = mysqli_affected_rows($this->getConnection());
-			if ($res) {  // If query succ
-				if ($ct == 1) {
-					$this->logout();
-					return '{"success":true ,"message":"Password changed successfully!"}';
-				} else
-					return '{"success":false ,"message":"Invalid Old password"}';
-			} else
-				return $this->error();
-		}
-	}
+function updatePassword($masterPassword, $oldPassword, $newPassword, $confirmPassword){
+  $id=$_COOKIE['usr_i'];
+  $id=User::decrypt($id);
+ // $oldPassword=$_REQUEST["oldPswd"];
+ // $newPassword=$_REQUEST["newPswd"];
+ // $confirmPassword=$_REQUEST["confirmPswd"];
+    
+   if ( strcmp( $newPassword, $confirmPassword)){
+        return '{"success":false,"message":"New Password does not match with confirm password"}';
+     }
+     else if(! strcmp( $oldPassword, $newPassword))
+     return '{"success":false,"message":"New Password and Old password can\'t be same"}';
+   else
+   {
+     $oldPassword = hash("sha256", $oldPassword);
+     $newPassword = hash("sha256", $newPassword);
+     $masterPassword = hash("sha256", $masterPassword);
+      //// Check if the master password is valid
+        if($res= $this->rawQuery("SELECT 1 FROM auth WHERE id='$id' AND masterPassword='$masterPassword'")){
+            if(mysqli_num_rows($res)==0)
+            return '{"success":false ,"message":"Invalid Master Password"}';
+        }else
+        return '{"success":false ,"message":"Q err"}';
 
 
-	function authWithCookies()
-	{
-		if (!(isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_s"])))
-			return false;
-		$u = $_COOKIE["usr_i"];   // user id
-		$v = $_COOKIE["usr_s"];    /// user session
-		$u = User::decrypt($u);
-		//$v=User::decrypt($v);
-		if ($res = $this->rawQuery("SELECT * from sessions WHERE userId='" . $u . "' AND value='" . $v . "';")) {
-			$count = mysqli_num_rows($res);
-			$row = false;
-			if ($count > 0)
-				$row = mysqli_fetch_array($res, MYSQLI_ASSOC);
-			return $row;
-		} else
-			return  FALSE;
-	}
+        $q="update auth set password = '". $newPassword."'  WHERE id='".$id."' and  password = '".$oldPassword."' AND masterPassword='".$masterPassword."';";
+         $res= $this->rawQuery($q);
+        $ct=mysqli_affected_rows($this->getConnection());
+       if($res) {  // If query succ
+              if($ct==1){
+                $this->logout();
+                return '{"success":true ,"message":"Password changed successfully!"}';
+               }    
+              else
+                return '{"success":false ,"message":"Invalid Old password"}';
+       }
+       else 
+       return $this->error();
+           
+       
+   }
+
+}
 
 
-	function userNameExists($u)
-	{
-		// mysqli_select_db($this->con,"test");
-		$res = mysqli_query($this->con, "SELECT 1 from auth WHERE username='" . $u . "';");
-		$count = mysqli_num_rows($res);
-		if ($count)
-			return '{"exists" : true}';
-		else
-			return '{"exists" : false}';
-	}
+function authWithCookies(){
+   if(! (isset($_COOKIE["usr_i"]) && isset($_COOKIE["usr_s"])))
+      return false;
+  $u=$_COOKIE["usr_i"];   // user id
+  $v=$_COOKIE["usr_s"];    /// user session
+  $u=User::decrypt($u);
+  //$v=User::decrypt($v);
+       if ( $res= $this->rawQuery("SELECT * from sessions WHERE userId='".$u."' AND value='". $v ."';")){
+           $count=mysqli_num_rows($res);
+           $row=false;
+            if($count>0)
+              $row=mysqli_fetch_array($res,MYSQLI_ASSOC);
+           return $row;
+       }
+       else
+         return  FALSE;
 
-	function clearCookies()
-	{
-		setcookie("usr_s", "", time() - (43200), "/"); // 86400 = 1 day
-		setcookie("usr_i", "", time() - (43200), "/");
-		setcookie("d_h", "", time() - (43200), "/");
-		setcookie("d_u", "", time() - (43200), "/");
-		setcookie("d_p", "", time() - (43200), "/");
-		setcookie("d_n",  "", time() - (43200), "/");
-	}
-
-	public static $ciphering = "AES-128-CTR";
-	public static $encryption_iv = '1234567891011121';
-	public static $encryption_key = '_cookiesKey_';
-	public static function encrypt($str)
-	{
-		// $iv_length = openssl_cipher_iv_length($ciphering);
-		$options = 0;
-		$encryption = openssl_encrypt($str, User::$ciphering, User::$encryption_key, $options,  User::$encryption_iv);
-		return $encryption;
-	}
-
-	public static function decrypt($str)
-	{
-		//$iv_length = openssl_cipher_iv_length($ciphering);
-		$options = 0;
-		$encryption = openssl_decrypt($str,  User::$ciphering, User::$encryption_key, $options,  User::$encryption_iv);
-		return $encryption;
-	}
+}
 
 
+   function userNameExists($u){
+   // mysqli_select_db($this->con,"test");
+    $res= mysqli_query($this->con,"SELECT 1 from auth WHERE username='".$u."';");
+    $count=mysqli_num_rows($res);
+     if($count)
+       return '{"exists" : true}';
+       else
+       return '{"exists" : false}';
+   }
 
-	function getAllItems()
-	{
-		$q = "SELECT * FROM items ORDER BY id DESC;";
-		$res = $this->query($q);
-		// return '{"items":' . $res . "}";  
-		return $res;
-	}
-	function getAllAccounts()
-	{
-		$q = "SELECT * FROM accounts ORDER BY `name` ASC;";
-		$res = $this->query($q);
-		// return '{"items":' . $res . "}";  
-		return $res;
-	}
+   function clearCookies(){
+    setcookie("usr_s", "", time() - (43200), "/"); // 86400 = 1 day
+    setcookie("usr_i", "", time() - (43200), "/");
+    setcookie("d_h", "", time() - (43200), "/"); 
+    setcookie("d_u", "", time() - (43200), "/"); 
+    setcookie("d_p", "", time() - (43200), "/"); 
+    setcookie("d_n",  "", time() - (43200), "/"); 
 
-	function getAllItemPromotions()
-	{
-		$q = "SELECT * FROM item_promotion;";
-		$res = $this->query($q);
-		return $res;
-	}
-	function getAllReceiptPromotions()
-	{
-		$q = "SELECT * FROM receipt_promotion;";
-		$res = $this->query($q);
-		return $res;
-	}
+   }
 
-	function query($q)
-	{          // ToDo  Fix JSon encoding
-		$res = "";
-		if ($result = mysqli_query($this->con, $q)) {
-			$sz = mysqli_num_rows($result);
-			for ($i = 0; $i < $sz; $i++) {
-				$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
-				if ($i == 0)
-					$res = json_encode($row);
-				else
-					$res = $res .  "," . json_encode($row);
-			}
-		}
-		return  '[' . $res . "]";
-	}
-
-	function queryObject($q)
-	{          // Perfect
-		$arr = [];
-		if ($result = mysqli_query($this->con, $q))
-			while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
-				array_push($arr, (object)$row);
-		return $arr;              // RETURNS an array of Objects
-	}
+   public static $ciphering = "AES-128-CTR";
+   public static $encryption_iv = '1234567891011121';
+   public static $encryption_key = '_cookiesKey_';
+   public static function encrypt($str){
+   // $iv_length = openssl_cipher_iv_length($ciphering);
+    $options = 0;
+    $encryption = openssl_encrypt($str, User::$ciphering,User::$encryption_key, $options,  User::$encryption_iv);
+    return $encryption;
+    }
+    
+    public static function decrypt($str){
+    //$iv_length = openssl_cipher_iv_length($ciphering);
+    $options = 0;
+    $encryption = openssl_decrypt($str,  User::$ciphering, User::$encryption_key, $options,  User::$encryption_iv);
+    return $encryption;
+    }
 
 
-	function rawQuery($q)
-	{
-		return  mysqli_query($this->con, $q);
-	}
-	function rawMultiQuery($q)
-	{
-		return  mysqli_multi_query($this->con, $q);
-	}
-	function autocommit($v)
-	{
-		mysqli_autocommit($this->con, $v);
-	}
-	function beginTransaction()
-	{
-		mysqli_begin_transaction($this->con);
-	}
-	function commit()
-	{
-		mysqli_commit($this->con);
-	}
-	function rollback()
-	{
-		mysqli_rollback($this->con);
-	}
 
-	function error()
-	{
-		return mysqli_error($this->con);
-	}
+   function getAllItems(){
+    $q="SELECT * FROM items ORDER BY id DESC;";
+     $res=$this->query($q);
+    // return '{"items":' . $res . "}";  
+      return $res;
+ }
+ function getAllAccounts(){
+  $q="SELECT * FROM accounts ORDER BY `name` ASC;";
+   $res=$this->query($q);
+  // return '{"items":' . $res . "}";  
+    return $res;
+}
 
-	function errno()
-	{
-		return mysqli_errno($this->con);
-	}
+ function getAllItemPromotions(){
+  $q="SELECT * FROM item_promotion;";
+   $res=$this->query($q); 
+    return $res;
+}
+function getAllReceiptPromotions(){
+  $q="SELECT * FROM receipt_promotion;";
+   $res=$this->query($q); 
+    return $res;
+}
 
-	function getConnection()
-	{
-		return $this->con;
-	}
+ function query($q){          // ToDo  Fix JSon encoding
+    $res="";
+    if($result = mysqli_query($this->con,$q)){
+        $sz= mysqli_num_rows($result);
+      for($i=0;$i<$sz;$i++){
+           $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
+           if($i==0)
+            $res =json_encode($row);
+            else 
+            $res =$res .  "," . json_encode($row);
+         }
+     }
+   return  '[' . $res . "]";  
+ }
 
-	function closeConnection()
-	{
-		if ($this->con)
-			mysqli_close($this->con);
-	}
+function queryObject($q){          // Perfect
+  $arr=[];
+  if($result = mysqli_query($this->con,$q))
+     while($row=mysqli_fetch_array($result,MYSQLI_ASSOC)) 
+      array_push($arr,(object)$row);
+  return $arr;              // RETURNS an array of Objects
+  }
+
+
+ function rawQuery($q){
+    return  mysqli_query($this->con,$q);
+ }
+ function rawMultiQuery($q){
+  return  mysqli_multi_query($this->con,$q);
+}
+function autocommit($v){
+  mysqli_autocommit($this->con, $v);
+}
+function beginTransaction(){
+  mysqli_begin_transaction($this->con);
+}
+function commit(){
+  mysqli_commit($this->con);
+}
+function rollback(){
+  mysqli_rollback($this->con);
+}
+
+function error(){
+  return mysqli_error($this->con);
+}
+
+function errno(){
+  return mysqli_errno($this->con);
+}
+
+   function getConnection(){
+     return $this->con;
+   }
+   
+   function closeConnection(){
+    if ($this->con)
+           mysqli_close($this->con);
+ 
+  }
+
+
 }

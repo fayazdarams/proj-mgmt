@@ -754,7 +754,8 @@ if (!isset($include_all))
 
 
 	}
-	SettingsForm.updateContact = function() {
+	
+SettingsForm.updateContact = function() {
 		var obj = {
 			"storeName": SettingsForm.storeName.value,
 			"email": SettingsForm.email.value,

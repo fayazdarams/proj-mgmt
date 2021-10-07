@@ -2,8 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="SalesTable" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+<div id="SalesTable" class="pt-1" style="height:100%;">
+	<div class="container progress-container shadow card px-4 pb-4" style="border-color:#766dff">
 		<div class="row mb-1" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>SALES </b> </div>
 		</div>
@@ -193,10 +193,10 @@ if (!isset($include_all))
 				SalesTable.showShortcutBanner();
 				var from = SalesTable.fromDate.value;
 				var to = SalesTable.toDate.value;
-				this.queryServer("../functions.php?action=saleslist&from=" + from + "&to=" + to)
+				this.sendJSON("../functions.php?action=saleslist&from=" + from + "&to=" + to,{})
 					.then(
 						function(response) {
-							var data = JSON.parse(response);
+							var data = response; //JSON.parse(response);
 							var rowsCount = data.length;
 							var vno = null;
 							var groups = [];
