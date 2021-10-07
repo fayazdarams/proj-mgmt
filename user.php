@@ -1,144 +1,144 @@
 <?php
- date_default_timezone_set("Asia/Kolkata");
-class User{
+date_default_timezone_set("Asia/Kolkata");
+class User
+{
 
-public $con;
-public $defaultDatabaseHost;
-public $defaultDatabaseUser;
-public $defaultDatabasePassword;
-public $defaultDatabaseName;
+	public $con;
+	public $defaultDatabaseHost;
+	public $defaultDatabaseUser;
+	public $defaultDatabasePassword;
+	public $defaultDatabaseName;
 
-  function __construct($user=false){
-   //  if($user)
-   // $this->initUserConnection();
-   // else 
-   // $this->initConnection();
-  }
-  function __destruct(){
-    $this->closeConnection();
-  }
-  
-  
-  function initUserConnection(){
-    if(isset($_COOKIE["d_h"]) && isset($_COOKIE["d_u"]) && isset($_COOKIE["d_p"]) && isset($_COOKIE["d_n"])){
-
-     // $hash=$User::encrypt($hash);  
-     // $id=$User::encrypt($id);
-      //$sessionValue=User::decrypt($sessionValue);
-      $databaseHost=User::decrypt($_COOKIE["d_h"]); 
-      $databaseUser=User::decrypt($_COOKIE["d_u"]);
-      $databasePasswd=User::decrypt($_COOKIE["d_p"]);  
-      $databaseName=User::decrypt($_COOKIE["d_n"]); 
-
-    if( ! ($this->con=@mysqli_connect($databaseHost, $databaseUser,$databasePasswd) ) )
-        return false;
-      if (! (mysqli_select_db($this->con,$databaseName)) ) 
-        return false;
-      return true;
-    }
-  else 
-     return false;  //die("Invalid cookies");
-  }
-
-  function initConnection(){
-    //  echo hash("sha256","admin");
-  
-    $this->defaultDatabaseHost=getenv("DEFAULT_DATABASE_HOST");
-    $this->defaultDatabaseUser=getenv("DEFAULT_DATABASE_USER");
-    $this->defaultDatabasePassword=getenv("DEFAULT_DATABASE_PASSWORD");
-    $this->defaultDatabaseName=getenv("DEFAULT_DATABASE_NAME");
-             
-    if(  ( $this->con=@mysqli_connect($this->defaultDatabaseHost, $this->defaultDatabaseUser,$this->defaultDatabasePassword) ) or die ("Can not connect to the default database server: " ))
-          mysqli_select_db($this->con,$this->defaultDatabaseName) or die ("Can not select default Database!" );
-            
- }
+	function __construct($user = false)
+	{
+		//  if($user)
+		// $this->initUserConnection();
+		// else 
+		// $this->initConnection();
+	}
+	function __destruct()
+	{
+		$this->closeConnection();
+	}
 
 
-function loginWithUsernamePassword($uname,$pswd){
-  $ct=0;   
-  $databaseHost="";
-  $databaseName="";
-  $databaseUser="";
-  $databasePasswd="";
-  $response=[
-    "verified" => false,
-    "redirect" => "pages/main.php",
-    "expiryAlert" => false
-   ]; 
-          $hash = hash("sha256",$pswd);
-          $uname= hash("sha256",$uname);
-        //  $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
-        //  $s= mysqli_query($this->con,$q);
-         // $ct = mysqli_affected_rows($this->con);
-        // if($s){
-          $q="SELECT id, 
+	function initUserConnection()
+	{
+		if (isset($_COOKIE["d_h"]) && isset($_COOKIE["d_u"]) && isset($_COOKIE["d_p"]) && isset($_COOKIE["d_n"])) {
+
+			// $hash=$User::encrypt($hash);  
+			// $id=$User::encrypt($id);
+			//$sessionValue=User::decrypt($sessionValue);
+			$databaseHost = User::decrypt($_COOKIE["d_h"]);
+			$databaseUser = User::decrypt($_COOKIE["d_u"]);
+			$databasePasswd = User::decrypt($_COOKIE["d_p"]);
+			$databaseName = User::decrypt($_COOKIE["d_n"]);
+
+			if (!($this->con = @mysqli_connect($databaseHost, $databaseUser, $databasePasswd)))
+				return false;
+			if (!(mysqli_select_db($this->con, $databaseName)))
+				return false;
+			return true;
+		} else
+			return false;  //die("Invalid cookies");
+	}
+
+	function initConnection()
+	{
+		//  echo hash("sha256","admin");
+
+		$this->defaultDatabaseHost = getenv("DEFAULT_DATABASE_HOST");
+		$this->defaultDatabaseUser = getenv("DEFAULT_DATABASE_USER");
+		$this->defaultDatabasePassword = getenv("DEFAULT_DATABASE_PASSWORD");
+		$this->defaultDatabaseName = getenv("DEFAULT_DATABASE_NAME");
+
+		if (($this->con = @mysqli_connect($this->defaultDatabaseHost, $this->defaultDatabaseUser, $this->defaultDatabasePassword)) or die("Can not connect to the default database server: "))
+			mysqli_select_db($this->con, $this->defaultDatabaseName) or die("Can not select default Database!");
+	}
+
+
+	function loginWithUsernamePassword($uname, $pswd)
+	{
+		$ct = 0;
+		$databaseHost = "";
+		$databaseName = "";
+		$databaseUser = "";
+		$databasePasswd = "";
+		$response = [
+			"verified" => false,
+			"redirect" => "pages/main.php",
+			"expiryAlert" => false
+		];
+		$hash = hash("sha256", $pswd);
+		$uname = hash("sha256", $uname);
+		//  $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
+		//  $s= mysqli_query($this->con,$q);
+		// $ct = mysqli_affected_rows($this->con);
+		// if($s){
+		$q = "SELECT id, 
           DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,
           databaseHost,
           databaseUser,
           databasePassword,
           databaseName
-          from auth WHERE usernameEnc='" .$uname. "' AND password='" . $hash ."';";
-           if($res= mysqli_query($this->con,$q)){
-            if(($count=mysqli_num_rows($res))>0){
-              $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
-              $id=$row["id"];
-              $databaseHost=$row["databaseHost"];
-              $databaseUser=$row["databaseUser"];
-              $databasePasswd=$row["databasePassword"];
-              $databaseName=$row["databaseName"];
-              //$schemaName=$row["schemaName"];
-              $createdOn=date("Y-m-d H:i:s",time());
-              $validUpTo=date("Y-m-d H:i:s",time()+  (43200));
-              $sessionValue=hash("sha256",$id.$hash.$createdOn);    //// CREATE NEW SESSION
+          from auth WHERE usernameEnc='" . $uname . "' AND password='" . $hash . "';";
+		if ($res = mysqli_query($this->con, $q)) {
+			if (($count = mysqli_num_rows($res)) > 0) {
+				$row = mysqli_fetch_array($res, MYSQLI_ASSOC);
+				$id = $row["id"];
+				$databaseHost = $row["databaseHost"];
+				$databaseUser = $row["databaseUser"];
+				$databasePasswd = $row["databasePassword"];
+				$databaseName = $row["databaseName"];
+				//$schemaName=$row["schemaName"];
+				$createdOn = date("Y-m-d H:i:s", time());
+				$validUpTo = date("Y-m-d H:i:s", time() +  (43200));
+				$sessionValue = hash("sha256", $id . $hash . $createdOn);    //// CREATE NEW SESSION
 
-                 if($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")){
-                   // setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-                   //  $hash=$User::encrypt($hash);  
-                    $id=User::encrypt($id);
-                   // $sessionValue=User::encrypt($sessionValue);
-                    $databaseHost=User::encrypt($databaseHost); 
-                    $databaseUser=User::encrypt($databaseUser);
-                    $databasePasswd=User::encrypt($databasePasswd);  
-                    $databaseName=User::encrypt($databaseName); 
-                    setcookie("usr_i", $id, time() + (43200), "/");
-                    setcookie("usr_s", $sessionValue, time() + (43200), "/");
-                    setcookie("d_h",  $databaseHost, time() + (43200), "/"); 
-                    setcookie("d_u", $databaseUser, time() + (43200), "/"); 
-                    setcookie("d_p",  $databasePasswd, time() + (43200), "/"); 
-                    setcookie("d_n",  $databaseName, time() + (43200), "/"); 
-                    $response["verified"]=true; 
-                    $response["message"]="Login successful!";
-                 }
-                                                              
-            }
-             else 
-                $response["message"]="Invalid credentials!";
-                
-          } 
-          else {
-          $response["message"]=$this->error();
-        }
-    
-         echo json_encode($response);
-}
+				if ($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")) {
+					// setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
+					//  $hash=$User::encrypt($hash);  
+					$id = User::encrypt($id);
+					// $sessionValue=User::encrypt($sessionValue);
+					$databaseHost = User::encrypt($databaseHost);
+					$databaseUser = User::encrypt($databaseUser);
+					$databasePasswd = User::encrypt($databasePasswd);
+					$databaseName = User::encrypt($databaseName);
+					setcookie("usr_i", $id, time() + (43200), "/");
+					setcookie("usr_s", $sessionValue, time() + (43200), "/");
+					setcookie("d_h",  $databaseHost, time() + (43200), "/");
+					setcookie("d_u", $databaseUser, time() + (43200), "/");
+					setcookie("d_p",  $databasePasswd, time() + (43200), "/");
+					setcookie("d_n",  $databaseName, time() + (43200), "/");
+					$response["verified"] = true;
+					$response["message"] = "Login successful!";
+				}
+			} else
+				$response["message"] = "Invalid credentials!";
+		} else {
+			$response["message"] = $this->error();
+		}
 
-function logout(){
-  $response=[
-    "success" => false,
-    "redirect" => ""
-  ];
-  $id=$_COOKIE["usr_i"];
-  $id=User::decrypt($id);
-  $q="DELETE FROM sessions WHERE userId='".$id."';";
-    if($this->authWithCookies() && $res=$this->rawQuery($q)){
-      $this->clearCookies();
-      $response["success"]=true;
-      $response["redirect"]="https://www.google.com";
-    }
-    return json_encode($response);
+		echo json_encode($response);
+	}
 
-}
-/*
+	function logout()
+	{
+		$response = [
+			"success" => false,
+			"redirect" => ""
+		];
+		$id = $_COOKIE["usr_i"];
+		$id = User::decrypt($id);
+		$q = "DELETE FROM sessions WHERE userId='" . $id . "';";
+		if ($this->authWithCookies() && $res = $this->rawQuery($q)) {
+			$this->clearCookies();
+			$response["success"] = true;
+			$response["redirect"] = "https://www.google.com";
+		}
+		return json_encode($response);
+	}
+	/*
 function getExpiryDate(){
   $id=$_COOKIE['usr_i'];
   $id=User::decrypt($id);
