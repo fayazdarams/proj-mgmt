@@ -1,126 +1,131 @@
-
 <div id="GstRatesTable" class="container shadow card  pb-4 pt-3 my-4">
-<div id="tabulator-controls" class="table-controls  hidden-xs">
-<div class="input-group input-group mb-1">
-    <div class="input-group-prepend">
-    <span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
-    </div>
-    <input  autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="filterGstRates(this)" type="text" class="form-control" placeholder="Search Here">
-    <button onclick="showGstRates()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Gst Record</button>
-  
-  </div>
+	<div id="tabulator-controls" class="table-controls  hidden-xs">
+		<div class="input-group input-group mb-1">
+			<div class="input-group-prepend">
+				<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
+			</div>
+			<input autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="filterGstRates(this)" type="text" class="form-control" placeholder="Search Here">
+			<button onclick="showGstRates()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Gst Record</button>
+
+		</div>
+	</div>
+	<div id="GstRatesTableContainer" class="" style="">
+	</div>
+
+
+
+
+	<script>
+		var GstRatesTable = document.getElementById("GstRatesTable");
+
+		function filterGstRates(el) {
+			//  var filtername=document.getElementById("filterName");
+
+			//GstRatesTable.table.setFilter("DESCRIPTION","like",el.value);
+
+		}
+		//traceChildren(GstRatesTable,GstRatesTable,GstRatesTable);
+
+		GstRatesTable.init = function() {
+			GstRatesTable.table = new Tabulator("#GstRatesTableContainer", {
+				//ajaxURL:"../functions.php?action=getallitems",
+				// height:120, // set height of table to enable virtual DOM
+				// data:tabledata, //load initial data into table
+				//  layout:"fitData", //fit columns to width of table (optional)
+				layout: "fitColumns", //fit columns to width of table
+				//responsiveLayout:"hide",  //hide columns that dont fit on the table
+				// tooltips:true,            //show tool tips on cells
+				//  addRowPos:"top",          //when adding a new row, add it to the top of the table
+				// history:true,             //allow undo and redo actions on the table
+				pagination: "local", //paginate the data
+				paginationSize: 10, //allow 7 rows per page of data
+				// movableColumns:true,  
+
+				columns: [ //Define Table Columns
+					{
+						title: "Gst ID",
+						field: "Gst Id",
+						sorter: "string"
+					}, //width:890
+					{
+						title: "Rate",
+						field: "Rate",
+						sorter: "init",
+						hozAlign: "left"
+					},
+
+					{
+						title: "Action",
+						field: "GST_ID",
+						formatter: function(cell, formatterParams, onRendered) {
+							//  console.log(cell);
+							// var p=document.createElement("hr");
+							// returnGstRatesTable.getActionField(cell, formatterParams, onRendered); 
+							// var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
+							//  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
+							//  str+="</div>";
+							return "----";
+						}
+					}
+
+				]
+
+			});
+		};
+		GstRatesTable.getActionField = function(cell, formatterParams, onRendered) {
+			var div = document.createElement("div");
+			var edit = document.createElement("span");
+			var del = document.createElement("span");
+			edit.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
+			edit.onclick = function() {
+				// console.log(cell);
+				showItem(cell._cell.row.data);
+			};
+			del.onclick = function() {
+				// console.log(cell);
+				if (confirm("Delete item?")) {
+					GstRatesTable.deleteItem(cell._cell.row.data);
+					this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
+				}
+			};
+			del.setAttribute("class", "text-danger pl-3");
+			edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
+			del.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
+			div.appendChild(edit);
+			div.appendChild(del);
+			return div;
+		};
+		GstRatesTable.refresh = function() {
+			var x = GstRatesTable.getElementsByClassName("tabulator-table")[0];
+			x.style.height = "";
+			this.table.setData("../functions.php?action=getallGstRatess")
+				.then(function(e) {
+					//alert("ld") 
+					// var x=document.getElementById("GstRatesTableContainer");
+					var x = GstRatesTable.getElementsByClassName("tabulator-table")[0];
+					var pheight = x.getBoundingClientRect().height;
+
+					// console.log(GstRatesTable)
+
+					x.style.height = pheight + "px";
+
+				})
+		};
+		GstRatesTable.deleteItem = function(row) {
+
+			var xhttp = new XMLHttpRequest();
+			xhttp.onreadystatechange = function() {
+				if (this.readyState == 4 && this.status == 200) {
+					var obj = JSON.parse(this.responseText);
+					if (obj.success)
+						GstRatesTable.table.deleteRow(row.id);
+				};
+			}
+			xhttp.open("GET", "../functions.php?action=deleteitem&id=" + row.id, true);
+			xhttp.send();
+
+		};
+	</script>
+
+
 </div>
-<div id="GstRatesTableContainer" class="" style="">
-</div>
-
-
-
-
-<script>
-var GstRatesTable= document.getElementById("GstRatesTable");
-
-function filterGstRates(el){
-  //  var filtername=document.getElementById("filterName");
-
-  //GstRatesTable.table.setFilter("DESCRIPTION","like",el.value);
-
-}
-//traceChildren(GstRatesTable,GstRatesTable,GstRatesTable);
-
-GstRatesTable.init = function(){
-GstRatesTable.table = new Tabulator("#GstRatesTableContainer",{
-      //ajaxURL:"../functions.php?action=getallitems",
-     // height:120, // set height of table to enable virtual DOM
-           // data:tabledata, //load initial data into table
-          //  layout:"fitData", //fit columns to width of table (optional)
-              layout:"fitColumns",      //fit columns to width of table
-            //responsiveLayout:"hide",  //hide columns that dont fit on the table
-           // tooltips:true,            //show tool tips on cells
-          //  addRowPos:"top",          //when adding a new row, add it to the top of the table
-           // history:true,             //allow undo and redo actions on the table
-            pagination:"local",       //paginate the data
-            paginationSize:10,         //allow 7 rows per page of data
-           // movableColumns:true,  
-
-      columns:[ //Define Table Columns
-              {title:"Gst ID", field:"Gst Id", sorter:"string"},   //width:890
-              {title:"Rate", field:"Rate", sorter:"init", hozAlign:"left"},
-             
-              {title:"Action", field:"GST_ID", formatter:function(cell, formatterParams, onRendered){
-                  //  console.log(cell);
-                  // var p=document.createElement("hr");
-                  // returnGstRatesTable.getActionField(cell, formatterParams, onRendered); 
-                  // var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-                  //  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-                  //  str+="</div>";
-                    return "----";
-              } }
-              
-            ]
-
-     });
-  };
-GstRatesTable.getActionField=function(cell,formatterParams, onRendered){
-     var div=document.createElement("div");
-     var edit=document.createElement("span");
-     var del=document.createElement("span");
-       edit.setAttribute("class","tabulator-cell my-0 py-0 text-primary pl-3");
-       edit.onclick=function(){
-             // console.log(cell);
-             showItem(cell._cell.row.data);
-       };
-       del.onclick=function(){
-             // console.log(cell);
-             if(confirm("Delete item?")){
-            GstRatesTable.deleteItem(cell._cell.row.data);
-             this.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-             }
-       };
-       del.setAttribute("class","text-danger pl-3");
-       edit.innerHTML='<i class="fa fa-edit fa-fw"></i>';
-       del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
-       div.appendChild(edit);
-       div.appendChild(del);
-       return div;
-     };
-GstRatesTable.refresh=function(){
-  var x= GstRatesTable.getElementsByClassName("tabulator-table")[0];
-  x.style.height="";
-      this.table.setData("../functions.php?action=getallGstRatess")
-      .then(function(e){
-        //alert("ld") 
-         // var x=document.getElementById("GstRatesTableContainer");
-          var x= GstRatesTable.getElementsByClassName("tabulator-table")[0];
-          var pheight=x.getBoundingClientRect().height;
-
-       // console.log(GstRatesTable)
-      
-        x.style.height=pheight+"px";
-        
-        })
-  };
-GstRatesTable.deleteItem=function(row){
-   
-   var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4 && this.status == 200) {
-             var obj=JSON.parse(this.responseText);
-              if(obj.success)
-            GstRatesTable.table.deleteRow(row.id);
-          };
-          }
-          xhttp.open("GET", "../functions.php?action=deleteitem&id="+row.id, true);
-          xhttp.send();
-
-  };
-  
-   
-      
-   
-
-
-</script>
-
-
-</div>
-
