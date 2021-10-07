@@ -1059,7 +1059,7 @@ if (isset($_REQUEST["action"])) {
 
 			$rs = $u->query("
             select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.paymentDate, '%d/%m/%Y') 'paymentDate',
-            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
+            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
             from  payments a 
             left join  accounts  b
             ON a.accountId=b.id
@@ -1270,6 +1270,11 @@ if (isset($_REQUEST["action"])) {
                
                }
                  */
+			$response = [
+				"backups" => [],
+				"settings" => [],
+				"keyConfiguration" => []
+			];
 			if ($keys = $u->queryObject("SELECT * FROM `key_configuration`"))
 				$response["keyConfiguration"] = $keys;
 			if ($backups = $u->queryObject("SELECT * FROM backups ORDER BY date DESC;"))
@@ -1343,7 +1348,7 @@ if (isset($_REQUEST["action"])) {
 			//  echo "Qr: "  . $q;    
 			break;
 
-		case "updatesettings":
+			/*	case "updatesettings":
 			$id = $_REQUEST["id"];
 			$gst = $_REQUEST["gst"];
 			$discount = $_REQUEST["discount"];
@@ -1371,7 +1376,7 @@ if (isset($_REQUEST["action"])) {
 			}
 			$u->closeConnection();
 			break;
-
+*/
 		case "updatekeyconfiguration":
 			$options = $_REQUEST['keys'];
 			$str = "";
@@ -1422,7 +1427,8 @@ if (isset($_REQUEST["action"])) {
          VALUES $str 
         ON DUPLICATE KEY UPDATE
        optionName= VALUES(optionName),
-       value = VALUES(value);
+       value = VALUES(value),
+	   info = VALUES(info);
          ";
 
 			$response = [
