@@ -59,7 +59,7 @@ if (!isset($include_all))
 				</div>
 				<div class="text-center pt-4 pr-4">
 					<button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
-					<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+					<button onclick="eventStack.restoreState()" data-id="cancelPassword" type="button" class="btn btn-warning">Cancel</button>
 
 				</div>
 
@@ -179,7 +179,7 @@ if (!isset($include_all))
 
 					<div class="text-center pt-4 pr-4">
 						<button data-focus="" onclick="SettingsForm.updateOptions()" data-id="saveOptions" type="button" class="btn btn-success">Save</button>
-						<button data-id="cancelOptions" type="button" class="btn btn-warning">Cancel</button>
+						<button onclick="eventStack.restoreState()" data-id="cancelOptions" type="button" class="btn btn-warning">Cancel</button>
 
 					</div>
 
@@ -221,7 +221,7 @@ if (!isset($include_all))
 
 				<div class="text-center pt-4 pr-4">
 					<button data-focus="" onclick="SettingsForm.updateContact()" data-id="saveContact" type="button" class="btn btn-success">Save</button>
-					<button data-id="cancelContact" onclick="SettingsForm.restoreContactState()" type="button" class="btn btn-warning">Cancel</button>
+					<button data-id="cancelContact" onclick="eventStack.restoreState()" type="button" class="btn btn-warning">Cancel</button>
 
 				</div>
 			</div>
@@ -498,14 +498,7 @@ if (!isset($include_all))
 		var linesPerPage = 0;
 		this.tabRef = SideBar.settings;
 		this.saveContactState();
-		this.cancelContact.onclick = function() {
-			eventStack.restoreState()
-		}
-		this.cancelOptions.onclick = function() {
-			SettingsForm.applySettings();
-			eventStack.restoreState();
 
-		};
 		this.sendJSON("../functions.php?action=getsettings", {})
 			.then(function(response) {
 				SettingsForm.DATA = response;
