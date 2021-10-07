@@ -3,7 +3,7 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="dashboard" class="card" style="height:100%;background-color:initial">
-	<div class="ml-2 text-primary" style="background-color:#9c97b3;font-size:large;color:black"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
+	<div class="ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
 
 	<div class="container shadow card pb-4 my-4 px-0" style="border-color:#766dff;height:80%">
 		<div class=" mb-1 global-title">

@@ -744,7 +744,7 @@ if (!isset($include_all))
 					options.forEach(function(row) {
 						SETTINGS[row.a] = row.b;
 
-						if ((row.a == 'billHeader') || (r.a == 'specialMessage'))
+						if ((row.a == 'billHeader') || (row.a == 'specialMessage'))
 
 							SETTINGS[row.a] = row.c;
 					});
