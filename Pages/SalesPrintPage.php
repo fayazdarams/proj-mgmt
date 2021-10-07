@@ -3,13 +3,11 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
-
-	<style type="text/css">
+ 	<style type="text/css">
 		.invoice-item {
 			border-right: 1px solid #707070;
 			padding-left: 3px;
 			font-size: 1.2em;
-
 		}
 
 		.invoice-item:first-child {
@@ -67,6 +65,7 @@ if (!isset($include_all))
 		<thead>
 			<tr>
 				<td style="text-align:center;" colspan="20">
+				<div data-id="backgroundText" style="transform: rotate(-45deg); opacity:0.3;font-weight:800; display:flex; justify-content: center;  align-items: center;  font-size:5em; position:fixed; padding:auto; width:100%; height:100%; margin:auto;">CANCELLED</div>
 					<strong style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
 				</td>
 			</tr>

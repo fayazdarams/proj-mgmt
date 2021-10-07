@@ -167,7 +167,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		}
 
 	
-    .global-title {
+  .global-title {
   background-image: linear-gradient(#ffffff, #f0f1ff);
   padding: 5px 2px;
   border-radius: 5px 5px 0px 0px;
@@ -189,16 +189,19 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
   
  }
  .shortcut-banner,.expiration-banner {
-  box-shadow: -1px 1px 3px #A0A0A0;
+  box-shadow: -1px 0px 3px #5050A0;
   display:inline-block;
   color:#1d0404;
-  border-left: 4px solid #ff7349;
-  background-color:#fffca7; 
-  padding:3px;
+  border-left: 4px solid #4992ff; /* 4px solid #ff7349; */
+  border-top: 1px solid  #ddf4fb;
+  border-bottom: 1px solid #9696fe;
+  background-color:#c7ddf0;  /*#fffca7; */ 
+  padding:3px 10px 3px 3px;
   position:absolute;
   bottom:2px;
   left:2px;
   font-size:0.9em;
+  cursor:default;
  }
 .expiration-banner {
   /*top:1px;
@@ -215,7 +218,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 }
 
 		.pipe {
-			color: #ff7349;
+			color: #fb3a00;
 		}
 
 		.input-group-prepend,
@@ -1459,7 +1462,9 @@ return;
 
 		}
 	</script>
-
+  <?php
+    include "CurrencyForm.php";
+    ?>
 </body>
 
 </html>

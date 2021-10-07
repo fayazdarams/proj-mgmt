@@ -1,8 +1,9 @@
 
+    <!--
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/semantic-ui/tabulator_semantic-ui.min.css"/>
     
    
-    <!-- Bootstrap CSS -->
+    
     
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
   
@@ -16,6 +17,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css?a=2">
   
+-->
  <style type="text/css">
   
   .notesHeader, .notesFooter{
@@ -59,10 +61,18 @@
     overflow-y:auto;
     border: 1px dashed #d5c188;
   }
+  .notesContainer > div {
+    display:flex;
+    color:red;
+    
+  }
   .notesContainer > div:hover{
       background-color:rgba(0,0,0,0.1);
       cursor:default;
      
+  }
+  .notesContainer > div > .info-node {
+    flex-grow:1;
   }
  </style>
 
@@ -138,7 +148,7 @@
         </div>
     </div>
    <?php 
-     include "DataForm.php";
+    // include "DataForm.php";
    ?> 
 
   
@@ -226,11 +236,11 @@ $(".note").click(function(e){
                   newNode.setAttribute("count","1");
                  // newNode.innerHTML=amount+" x 1";
                   var infoNode=document.createElement("DIV");
-                     infoNode.setAttribute("class","d-inline p-1 info-node");
+                     infoNode.setAttribute("class"," p-1 info-node");
                      //infoNode.innerHTML=amount+" x 1";
                   newNode.appendChild(infoNode);   
                   var counterContainer=document.createElement("DIV");
-                  counterContainer.setAttribute("style","float:right;");
+                 // counterContainer.setAttribute("style","float:right;");
                   counterContainer.setAttribute("class","p-1");
                   var plusBtn=document.createElement("DIV");
                     plusBtn.setAttribute("class","d-inline-block mr-1");
