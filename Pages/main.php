@@ -166,56 +166,62 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			border-radius: 0px;
 		}
 
-	
-  .global-title {
-  background-image: linear-gradient(#ffffff, #f0f1ff);
-  padding: 5px 2px;
-  border-radius: 5px 5px 0px 0px;
-  display:flex;
-  flex-direction:row;
-  align-items: flex-start;
-  cursor:default;
- }
- .balance-banner {
-  box-shadow: -1px 1px 2px #A0A0A0;
-   display:flex; 
-   max-width:320px;
-   color:#101d7a;
-  border-left: 4px solid #8080FF;
-  background-color:#d0d0ff; 
-  padding:3px;
-  font-size:0.9em;
-  align-items: center;
-  
- }
- .shortcut-banner,.expiration-banner {
-  box-shadow: -1px 0px 3px #5050A0;
-  display:inline-block;
-  color:#1d0404;
-  border-left: 4px solid #4992ff; /* 4px solid #ff7349; */
-  border-top: 1px solid  #ddf4fb;
-  border-bottom: 1px solid #9696fe;
-  background-color:#c7ddf0;  /*#fffca7; */ 
-  padding:3px 10px 3px 3px;
-  position:absolute;
-  bottom:2px;
-  left:2px;
-  font-size:0.9em;
-  cursor:default;
- }
-.expiration-banner {
-  /*top:1px;
+
+		.global-title {
+			background-image: linear-gradient(#ffffff, #f0f1ff);
+			padding: 5px 2px;
+			border-radius: 5px 5px 0px 0px;
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+			cursor: default;
+		}
+
+		.balance-banner {
+			box-shadow: -1px 1px 2px #A0A0A0;
+			display: flex;
+			max-width: 320px;
+			color: #101d7a;
+			border-left: 4px solid #8080FF;
+			background-color: #d0d0ff;
+			padding: 3px;
+			font-size: 0.9em;
+			align-items: center;
+
+		}
+
+		.shortcut-banner,
+		.expiration-banner {
+			box-shadow: -1px 0px 3px #5050A0;
+			display: inline-block;
+			color: #1d0404;
+			border-left: 4px solid #4992ff;
+			/* 4px solid #ff7349; */
+			border-top: 1px solid #ddf4fb;
+			border-bottom: 1px solid #9696fe;
+			background-color: #c7ddf0;
+			/*#fffca7; */
+			padding: 3px 10px 3px 3px;
+			position: absolute;
+			bottom: 2px;
+			left: 2px;
+			font-size: 0.9em;
+			cursor: default;
+		}
+
+		.expiration-banner {
+			/*top:1px;
   bottom:auto; 
   position:relative;  */
-  position:fixed;
-  width:100%;
-  z-index:9999;
-  left:0px;
-  top:0px;
-  bottom:auto;
-  background-color:rgba(219,65,65,0.9);
-  color:#FFFFFF;
-}
+			position: fixed;
+			width: 100%;
+			z-index: 9999;
+			left: 0px;
+			top: 0px;
+			bottom: auto;
+			background-color: rgba(219, 65, 65, 0.9);
+			color: #FFFFFF;
+		}
 
 		.pipe {
 			color: #fb3a00;
@@ -288,9 +294,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			/* Tabulator header col  */
 		}
 
-		.tabulator .tabulator-header .tabulator-col .tabulator-col-content { 
-    padding:.72857em .77571em;
-    }
+		.tabulator .tabulator-header .tabulator-col .tabulator-col-content {
+			padding: .72857em .77571em;
+		}
 
 		.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
 			color: #0404a0;
@@ -340,6 +346,19 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			border-bottom-left-radius: 1px;
 			border-left: 2px solid #8397a7;
 			border-bottom: 2px solid #8397a7;
+		}
+
+		[data-id='infoTableContainer'] .tabulator-row {
+			height: 20px;
+			min-height: 12px;
+			font-size: 0.95em;
+		}
+
+		[data-id='infoTableContainer'] .tabulator-col {
+			margin: 0px 0;
+			padding-top: 0px;
+			height: 35px;
+			font-size: 0.95em;
 		}
 
 		fieldset {
@@ -1462,9 +1481,9 @@ return;
 
 		}
 	</script>
-  <?php
-    include "CurrencyForm.php";
-    ?>
+	<?php
+	include "CurrencyForm.php";
+	?>
 </body>
 
 </html>
