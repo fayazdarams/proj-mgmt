@@ -1348,7 +1348,7 @@ if (isset($_REQUEST["action"])) {
 			//  echo "Qr: "  . $q;    
 			break;
 
-	/*	case "updatesettings":
+			/*	case "updatesettings":
 			$id = $_REQUEST["id"];
 			$gst = $_REQUEST["gst"];
 			$discount = $_REQUEST["discount"];
