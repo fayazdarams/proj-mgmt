@@ -2,8 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ReceiptSingleEntryTable" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+<div id="ReceiptSingleEntryTable" class="py-1" style="height:100%;">
+	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
 		<div class="row mb-1" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>RECEIPT </b> </div>
 		</div>

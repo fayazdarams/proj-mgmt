@@ -3,12 +3,17 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="dashboard" class="card" style="height:100%;background-color:initial">
-	<div class="ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
-
+<!--	
+<div class="ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
+-->
 	<div class="container shadow card pb-4 my-4 px-0" style="border-color:#766dff;height:80%">
 		<div class=" mb-1 global-title">
 			<div class=" text-center  text-primary" style="flex-grow:1;font-size:1.2em; "> <b>DASHBOARD</b> </div>
 		</div>
+		<div class="strip ml-2">
+		<div class="tag ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
+		<div class="content" style="width:300px;">    </div>
+		</div>	
 		<div class="row m-0 my-3">
 			<div class="col-md-4">
 				<!-- Total Sales Count and amount-->

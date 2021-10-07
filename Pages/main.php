@@ -110,8 +110,12 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<link rel="stylesheet" href="style.css?a=2">
+  	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!--
+  <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
+-->
+
+  <link rel="stylesheet" href="style.css?a=2">
 
 
 
@@ -164,10 +168,36 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			flex-flow: column;
 			display: flex;
 		}
-
+		
+		.strip .tag {
+			cursor:default;
+			position: relative;
+			z-index: 2;
+			margin-bottom: -2px;
+			display: inline-block;
+			border-bottom: 3px solid #007bff;
+			/*font-weight: bold; */
+			
+			font-size: 1.2em;
+		}
+		.strip > .tag:hover {
+			border-bottom: 3px solid #5bBf00;
+			transition: all 0.8s;	
+		}
+		.strip .content {
+   		 border-top: 1px solid #1da8bf;
+   		 color: #606060;
+		}
+		[id='mainContainer'] > div {    /* MAIN CONTAINER */
+			position:relative;
+		}
 		.progress {
 			height: 5px;
 			border-radius: 0px;
+			position: absolute;
+    		left: 0px;
+    		top: 0px;
+    		width: 100%;
 		}
 
 
@@ -179,6 +209,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			flex-direction: row;
 			align-items: flex-start;
 			cursor: default;
+			box-shadow:0px 1px 5px rgba(0, 0, 255,0.2);
 		}
 
 		.balance-banner {
@@ -208,7 +239,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			padding: 3px 10px 3px 3px;
 			position: absolute;
 			bottom: 2px;
-			left: 2px;
+			left: 5px;
 			font-size: 0.9em;
 			cursor: default;
 		}
