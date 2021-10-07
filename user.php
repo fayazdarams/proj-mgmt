@@ -151,6 +151,8 @@ function getExpiryDate(){
 }
 */
 function getAuthData(){
+  if(!isset($_COOKIE['usr_i']))
+     return false;
   $id=$_COOKIE['usr_i'];
   $id=User::decrypt($id);
   if($res= $this->rawQuery("SELECT * FROM auth WHERE id='$id'")){
@@ -158,7 +160,7 @@ function getAuthData(){
     return  mysqli_fetch_array($res,MYSQLI_ASSOC);
   }
   else
-     return "";
+     return false;
 }
 
 function updatePassword($masterPassword, $oldPassword, $newPassword, $confirmPassword){

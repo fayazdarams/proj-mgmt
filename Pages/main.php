@@ -24,6 +24,10 @@ if ( $res= $this->rawQuery("SELECT * from auth WHERE userId='".$u."' AND value='
 //$ex=;
 $expiryDays = null;
 $authData = $u->getAuthData();
+ if(!$authData){   /// Couldn't get data from cookies
+	header("Location: ../index.php");
+	exit();
+ }
 $days = strtotime($authData["validUpTo"]) - time();
 $days = $days / (60 * 60 * 24);
 $expiryDays = $days;
