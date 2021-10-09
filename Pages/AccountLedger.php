@@ -40,7 +40,7 @@ if (!isset($include_all))
 				this.table.saveScroll();
 
 			}
-			
+
 			AccountLedger.onRestoreInstanceState = function() {
 				this.table.redraw(true);
 				if (this.partyName.selectedAutocompleteData) {
@@ -59,9 +59,9 @@ if (!isset($include_all))
 				if (party && party.id != undefined && party.id >= 0) {
 					AccountLedger.partyName.selectedAutocompleteData = party;
 					AccountLedger.partyName.value = party.name;
-					AccountsTable.queryServer("../functions.php?action=accountledger&accountId=" + party.id)
+					AccountsTable.sendJSON("../functions.php?action=accountledger&accountId=" + party.id)
 						.then(function(response) {
-							response = JSON.parse(response);
+							var data = response;
 							AccountLedger.print.printData = response;
 							response = AccountLedgerPrintPage.modify(response);
 							AccountLedger.table.setData(response.data);

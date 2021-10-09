@@ -146,7 +146,7 @@ if (!isset($include_all))
 					e.stopPropagation();
 					eventStack.saveState();
 					var vno = cell.getRow().getData()["Vch/Bill No"];
-					DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno=" + vno)
+					DataForm.prototype.sendJSON("../functions.php?action=getpurchase&vno=" + vno)
 						.then(function(response) {
 							response = JSON.parse(response);
 							// console.log(response)
@@ -158,7 +158,7 @@ if (!isset($include_all))
 				print.onclick = function(e) {
 					e.stopPropagation();
 					var vno = cell.getRow().getData()["Vch/Bill No"];
-					DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno=" + vno)
+					DataForm.prototype.sendJSON("../functions.php?action=getpurchase&vno=" + vno)
 						.then(function(response) {
 							response = JSON.parse(response);
 							printReceipt(response);
@@ -187,7 +187,7 @@ if (!isset($include_all))
 				PurchaseTable.showShortcutBanner();
 				var from = PurchaseTable.fromDate.value;
 				var to = PurchaseTable.toDate.value;
-				this.sendJSON("../functions.php?action=purchaselist&from=" + from + "&to=" + to,{})
+				this.sendJSON("../functions.php?action=purchaselist&from=" + from + "&to=" + to, {})
 					.then(
 						function(response) {
 							// console.log(response);

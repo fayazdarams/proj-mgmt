@@ -12,7 +12,7 @@ if (!isset($include_all))
 		</div>
 		<div class="strip ml-2">
 		<div class="tag ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
-		<div class="content" style="width:300px;">    </div>
+		<div class="content" style="width:180px;">    </div>
 		</div>	
 		<div class="row m-0 my-3">
 			<div class="col-md-4">

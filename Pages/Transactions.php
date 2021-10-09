@@ -154,11 +154,11 @@
 				Transactions.showShortcutBanner();
 				var from = Transactions.fromDate.value;
 				var to = Transactions.toDate.value;
-				this.queryServer("../functions.php?action=transactionslist&from=" + from + "&to=" + to)
+				this.sendJSON("../functions.php?action=transactionslist&from=" + from + "&to=" + to)
 					.then(
 						function(response) {
 							// console.log(response);
-							var data = JSON.parse(response);
+							var data = response; //JSON.parse(response);
 							Transactions.table.setData(data)
 								.then(function(e) {
 									if (callback)

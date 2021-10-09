@@ -177,7 +177,7 @@ if (!isset($include_all))
 				edit.onclick = function(e) {
 					e.stopPropagation();
 					var vno = cell.getRow().getData().vchrNo;
-					DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo=" + vno)
+					DataForm.prototype.sendJSON("../functions.php?action=getreceipt&vchrNo=" + vno)
 						.then(function(response) {
 							response = JSON.parse(response);
 							showReceiptSingleEntryForm(response);
@@ -212,7 +212,7 @@ if (!isset($include_all))
 					// e.captureEvent();
 					e.stopPropagation();
 					var accountId = cell.getRow().getData().accountId;
-					DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId=" + accountId)
+					DataForm.prototype.sendJSON("../functions.php?action=getreceipts&accountId=" + accountId)
 						.then(function(response) {
 							response = JSON.parse(response);
 							// console.log(response);
@@ -232,10 +232,10 @@ if (!isset($include_all))
 				ReceiptSingleEntryTable.showShortcutBanner();
 				var from = ReceiptSingleEntryTable.fromDate.value;
 				var to = ReceiptSingleEntryTable.toDate.value;
-				this.queryServer("../functions.php?action=receiptsingleentrylist&from=" + from + "&to=" + to)
+				this.sendJSON("../functions.php?action=receiptsingleentrylist&from=" + from + "&to=" + to)
 					.then(
 						function(response) {
-							var data = JSON.parse(response);
+							var data = response;
 							ReceiptSingleEntryTable.table.setData(data)
 								.then(function(e) {
 									if (callback)

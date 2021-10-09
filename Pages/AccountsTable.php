@@ -135,7 +135,7 @@ if (!isset($include_all))
 				};
 				ledger.onclick = function() {
 					var rowData = cell.getRow().getData();
-					AccountsTable.queryServer("../functions.php?action=accountledger&accountId=" + rowData.id)
+					AccountsTable.sendJSON("../functions.php?action=accountledger&accountId=" + rowData.id)
 						.then(function(response) {
 							// console.log(response);
 							response = JSON.parse(response);

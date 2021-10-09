@@ -144,9 +144,9 @@ if (!isset($include_all))
 				// this.table.s
 				var item = this.itemName.selectedAutocompleteData;
 				if (item)
-					ItemLedger.queryServer("../functions.php?action=itemledger&itemId=" + item.id)
+					ItemLedger.sendJSON("../functions.php?action=itemledger&itemId=" + item.id)
 					.then(function(response) {
-						response = JSON.parse(response);
+						var data = response;
 						var newObj = {};
 						Object.assign(newObj, response);
 						ItemLedger.print.printData = response;

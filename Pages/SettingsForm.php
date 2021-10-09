@@ -512,7 +512,7 @@ if (!isset($include_all))
 							_settings[r.optionName] = r.info;
 
 					});
-				console.log(_settings);
+				//console.log(_settings);
 				_settings["backupHistory"] = Number(_settings["backupHistory"]);
 				_settings["cashHistory"] = Number(_settings["cashHistory"]);
 				_settings["linesPerPage"] = Number(_settings["linesPerPage"]);

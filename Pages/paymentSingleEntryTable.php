@@ -13,7 +13,7 @@ if (!isset($include_all))
 
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group input-group-sm  btn-group-sm mb-0">
-				<button <?= $expiryDays < 0 ? 'disabled="true"' : ""; ?> onclick="eventStack.saveState(),showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"><i class="fas fa-box fa-fw"></i> New Payment</button>
+				<button <?= $expiryDays < 0 ? 'disabled="true"' : ""; ?> onclick="eventStack.saveState(),showPaymentSingleEntryForm()" data-id="vbv" type="button" class="btn btn-success"> New Payment</button>
 				<div class="input-group-prepend ml-2">
 					<span class="input-group-text">From</span>
 				</div>
@@ -226,7 +226,7 @@ if (!isset($include_all))
 					// e.captureEvent();
 					e.stopPropagation();
 					var accountId = cell.getRow().getData()["accountId"];
-					DataForm.prototype.queryServer("../functions.php?action=getpayments&accountId=" + accountId)
+					DataForm.prototype.sendJSON("../functions.php?action=getpayments&accountId=" + accountId)
 						.then(function(response) {
 							response = JSON.parse(response);
 							// console.log(response);
@@ -244,10 +244,10 @@ if (!isset($include_all))
 				PaymentSingleEntryTable.showShortcutBanner();
 				var from = PaymentSingleEntryTable.fromDate.value;
 				var to = PaymentSingleEntryTable.toDate.value;
-				this.queryServer("../functions.php?action=paymentsingleentrylist&from=" + from + "&to=" + to)
+				this.sendJSON("../functions.php?action=paymentsingleentrylist&from=" + from + "&to=" + to)
 					.then(
 						function(response) {
-							var data = JSON.parse(response);
+							var data = response;
 							PaymentSingleEntryTable.table.setData(data)
 								.then(function(e) {
 									if (callback)
