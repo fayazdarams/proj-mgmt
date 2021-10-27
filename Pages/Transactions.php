@@ -103,53 +103,16 @@
 							decimal: ".",
 							thousand: ","
 						},
-						{
-							title: "Name",
-							field: "name",
-							width: 250,
-							sorter: "string"
-						},
-						{
-							title: "Date",
-							field: "date",
-							width: 150,
-							sorter: "date",
-							hozAlign: "left"
-						},
-						{
-							title: "Type",
-							field: "type",
-							width: 100
-						},
-						{
-							title: "vchrNo",
-							field: "vchrNo",
-							headerSort: false,
-							hozAlign: "left",
-							width: 80,
-							sorter: "string"
-						},
-						{
-							title: "Amount",
-							field: "amount",
-							headerSort: false,
-							width: 100,
-							formatter: "money",
-							hozAlign: "right",
-							formatterParams: {
-								decimal: ".",
-								thousand: ","
-							},
-						},
-						{
-							title: "Narration",
-							field: "narration",
-							headerSort: false
-						}
+					},
+					{
+						title: "Narration",
+						field: "narration",
+						headerSort: false
+					}
 
-					]
+				]
 
-				});
+			});
 				this.search._onselect = function(e) {
 					Transactions.table.focus();
 				}
