@@ -2,14 +2,14 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ItemPromotionTable" class="py-1" style="height:100%;">
+<div id="PromotionReceiptTable" class="py-1" style="height:100%;">
 	<div class="container shadow card px-4 pb-4 pt-1" style="border-color:#766dff">
 		<div class="row mb-1">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ITEM PROMOTION </b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group input-group-sm  btn-group-sm mb-0">
-				<button onclick=" eventStack.saveState(),showItemPromotion()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Item Promotion </button>
+				<button onclick=" eventStack.saveState(),showPromotionReceipt()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Receipt Promotion </button>
 				<div class="input-group-prepend ml-2">
 					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 				</div>
@@ -18,16 +18,15 @@ if (!isset($include_all))
 						<i class="fa fa-angle-down fa-fw"></i>
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
-						<a class="dropdown-item pl-2" onclick="ItemPromotionTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Promotion Name</a>
-						<a class="dropdown-item pl-2" onclick="ItemPromotionTable.toggleSearchBy(this,'itemName')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Item Name</a>
-						<a class="dropdown-item pl-2" onclick="ItemPromotionTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
-						<a class="dropdown-item pl-2" onclick="ItemPromotionTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
+						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Promotion Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
 		</div>
-		<div tab-index="0" id="allItemPromotionTableContainer" class="" style="">
+		<div tab-index="0" id="PromotionReceiptTableContainer" class="" style="">
 		</div>
 		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
 			Indicates a successful action
@@ -35,40 +34,39 @@ if (!isset($include_all))
 
 
 		<script>
-			var ItemPromotionTable = new DataForm("ItemPromotionTable");
+			var PromotionReceiptTable = new DataForm("PromotionReceiptTable");
 
 
 
-			ItemPromotionTable.FILTER_MAP = {
+			PromotionReceiptTable.FILTER_MAP = {
 				"description": "Search By Promotion Name",
-				"itemName": "Search By Item Name",
 				"validFromDMY": "Search By ValidFrom",
 				"validToDMY": "Search By validTo",
 			};
 
-			ItemPromotionTable.onSaveInstanceState = function() {
+			PromotionReceiptTable.onSaveInstanceState = function() {
 				this.table.saveScroll();
 			}
 
-			ItemPromotionTable.onRestoreInstanceState = function() {
+			PromotionReceiptTable.onRestoreInstanceState = function() {
 				this.refresh(function() {
-					ItemPromotionTable.table.restoreScroll();
-					ItemPromotionTable.table.focus();
+					PromotionReceiptTable.table.restoreScroll();
+					PromotionReceiptTable.table.focus();
 				});
 
 			}
 
-			ItemPromotionTable.toggleSearchBy = function(t, filter) {
+			PromotionReceiptTable.toggleSearchBy = function(t, filter) {
 				this.FILTER_NAME = filter;
 				this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
 				this.search.value = "";
-				ItemPromotionTable.table.clearFilter();
+				PromotionReceiptTable.table.clearFilter();
 				this.search.oninput();
 			}
 
-			ItemPromotionTable.init = function() {
-				this.tabRef = SideBar.itemPromotion;
-				ItemPromotionTable.table = new Tabulator("#allItemPromotionTableContainer", {
+			PromotionReceiptTable.init = function() {
+				this.tabRef = SideBar.receiptPromotion;
+				PromotionReceiptTable.table = new Tabulator("#PromotionReceiptTableContainer", {
 					//ajaxURL:"../functions.php?action=getallitems",
 					//  layout:"fitData", //fit columns to width of table (optional)
 					layout: "fitColumns", //fit columns to width of table
@@ -97,16 +95,10 @@ if (!isset($include_all))
 							field: "description",
 							sorter: "string"
 						},
-						{
-							title: "Item Name",
-							field: "itemName",
-							sorter: "string",
-							hozAlign: "left"
-
-						},
+						
 						{
 							title: "Threshold",
-							field: "threshQuantity",
+							field: "threshAmount",
 							headerSort: false
 						},
 						{
@@ -141,37 +133,37 @@ if (!isset($include_all))
 
 
 				this.search._onselect = function(e) {
-					ItemPromotionTable.table.focus();
+					PromotionReceiptTable.table.focus();
 				}
 				this.search.oninput = function() {
 					var val = this.value.trim();
 					if (val.length > 0)
-						ItemPromotionTable.table.setFilter(ItemPromotionTable.FILTER_NAME, "like", val);
+						PromotionReceiptTable.table.setFilter(PromotionReceiptTable.FILTER_NAME, "like", val);
 					else
-						ItemPromotionTable.table.clearFilter();
+						PromotionReceiptTable.table.clearFilter();
 				}
 
 				this.toggleSearchBy(null, "description"); /// Default Search filter 
 
 				this.table.setRowSelectListener(function(row) {
-					showItemPromotion(row.getData().id);
+					showPromotionReceipt(row.getData().id);
 				});
 
 
 			};
-			ItemPromotionTable.refresh = function(callback) {
-				ItemPromotionTable.showShortcutBanner();
-				this.sendJSON("../functions.php?action=getitempromotions", {})
+			PromotionReceiptTable.refresh = function(callback) {
+				PromotionReceiptTable.showShortcutBanner();
+				this.sendJSON("../functions.php?action=getreceiptpromotions", {})
 					.then(function(response) {
 						if (response.status) {
-							ItemPromotionTable.table.setData(response.data);
+							PromotionReceiptTable.table.setData(response.data);
 							if (callback)
 								callback();
 							else
-								ItemPromotionTable.focus();
+								PromotionReceiptTable.focus();
 						} else
 							/*DAR this error should be dispalyed in a a global message box */
-							ItemPromotionTable.showError(response.message);
+							PromotionReceiptTable.showError(response.message);
 					}).catch(function(e) {
 						console.log(e)
 					});

@@ -24,10 +24,10 @@ if ( $res= $this->rawQuery("SELECT * from auth WHERE userId='".$u."' AND value='
 //$ex=;
 $expiryDays = null;
 $authData = $u->getAuthData();
- if(!$authData){   /// Couldn't get data from cookies
+if (!$authData) {   /// Couldn't get data from cookies
 	header("Location: ../index.php");
 	exit();
- }
+}
 $days = strtotime($authData["validUpTo"]) - time();
 $days = $days / (60 * 60 * 24);
 $expiryDays = $days;
@@ -110,12 +110,12 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
-  	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<!--
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<!--
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
 
-  <link rel="stylesheet" href="style.css?a=2">
+	<link rel="stylesheet" href="style.css?a=2">
 
 
 
@@ -168,36 +168,41 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 			flex-flow: column;
 			display: flex;
 		}
-		
+
 		.strip .tag {
-			cursor:default;
+			cursor: default;
 			position: relative;
 			z-index: 2;
 			margin-bottom: -2px;
 			display: inline-block;
 			border-bottom: 3px solid #007bff;
 			/*font-weight: bold; */
-			
+
 			font-size: 1.2em;
 		}
-		.strip > .tag:hover {
+
+		.strip>.tag:hover {
 			border-bottom: 3px solid #5bBf00;
-			transition: all 0.8s;	
+			transition: all 0.8s;
 		}
+
 		.strip .content {
-   		 border-top: 1px solid #1da8bf;
-   		 color: #606060;
+			border-top: 1px solid #1da8bf;
+			color: #606060;
 		}
-		[id='mainContainer'] > div {    /* MAIN CONTAINER */
-			position:relative;
+
+		[id='mainContainer']>div {
+			/* MAIN CONTAINER */
+			position: relative;
 		}
+
 		.progress {
 			height: 5px;
 			border-radius: 0px;
 			position: absolute;
-    		left: 0px;
-    		top: 0px;
-    		width: 100%;
+			left: 0px;
+			top: 0px;
+			width: 100%;
 		}
 
 
@@ -209,7 +214,7 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 			flex-direction: row;
 			align-items: flex-start;
 			cursor: default;
-			box-shadow:0px 1px 5px rgba(0, 0, 255,0.2);
+			box-shadow: 0px 1px 5px rgba(0, 0, 255, 0.2);
 		}
 
 		.balance-banner {
@@ -975,12 +980,14 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 			AccountLedger = null,
 			ItemLedger = null,
 			Transactions = null,
-			ItemPromotion = null,
-			ItemPromotionTable = null,
-			GroupPromotion = null,
-			GroupPromotionTable = null,
-			ReceiptPromotion = null
-		ReceiptPromotionTable = null
+			PromotionItem = null,
+			PromotionItemTable = null,
+			PromotionGroupItems = null,
+			PromotionGroupItemsTable = null,
+			PromotionGroup = null,
+			PromotionGroupTable = null,
+			PromotionReceipt = null,
+			PromotionReceiptTable = null
 
 		;
 	</script>
@@ -1133,27 +1140,30 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 		if ($role & (1 << 14))
 			include "Transactions.php";
 		if ($role & (1 << 15))
-			include "ItemPromotionTable.php";
+			include "PromotionItemTable.php";
 		if ($role & (1 << 16))
-			include "ItemPromotion.php";
-		if ($role & (1 << 17))
-			include "GroupPromotionTable.php";
-		if ($role & (1 << 18))
-			include "GroupPromotion.php";
+			include "PromotionItem.php";
+		if ($role & (1 << 17)) {
+			include "PromotionGroupTable.php";
+			include "PromotionGroupItemsTable.php";
+		}
+		if ($role & (1 << 18)) {
+			include "PromotionGroup.php";
+			include "PromotionGroupItems.php";
+		}
 		if ($role & (1 << 19))
-			include "ReceiptPromotionTable.php";
+			include "PromotionReceiptTable.php";
 		if ($role & (1 << 20))
-			include "ReceiptPromotion.php";
+			include "PromotionReceipt.php";
 
-
-		include "ItemPromotionTable.php";
-		include "ItemPromotion.php";
-
-		include "GroupPromotionTable.php";
-		include "GroupPromotion.php";
-
-		include "ReceiptPromotionTable.php";
-		include "ReceiptPromotion.php";
+		include "PromotionItemTable.php";
+		include "PromotionItem.php";
+		include "PromotionGroupItemsTable.php";
+		include "PromotionGroupItems.php";
+		include "PromotionGroup.php";
+		include "PromotionGroupTable.php";
+		include "PromotionReceiptTable.php";
+		include "PromotionReceipt.php";
 
 		include "SettingsForm.php";
 		include "SalesPrintPage.php";
@@ -1481,25 +1491,39 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 			ItemLedger.init();
 		if (Transactions)
 			Transactions.init();
-		if (ItemPromotion)
-			ItemPromotion.init();
-		if (ItemPromotionTable)
-			ItemPromotionTable.init();
-		if (GroupPromotion)
-			GroupPromotion.init();
-		if (GroupPromotionTable)
-			GroupPromotionTable.init();
-		if (ReceiptPromotion)
-			ReceiptPromotion.init();
-		if (ReceiptPromotionTable)
-			ReceiptPromotionTable.init();
+		if (PromotionItem)
+			PromotionItem.init();
+		if (PromotionItemTable)
+			PromotionItemTable.init();
+		if (PromotionGroupItems)
+			PromotionGroupItems.init();
+		if (PromotionGroupItemsTable)
+			PromotionGroupItemsTable.init();
+		if (PromotionGroup)
+			PromotionGroup.init();
+		if (PromotionGroupTable)
+			PromotionGroupTable.init();
+		if (PromotionReceipt)
+			PromotionReceipt.init();
+		if (PromotionReceiptTable)
+			PromotionReceiptTable.init();
 
-		ItemPromotion.init();
-		ItemPromotionTable.init();
-		GroupPromotion.init();
-		GroupPromotionTable.init();
-		ReceiptPromotion.init();
-		ReceiptPromotionTable.init();
+
+		PromotionItem.init();
+		PromotionItemTable.init();
+		PromotionGroupItems.init();
+		PromotionGroupItemsTable.init();
+		PromotionGroup.init();
+		PromotionGroupTable.init();
+		PromotionReceipt.init();
+		PromotionReceiptTable.init();
+
+
+
+
+
+
+
 
 		SettingsForm.init();
 		SalesPrintPage.init();
@@ -1509,57 +1533,76 @@ if ($s = $u->rawQuery("SELECT  * from options")) {
 		//eventStack.saveState();
 		////////////////////////////////////////////////////////////////////////////////////////
 		// PROMOS START
-		function showItemPromotion(obj) {
+		function showPromotionItem(obj) {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ItemPromotion.getRoot());
+			mainContainer.appendChild(PromotionItem.getRoot());
 			if (obj)
-				ItemPromotion.editPromo(obj);
+				PromotionItem.editPromo(obj);
 			else
-				ItemPromotion.newPromo();
+				PromotionItem.newPromo();
 		}
 
-		function showItemPromotionTable() {
+		function showPromotionItemTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ItemPromotionTable.getRoot());
-			ItemPromotionTable.refresh();
+			mainContainer.appendChild(PromotionItemTable.getRoot());
+			PromotionItemTable.refresh();
+			SideBar.selectTab(PromotionItemTable.tabRef);
 
 		}
 
 
-		function showGroupPromotion(obj) {
+		function showPromotionGroupItems(obj) {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(GroupPromotion.getRoot());
+			mainContainer.appendChild(PromotionGroupItems.getRoot());
 			if (obj)
-				GroupPromotion.editPromo(obj);
+				PromotionGroupItems.editGroup(obj);
 			else
-				GroupPromotion.newPromo();
+				PromotionGroupItems.newGroup();
 		}
 
-		function showGroupPromotionTable() {
+		function showPromotionGroupItemsTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(GroupPromotionTable.getRoot());
-			GroupPromotionTable.refresh();
+			mainContainer.appendChild(PromotionGroupItemsTable.getRoot());
+			PromotionGroupItemsTable.refresh();
 		}
 
-		function showReceiptPromotion(obj) {
+
+		function showPromotionGroup(obj) {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ReceiptPromotion.getRoot());
+			mainContainer.appendChild(PromotionGroup.getRoot());
 			if (obj)
-				ReceiptPromotion.editPromo(obj);
+				PromotionGroup.editPromo(obj);
 			else
-				ReceiptPromotion.newPromo();
+				PromotionGroup.newPromo();
 		}
 
-		function showReceiptPromotionTable() {
+		function showPromotionGroupTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ReceiptPromotionTable.getRoot());
-			ReceiptPromotionTable.refresh();
+			mainContainer.appendChild(PromotionGroupTable.getRoot());
+			PromotionGroupTable.refresh();
+		}
+
+		function showPromotionReceipt(obj) {
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(PromotionReceipt.getRoot());
+			if (obj)
+				PromotionReceipt.editPromo(obj);
+			else
+				PromotionReceipt.newPromo();
+		}
+
+		function showPromotionReceiptTable() {
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(PromotionReceiptTable.getRoot());
+			PromotionReceiptTable.refresh();
 
 
 		}

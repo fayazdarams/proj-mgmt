@@ -180,6 +180,51 @@ if (isset($_REQUEST["action"])) {
 			save($u, $data, "item promotion", "item_promotion");
 			break;
 
+
+		case "savegroupitems":
+
+			$master = json_decode($_POST['master']);
+			$articles = json_decode($_POST['articles']);
+			$id = 0; //$master->id;
+			$err = false;
+			$q1 = "INSERT INTO group_master VALUES";
+			$q1 .= getParams($master) . ";";
+			// $q.=";";
+			$q2 = "INSERT INTO group_items VALUES";
+			$response = [
+				"status" => false,
+				"message" => "",
+			];
+
+			if ($u->rawQuery($q1)) {
+				$id = mysqli_insert_id($u->getConnection());
+				$index = 0;
+				$str = "";
+				foreach ($articles as $row) {
+					$row->groupId = $id;
+					if ($index > 0)
+						$str .= ",";
+					$str .= getParams($row);
+					$index++;
+				}
+				$q2 .= $str . ";";
+				if ($u->rawQuery($q2)) {
+					$response["status"] = true;
+					$response["message"] = "Done";
+				} else
+					$response["message"] = $u->error();
+				/// rollback
+			} else
+				$response["message"] = $u->error();
+
+
+
+			//  var_dump($articles);
+			//  $response["message"]=$q1 . " " . $q2;
+			echo json_encode($response);
+			break;
+
+
 		case "savegrouppromo":
 			$data = $_REQUEST['data'];
 			save($u, $data, "group promotion", "group_promotion");
@@ -231,6 +276,64 @@ if (isset($_REQUEST["action"])) {
 			$data = $_REQUEST['data'];
 			update($u, $data, "item promotion", "item_promotion");
 			break;
+
+
+
+
+
+		case "updategroupitems":
+
+			$articles = json_decode($_POST['articles']);
+			$groupId = 5; // $_REQUEST['groupId'];
+			//$err = false;
+
+
+			$str = "";
+			$index = 0;
+			$groupDetailsDeleted = json_decode($_POST['groupDetailsDeleted']);
+			$groupDetailsDeletedCount = count((array)$groupDetailsDeleted);
+			if ($groupDetailsDeletedCount > 0) {
+				$groupDetailsDeleted = "DELETE  FROM `group_articles` WHERE serialNumber IN " . getParams($groupDetailsDeleted) . ";";
+				if ($u->rawQuery($groupDetailsDeleted)) {
+				}
+			}
+
+			foreach ($articles as $row) {
+				if ($index > 0)
+					$str .= ",";
+				$str .= getParams($row);
+				$index++;
+			}
+			$q = "
+			  INSERT into `group_articles` 
+				   VALUES
+				   $str
+				ON DUPLICATE KEY UPDATE
+			 serialNumber= VALUES(serialNumber),
+			 groupId=VALUES(groupId),
+			 itemId = VALUES(itemId),
+			 threshQuantity=  VALUES(threshQuantity),
+			 validFrom =VALUES(validFrom),
+			 validTo = VALUES(validTo) ;
+			 ";
+
+
+			//  $q =  getUpdateQuery("group_articles", $articles, array("action", "groupId"), "groupId=$groupId");
+			$response = [
+				"status" => false,
+				"message" => "",
+			];
+			if ($index == 0 || $u->rawQuery($q)) {
+				$response["status"] = true;
+				$response["message"] = "Done";
+			} else
+				$response["message"] = $u->error();
+
+
+			echo json_encode($response);
+			break;
+
+
 
 		case "updategrouppromo":
 			$data = $_REQUEST['data'];
@@ -300,6 +403,21 @@ if (isset($_REQUEST["action"])) {
 		case "deleteitempromo":
 			delete($u, $_REQUEST['id'], "item promotion", "item_promotion");
 			break;
+
+
+
+
+		case "deletegroupitems":
+			$rs = $u->rawQuery("DELETE group_articles , group_master  FROM group_articles  INNER JOIN group_master  
+				WHERE group_articles.groupId= group_master.id and group_articles.groupId = " . $_REQUEST["groupId"] . ";");
+			if ($rs)
+				echo '{"success":true,"message":"Deleted successfuly!"}';
+			else
+				echo '{"success":false,"message":"' . $u->error() . '"}';
+			break;
+
+
+
 
 		case "deletegrouppromo":
 			delete($u, $_REQUEST['id'], "group promotion", "group_promotion");
@@ -403,10 +521,30 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
+
+
+			case "groupdetails":   // Todo
+				$id = $_REQUEST["groupId"];
+				$response = [
+					"master" => [],
+					"articles" => []
+				];
+				if ($master = $u->queryObject("SELECT * FROM group_master WHERE id=$id"));
+				$response["master"] = $master;
+				if ($articles = $u->queryObject("SELECT items.name as itemName, group_articles.* FROM items, group_articles WHERE items.id=group_articles.itemId AND group_articles.groupId=$id"));
+				$response["articles"] = $articles;
+				echo json_encode($response);
+				break;
+
+
+
+
 		case "getgrouplistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
 			$response["values"] = [];
-			$getItem = "SELECT  a.id,a.name FROM groups a, group_items b
-					where a.id=b.groupId and a.name LIKE  '%$_REQUEST[key]%' ORDER BY a.name LIMIT 10;";
+			$getItem = "SELECT  group_master.id as id, group_master.description as description, 
+			group_articles.* FROM group_master  JOIN  group_articles 
+			ON group_master.id = group_articles.groupId
+			where group_master.description LIKE  '%$key%' GROUP BY group_master.id ORDER BY group_master.id LIMIT 10";
 			$data = $u->queryObject($getItem);
 			if (is_array($data)) {
 				$response["status"] = true;
@@ -415,6 +553,21 @@ if (isset($_REQUEST["action"])) {
 				$response["message"] = "Query for groups Failed! Error: " . $u->errno();
 			echo json_encode($response);
 			break;
+
+			case "getgroupItems":
+				$rs = $u->query(" SELECT items.name as itemName,
+				group_master.description as groupName,
+				group_items.* 
+				FROM items,group_master,group_articles
+				 WHERE group_articles.itemId=items.id
+				 AND group_articles.groupId=group_master.id ORDER BY group_articles.groupId DESC;");
+				echo $rs;
+				break;
+
+
+
+
+
 
 		case "getitempromotions":
 			$getItemPromotion = "SELECT a.*
@@ -1304,7 +1457,7 @@ function saveReceiptOrPayment($u, $data, $transactionType)
 	}
 	$err = false;
 	$index = 0;
-	$maxdata=[];
+	$maxdata = [];
 
 	if (strlen($str)) {
 		$select = "SELECT a.accountid accountId,  a.date date

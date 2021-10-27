@@ -2,11 +2,11 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ReceiptPromotion" class="card" style="height:100%;background-color:initial">
+<div id="PromotionItem" class="card" style="height:100%;background-color:initial">
 	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 		<div class="row p-0">
 			<div class="col-12 text-center  text-primary" style="">
-				<b data-id="title">ADD NEW RECEIPT Promotion</b>
+				<b data-id="title">ADD NEW ITEM Promotion</b>
 			</div>
 		</div>
 
@@ -22,16 +22,24 @@ if (!isset($include_all))
 			</div>
 
 			<div class="row m-1">
-				<div class="col"> ThreshHold Amount</div>
-				<div class="col-9"><input data-focus=" " data-field="threshAmount" data-id="threshAmount" style="max-width:50px;" type="number" value="1" class="form-control form-control-sm" placeholder="" min=1></div>
+				<div class="col">Item Name</div>
+				<div class="col-9">
+					<input data-id="itemId" data-field="itemId" type="hidden">
+					<input data-id="itemName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getitemlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
+				</div>
+			</div>
+
+			<div class="row m-1">
+				<div class="col"> ThreshHold Quantity</div>
+				<div class="col-9"><input data-focus=" " data-field="threshQuantity" data-id="threshQuantity" style="max-width:50px;" type="number" value="1" class="form-control form-control-sm" placeholder="" min=1></div>
 			</div>
 
 			<div class="row m-1">
 				<div class="form-check form-check-inline">
 					<div class="col">Discount Type</div>
-					<input class="form-check-input ml-2" type="radio" onchange="ReceiptPromotion.showMaxDiscount()" data-focus=" " id="_percent" name="percentFixed" data-id="percent" required="required" value="">
+					<input class="form-check-input ml-2" type="radio" onchange="PromotionItem.showMaxDiscount()" data-focus=" " id="_percent" name="percentFixed" data-id="percent" required="required" value="">
 					<label class="ml-1 mb-0" for="_percent">Percent</label>
-					<input class="form-check-input ml-3" onchange="ReceiptPromotion.showMaxDiscount()" data-focus=" " type="radio" id="_fixed" name="percentFixed" data-id="fixed">
+					<input class="form-check-input ml-3" onchange="PromotionItem.showMaxDiscount()" data-focus=" " type="radio" id="_fixed" name="percentFixed" data-id="fixed">
 					<label class="ml-1 mb-0" for="_fixed">Fixed</label>
 				</div>
 			</div>
@@ -70,7 +78,7 @@ if (!isset($include_all))
 			</div>
 
 			<div class="text-center pt-4 pr-4">
-				<button data-focus=" " data-id="save" onclick="ReceiptPromotion.savePromo();" type="button" class="btn btn-success">Save</button>
+				<button data-focus=" " data-id="save" onclick="PromotionItem.savePromo();" type="button" class="btn btn-success">Save</button>
 				<button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
 				<button data-id="delete" type="button" class="btn btn-danger">Delete</button>
 			</div>
@@ -87,14 +95,14 @@ if (!isset($include_all))
 </div>
 
 <script>
-	var ReceiptPromotion = new DataForm("ReceiptPromotion");
+	var PromotionItem = new DataForm("PromotionItem");
 
 	(
 		function() {
-			//ReceiptPromotion.onS = function() {
+			//PromotionItem.onS = function() {
 			//	this.save.onclick();
 			//	}
-			ReceiptPromotion.onCancel = function() {
+			PromotionItem.onCancel = function() {
 				if (this.hasChanges()) {
 					if (confirm("Save Changes?")) {
 						this.save.click();
@@ -105,21 +113,41 @@ if (!isset($include_all))
 				return true;
 			}
 
-			ReceiptPromotion.init = function() {
-				this.tabRef = SideBar.receiptPromotion;
+			PromotionItem.init = function() {
+				this.tabRef = SideBar.PromotionItem;
 
 				this.save.onclick = function() {
-					ReceiptPromotion.savePromo();
+					PromotionItem.savePromo();
 				};
+				this.itemName._onselect = function() {
+					//  console.log("sel")
+					PromotionItem.threshQuantity.focus();
+
+				}
+				var _this = this;
+				this.discount.addEventListener("blur", function() {
+					if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
+						var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
+						if (Number(this.value) >= Number(itemPrice)) {
+							//console.log("err");
+							_this.showWarning("Discount cannot be greater than item price");
+							this.focus();
+						}
+
+					}
+
+				});
+
 
 			};
-			ReceiptPromotion.newPromo = function() {
+			PromotionItem.newPromo = function() {
+				PromotionItem.itemName._enable();
 				this.save.onclick = function() {
-					ReceiptPromotion.savePromo();
+					PromotionItem.savePromo();
 				};
 				this.maxDiscount._disable();
-				ReceiptPromotion.delete._hide();
-
+				PromotionItem.delete._hide();
+				this.itemName.value = "";
 				this.discount.value = "";
 				this.percent.checked = false;
 				this.fixed.checked = false;
@@ -127,13 +155,13 @@ if (!isset($include_all))
 				this.clear();
 				this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");
 				this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
-				this.setTitle("Add New Receipt Promotion");
+				this.setTitle("Add New Item Promotion");
 				this.save.innerHTML = "Save";
 				// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 				this.showShortcutBanner({
 					"Alt + S": "Save" // Include
 
-				}, "new receipt"); // Exclude
+				}, "new item"); // Exclude
 				this.cancel.onclick = function() {
 					eventStack.restoreState();
 				};
@@ -142,17 +170,17 @@ if (!isset($include_all))
 				this.previousFields = this.getDataFieldsAsObject();
 
 			}
-			ReceiptPromotion.editPromo = function(obj) {
-				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Receipt # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
+			PromotionItem.editPromo = function(obj) {
+				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 				if (!(obj instanceof Object)) {
-					this.sendJSON("../functions.php?action=getreceiptpromotions&id=" + obj, {})
+					this.sendJSON("../functions.php?action=getitempromotions&id=" + obj, {})
 						.then(function(response) {
 							if (response.status) {
-								ReceiptPromotion.editPromo(response.data[0]);
+								PromotionItem.editPromo(response.data[0]);
 							} else {
 								/*DAR this error should be dispalyed in a a global message box */
-								ReceiptPromotion.newPromo();
-								ReceiptPromotion.showError(response.message);
+								PromotionItem.newPromo();
+								PromotionItem.showError(response.message);
 								setTimeout(function() {
 									eventStack.restoreState();
 								}, 500);
@@ -163,37 +191,42 @@ if (!isset($include_all))
 					return;
 				}
 
-				if (obj.fixedDiscount == 0) {
-					ReceiptPromotion.discount.value = obj.percentDiscount;
-					ReceiptPromotion.maxDiscount.value = obj.percentDiscount;
-					ReceiptPromotion.percent.checked = true;
-					ReceiptPromotion.showMaxDiscount();
+				this.itemName._disable();
+
+				this.itemName.value = obj.itemName;
+
+
+				if (obj.percentDiscount == 0) {
+					PromotionItem.discount.value = obj.fixedDiscount;
+					PromotionItem.fixed.checked = true;
+					PromotionItem.showMaxDiscount();
+
 				} else {
-					ReceiptPromotion.fixed.value = obj.percentDiscount;
-					ReceiptPromotion.fixed.checked = true;
-					ReceiptPromotion.showMaxDiscount();
+					PromotionItem.discount.value = obj.percentDiscount;
+					PromotionItem.percent.checked = true;
+					PromotionItem.showMaxDiscount();
 				}
 				if (obj.bonusCardRequired == 1)
-					ReceiptPromotion.bonusCardRequired.checked = true;
+					PromotionItem.bonusCardRequired.checked = true;
 				else
-					ReceiptPromotion.bonusCardRequired.checked = false;
+					PromotionItem.bonusCardRequired.checked = false;
 
 				this.populateWith(obj);
 				this.save.onclick = function() {
-					ReceiptPromotion.updateReceiptPromotion();
+					PromotionItem.updatePromo();
 				};
 
-				ReceiptPromotion.delete.onclick = function() {
-					ReceiptPromotion.deletePromotion(ReceiptPromotion.id.value);
+				PromotionItem.delete.onclick = function() {
+					PromotionItem.deletePromotion(PromotionItem.id.value);
 				}
 
 				this.cancel.onclick = function() {
 					eventStack.restoreState();
 				}
 				this.save.innerHTML = "Update";
-				this.setTitle("Update Receipt Promotion");
+				this.setTitle("Update Item Promotion");
 				this.focus();
-				ReceiptPromotion.delete.style.display = "inline-block";
+				PromotionItem.delete.style.display = "inline-block";
 
 
 				//eventStack.addKeyConfigurationMethod(this, "new account");
@@ -203,16 +236,16 @@ if (!isset($include_all))
 				this.previousFields = this.getDataFieldsAsObject();
 				return;
 			}
-			ReceiptPromotion.hasChanges = function() {
+			PromotionItem.hasChanges = function() {
 				return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
 			}
-			ReceiptPromotion.setTitle = function(t) {
+			PromotionItem.setTitle = function(t) {
 				this.title.innerHTML = t;
 			};
 
-			ReceiptPromotion.showMaxDiscount = function() {
+			PromotionItem.showMaxDiscount = function() {
 
-				if (ReceiptPromotion.percent.checked == true) {
+				if (PromotionItem.percent.checked == true) {
 					this.maxDiscount._enable();
 					this.discountText.innerHTML = "% Discount";
 				} else {
@@ -222,52 +255,55 @@ if (!isset($include_all))
 				}
 			}
 
-			ReceiptPromotion.validate = function() {
+			PromotionItem.validate = function() {
 				var rval = true;
 				var $today = moment(new Date()).format("YYYY-MM-DD");
 				//var percentFixed = document.getElementsByName("percentFixed");
 				if (this.description.value.length == 0) {
 					rval = false;
-					// alert("Empty Receipt Name");
-					ReceiptPromotion.showError("Empty promotion Name");
+					// alert("Empty Item Name");
+					PromotionItem.showError("Empty promotion Name");
 					this.description.focus();
-
-				} else if (this.threshAmount.value.length == 0) {
+				} else if (this.itemName.value.length == 0) {
 					rval = false;
-					ReceiptPromotion.showError("Empty threshhold quantity");
-					this.threshAmount.focus();
-				} else if (Number(this.threshAmount.value < 1)) {
+					PromotionItem.showError("Empty Item Name");
+					this.itemName.focus();
+				} else if (this.threshQuantity.value.length == 0) {
 					rval = false;
-					ReceiptPromotion.showError("Threshold quantity can not be less than 0");
-					this.threshAmount.focus();
-				} else if (!((ReceiptPromotion.fixed.checked) || (ReceiptPromotion.percent.checked))) {
+					PromotionItem.showError("Empty threshhold quantity");
+					this.threshQuantity.focus();
+				} else if (Number(this.threshQuantity.value < 1)) {
 					rval = false;
-					ReceiptPromotion.showError("Select either percent or fixed discout")
+					PromotionItem.showError("Threshold quantity can not be less than 0");
+					this.threshQuantity.focus();
+				} else if (!((PromotionItem.fixed.checked) || (PromotionItem.percent.checked))) {
+					rval = false;
+					PromotionItem.showError("Select either percent or fixed discout")
 					this.percent.focus();
-				} else if (ReceiptPromotion.discount.value.length == 0) {
+				} else if (PromotionItem.discount.value.length == 0) {
 					rval = false;
-					ReceiptPromotion.showError("Please fill discount amount");
+					PromotionItem.showError("Please fill discount amount");
 					this.discount.focus();
-				} else if (Number(ReceiptPromotion.discount.value < 1)) {
+				} else if (Number(PromotionItem.discount.value < 1)) {
 					rval = false;
-					ReceiptPromotion.showError("Discount can not be less than 0");
+					PromotionItem.showError("Discount can not be less than 0");
 					this.discount.focus();
-				} else if (ReceiptPromotion.validFrom.value.length == 0) {
+				} else if (PromotionItem.validFrom.value.length == 0) {
 					rval = false;
-					ReceiptPromotion.showError("Please fill Valid from");
+					PromotionItem.showError("Please fill Valid from");
 					this.validFrom.focus();
-				} else if (ReceiptPromotion.validFrom.value < $today) {
+				} else if (PromotionItem.validFrom.value < $today) {
 					rval = false;
-					ReceiptPromotion.showError("valid From can not be in past!");
+					PromotionItem.showError("valid From can not be in past!");
 					this.validFrom.focus();
-				} else if (ReceiptPromotion.validTo.value.length > 0) {
-					if (ReceiptPromotion.validTo.value < $today) {
+				} else if (PromotionItem.validTo.value.length > 0) {
+					if (PromotionItem.validTo.value < $today) {
 						rval = false;
-						ReceiptPromotion.showError("valid to can not be in past!");
+						PromotionItem.showError("valid to can not be in past!");
 						this.validTo.focus();
-					} else if (ReceiptPromotion.validFrom.value > ReceiptPromotion.validTo.value) {
+					} else if (PromotionItem.validFrom.value > PromotionItem.validTo.value) {
 						rval = false;
-						ReceiptPromotion.showError("Valid from can not be greater than valid to");
+						PromotionItem.showError("Valid from can not be greater than valid to");
 						this.validFrom.focus();
 					}
 				}
@@ -276,72 +312,75 @@ if (!isset($include_all))
 			}
 
 
-			ReceiptPromotion.adjustDiscount = function() {
+			PromotionItem.adjustDiscount = function() {
 
-				if (ReceiptPromotion.percent.checked == true) {
-					ReceiptPromotion.percentDiscount.value = ReceiptPromotion.discount.value;
-					ReceiptPromotion.fixedDiscount.value = 0;
+				if (PromotionItem.percent.checked == true) {
+					PromotionItem.percentDiscount.value = PromotionItem.discount.value;
+					PromotionItem.fixedDiscount.value = 0;
 				} else {
-					ReceiptPromotion.fixedDiscount.value = ReceiptPromotion.discount.value;
-					ReceiptPromotion.percentDiscount.value = 0;
+					PromotionItem.fixedDiscount.value = PromotionItem.discount.value;
+					PromotionItem.percentDiscount.value = 0;
 				}
 
 			};
-			ReceiptPromotion.savePromo = function() { //ToDo Fix
+			PromotionItem.savePromo = function() { //ToDo Fix
 				if (!this.validate())
 					return;
 				this.adjustDiscount();
+				PromotionItem.itemId.value = PromotionItem.itemName.selectedAutocompleteData.id;
+
 
 				var obj = {
-					data: ReceiptPromotion.getDataFieldsAsObject()
+					data: PromotionItem.getDataFieldsAsObject()
 				};
 
-				this.sendJSON("../functions.php?action=savereceiptpromo", obj)
+				this.sendJSON("../functions.php?action=saveitempromo", obj)
 					.then(function(response) {
 							if (response.status) {
-								ReceiptPromotion.showSuccess(response.message);
-								ReceiptPromotion.newPromo();
+								PromotionItem.showSuccess(response.message);
+								PromotionItem.newPromo();
 							} else
-								ReceiptPromotion.showError(response.message);
+								PromotionItem.showError(response.message);
 						}
 
 					).catch(function(e) {
 						console.log(e);
 					});
-				//	ReceiptPromotion.previousFields = ReceiptPromotion.getDataFieldsAsObject();
+				//	PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
 			}
 
-			ReceiptPromotion.updateReceiptPromotion = function() {
+			PromotionItem.updatePromo = function() {
 				if (!this.validate())
 					return;
 				this.adjustDiscount();
 				var obj = {
-					data: ReceiptPromotion.getDataFieldsAsObject()
+					data: PromotionItem.getDataFieldsAsObject()
 				};
-
-				ReceiptPromotion.sendJSON("../functions.php?action=updatereceiptpromo", obj)
+				obj.data.itemId = this.itemId.value; // PromotionItem.itemName.selectedAutocompleteData.id;
+				delete obj.data.itemName;
+				PromotionItem.sendJSON("../functions.php?action=updateitempromo", obj)
 					.then(function(response) {
 						if (response.status)
-							ReceiptPromotion.showSuccess(response.message);
+							PromotionItem.showSuccess(response.message);
 						else
-							ReceiptPromotion.showError(response.message);
-						ReceiptPromotion.previousFields = ReceiptPromotion.getDataFieldsAsObject();
+							PromotionItem.showError(response.message);
+						PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
 
 					}).catch(function(e) {
 						console.log(e)
 					});
 
 			};
-			ReceiptPromotion.deletePromotion = function(id) {
+			PromotionItem.deletePromotion = function(id) {
 
-				ReceiptPromotion.sendJSON("../functions.php?action=deletereceiptpromo&id=" + id, {})
+				PromotionItem.sendJSON("../functions.php?action=deleteitempromo&id=" + id, {})
 					.then(function(response) {
 						if (response.status) {
-							ReceiptPromotion.showSuccess(response.message);
+							PromotionItem.showSuccess(response.message);
 							eventStack.restoreState();
 						} else
-							ReceiptPromotion.showError(response.message);
-						ReceiptPromotion.previousFields = ReceiptPromotion.getDataFieldsAsObject();
+							PromotionItem.showError(response.message);
+						PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
 
 					}).catch(function(e) {
 						console.log(e)
