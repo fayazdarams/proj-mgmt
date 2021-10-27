@@ -1,13 +1,20 @@
 <?php
 include "user.php";
 date_default_timezone_set("Asia/Kolkata");
+$response = [
+	"status" => false,
+	"message" => ""
+];
 if (isset($_REQUEST["action"])) {
 	$action = $_REQUEST["action"];
 	//sleep(2);
 	$action = $_REQUEST["action"];
 
+
 	$u = new User(false);
-	if ($action == "login" || $action == "logout" || $action == "newuser" || $action == "forgotpassword" || $action == "verifypin" || $action == "resetpassword")
+
+	$defaultDbRequests = ["login", "logout", "newuser", "forgotpassword", "verifypin", "resetpassword", "updatepassword", "updatecontact"];
+	if (in_array($action, $defaultDbRequests))
 		$u->initConnection();
 	else if (!($u->initUserConnection())) {   // request from an unauth user
 		header("HTTP/1.0 404 Not Found");
@@ -19,713 +26,17 @@ if (isset($_REQUEST["action"])) {
 			//  echo  getUpdateQuery("accounts",$_REQUEST,array("action"),"id=5");
 			break;
 
-			///////////////////////////////////////////////////////  F O R G O T   P A S S W O R D /////////////////////////////////
-		case "forgotpassword":   /// Request
-			$userName = $_REQUEST['userName'];
-			$response = [
-				"success" => false,
-				"message" => "",
-				"pn" => "",
-				"un" => ""
-			];
-
-			$q = "select email,usernameEnc from auth where usernameEnc='" . hash("sha256", $userName) . "';";
-
-			if ($res = $u->rawQuery($q)) {
-				if (mysqli_num_rows($res) == 1) {
-					$row = mysqli_fetch_array($res, MYSQLI_ASSOC);
-					$pin = "5690";   //rand(111111,999999); //"5690";             // Generate a random pin
-
-					$header = "From:admin@billsoft.xyz \r\n";
-					// $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
-					$header .= "MIME-Version: 1.0\r\n";
-					$header .= "Content-type: text\r\n";
-					$message = "PIN: " . $pin;             /// 
-					//  mail($row['email'],"PASSWORD PIN",$message,$header);
-					$response["pn"] = hash("sha256", $pin . "mySalt");     /// u may add date instead of salt
-					$response["un"] = $row['usernameEnc'];
-					$response["success"] = true;
-					$response["message"] = "Enter the verification code sent to your Email address.";  //$row['email'];  
-				} else {
-					$response["message"] = "Username not found!";
-				}
-			} else
-				$response["message"] = $u->error();
-
-			echo json_encode($response);
-			break;
-
-			//////////////////////////////// V E R I F Y    P A S S W O R D //////////////////////////
-		case "verifypin":
-			$response = [
-				"success" => false,
-				"message" => "Error!"
-			];
-
-
-			$pn = $_REQUEST['pn'];  // hashed pin
-			$un = $_REQUEST['usernameEnc'];   // encrypted uname
-			$verificationCode = $_REQUEST['verificationCode'];
-			$verificationCode = hash("sha256", $verificationCode . "mySalt");
-			if (strcmp($verificationCode, $pn) == 0) {
-				$q = "select 1 from auth where usernameEnc='" . $un . "';";
-				if ($res = $u->rawQuery($q)) {
-					if (mysqli_num_rows($res)) {
-						$response["success"] = true;
-					} else {
-						$response["success"] = false;
-						// $response["message"]="Error"; 
-					}
-				} else
-					$response["success"] = false;
-			} else {
-				$response["message"] = "Invalid PIN";
-			}
-
-			echo json_encode($response);
-			break;
-			//////////////////////////////////////////////////////////////////////////////////////////
-		case "resetpassword":
-			$un = $_REQUEST['usernameEnc'];   // encrypted uname
-			$newPassword = $_REQUEST['newPassword'];
-			$confirmNewPassword = $_REQUEST['confirmNewPassword'];
-			$response = [
-				"success" => false,
-				"message" => "Error!"
-			];
-
-			$newPassword = hash("sha256", $newPassword);
-			$confirmNewPassword = hash("sha256", $confirmNewPassword);
-			if (strcmp($newPassword, $confirmNewPassword) == 0) {
-				$res = $u->rawQuery("SELECT 1 from auth where usernameEnc= '" . $un . "';");
-				if ($res && mysqli_num_rows($res) > 0) {
-					$q = "update auth set password= '" . $newPassword . "' where usernameEnc= '" . $un . "';";
-					if ($res = $u->rawQuery($q)) {
-						$response["success"] = true;
-						$response["message"] = "Passwords changed successfully!";
-					} else {
-						$response["success"] = false;
-					}
-				} else {
-					$response["message"] = "Err invalid session"; //  usernameEnc key changed
-				}
-			} else {
-				$response["message"] = "Passwords must be same!";
-			}
-
-			echo json_encode($response);
-			break;
-
-
-
-
-
-			////////////////////////////////////////////////////////////////////////
-
-
-
-		case "newsaledetails":
-			$vno = getNewSaleNumber($u);
-			echo '{"voucherNo":"' . $vno . '","date":"' . date("d/m/Y", time()) . ' ' . date("H:i", time()) . '"}';
-
-			break;
-		case "newpurchasedetails":
-			$vno = getNewPurchaseNumber($u);
-			echo '{"voucherNo":"' . $vno . '","date":"' . date("d/m/Y", time()) . ' ' . date("H:i", time()) . '"}';
-
-			break;
-
-
-
-			//////////////////////////////////////////////
-
-			/*
-    case "newsaledetails":
-     // $u->initConnection();
-       $rs=$u->rawQuery("SELECT concat(date_format(CURRENT_DATE,'%Y%m%d'),IFNULL(MAX(SUBSTR(id,9)),0)+1) from sales  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-         if($rs && mysqli_num_rows($rs)>0){
-            $row = mysqli_fetch_array($rs);
-             
-                $vno=$row[0];
-               
-         }
-         $rs=$u->rawQuery("SELECT DATE_FORMAT(CURRENT_TIMESTAMP,'%d/%m/%Y %h:%i') from dual");
-         if($rs && mysqli_num_rows($rs)>0){
-            $row = mysqli_fetch_array($rs);
-                $currentTime=$row[0];
-         }
-          echo '{"voucherNo":"' . $vno . '","date":"' . $currentTime . '"}';
-        //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
-        
-      break;
-      case "newpurchasedetails":
-         // $u->initConnection();
-           // $u->initConnection();
-       $rs=$u->rawQuery("SELECT concat(date_format(CURRENT_DATE,'%Y%m%d'),IFNULL(MAX(SUBSTR(id,9)),0)+1) from purchase  where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-       if($rs && mysqli_num_rows($rs)>0){
-          $row = mysqli_fetch_array($rs);
-           
-              $vno=$row[0];
-             
-       }
-       $rs=$u->rawQuery("SELECT DATE_FORMAT(CURRENT_TIMESTAMP,'%d/%m/%Y %h:%i') from dual");
-       if($rs && mysqli_num_rows($rs)>0){
-          $row = mysqli_fetch_array($rs);
-           
-              $currentTime=$row[0];
-       }
-        echo '{"voucherNo":"' . $vno . '","date":"' . $currentTime . '"}';
-*/
-			/*
-           $rs=$u->rawQuery("select MAX(id) from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-             if($rs && mysqli_num_rows($rs)>0){
-                $row = mysqli_fetch_array($rs);
-                 if($row && $row[0]>0){
-                    $vno=$row[0];
-                    $vno=substr($vno,8);
-                    $vno++;  
-                 }
-             }
-       
-            if(!isSet($vno))
-              $vno=date("Ymd",time()) . "1";
-             else 
-             $vno=date("Ymd",time()) . $vno;
-              echo '{"voucherNo":"' . $vno . '","date":"'. date("Y-m-d",time()).'T'.date("H:i",time()).'"}';
-            //select MAX(ID)  from sales where DATE_FORMAT(DATETIMESTAMP, '%Y%m%d') = CURRENT_DATE
-            */
-			break;
-
-
-		case "savesales":
-			$vno = getNewSaleNumber($u);
-			$sales = json_decode($_POST['sales']);
-			$sales->id = $vno;
-			$salesDetails = json_decode($_POST['salesDetails']);
-			$salesSundry = json_decode($_POST['salesSundry']);
-			$sales->dateTimestamp = date("Y-m-d H:i:s");
-			$err = false;
-			$q1 = "INSERT INTO sales VALUES";
-			$q1 .= getParams($sales) . ";";
-			// $q.=";";
-			$q2 = "INSERT INTO sales_detail VALUES";
-
-			$response = [
-				"status" => false,
-				"message" => "",
-				"vno" => $vno
-			];
-			$index = 0;
-			$str = "";
-			foreach ($salesDetails as $row) {
-				$row->transactionId = $vno;
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-			$q2 .= $str . ";";
-
-			$str = "INSERT INTO sales_sundry VALUES";
-			$index = 0;
-			foreach ($salesSundry  as $row) {
-				$row->transactionId = $vno;
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-			if ($index > 0)
-				$q3 = $str . "; ";
-
-			$u->autocommit(FALSE);
-			try {
-				$u->beginTransaction();
-				if (!$u->rawQuery($q1))
-					throw new Exception("Failed" . $u->error());
-				if (!$u->rawQuery($q2))
-					throw new Exception("Failed" . $u->error());
-				if (isset($q3))
-					$u->rawQuery($q3);
-				$u->commit();
-				$response["status"] = true;
-				$response["message"] = "Done!";
-				echo json_encode($response);
-			} catch (Exception $exception) {
-				$u->rollback();
-				$response["message"] = $exception->getMessage();  // EXCe
-				echo json_encode($response);
-			}
-
-			break;
-
-
-		case "updatesales":
-			$sales = json_decode($_POST['sales']);
-			$salesDetails = json_decode($_POST['salesDetails']);
-			$salesSundry = json_decode($_POST['salesSundry']);
-			$err = false;
-
-			$index = 0;
-			$salesDetailsDeleted = json_decode($_POST['salesDetailsDeleted']);
-			$salesDetailsDeletedCount = count((array)$salesDetailsDeleted);
-			if ($salesDetailsDeletedCount > 0)
-				$salesDetailsDeleted = "DELETE  FROM `sales_detail` WHERE serialNumber IN " . getParams($salesDetailsDeleted) . ";";
-
-			$str = "";
-			foreach ($salesDetails as $row) {
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-			$q = "
-          INSERT into `sales_detail` 
-               VALUES
-               $str
-            ON DUPLICATE KEY UPDATE
-         transactionId= VALUES(transactionId),
-         type = VALUES(type), 
-         itemId = VALUES(itemId),
-         promoId=  VALUES(promoId),
-         quantity =VALUES(quantity),
-         price = VALUES(price),
-         overridenAmount = VALUES(overridenAmount)
-
-         ;
-     ";
-			if ($index > 0)
-				$res = $u->rawQuery($q);
-			else
-				$res = true;
-
-			if ($res) {
-				$index = 0;
-				$str = "";
-				foreach ($salesSundry as $row) {
-					if ($index > 0)
-						$str .= ",";
-					$str .= getParams($row);
-					$index++;
-				}
-				$q = "
-            INSERT into `sales_sundry` 
-                  VALUES
-                  $str
-            ON DUPLICATE KEY UPDATE
-            transactionId= VALUES(transactionId),
-            type = VALUES(type), 
-            value = VALUES(value)
-            
-            ;
-         ";
-				if ($index > 0)
-					$res = $u->rawQuery($q);
-				else
-					$res = true;
-			}
-			if ($res && $salesDetailsDeletedCount > 0)
-				$res = $u->rawQuery($salesDetailsDeleted);
-			if ($res)
-				echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-
-			break;
-
-
-		case "transfersale":
-
-			$transactionId = $_REQUEST["vno"];
-			$accountId = $_REQUEST["accountId"];
-			$q = "update sales set accountId= '" . $accountId . "'  WHERE id ='" . $transactionId . "';";
-			$success = $u->rawQuery($q);
-			if (!$success) {
-				echo '{"success":false,"message":Bill Transfer failed"' . $u->error() . '"}';
-				return;
-			}
-			/*if (  ($ct=mysqli_affected_rows($u->getConnection()) ) )
-                       echo '{"success":true,"message":"Bill Transfer successfull"}';  
-         else
-                       echo '{"success":false,"message":"Bill Transfer failed" }';  
-         */
-			echo '{"success":true,"message":"Bill Transfer successfull"}';
-			break;
-
-		case "deletesale":
-			$rs = $u->rawQuery("DELETE FROM sales WHERE id = " . $_REQUEST["id"] . ";");
-			if ($rs)
-				echo '{"success":true,"message":"Deleted successfuly!"}';
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-			break;
-
-		case "deletesaledetail":
-			$rs = $u->rawQuery("DELETE FROM sales_detail WHERE serialNumber = " . $_REQUEST["serialNumber"] . ";");
-			if ($rs)
-				echo '{"success":true,"message":"Deleted successfuly!"}';
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-			break;
-
-
-
-		case "saveitempromo":
-			$str = getParams($_REQUEST);
-
-			// $u->initConnection();
-			$con = $u->getConnection();
-			$rs = mysqli_query($con, "INSERT INTO item_promotion VALUES$str");
-			if ($rs)
-				echo '{"success":true,"message":"Promotion added successfully!"}';
-			else
-				echo '{"success":false,"message":"' . mysqli_error($con) . '"}';
-			// $u->closeConnection();
-			break;
-
-		case "savereceiptpromo":
-			$str = getParams($_REQUEST);
-
-			// $u->initConnection();
-			$con = $u->getConnection();
-			$rs = mysqli_query($con, "INSERT INTO receipt_promotion VALUES$str");
-			if ($rs)
-				echo '{"success":true,"message":"Promotion added successfully!"}';
-			else
-				echo '{"success":false,"message":"' . mysqli_error($con) . '"}';
-			// $u->closeConnection();
-			break;
-		case "itemlistname":
-			$key = $_REQUEST["key"];
-			// $rs= $u->query("SELECT * from items where name LIKE '%$key%' ORDER BY name LIMIT 50;");
-
-			$rs = $u->query("SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
-         items.* FROM items LEFT JOIN   item_ledger 
-         ON items.id = item_ledger.itemId
-         where items.name LIKE  '%$key%' GROUP BY items.id ORDER BY items.name LIMIT 10;");
-			echo '{"values":' . $rs . '}';
-
-			break;
-
-		case "getsale":
-			$vno = $_REQUEST["vno"];
-			// DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-			// $party=$u->query("SELECT * FROM accounts WHERE ");
-			$sale = $u->rawQuery("SELECT  DATE_FORMAT(sales.dateTimestamp, '%d-%m-%Y') as date, sales.* FROM sales WHERE id=$vno");
-			if ($sale && $sale = mysqli_fetch_array($sale, MYSQLI_ASSOC)) {
-				$accountId = $sale["accountId"];
-				$party = $u->rawQuery("
-                  SELECT 
-                  IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
-                  IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
-                  IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
-                  accounts.* FROM accounts
-                  LEFT JOIN 
-                  account_ledger 
-                  ON accounts.id = account_ledger.accountId
-                  LEFT JOIN 
-                  lastpayment
-                  ON accounts.id=lastpayment.accountId    
-                  WHERE 
-                  accounts.id=$accountId");
-				if ($party && mysqli_num_rows($party) > 0)
-					$party = mysqli_fetch_array($party, MYSQLI_ASSOC);
-				$salesDetail = $u->query("
-                             
-                              SELECT units.unit as unitName,
-                              items.unitId as unit,
-                              items.name as name,
-                              items.printName as printName,
-                              sales_detail.quantity *  sales_detail.price as amount, 
-                              sales_detail.* 
-                              FROM sales_detail,items,units
-                               WHERE sales_detail.transactionId=$vno
-                               AND items.id=sales_detail.itemId AND items.unitId=units.id
-                              ;");
-
-				$salesSundry = $u->query("SELECT * FROM sales_sundry WHERE transactionId=$vno");
-
-				echo '{
-                      "party": ' . json_encode($party) . ',
-                      "sale": ' . json_encode($sale) . ',
-                      "salesDetail": ' . $salesDetail . ',
-                      "salesSundry": ' . $salesSundry . '        
-
-                  }';
-				// echo  var_dump($party);
-			}
-
-			break;
-
-		case "saleslist":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
-			$rs = $u->query("
-        select  
-        c.name 'Account Name',
-        DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
-        a.Id 'Vch/Bill No', 
-        b.quantity, b.overridenAmount,
-        ifnull(d.name,'?')'Item Name'
-        from 
-        sales a 
-        LEFT JOIN  sales_detail b
-        on a.id = b.transactionId
-        LEFT JOIN  accounts c 
-        on a.accountId=c.id
-        LEFT JOIN  items d
-        on b.itemid=d.id
-        where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d')  between  '$fromDate'
-        and   '$toDate' 
-        order by a.dateTimestamp desc, c.name, b.serialNumber;
-        ;");
-			echo  $rs;  // Array of objects
-			break;
-
-
-
-			/////////////////////////////////////////////////// P U R C H A S E //////////////////////////////////////////////////  
-
-		case "savepurchase":
-			$purchase = json_decode($_POST['purchase']);
-			$purchaseDetails = json_decode($_POST['purchaseDetails']);
-			$purchaseSundry = json_decode($_POST['purchaseSundry']);
-			$purchase->dateTimestamp = date("Y-m-d H:i:s");;
-			$err = false;
-			$q1 = "INSERT INTO purchase VALUES";
-			$q1 .= getParams($purchase) . ";";
-			// $q.=";";
-			$q2 = "INSERT INTO purchase_detail VALUES";
-			$index = 0;
-			$str = "";
-			foreach ($purchaseDetails as $row) {
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-			$q2 .= $str . ";";
-
-			$str = "INSERT INTO purchase_sundry VALUES";
-			$index = 0;
-			foreach ($purchaseSundry  as $row) {
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-			if ($index > 0)
-				$q3 = $str . "; ";
-
-			$u->autocommit(FALSE);
-			try {
-				$u->beginTransaction();
-				if (!$u->rawQuery($q1))
-					throw new Exception("Failed" . $u->error());
-				if (!$u->rawQuery($q2))
-					throw new Exception("Failed" . $u->error());
-				if (isset($q3))
-					$u->rawQuery($q3);
-				$u->commit();
-				echo json_encode('{"status":"true", "message":"Done!"}');
-			} catch (Exception $exception) {
-				$u->rollback();
-				echo json_encode('{"status":false, "message":"' . $exception->getMessage() . '"}');
-			}
-
-
-
-			break;
-
-
-		case "updatepurchase":
-			$purchase = json_decode($_POST['purchase']);
-			$purchaseDetails = json_decode($_POST['purchaseDetails']);
-			$purchaseSundry = json_decode($_POST['purchaseSundry']);
-			$err = false;
-
-			$purchaseDetailsDeleted = json_decode($_POST['purchaseDetailsDeleted']);
-			$purchaseDetailsDeletedCount = count((array)$purchaseDetailsDeleted);
-			if ($purchaseDetailsDeletedCount > 0)
-				$purchaseDetailsDeleted = "DELETE  FROM `purchase_detail` WHERE serialNumber IN " . getParams($purchaseDetailsDeleted) . ";";
-
-			$index = 0;
-			$str = "";
-			foreach ($purchaseDetails as $row) {
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-			$q = "
-    INSERT into `purchase_detail` 
-         VALUES
-         $str
-      ON DUPLICATE KEY UPDATE
-   transactionId= VALUES(transactionId),
-   type = VALUES(type), 
-   itemId = VALUES(itemId),
-   promoId=  VALUES(promoId),
-   quantity =VALUES(quantity),
-   price = VALUES(price),
-   overridenAmount = VALUES(overridenAmount)
-
-   ;
-";
-			if ($index > 0)
-				$res = $u->rawQuery($q);
-			else
-				$res = true;
-
-			if ($res) {
-				$index = 0;
-				$str = "";
-				foreach ($purchaseSundry as $row) {
-					if ($index > 0)
-						$str .= ",";
-					$str .= getParams($row);
-					$index++;
-				}
-				$q = "
-      INSERT into `purchase_sundry` 
-            VALUES
-            $str
-      ON DUPLICATE KEY UPDATE
-      transactionId= VALUES(transactionId),
-      type = VALUES(type), 
-      value = VALUES(value)
-      
-      ;
-   ";
-				if ($index > 0)
-					$res = $u->rawQuery($q);
-				else
-					$res = true;
-			}
-			if ($res && $purchaseDetailsDeletedCount > 0)
-				$res = $u->rawQuery($purchaseDetailsDeleted);
-			if ($res)
-				echo '{"success":true,"message":"Changes made successfully!"}';  //$str;
-			else
-				echo '{"success":false,"message":"' . $u->error() . $q . '"}';
-
-			break;
-
-		case "getpurchase":
-			$vno = $_REQUEST["vno"];
-			// DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-			// $party=$u->query("SELECT * FROM accounts WHERE ");
-			$purchase = $u->rawQuery("SELECT  DATE_FORMAT(purchase.dateTimestamp, '%d-%m-%Y') as date, purchase.* FROM purchase WHERE id=$vno");
-			if ($purchase && $purchase = mysqli_fetch_array($purchase, MYSQLI_ASSOC)) {
-				$accountId = $purchase["accountId"];
-				$party = $u->rawQuery("SELECT * FROM accounts WHERE id=$accountId");
-				if ($party && mysqli_num_rows($party) > 0)
-					$party = mysqli_fetch_array($party, MYSQLI_ASSOC);
-				$purchaseDetail = $u->query("
-                     
-                      SELECT units.unit as unitName,
-                      items.unitId as unit,
-                      items.name as name,
-                      purchase_detail.quantity *  purchase_detail.price as amount, 
-                      purchase_detail.* 
-                      FROM purchase_detail,items,units
-                       WHERE purchase_detail.transactionId=$vno
-                       AND items.id=purchase_detail.itemId AND items.unitId=units.id
-                      ;");
-
-				$purchaseSundry = $u->query("SELECT * FROM purchase_sundry WHERE transactionId=$vno");
-
-				echo '{
-              "party": ' . json_encode($party) . ',
-              "purchase": ' . json_encode($purchase) . ',
-              "purchaseDetail": ' . $purchaseDetail . ',
-              "purchaseSundry": ' . $purchaseSundry . '        
-
-          }';
-				// echo  var_dump($party);
-			}
-
-			break;
-		case "deletepurchase":
-			$rs = $u->rawQuery("DELETE FROM purchase WHERE id = " . $_REQUEST["id"] . ";");
-			if ($rs)
-				echo '{"success":true,"message":"Deleted successfuly!"}';
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-			break;
-
-		case "deletepurchasedetail":
-			$rs = $u->rawQuery("DELETE FROM purchase_detail WHERE serialNumber = " . $_REQUEST["serialNumber"] . ";");
-			if ($rs)
-				echo '{"success":true,"message":"Deleted successfuly!"}';
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-			break;
-
-		case "purchaselist":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
-			$q = "
-      select  
-      c.name 'Account Name',
-      DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
-      a.Id 'Vch/Bill No', 
-      b.quantity, b.price,
-      ifnull(d.name,'?')'Item Name'
-      from 
-      purchase a 
-      LEFT JOIN  purchase_detail b
-      on a.id = b.transactionId
-      LEFT JOIN  accounts c 
-      on a.accountId=c.id
-      LEFT JOIN  items d
-      on b.itemid=d.id
-      where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d') between  '$fromDate'
-      and   '$toDate'
-      order by a.dateTimestamp desc, c.name,b.serialNumber;";
-			$rs = $u->query($q);
-			echo  $rs;  // Array of objects
-			break;
-
-
-			///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-		case "accountdetails":
-
-			$rs = $u->query("SELECT * FROM accounts WHERE id=" . $_REQUEST["id"]);
-			echo  $rs;
-			break;
-
-
-		case "accountlistname":
-			$key = $_REQUEST["key"];       // SALE 6  , PURCHASE 7
-
-			//  if(!isSet($_REQUEST["type"]))
-			$q = "SELECT 
-         IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
-         IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
-         IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
-         accounts.* FROM accounts
-         LEFT JOIN 
-         account_ledger 
-         ON accounts.id = account_ledger.accountId
-         LEFT JOIN 
-         lastpayment
-         ON accounts.id=lastpayment.accountId    
-         WHERE accounts.name LIKE '%$key%' GROUP BY id ORDER BY accounts.name LIMIT 10";
-			$rs = $u->query($q);
-			// $rs= $u->query("SELECT * from accounts where name LIKE '%$key%' ORDER BY name LIMIT 10;"); 
-			echo '{"values":' . $rs . '}';
-			break;
-
+			////////////////////////////////////Start user switches//////////////////////////////
 		case "login":
 			//  $u->initConnection();   // 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
 			$msg = $u->loginWithUsernamePassword($_REQUEST['uname'], $_REQUEST['pswd']);
 			echo $msg;
 			break;
+
 		case "logout":
 			echo $u->logout();
 			break;
+
 		case "verifyusername":
 			//  $uname=$_REQUEST["uname"];      
 			//   $msg= $u->userNameExists($uname);
@@ -736,47 +47,22 @@ if (isset($_REQUEST["action"])) {
 			$data = $_REQUEST['data'];
 			$data["masterPassword"] = hash("sha256", "master1");
 			$data["validUpTo"] = date('Y-m-d H:i:s', strtotime("+30 days"));
-			// $data["storeNumber"]=("select IFNULL(max(storeNumber+1), 50000) AS storeNumber from auth where storeNumber >=50000");
 			$data["databaseUser"] = getenv("DEFAULT_DATABASE_USER");
 			$data["databasePassword"] = getenv("DEFAULT_DATABASE_PASSWORD");
 			$data["databaseName"] = "demo";
 			$data["databaseHost"] = getenv("DEFAULT_DATABASE_HOST");
 			$data["password"] = hash("sha256", $data["password"]);
 			$data["usernameEnc"] = hash("sha256", $data["userName"]);
-
-			//  echo var_dump($data);
-
-			//  $rs="";  
-			if ($rs = $u->rawQuery("select IFNULL ( (max(storeNumber) + 1 ) , 50000) AS storeNumber from auth where storeNumber >=50000;")) {
-				if (mysqli_num_rows($rs) > 0) {
-					$row = mysqli_fetch_array($rs, MYSQLI_ASSOC);
-					$data["storeNumber"] = $row["storeNumber"];
-				}
-			}
-			$vals = getParams($data);
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-			if ($u->rawQuery("INSERT INTO auth VALUES" . $vals . ";")) {
-				$response["success"] = true;
-				$response["message"] = "Account created successfully!";
+			$getStoreNumber = "SELECT IFNULL ( (max(storeNumber) + 1 ) , 50000) AS storeNumber from auth where storeNumber >=50000;";
+			$result = $u->queryObject($getStoreNumber);
+			if (is_array($result)) {
+				$data["storeNumber"] = $result[0]->storeNumber;
+				save($u, $data, "user", "auth");
 			} else {
-				if ($u->errno() == 1062)   //Duplicate Entry 
-				{
-					$response["success"] = false;
-					$response["message"] = "User already exists!!";
-				} else {
-					$response["success"] = false;
-					$response["message"] = $u->error();
-				}
+				$response["message"] = $response["message"] = "Query Failed! Error: " . $u->errno();
+				echo json_encode($response);
 			}
-			echo json_encode($response);
-
-
-
 			break;
-
 
 		case  'updatepassword':
 			// $id=$_COOKIE['usr_i'];
@@ -785,37 +71,667 @@ if (isset($_REQUEST["action"])) {
 			$newPassword = $_REQUEST["newPswd"];
 			$confirmPassword = $_REQUEST["confirmPswd"];
 			echo $u->updatePassword($masterpassword, $oldPassword, $newPassword, $confirmPassword);
-
 			break;
+
+		case "forgotpassword":   /// Request
+			$userName = $_REQUEST['userName'];
+			$userDetails = "SELECT email,usernameEnc from auth where usernameEnc='" . hash("sha256", $userName) . "';";
+			$result = $u->queryObject($userDetails);
+
+			if (is_array($result)) {
+				if (count($result) == 1) {
+					$pin = "5690";   //rand(111111,999999); //"5690";             // Generate a random pin
+					$header = "From:admin@billsoft.xyz \r\n";
+					// $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
+					$header .= "MIME-Version: 1.0\r\n";
+					$header .= "Content-type: text\r\n";
+					$message = "PIN: " . $pin;             /// 
+					//  mail($row['email'],"PASSWORD PIN",$message,$header);
+					$response["pn"] = hash("sha256", $pin . "mySalt");     /// u may add date instead of salt
+					$response["un"] = $result[0]->usernameEnc;
+					$response["status"] = true;
+					$response["message"] = "Enter the verification code sent to your Email address.";  //$row['email'];  
+				} else {
+					$response["message"] = "User not found!";
+				}
+			} else
+				$response["message"] = "Query Failed! Error: " . $u->errno();
+
+
+			echo json_encode($response);
+			break;
+
+		case "verifypin":
+			$pn = $_REQUEST['pn'];  // hashed pin
+			$un = $_REQUEST['usernameEnc'];   // encrypted uname
+			$verificationCode = $_REQUEST['verificationCode'];
+			$verificationCode = hash("sha256", $verificationCode . "mySalt");
+			if (strcmp($verificationCode, $pn) == 0) {
+				$findUser = "SELECT 1 from auth where usernameEnc='" . $un . "';";
+				$result = $u->queryObject($findUser);
+
+				if (is_array($result)) {
+					if (count($result) == 1) {
+						$response["status"] = true;
+						$response["message"] = "Pin Ok";
+					} else
+						$response["message"] = "User not found!";
+				} else
+					$response["message"] = "Query Failed! Error: " . $u->errno();
+			} else {
+				$response["message"] = "Invalid PIN";
+			}
+			echo json_encode($response);
+			break;
+
+		case "resetpassword":
+			$un = $_REQUEST['usernameEnc'];   // encrypted uname
+			$newPassword = $_REQUEST['newPassword'];
+			$confirmNewPassword = $_REQUEST['confirmNewPassword'];
+			$newPassword = hash("sha256", $newPassword);
+			$confirmNewPassword = hash("sha256", $confirmNewPassword);
+			if (strcmp($newPassword, $confirmNewPassword) == 0) {
+				$findUser = "SELECT 1 from auth where usernameEnc='" . $un . "';";
+				$result = $u->queryObject($findUser);
+				if (is_array($result)) {
+					if (count($result) == 1) {
+						$updateAuth = "UPDATE auth set password= '$newPassword' where usernameEnc= '$un';";
+						if ($u->rawQuery($updateAuth)) {
+							$response["status"] = true;
+							$response["message"] = "Passwords reset successfully!";
+						} else
+							$response["message"] = "Updation of password Failed! Error: " . $u->errno();
+					} else
+						$response["message"] = "User not found!"; //  usernameEnc key changed
+				} else
+					$response["message"] = "Query Failed! Error: " . $u->errno();
+			} else {
+				$response["message"] = "Passwords must be same!";
+			}
+			echo json_encode($response);
+			break;
+
 		case 'updatecontact':
 			$storeName = $_REQUEST["storeName"];
 			$email = $_REQUEST["email"];
 			$contact = $_REQUEST["contact"];
 			$whatsApp = $_REQUEST["whatsApp"];
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
 			$id = $_COOKIE['usr_i'];
 			$id = User::decrypt($id);
-			$q = "UPDATE auth SET 
-        storeName='$storeName' , 
-        email='$email' ,
-        mobile='$contact' ,
-        whatsApp='$whatsApp' WHERE id='$id'; ";
-			if ($res = $u->rawQuery($q)) {
-				$response["success"] = true;
-				$response["message"] = "Contacts updated successfully!";
+			$updateAuth = "UPDATE auth SET storeName='$storeName', email='$email', mobile='$contact', whatsApp='$whatsApp' WHERE id='$id';";
+			if ($u->rawQuery($updateAuth)) {
+				$response["status"] = true;
+				$response["message"] = "Contact updated successfully!";
 			} else {
-				$response["success"] = false;
-				$response["message"] = $u->error();
+				$response["message"] = "Updation of contact failed! Error: " . $u->errno();
 			}
 			echo json_encode($response);
 			break;
-		case "backupslist":
-			echo  $u->query("SELECT * FROM backups ORDER BY date DESC;");
+
+
+			////////////////////////////////////Start save switches//////////////////////////////
+		case "saveitem":
+			$data = $_REQUEST['data'];
+			save($u, $data, "item", "items");
+			break;
+
+		case "saveitempromo":
+			$data = $_REQUEST['data'];
+			save($u, $data, "item promotion", "item_promotion");
+			break;
+
+		case "savegrouppromo":
+			$data = $_REQUEST['data'];
+			save($u, $data, "group promotion", "group_promotion");
+			break;
+
+		case "savereceiptpromo":
+			$data = $_REQUEST['data'];
+			save($u, $data, "receipt promotion", "receipt_promotion");
+			break;
+
+		case "saveaccount":
+			$data = $_REQUEST['data'];
+			save($u, $data, "account", "accounts");
+			break;
+
+		case "savesale":
+		case "savepurchase":
+			$master = json_decode($_POST['master']);
+			$details = json_decode($_POST['details']);
+			$sundry = json_decode($_POST['sundry']);
+			$master->dateTimestamp = date("Y-m-d H:i:s");
+			$isSale = ($action == "savesale");
+			$response = $isSale ? getNewSaleNumber($u) : getNewPurchaseNumber($u);
+			if (!$response["status"])
+				echo  json_encode($response);
+			else {
+				$master->id = $response["vchrNo"];
+				($isSale ? saveSale($u, $master, $details, $sundry) : savePurchase($u, $master, $details, $sundry));
+			}
 
 			break;
+
+		case "savereceipt":
+		case "savepayment":
+			$data = json_decode($_POST['data']);
+			if ($action == "savereceipt")
+				saveReceipt($u, $data);
+			else
+				savePayment($u, $data);
+			break;
+
+			////////////////////////////////////Start update switches//////////////////////////////
+
+		case "updateitem":
+			$data = $_REQUEST['data'];
+			update($u, $data, "item", "items");
+			break;
+		case "updateitempromo":
+			$data = $_REQUEST['data'];
+			update($u, $data, "item promotion", "item_promotion");
+			break;
+
+		case "updategrouppromo":
+			$data = $_REQUEST['data'];
+			update($u, $data, "group promotion", "group_promotion");
+			break;
+
+		case "updatereceiptpromo":
+			$data = $_REQUEST['data'];
+			update($u, $data, "receipt promotion", "receipt_promotion");
+			break;
+
+		case "updateaccount":
+			$data = $_REQUEST['data'];
+			update($u, $data, "account", "accounts");
+			break;
+
+		case "updatesale":
+		case "updatepurchase":
+			$master = json_decode($_POST['master']);
+			$details = json_decode($_POST['details']);
+			$sundry = json_decode($_POST['sundry']);
+			$detailsDeleted = json_decode($_POST['detailsDeleted']);
+			$sundryDeleted = json_decode($_POST['sundryDeleted']);
+			//$master->dateTimestamp = date("Y-m-d H:i:s");
+			if ($action == "updatesale")
+				updateSale($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted);
+			else
+				updatePurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted);
+			break;
+
+		case "transfersale":
+		case "transferpurchase":
+			$transactionId = $_REQUEST["id"];
+			$accountId = $_REQUEST["accountId"];
+			if ($action == "transfersale")
+				transferSale($u, $accountId, $transactionId);
+			else
+				transferPurchase($u, $accountId, $transactionId);
+			break;
+
+		case "updatereceipt":
+		case "updatepayment":
+			$data = json_decode($_POST['data']);
+			if ($action == "updatereceipt")
+				updateReceipt($u, $data);
+			else
+				updatePayment($u, $data);
+			break;
+
+		case "updatekeyconfiguration":
+			$data = $_REQUEST['data'];
+			updateMultipleRows($u,  $data, "key configuration", "key_configuration");
+			break;
+
+		case "updateoptions":
+			$data = $_REQUEST['data'];
+			updateMultipleRows($u,  $data, "options", "options");
+			break;
+
+
+			////////////////////////////////////Start delete switches//////////////////////////////
+
+		case "deleteitem":
+			delete($u, $_REQUEST['id'], "item", "items");
+			break;
+
+		case "deleteitempromo":
+			delete($u, $_REQUEST['id'], "item promotion", "item_promotion");
+			break;
+
+		case "deletegrouppromo":
+			delete($u, $_REQUEST['id'], "group promotion", "group_promotion");
+			break;
+
+		case "deletereceiptpromo":
+			delete($u, $_REQUEST['id'], "receipt promotion", "receipt_promotion");
+			break;
+
+		case "deleteaccount":
+			delete($u, $_REQUEST['id'], "account", "accounts");
+			break;
+
+		case "deletesale":
+			delete($u, $_REQUEST['id'], "sale", "sales");
+			break;
+
+		case "deletepurchase":
+			delete($u, $_REQUEST['id'], "purchase", "purchase");
+			break;
+
+		case "deletereceipt":
+			delete($u, $_REQUEST['id'], "receipt", "receipts");
+			break;
+
+		case "deletepayment":
+			delete($u, $_REQUEST['id'], "payment", "payments");
+			break;
+
+			////////////////////////////////////Start get switches//////////////////////////////
+
+		case "getitemdetails":
+
+			if (isset($_REQUEST["id"]))
+				$getItemDetails = "SELECT * FROM items WHERE id=$_REQUEST[id] ORDER BY Name; ";
+			else
+				$getItemDetails = "SELECT * FROM items ORDER BY Name; ";
+
+			$data = $u->queryObject($getItemDetails);
+
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["itemDetails"] = $data;
+				if (isset($_REQUEST["id"])) // We are expecting only one record
+				{
+					if (count($data) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($data) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Item does not exist";
+					}
+				}
+			} else
+				$response["message"] = "Query for Item Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+		case "getitemlistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
+			$response["values"] = [];
+			$getItem = "SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
+			items.* FROM items LEFT JOIN   item_ledger 
+			ON items.id = item_ledger.itemId
+			where items.name LIKE  '%$_REQUEST[key]%' GROUP BY items.id ORDER BY items.name LIMIT 10;";
+			$data = $u->queryObject($getItem);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["values"] = $data;
+			} else
+				$response["message"] = "Query for Items Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+
+		case "getitemledger":
+			if (isset($_REQUEST["id"])) {
+				$getItemDetails = "SELECT * FROM items WHERE id=$_REQUEST[id];";
+				$getItemLedger = "SELECT accounts.name AS party, item_ledger.* FROM item_ledger,accounts  WHERE accounts.id=item_ledger.accountId AND item_ledger.itemId=$_REQUEST[id];";
+
+				$itemDetails = $u->queryObject($getItemDetails);
+				if (is_array($itemDetails)) {
+					if (count($itemDetails) > 1)  // We are expecting only one record
+						$response["message"] = "Query returned too many rows ";
+					elseif (count($itemDetails) < 1)
+						$response["message"] = "Item does not exist";
+					else {
+						$response["itemDetails"] = $itemDetails;
+						$itemLedger = $u->queryObject($getItemLedger);
+						if (is_array($itemLedger)) {
+							$response["status"] = true;
+							$response["itemLedger"] = $itemLedger;
+						} else
+							$response["message"] = "Query for Item Ledger Failed! Error: " . $u->errno();
+					}
+				} else
+					$response["message"] = "Query for Item Failed! Error: " . $u->errno();
+			} else
+				$response["message"] = "Item is not specified!";
+
+			echo json_encode($response);
+			break;
+
+
+		case "getgrouplistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
+			$response["values"] = [];
+			$getItem = "SELECT  a.id,a.name FROM groups a, group_items b
+					where a.id=b.groupId and a.name LIKE  '%$_REQUEST[key]%' ORDER BY a.name LIMIT 10;";
+			$data = $u->queryObject($getItem);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["values"] = $data;
+			} else
+				$response["message"] = "Query for groups Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+		case "getitempromotions":
+			$getItemPromotion = "SELECT a.*
+			,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
+			,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
+			,b.name 'itemName'
+			FROM item_promotion a
+			left join items b
+			on a.itemid=b.id ";
+
+			if (isset($_REQUEST["id"]))
+				$getItemPromotion .=  " WHERE a.id=$_REQUEST[id];";
+			else
+				$getItemPromotion .=  " ORDER BY a.validFrom desc;";
+
+			$data = $u->queryObject($getItemPromotion);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["data"] = $data;
+				if (isset($_REQUEST["id"])) // We are expecting only one record
+				{
+					if (count($data) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($data) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Promotion does not exist";
+					}
+				}
+			} else
+				$response["message"] = "Query for Item Promotion Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+
+		case "getgrouppromotions":
+			$getGroupPromotion = "SELECT a.*
+				,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
+				,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
+				,b.name
+				FROM group_promotion a
+				left join groups b
+				on a.groupid=b.id ";
+
+			if (isset($_REQUEST["id"]))
+				$getGroupPromotion .=  " WHERE a.id=$_REQUEST[id];";
+			else
+				$getGroupPromotion .=  " ORDER BY a.validFrom desc;";
+
+			$data = $u->queryObject($getGroupPromotion);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["data"] = $data;
+				if (isset($_REQUEST["id"])) // We are expecting only one record
+				{
+					if (count($data) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($data) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Promotion does not exist";
+					}
+				}
+			} else
+				$response["message"] = $getGroupPromotion . "Query for Group Promotion Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+
+		case "getreceiptpromotions":
+			$getReceiptPromotion = "SELECT a.*
+					,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
+					,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
+					FROM receipt_promotion a";
+
+			if (isset($_REQUEST["id"]))
+				$getReceiptPromotion .=  " WHERE a.id=$_REQUEST[id];";
+			else
+				$getReceiptPromotion .=  " ORDER BY a.validFrom desc;";
+
+			$data = $u->queryObject($getReceiptPromotion);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["data"] = $data;
+				if (isset($_REQUEST["id"])) // We are expecting only one record
+				{
+					if (count($data) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($data) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Promotion does not exist";
+					}
+				}
+			} else
+				$response["message"] = "Query for Receipt Promotion Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+
+		case "getaccountdetails":
+
+			if (isset($_REQUEST["id"]))
+				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
+			else
+				$getAccountDetails = "SELECT * FROM accounts;";
+			$data = $u->queryObject($getAccountDetails);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["accountDetails"] = $data;
+				if (isset($_REQUEST["Id"])) // We are expecting only one record
+				{
+					if (count($data) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($data) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Account does not exist";
+					}
+				}
+			} else
+				$response["message"] = "Query for Account Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+		case "getaccountlistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
+			$response["values"] = [];
+			$getAccount = "SELECT 
+         IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
+         IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
+         IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
+         accounts.* FROM accounts
+         LEFT JOIN 
+         account_ledger 
+         ON accounts.id = account_ledger.accountId
+         LEFT JOIN 
+         lastpayment
+         ON accounts.id=lastpayment.accountId    
+         WHERE accounts.name LIKE '%$_REQUEST[key]%' GROUP BY id ORDER BY accounts.name LIMIT 10";
+			$data = $u->queryObject($getAccount);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["values"] = $data;
+			} else
+				$response["message"] = "Query for Accounts Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+		case "getaccountledger":
+			if (isset($_REQUEST["id"])) {
+				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
+				$getAccountLedger = "SELECT * FROM account_ledger WHERE accountId=$_REQUEST[id] ORDER BY date ASC;";
+				$accountDetails = $u->queryObject($getAccountDetails);
+				if (is_array($accountDetails)) {
+					if (count($accountDetails) > 1)  // We are expecting only one record
+						$response["message"] = "Query returned too many rows ";
+					elseif (count($accountDetails) < 1)
+						$response["message"] = "Account does not exist";
+					else {
+						$response["party"] = $accountDetails;
+						$accountLedger = $u->queryObject($getAccountLedger);
+						if (is_array($accountLedger)) {
+							$response["status"] = true;
+							$response["accountLedger"] = $accountLedger;
+						} else
+							$response["message"] = "Query for Account Ledger Failed! Error: " . $u->errno();
+					}
+				} else
+					$response["message"] = "Query for Account Failed! Error: " . $u->errno();
+			} else
+				$response["message"] = "Account is not specified!";
+			echo json_encode($response);
+			break;
+
+		case "getsale":
+			$transactionId = $_REQUEST["id"];
+			getSale($u, $transactionId);
+			break;
+
+		case "getpurchase":
+			$transactionId = $_REQUEST["id"];
+			getPurchase($u, $transactionId);
+			break;
+
+		case "getsaleslist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			saleList($u, $fromDate, $toDate);
+			break;
+
+		case "getnewsaledetails":
+		case "getnewpurchasedetails":
+			$response = ($action == "getnewsaledetails" ? getNewSaleNumber($u) : getNewPurchaseNumber($u));
+			$response["date"] = date("d/m/Y", time());
+			echo json_encode($response);
+			break;
+
+		case "getpurchaselist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			purchaseList($u, $fromDate, $toDate);
+			break;
+
+		case "getreceipt":
+			if (isset($_REQUEST["id"]))
+				getReceipt($u, "a.id=$_REQUEST[id]");
+			else if (isset($_REQUEST["accountId"]))
+				getReceipt($u, "accountId=$_REQUEST[accountId]");
+			else if (isset($_REQUEST["from"]) && isset($_REQUEST["to"]))
+				getReceipt($u, "DATE_FORMAT(transactionDate, '%Y-%m-%d')   between  '$_REQUEST[from]'	and  '$_REQUEST[to]'");
+			else {
+				$response["message"] = "Invalid Request";
+				echo json_encode($response);
+			}
+			break;
+
+		case "getpayment":
+			if (isset($_REQUEST["id"]))
+				getPayment($u, "a.id=$_REQUEST[id]");
+			else if (isset($_REQUEST["accountId"]))
+				getPayment($u, "accountId=$_REQUEST[accountId]");
+			else if (isset($_REQUEST["from"]) && isset($_REQUEST["to"]))
+				getPayment($u, "DATE_FORMAT(transactionDate, '%Y-%m-%d')   between  '$_REQUEST[from]'	and  '$_REQUEST[to]'");
+			else {
+				$response["message"] = "Invalid Request";
+				echo json_encode($response);
+			}
+			break;
+
+		case "gettransactionslist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$getTransactionList = "SELECT accounts.name AS name, transactions.* 
+					from transactions 
+					left join accounts 
+					ON transactions .accountid = accounts.id
+					where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
+					and   '$toDate' 
+					order by transactions.Date ASC,transactions.accountid;";
+
+			$transactionlist = $u->queryObject($getTransactionList);
+			if (is_array($transactionlist)) {
+				$response["status"] = true;
+				$response["data"] = $transactionlist;
+			} else
+				$response["message"] = "Query for Accounts Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+
+		case "getsettings":
+
+			$getKeys = "SELECT * FROM key_configuration;";
+			$keys = $u->queryObject($getKeys);
+			setData($u, "keyConfiguration", $keys);
+
+			$getBackups = "SELECT * FROM backups ORDER BY date DESC;";
+			$backups = $u->queryObject($getBackups);
+			setData($u, "backups", $backups);
+
+			$getOptions = "SELECT * FROM options;";
+			$options = $u->queryObject($getOptions);
+			setData($u, "options", $options);
+
+			echo json_encode($response);
+			break;
+
+
+			////////////////////////////////////Start miscellaneous switches//////////////////////////////
+
+		case "init":
+			if ($_REQUEST["days"] >= 0) // 0 Delete all records except of today
+			{
+				$deleteSale = "DELETE from sales where datetimestamp <  DATE_SUB(CURDATE(), INTERVAL " . $_REQUEST["days"] . " DAY) and exists ( SELECT 1 from accounts where upper(name)='CASH' and id=sales.accountId );";
+				if ($u->rawQuery($deleteSale)) {
+					$response["status"] = true;
+					$response["message"] = mysqli_affected_rows($u->getConnection()) . " rows deleted!";
+				} else
+					$response["message"] = "Deletion of sales failed! Error: " . $u->errno();
+			} else {
+				$response["message"] = "Deletion not executed.";
+			}
+			echo json_encode($response);;
+			break;
+
+		case "dashboardinfo":
+
+			$getAccountCount = "SELECT count(*) accountCount FROM accounts;";
+			$accountCount = $u->queryObject($getAccountCount);
+			setData($u, "accounts", $accountCount);
+
+			$getProductCount = "SELECT count(*) productCount from items;";
+			$productCount = $u->queryObject($getProductCount);
+			setData($u, "products", $productCount);
+
+			$getSales = "SELECT IFNULL(ceil(SUM(amount)),0) salesAmount, count(*) salesCount from sales	where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+			$sales = $u->queryObject($getSales);
+			setData($u, "sales", $sales);
+
+			$getPurchase = "SELECT IFNULL(ceil(SUM(amount)),0) purchaseAmount, count(*) purchaseCount from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+			$purchase = $u->queryObject($getPurchase);
+			setData($u, "purchase", $purchase);
+
+			$getReceipts = "SELECT case  when mode = 0 then 'Cash'   when mode = 1 then 'Bank' when mode = 2 then 'Cheque'  when mode = 3 then 'Waived Off' end as 'mode',sum( ceil(amount) ) amount,count(*) count from   
+			receipts  where DATE_FORMAT(transactionDate, '%Y%m%d') = CURRENT_DATE  group by mode;";
+			$receipts = $u->queryObject($getReceipts);
+			setData($u, "receipts", $receipts);
+
+			$getPayments = "SELECT case when mode = 0 then 'Cash'   when mode = 1 then 'Bank' when mode = 2 then 'Cheque'  when mode = 3 then 'Waived Off' end as 'mode',sum( ceil(amount) ) amount,count(*) count from 
+			payments  where DATE_FORMAT(transactionDate, '%Y%m%d') = CURRENT_DATE  group by mode;";
+			$payments = $u->queryObject($getPayments);
+			setData($u, "payments", $payments);
+
+			echo json_encode($response);
+			break;
+
+
 		case "downloadfile":
 			$path = $_REQUEST["link"];  //"backups/my.zip";
 			$fileName = basename($path);
@@ -823,760 +739,10 @@ if (isset($_REQUEST["action"])) {
 			header("Content-Transfer-Encoding: Binary");
 			header('Content-disposition: attachment; filename="file.gzip"');
 			header("fileName:$fileName");
-			// echo "path:" . $path;
-			echo readfile($path);
-
-			break;
-
-		case "getallitems":
-			echo $u->getAllItems();
-			break;
-
-		case "itemdetails":
-
-			$rs = $u->query("SELECT * FROM items WHERE id=" . $_REQUEST["id"]);
-			echo  $rs;
-			break;
-
-
-			///////////////////////////////////////////////// R E C E I P T /////////////////////////////////////////////////////
-
-
-		case "savereceipt":
-			$receipt = json_decode($_POST['receiptData']);
-			// echo  $salesDetails[0]->;
-			$str = "";
-			$next = 0;
-
-			foreach ($receipt as $row) //Preparing In Clause Here
-			{
-				if ($next)
-					$str .= ",";
-				if (strtotime($row->receiptDate) != strtotime(date("Y-m-d", time()))) {
-					$str .= " concat($row->accountId,DATE_FORMAT('$row->receiptDate','%d/%m/%Y')) ";
-					$next = 1;
-				}
-			}
-			$err = false;
-			$index = 0;
-			$rs = [];
-
-			if (strlen($str)) {
-				$select = "select a.accountid accountId,  a.date date
-         from 
-         (select accountId, max(receiptdate) date from receipts";
-				$where = " where concat(accountid,DATE_FORMAT(receiptdate, '%d/%m/%Y') )";
-				$in = " in( " . $str . ")";
-				$groupby = "  group by accountId,DATE_FORMAT(receiptdate, '%d/%m/%Y') ) a ";
-				$orderby = "order by a.accountId,a.date;";
-				$q = $select . $where . $in . $groupby . $orderby;
-				$rs = json_decode($u->query($q)); // We have no mechanisim for now to check if the query failed.
-
-			}
-			// echo var_dump($q);
-
-
-
-			$str = "";
-			$found = false;
-			$prevaccountId = -1;
-			$prevreceiptDate = -1;
-			$addsecondsintoday = 0;
-			$addsecondsinmaxdate = 0;
-			foreach ($receipt as $row) //Read All receipts 
-			{
-				$accountId = $row->accountId;
-				$receiptDate = strtotime($row->receiptDate);
-				if ($receiptDate == strtotime(date("Y-m-d", time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->receiptDate
-				{
-					$addsecondsinmaxdate = 0; // Reset $addsecondsinmaxdate
-					if ($accountId != $prevaccountId) {
-						$prevaccountId = $accountId;
-						$addsecondsintoday = 0;
-					}
-					$addsecondsintoday++;
-					$row->receiptDate = date("Y-m-d H:i:s", time() + $addsecondsintoday);
-				} else // //The receipt was received earlier but is recorded today -- There is no time in $row->receiptDate
-				{
-
-					$addsecondsintoday = 0;  // Reset $addsecondsintoday
-					foreach ($rs as $r) // Is there  an entry of this account with same date
-					{
-						$maxDate = strtotime(explode(" ", $r->date)[0]);
-
-						if ($r->accountId == $accountId && $maxDate == $receiptDate) {
-							if ($prevaccountId !=  $accountId) {
-								$addsecondsinmaxdate = 0;
-								$prevaccountId =  $accountId;
-							} else if (($prevreceiptDate !=  $receiptDate)) {
-								$addsecondsinmaxdate = 0;
-								$prevreceiptDate =  $receiptDate;
-							}
-							$addsecondsinmaxdate++;
-							$row->receiptDate = date("Y-m-d H:i:s", strtotime($r->date) + $addsecondsinmaxdate);
-							$found = true;
-							// Break the loop here
-						}
-					}
-					if (!$found) // No entry is found in the receipts table for this customer on this date
-					{
-
-						if ($prevaccountId !=  $accountId) {
-							$addsecondsinmaxdate = 0;
-							$prevaccountId =  $accountId;
-							$prevreceiptDate =  $receiptDate;
-						} else if (($prevreceiptDate !=  $receiptDate)) {
-							$addsecondsinmaxdate = 0;
-							$prevreceiptDate =  $receiptDate;
-						}
-						$addsecondsinmaxdate++;
-						$row->receiptDate = date("Y-m-d H:i:s", strtotime($row->receiptDate) + (22 * 60 * 60) + $addsecondsinmaxdate);
-					}
-				}
-				$found = false;
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			} // All receipts are read and time added
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-
-			if (!$u->rawQuery("INSERT INTO receipts VALUES$str;")) {
-				$response["success"] = false;
-				$response["message"] = $u->error();
-			} else {
-				$response["success"] = true;
-				$response["message"] = "Done..!";
-			}
-			echo json_encode($response);
-
-			break;
-
-
-
-
-		case "getreceipt":
-			//getreceipt&vno
-			echo $u->query("SELECT accounts.name accountName,receipts.* FROM receipts,accounts WHERE accounts.id=receipts.accountId AND  vchrNo=" . $_REQUEST["vchrNo"]);
-			break;
-
-		case "updatereceipt":
-			$receipt = json_decode($_POST['receiptData']);
-			$vchrNo = $receipt->vchrNo;
-			$q =  getUpdateQuery("receipts", (array)$receipt, array("vchrNo", "accountId"), "vchrNo=$vchrNo");
-
-			$rs = $u->rawQuery("$q");
-			if (!$rs)
-				echo json_encode('{"success":false, "message":"' . $u->error() . '"}');
-			else
-				echo json_encode('{"success":true, "message":"Done!"}');
-
-			break;
-
-		case "getreceipts":
-			$accountId = $_REQUEST["accountId"];
-			// DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-			$receipt = $u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
-         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque'  end as 'mode', amount 'amount', remarks 'remarks' 
-         from  receipts a  WHERE accountId =$accountId");
-			if ($receipt) {
-				$party = $u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
-				if ($party && mysqli_num_rows($party) > 0)
-					$party = mysqli_fetch_array($party, MYSQLI_ASSOC);
-				echo '{
-                      "party": ' . json_encode($party) . ',
-                      "receipt": ' . $receipt . '
-                     }';
-			}
-			break;
-
-		case "deletereceipt":
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-			if ($u->rawQuery("DELETE FROM receipts WHERE vchrNo   = " . $_REQUEST["vchrNo"] . ";")) {
-				$response["success"] = true;
-				$response["message"] = "Receipt deleted successfuly!";
-			} else {
-				$response["success"] = false;
-				$response["message"] = $u->error();
-			}
-			echo json_encode($response);
-			break;
-
-		case "receiptsingleentrylist":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
-
-			$rs = $u->query("
-         select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.receiptDate, '%d/%m/%Y') 'receiptDate',
-         case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
-         from  receipts a 
-         left join accounts b 
-         ON a.accountid = b.id
-         where  DATE_FORMAT(a.receiptDate, '%Y-%m-%d')   between  '$fromDate'
-         and   '$toDate' 
-         order by a.receiptDate desc,a.accountid ;");
-			echo  $rs;  // Array of objects
-			break;
-
-
-
-
-
-
-
-			///////////////////////////////////////// P A Y M E N T S //////////////////////////////////////////////         
-		case "getpayment":
-			echo $u->query("SELECT accounts.name accountName,payments.* FROM payments,accounts WHERE accounts.id=payments.accountId AND  vchrNo=" . $_REQUEST["vchrNo"]);
-			break;
-
-
-		case "getpayments":
-			$accountId = $_REQUEST["accountId"];
-			// DATE_FORMAT(b.dateTimestamp, '%d-%m-%Y')
-			$payment = $u->query(" select DATE_FORMAT(a.entryDate, '%d/%m/%Y') 'entryDate' , DATE_FORMAT(a.paymentdate, '%d/%m/%Y') 'paymentDate',
-            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
-            from  payments a  WHERE accountId =$accountId");
-			if ($payment) {
-				$party = $u->rawQuery("SELECT printName,address,mobile FROM accounts WHERE id=$accountId");
-				if ($party && mysqli_num_rows($party) > 0)
-					$party = mysqli_fetch_array($party, MYSQLI_ASSOC);
-				echo '{
-                         "party": ' . json_encode($party) . ',
-                         "payment": ' . $payment . '
-                        }';
-			}
-			break;
-
-		case "paymentsingleentrylist":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
-
-			$rs = $u->query("
-            select  a.vchrNo 'vchrNo',a.accountId 'accountId', b.name 'Name',  DATE_FORMAT(a.paymentDate, '%d/%m/%Y') 'paymentDate',
-            case  when a.mode = 0 then 'Cash'   when a.mode = 1 then 'Bank' when a.mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode', amount 'amount', remarks 'remarks' 
-            from  payments a 
-            left join  accounts  b
-            ON a.accountId=b.id
-            where   DATE_FORMAT(a.paymentDate, '%Y-%m-%d')  between  '$fromDate' 
-            and   '$toDate' 
-            order by a.paymentDate desc,a.accountid ;
-           ");
-			echo  $rs;  // Array of objects
-			break;
-
-
-
-		case "deletepayment":
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-			if ($u->rawQuery("DELETE FROM payments WHERE vchrNo   = " . $_REQUEST["vchrNo"] . ";")) {
-				$response["success"] = true;
-				$response["message"] = "Payment deleted successfuly!";
-			} else {
-				$response["success"] = false;
-				$response["message"] = $u->error();
-			}
-			echo json_encode($response);
-
-			break;
-
-			/////////////////////////////////// A C C O U N T //////////////////////////////////////////////////////////
-		case "saveaccount":
-			$data = $_REQUEST['data'];
-			$str = getParams($data);
-			$rs = $u->rawQuery("INSERT INTO accounts VALUES$str");
-			if ($rs)
-				echo '{"success":true,"message":"Account added successfully!"}';
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-			break;
-
-		case "deleteaccount":
-			$rs = $u->rawQuery("DELETE FROM accounts WHERE id = " . $_REQUEST["id"] . ";");
-			if ($rs)
-				echo '{"success":true,"message":"Account deleted successfuly!"}';
-			else
-				echo '{"success":false,"message":"' . $u->error() . '"}';
-			break;
-
-		case "updateaccount":
-			$data = $_REQUEST['data'];
-			$id = $data["id"];
-			$name = $data["name"];
-			$q =  getUpdateQuery("accounts", $data, array("action", "id"), "id=$id");
-
-			$rs = $u->rawQuery("SELECT 1 FROM accounts WHERE name LIKE '$name' AND id != $id;");
-			if (mysqli_num_rows($rs) > 0) {
-				echo '{"success":false,"message":"An Account with the same name already exists!"}';
-			} else {
-				$rs = $u->rawQuery("$q");
-				if ($rs)
-					echo '{"success":true,"message":"Account updated successfuly!"}';
-				else {
-					$err = mysqli_error($u->getConnection());
-					echo "{'success':false,'message':'$err'}";
-				}
-			}
-
-
-			break;
-			/*               
-      case "accountlistname":
-         $key= $_REQUEST["key"];       // SALE 6  , PURCHASE 7
-         if(!isSet($_REQUEST["type"]))
-         $rs= $u->query("SELECT * from accounts where name LIKE '$key%';");
-         else{
-            $type=$_REQUEST["type"];     
-          $rs= $u->query("SELECT * from accounts where type=$type AND  name LIKE '$key%';");
-         }
-        echo '{"values":'. $rs .'}';
-      break;
-   */
-
-		case "getallaccounts":
-			echo $u->getAllAccounts();
-			break;
-
-
-
-		case "getallitempromotions":
-			echo $u->getAllItemPromotions();
-			break;
-
-		case "getallreceiptpromotions":
-			echo $u->getAllReceiptPromotions();
-			break;
-
-			///////////////////////////////////////// A C C O U N T    L E D G E R //////////////////////////////////
-
-
-		case "accountledger":
-			$accountId = $_REQUEST["accountId"];
-			$party = $u->query("SELECT * FROM accounts WHERE id=" . $accountId . ";");
-			$accountLedger = $u->query("SELECT * FROM account_ledger WHERE accountId=" . $accountId . " ORDER BY date ASC;");
-
-			echo '{
-         "party": ' . $party . ',
-         "accountLedger":  ' . $accountLedger . ' 
-            }';
-
-			break;
-
-
-			////////////////////////////////////////////// I T E M    L E D G E R ////////////////////////////////////   
-
-
-		case "itemledger":
-			$itemId = $_REQUEST["itemId"];
-			$item = $u->query("SELECT * FROM items WHERE id=" . $itemId);
-			$accountLedger = $u->query("SELECT accounts.name AS party, item_ledger.* FROM item_ledger,accounts  WHERE accounts.id=item_ledger.accountId AND item_ledger.itemId=" . $itemId);
-
-			echo '{
-       "item": ' . $item . ',
-       "itemLedger":  ' . $accountLedger . ' 
-          }';
-
-			break;
-
-			///////////////////////////////////D A I L Y      T R A N S A C T I O N S  //////////////////////////////////////
-
-		case "transactionslist":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
-			$rs = $u->query("select accounts.name AS name, transactions.* 
-    from transactions 
-   left join accounts 
-   ON transactions .accountid = accounts.id
-   where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
-   and   '$toDate' 
-   order by transactions.Date ASC,transactions.accountid ;
-  ");
-			echo  $rs;  // Array of objects
-			break;
-
-
-			/////////////////////////////////////D A S H B O A R D  //////////////////////////////////////////
-
-		case "dashboardinfo":
-			$accountCount = $u->query("SELECT count(*) accountCount FROM accounts");
-
-			$productCount = $u->query("SELECT count(*) productCount from items");
-
-			$salesCount = $u->query("SELECT count(*) salesCount from sales where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-			$salesAmount = $u->query("select IFNULL(ceil(SUM(a.netamount)),0) salesAmount from sales_summary a LEFT JOIN  sales b   on a.transactionId=b.id 
-      where DATE_FORMAT(b.dateTimestamp, '%Y%m%d') = DATE_FORMAT(CURRENT_DATE, '%Y%m%d')");
-
-			$purchaseCount = $u->query("SELECT count(*)  purchaseCount from purchase where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-			$purchaseAmount = $u->query("select  IFNULL(ceil(SUM(a.netamount)),0) purchaseAmount from purchase_summary a LEFT JOIN  purchase b   on a.transactionId=b.id 
-      where DATE_FORMAT(b.dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-
-			$receiptCount = $u->query("SELECT count(*) receiptCount from receipts where DATE_FORMAT(receiptDate, '%Y%m%d') = CURRENT_DATE");
-			$moneyIn = $u->query("select case  when mode = 0 then 'Cash'   when mode = 1 then 'Bank' when mode = 2 then 'Cheque'  end as 'mode',sum( ceil(amount) ) receiptAmount from 
-      receipts   where DATE_FORMAT(receiptDate, '%Y%m%d') = CURRENT_DATE  group by mode");
-
-			$paymentCount = $u->query("SELECT count(*) paymentCount from payments where DATE_FORMAT(paymentDate, '%Y%m%d') = CURRENT_DATE");
-			$moneyOut = $u->query("select case  when mode = 0 then 'Cash'   when mode = 1 then 'Bank' when mode = 2 then 'Cheque'  end as 'mode',sum( ceil(amount) ) paymentAmount from 
-      payments   where DATE_FORMAT(paymentdate, '%Y%m%d') = CURRENT_DATE group by mode");
-
-			echo '{
-         "accountCount":   ' . $accountCount . ',
-         "productCount":   ' . $productCount . ', 
-         "salesCount":     ' . $salesCount . ',
-         "salesAmount":    ' . $salesAmount . ' ,
-         "purchaseCount":  ' . $purchaseCount . ',
-         "purchaseAmount": ' . $purchaseAmount . ' ,
-         "receiptCount":   ' . $receiptCount . ',
-         "moneyIn":        ' . $moneyIn . ' ,
-         "paymentCount":   ' . $paymentCount . ',
-         "moneyOut":       ' . $moneyOut . ' 
-            }';
-
-
-			break;
-
-		case "getsettings":
-			//Default Value
-			/*   
-               $response=[
-               "linesPerPage"     =>  46, // Maximum number of items to be printed on a page
-               "autoApplyGst"	   =>  0, // 0->Manually calculate and process gst. 1->Automatic  
-               "autoApplyDiscount"=>  0, // 0->Manually calculate and process discount. 1->Automatic  
-               "overridePrice"    =>  1, // 1 ->Allow overwriting price of items in sale form.   0-> Do not allow 
-               "showCurrencyNotes" =>  0, // 0-> Do not show currency notes in sales form. 1->Show
-               "fontSize"	         =>  5,
-               "menuPosition"     =>  0,  // 0 ->Left ,  1->Right ,  2->Top
-               "cashHistory"   	=>  -1  //Never Delete Cash History
-
-               ];
-               
-               $settings=$u->rawQuery("SELECT  * from settings");
-               
-               if($settings )
-               {
-                  while  ( $row=mysqli_fetch_array($settings,MYSQLI_ASSOC) ) 
-                  {
-                     $k=$row["optionName"];
-                     $response[$k]= $row["value"];
-                    
-                  }
-               
-               }
-                 */
-			$response = [
-				"backups" => [],
-				"settings" => [],
-				"keyConfiguration" => []
-			];
-			if ($keys = $u->queryObject("SELECT * FROM `key_configuration`"))
-				$response["keyConfiguration"] = $keys;
-			if ($backups = $u->queryObject("SELECT * FROM backups ORDER BY date DESC;"))
-				$response["backups"] = $backups;
-			if ($settings = $u->queryObject("SELECT * FROM settings;"))
-				$response["settings"] = $settings;
-
-			echo json_encode($response);
-
-			break;
-
-		case "init":
-			$response = [
-				"success"     =>  false, // Maximum number of items to be printed on a page
-				"message" => ""
-			];
-
-			if ($_REQUEST["days"] >= 0) // 0 Delete all records except of today
-			{
-				$q = "delete from sales where datetimestamp <  DATE_SUB(CURDATE(), INTERVAL " . $_REQUEST["days"] . " DAY) and exists ( select 1 from accounts where upper(name)='CASH' and id=sales.accountId )";
-				$response["success"] = $u->rawQuery($q);
-				$response["message"] = mysqli_affected_rows($u->getConnection());
-			} else {
-				$response["success"] = false;
-				$response["message"] = "Deletion not executed.";
-			}
-			echo json_encode($response);;
-			break;
-
-		case "saveitem":
-			$data = $_REQUEST['data'];
-			// $str=getParams($data); 
-			// $rs=$u->rawQuery("INSERT INTO accounts VALUES$str");
-
-			$vals = getParams($data);
-			$rs = $u->rawQuery("INSERT INTO items values $vals");
-			if ($rs)
-				echo '{"success":true,"message":"Data entered successfuly!"}';
-			else {
-				$err = mysqli_error($u->getConnection());
-				echo '{"success":false,"message":"' . $err . '"}';
-			}
-			break;
-
-		case "deleteitem":
-			$rs = $u->rawQuery("DELETE FROM items WHERE id = " . $_REQUEST["id"] . ";");
-			if ($rs)
-				echo '{"success":true,"message":"Item deleted successfuly!"}';
-			else
-				echo '{"success":false,"message":"Error!"}';
-			break;
-
-		case "updateitem":
-			$data = $_REQUEST['data'];
-			$id = $data["id"];
-			$name = $data["name"];
-			$q =  getUpdateQuery("items", $data, array("action", "id"), "id=$id");
-
-			$rs = $u->rawQuery("SELECT 1 FROM items WHERE name LIKE '$name' AND id != $id;");
-			if (mysqli_num_rows($rs) > 0) {
-				echo '{"success":false,"message":"An item with the same name already exists!"}';
-			} else {
-				$rs = $u->rawQuery("$q");
-				if ($rs)
-					echo '{"success":true,"message":"Item updated successfuly!"}';
-				else {
-					$err = mysqli_error($u->getConnection());
-					echo "{'success':false,'message':'$err'}";
-				}
-			}
-			//  echo "Qr: "  . $q;    
-			break;
-
-			/*	case "updatesettings":
-			$id = $_REQUEST["id"];
-			$gst = $_REQUEST["gst"];
-			$discount = $_REQUEST["discount"];
-			$priceOverride = $_REQUEST["priceOverride"];
-			$showCurrencyNotes = $_REQUEST["showCurrencyNotes"];
-			$fontsize = $_REQUEST["fontsize"];
-			$Menuposition = $_REQUEST["Menuposition"];
-			$newPswd = $_REQUEST["newPswd"];
-			$confirmPswd = $_REQUEST["confirmPswd"];
-
-			$q = "UPDATE SETTINGS SET 
-            autoApplyGst=$gst
-            autoApplyDiscount=$discount
-            overridenPrice=$priceOverride
-            showCurrencyNotes=$showCurrencyNotes
-            fontSize=$fontsize
-            menuPosition=$Menuposition;";
-			$rs = $u->rawQuery($q);
-			// $rs=mysqli_query($con,"$q");
-			if ($rs)
-				echo '{"success":true,"message":"Settings updated successfuly!"}';
-			else {
-				$err = mysqli_error($u->getConnection());
-				echo "{'success':false,'message':'$err'}";
-			}
-			$u->closeConnection();
-			break;
-*/
-		case "updatekeyconfiguration":
-			$options = $_REQUEST['keys'];
-			$str = "";
-			$index = 0;
-			foreach ($options as $row) {    /// Fix 
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			}
-
-			$q = "
-         INSERT into `key_configuration` 
-         VALUES $str 
-        ON DUPLICATE KEY UPDATE
-         functionalityCode= VALUES(functionalityCode),
-         functionality= VALUES( functionality);
-         ";
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-			if ($u->rawQuery($q)) {
-				$response["success"] = true;
-				$response["message"] = "Config Updated successfully!";
-			} else
-				$response["message"] = $u->error();
-			echo json_encode($response);
-			break;
-
-		case "updateoptions":
-
-			$options = $_REQUEST['options'];
-			// $options=$_REQUEST['options'];
-
-			$str = "";
-			$index = 0;
-			foreach ($options as $row) {
-				if ($index > 0)
-					$str .= ",";
-
-				$str .= getParams($row);
-				$index++;
-			}
-
-			$q = "
-         INSERT into `settings` 
-         VALUES $str 
-        ON DUPLICATE KEY UPDATE
-       optionName= VALUES(optionName),
-       value = VALUES(value),
-	   info = VALUES(info);
-         ";
-
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-			if ($u->rawQuery($q)) {
-				$response["success"] = true;
-				$response["message"] = "Settings Updated successfully!";
-			} else
-				$response["message"] = $u->error();
-
-			echo json_encode($response);
-
-			break;
-
-
-
-
-			//dar This is not Bulk Insert
-
-		case "savepayment":
-			$payment = json_decode($_POST['paymentData']);
-			// echo  $salesDetails[0]->;
-			$str = "";
-			$next = 0;
-
-			foreach ($payment as $row) //Preparing In Clause Here
-			{
-				if ($next)
-					$str .= ",";
-				if (strtotime($row->paymentDate) != strtotime(date("Y-m-d", time()))) {
-					$str .= " concat($row->accountId,DATE_FORMAT('$row->paymentDate','%d/%m/%Y')) ";
-					$next = 1;
-				}
-			}
-			$err = false;
-			$index = 0;
-			$rs = [];
-
-			if (strlen($str)) {
-				$select = "select a.accountid accountId,  a.date date
-                        from 
-                        (select accountId, max(paymentdate) date from payments";
-				$where = " where concat(accountid,DATE_FORMAT(paymentdate, '%d/%m/%Y') )";
-				$in = " in( " . $str . ")";
-				$groupby = "  group by accountId,DATE_FORMAT(paymentdate, '%d/%m/%Y') ) a ";
-				$orderby = "order by a.accountId,a.date;";
-				$q = $select . $where . $in . $groupby . $orderby;
-				$rs = json_decode($u->query($q)); // We have no mechanisim for now to check if the failed.
-
-			}
-
-
-			$str = "";
-			$found = false;
-			$prevaccountId = -1;
-			$prevpaymentDate = -1;
-			$addsecondsintoday = 0;
-			$addsecondsinmaxdate = 0;
-			foreach ($payment as $row) //Read All payments 
-			{
-				$accountId = $row->accountId;
-				$paymentDate = strtotime($row->paymentDate);
-				if ($paymentDate == strtotime(date("Y-m-d", time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->paymentDate
-				{
-					$addsecondsinmaxdate = 0; // Reset $addsecondsinmaxdate
-					if ($accountId != $prevaccountId) {
-						$prevaccountId = $accountId;
-						$addsecondsintoday = 0;
-					}
-					$addsecondsintoday++;
-					$row->paymentDate = date("Y-m-d H:i:s", time() + $addsecondsintoday);
-				} else // //The payment was received earlier but is recorded today -- There is no time in $row->paymentDate
-				{
-
-					$addsecondsintoday = 0;  // Reset $addsecondsintoday
-					foreach ($rs as $r) // Is there  an entry of this account with same date
-					{
-						$maxDate = strtotime(explode(" ", $r->date)[0]);
-
-						if ($r->accountId == $accountId && $maxDate == $paymentDate) {
-							if ($prevaccountId !=  $accountId) {
-								$addsecondsinmaxdate = 0;
-								$prevaccountId =  $accountId;
-							} else if (($prevpaymentDate !=  $paymentDate)) {
-								$addsecondsinmaxdate = 0;
-								$prevpaymentDate =  $paymentDate;
-							}
-							$addsecondsinmaxdate++;
-							$row->paymentDate = date("Y-m-d H:i:s", strtotime($r->date) + $addsecondsinmaxdate);
-							$found = true;
-							// Break the loop here
-						}
-					}
-					if (!$found) // No entry is found in the payment table for this customer on this date
-					{
-
-						if ($prevaccountId !=  $accountId) {
-							$addsecondsinmaxdate = 0;
-							$prevaccountId =  $accountId;
-							$prevpaymentDate =  $paymentDate;
-						} else if (($prevpaymentDate !=  $paymentDate)) {
-							$addsecondsinmaxdate = 0;
-							$prevpaymentDate =  $paymentDate;
-						}
-						$addsecondsinmaxdate++;
-						$row->paymentDate = date("Y-m-d H:i:s", strtotime($row->paymentDate) + (22 * 60 * 60) + $addsecondsinmaxdate);
-					}
-				}
-				$found = false;
-				if ($index > 0)
-					$str .= ",";
-				$str .= getParams($row);
-				$index++;
-			} // All payment are read and time added
-			$response = [
-				"success" => false,
-				"message" => ""
-			];
-
-			if (!$u->rawQuery("INSERT INTO payments VALUES$str;")) {
-				$response["success"] = false;
-				$response["message"] = $u->error();
-			} else {
-				$response["success"] = true;
-				$response["message"] = "Done..!";
-			}
-			echo json_encode($response);
-
-
-			break;
-
-		case "updatepayment":
-			$payment = json_decode($_POST['paymentData']);
-			$vchrNo = $payment->vchrNo;
-			$q =  getUpdateQuery("payments", (array)$payment, array("vchrNo", "accountId"), "vchrNo=$vchrNo");
-
-			$rs = $u->rawQuery("$q");
-			if (!$rs)
-				echo json_encode('{"success":false, "message":"' . $u->error() . '"}');
-			else
-				echo json_encode('{"success":true, "message":"Done!"}');
-
+			echo file_get_contents($path);
 			break;
 	}
 }
-
 
 function getParams($arr)
 {
@@ -1625,30 +791,723 @@ function getUpdateQuery($tableName, $arr, $exclude, $condition)
 }
 
 
+
+function save($u, $data, $type, $masterTable)
+{
+	global $response;
+	$vals = getParams($data);
+	$save = "INSERT INTO $masterTable values $vals;";
+	if ($u->rawQuery($save)) {
+		$response["status"] = true;
+		$response["message"] = "$type saved successfully!";
+	} else {
+		if ($u->errno() == 1062)   //Duplicate Entry 
+			$response["message"] = "$type with same name already exists!!";
+		else
+			$response["message"] = "Insertion of $type failed! Error: " . $u->errno();
+	}
+	echo json_encode($response);
+}
+
+
+function update($u, $data, $type, $masterTable)
+{
+	global $response;
+	$id = $data["id"];
+	$update =  getUpdateQuery($masterTable, $data, array("action", "id"), "id=$id");
+	if ($u->rawQuery($update)) {
+		$response["status"] = true;
+		$response["message"] = "$type updated successfully!";
+	} else {
+		if ($u->errno() == 1062)   //Duplicate Entry 
+			$response["message"] = "$type with the same name already exists!";
+		else
+			$response["message"] = "Updation of $type failed! Error: " . $u->errno();
+	}
+	echo json_encode($response);
+}
+
+function updateMultipleRows($u, $data, $type, $masterTable)
+{
+	$str = "";
+	$index = 0;
+	foreach ($data as $row) {
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if ($masterTable == "key_configuration") {
+		$insertMaster = "INSERT INTO `key_configuration` 
+				VALUES $str 
+				ON DUPLICATE KEY UPDATE
+				functionalityCode= VALUES(functionalityCode),
+				functionality= VALUES( functionality);";
+	} else if ($masterTable == "options") {
+		$insertMaster =	"INSERT INTO `options` 
+				VALUES $str 
+				ON DUPLICATE KEY UPDATE
+				optionName= VALUES(optionName),
+				value = VALUES(value);";
+	}
+	if (isset($insertMaster)) {
+		if ($u->rawQuery($insertMaster)) {
+			$response["status"] = true;
+			$response["message"] = "keys reconfigured successfully!";
+		} else
+			$response["message"] = "Updation of key configuration failed! Error: " . $u->errno();
+	} else
+		$response["message"] = "Bad Parameter!";
+	echo json_encode($response);
+}
+
+function delete($u, $id, $type, $masterTable)
+{
+	global $response;
+	$delete = "DELETE FROM  $masterTable WHERE id = $id;";
+	if ($u->rawQuery($delete)) {
+		$response["status"] = true;
+		$response["message"] = "$type deleted successfully!";
+	} else
+		$response["message"] = "Deletion of $type failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function deleteReceiptOrPayment($u, $vchrNo, $transactionType)
+{
+	global $response;
+	if ($transactionType == "receipt")
+		$masterTableName = "receipts";
+	else
+		$masterTableName = "payments";
+
+	$deleteMaster = "DELETE FROM $masterTableName WHERE vchrNo   = $vchrNo ;";
+
+	if ($u->rawQuery($deleteMaster)) {
+		$response["status"] = true;
+		$response["message"] = "$transactionType deleted successfully!";
+	} else
+		$response["message"] = "Deletion of " . $transactionType . " Failed! Error: " . $u->errno();
+
+
+	echo json_encode($response);
+}
+
+
 function getNewSaleOrPurchaseNumber($u, $tableName)
 {
-	$rs = $u->rawQuery("select MAX(id) from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE");
-	if ($rs && mysqli_num_rows($rs) > 0) {
-		$row = mysqli_fetch_array($rs);
-		if ($row && $row[0] > 0) {
-			$vno = $row[0];
-			$vno = substr($vno, 8);
-			$vno++;
-		}
-	}
+	$response =		["status" => false]; //local
 
-	if (!isset($vno))
-		$vno = date("Ymd", time()) . "1";
-	else
+	$getvchrNo = "SELECT MAX(id) id from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+	$vchrNo = $u->queryObject($getvchrNo);
+	if (is_array($vchrNo)) {
+		if (count($vchrNo) == 1) {
+			$vno = substr($vchrNo[0]->id, 8);
+			$vno++;
+		} else
+			$vno = "1";
 		$vno = date("Ymd", time()) . $vno;
-	return $vno;
+		$response["status"] = true;
+		$response["vchrNo"] = $vno;
+	} else
+		$response["message"] = "Could not get vchrNo! Error: " . $u->errno();
+
+	return $response;
+
+	//return $vno;
 }
 
 function getNewSaleNumber($u)
 {
 	return getNewSaleOrPurchaseNumber($u, "sales");
 }
+
 function getNewPurchaseNumber($u)
 {
 	return getNewSaleOrPurchaseNumber($u, "purchase");
+}
+
+function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale") {
+		$masterTableName = "sales";
+		$detailsTableName = "sales_detail";
+		$sundryTableName = "sales_sundry";
+	} else {
+		$masterTableName = "purchase";
+		$detailsTableName = "purchase_detail";
+		$sundryTableName = "purchase_sundry";
+	}
+	$err = false;
+	$response["vno"] = $master->id;
+	$str = getParams($master);
+	if (strlen($str) > 0)
+		$insertMaster = "INSERT INTO $masterTableName VALUES" . $str . ";";
+
+	$index = 0;
+	$str = "";
+	foreach ($details as $row) {
+		$row->transactionId = $master->id;
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if (strlen($str) > 0)
+		$insertDetails = "INSERT INTO $detailsTableName VALUES" . $str . ";";
+
+	$index = 0;
+	$str = "";
+
+	foreach ($sundry  as $row) {
+		$row->transactionId = $master->id;
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if (strlen($str) > 0)
+		$insertSundry = "INSERT INTO $sundryTableName VALUES" . $str . ";";
+
+	$u->autocommit(FALSE);
+	try {
+		$u->beginTransaction();
+		if (isset($insertMaster)) {
+			if (!$u->rawQuery($insertMaster))
+				throw new Exception($u->errno());
+		}
+		if (isset($insertDetails)) {
+			if (!$u->rawQuery($insertDetails))
+				throw new Exception($u->errno());
+		}
+		if (isset($insertSundry)) {
+			if (!$u->rawQuery($insertSundry))
+				throw new Exception($u->errno());
+		}
+		$u->commit();
+		$response["status"] = true;
+		$response["message"] = "$transactionType saved successfully!";
+		echo json_encode($response);
+	} catch (Exception $exception) {
+		$u->rollback();
+		$response["message"] = "Insertion of " . $transactionType . " Failed! Error: " . $exception->getMessage();
+		echo json_encode($response);
+	}
+}
+
+function saveSale($u, $master, $details, $sundry)
+{
+	saveSaleOrPurchase($u, $master, $details, $sundry, "sale");
+}
+
+function savePurchase($u, $master, $details, $sundry)
+{
+	saveSaleOrPurchase($u, $master, $details, $sundry, "purchase");
+}
+
+function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale") {   //sales
+		$masterTableName = "sales";
+		$detailsTableName = "sales_detail";
+		$sundryTableName = "sales_sundry";
+	} else {
+		$masterTableName = "purchase";
+		$detailsTableName = "purchase_detail";
+		$sundryTableName = "purchase_sundry";
+	}
+
+	$detailsDeletedCount = count((array)$detailsDeleted);
+	$sundryDeletedCount = count((array)$sundryDeleted);
+
+	$err = false;
+
+
+	$updateMaster = "UPDATE $masterTableName  Set  amount =$master->amount , discount = $master->discount,
+    		taxAmount = $master->taxAmount , retAmount= $master->retAmount where id=$master->id;";
+
+	if ($detailsDeletedCount > 0)
+		$deleteDetails = "DELETE  FROM $detailsTableName WHERE serialNumber IN " . getParams($detailsDeleted) . ";";
+
+	if ($sundryDeletedCount > 0)
+		$deleteSundry = "DELETE  FROM $sundryTableName WHERE serialNumber IN " . getParams($sundryDeleted) . ";";
+
+	$str = "";
+	$index = 0;
+	foreach ($details as $row) {
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if (strlen($str) > 0)
+		$updateDetails = "
+				INSERT INTO $detailsTableName
+				VALUES
+				$str
+				ON DUPLICATE KEY UPDATE
+				transactionId= VALUES(transactionId),
+				type = VALUES(type), 
+				itemId = VALUES(itemId),
+				promoId=  VALUES(promoId),
+				quantity =VALUES(quantity),
+				orgPrice = VALUES(orgPrice),
+				overridenPrice = VALUES(overridenPrice) ; ";
+
+	$str = "";
+	$index = 0;
+	foreach ($sundry as $row) {
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if (strlen($str) > 0)
+		$updateSundry = "
+				INSERT INTO $sundryTableName 
+				VALUES
+				$str
+				ON DUPLICATE KEY UPDATE
+				transactionId= VALUES(transactionId),
+				type = VALUES(type), 
+				percent = VALUES(percent),
+				amount=VALUES(amount);";
+
+
+	$u->autocommit(FALSE);
+	try {
+		$u->beginTransaction();
+		if (isset($updateMaster))
+			if (!$u->rawQuery($updateMaster))
+				throw new Exception($u->errno());
+		if (isset($updateDetails))
+			if (!$u->rawQuery($updateDetails))
+				throw new Exception($u->errno());
+		if (isset($updateSundry))
+			if (!$u->rawQuery($updateSundry))
+				throw new Exception($u->errno());
+		if (isset($deleteDetails))
+			if (!$u->rawQuery($deleteDetails))
+				throw new Exception($u->errno());
+		if (isset($deleteSundry))
+			if (!$u->rawQuery($deleteSundry))
+				throw new Exception($u->errno());
+
+		$u->commit();
+		$response["status"] = true;
+		$response["message"] = "$transactionType updated successfully!";
+		echo json_encode($response);
+	} catch (Exception $exception) {
+		$u->rollback();
+		$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $exception->getMessage();
+		echo json_encode($response);
+	}
+}
+
+
+function updateSale($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted)
+{
+	updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, "sale");
+}
+
+function updatePurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted)
+{
+	updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, "purchase");
+}
+
+
+function transferSaleOrPurchase($u, $accountId, $transactionId, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale")
+		$masterTableName = "sales";
+	else
+		$masterTableName = "purchase";
+
+	$transfermaster = "UPDATE $masterTableName  set accountId= '" . $accountId . "'  WHERE id ='" . $transactionId . "';";
+	if ($u->rawQuery($transfermaster)) {
+		$response["status"] = true;
+		$response["message"] = "$transactionType transferred successfully!";
+	} else
+		$response["message"] = "Transfer of " . $transactionType . " Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function transferSale($u, $accountId, $transactionId)
+{
+	transferSaleOrPurchase($u, $accountId, $transactionId, "sale");
+}
+
+function transferPurchase($u, $accountId, $transactionId)
+{
+	transferSaleOrPurchase($u, $accountId, $transactionId, "purchase");
+}
+
+function getSaleOrPurchase($u, $transactionId, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale") {
+		$masterTableName = "sales";
+		$detailsTableName = "sales_detail";
+		$sundryTableName = "sales_sundry";
+	} else {
+		$masterTableName = "purchase";
+		$detailsTableName = "purchase_detail";
+		$sundryTableName = "purchase_sundry";
+	}
+
+	$getMaster = "SELECT  DATE_FORMAT(dateTimestamp, '%d-%m-%Y') as date, $masterTableName.* FROM $masterTableName WHERE id=$transactionId";
+
+	$getAccountDetails = "SELECT 
+	IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
+	IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
+	IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
+	accounts.* FROM accounts
+	LEFT JOIN 
+	account_ledger 
+	ON accounts.id = account_ledger.accountId
+	LEFT JOIN 
+	lastpayment
+	ON accounts.id=lastpayment.accountId ";
+
+	$getDetails = "SELECT units.unit as unitName,
+			items.unitId as unit,
+			items.name as name,
+			items.printName as printName,
+			details.quantity *  details.overridenPrice as amount, 
+			details.* 
+			FROM $detailsTableName details,items,units
+			 WHERE details.transactionId=$transactionId
+			 AND items.id=details.itemId AND items.unitId=units.id
+			;";
+
+	$getSundry = "SELECT * FROM $sundryTableName WHERE transactionId=$transactionId";
+
+	$master = $u->queryObject($getMaster);
+	if (is_array($master)) {
+		if (count($master) > 1)
+			$response["message"] = "Query returned too many rows ";
+		else if (count($master) < 1)
+			$response["message"] = "Transaction does not exist";
+		else {
+			$getAccountDetails .= " WHERE accounts.id=" . $master[0]->accountId . ";";
+
+			$accountDetails = $u->queryObject($getAccountDetails);
+			if (is_array($accountDetails)) {
+				if (count($accountDetails) > 1)
+					$response["message"] = "Query returned too many rows ";
+				else if (count($accountDetails) < 1)
+					$response["message"] = "Account does not exist";
+				else {
+
+					$details = $u->queryObject($getDetails);
+					if (is_array($details)) {
+						$sundry = $u->queryObject($getSundry);
+						if (is_array($sundry)) {
+
+							$response["status"] = true;
+							$response["party"] = $accountDetails;
+							$response["master"] = $master;
+							$response["detail"] = $details;
+							$response["sundry"] = $sundry;
+						} else
+							$response["message"] = "Query for Discount/Tax .  Failed! Error: " . $u->errno();
+					} else
+						$response["message"] = "Query for transaction details.Failed! Error: " . $u->errno();
+				}
+			} else
+				$response["message"] = $getAccountDetails . " Query for Account Failed! Error: " . $u->errno();
+		}
+	} else
+		$response["message"] = "Query for Transaction Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function getSale($u, $transactionId)
+{
+	getSaleOrPurchase($u, $transactionId, "sale");
+}
+
+function getPurchase($u, $transactionId)
+{
+	getSaleOrPurchase($u, $transactionId, "purchase");
+}
+
+function SaleOrPurchaseList($u, $fromDate, $toDate, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale") {
+		$masterTableName = "sales";
+		$detailsTableName = "sales_detail";
+	} else {
+		$masterTableName = "purchase";
+		$detailsTableName = "purchase_detail";
+	}
+	$getMasterDetail = "SELECT  
+    	c.name 'Account Name',
+        DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
+        a.Id 'VchrNo', 
+        b.quantity, b.overridenPrice,
+        ifnull(d.name,'?')'Item Name'
+    	from 
+        $masterTableName a 
+        LEFT JOIN  $detailsTableName b
+        on a.id = b.transactionId
+        LEFT JOIN  accounts c 
+        on a.accountId=c.id
+        LEFT JOIN  items d
+        on b.itemid=d.id
+        where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d')  between  '$fromDate'
+        and   '$toDate' 
+        order by a.dateTimestamp desc, c.name, b.serialNumber;";
+	$data = $u->queryObject($getMasterDetail);
+	if (is_array($data)) {
+
+		$response["status"] = true;
+		$response["data"] = $data;
+	} else
+		$response["message"] = "Query for Transaction Failed! Error: " . $u->errno();
+
+	echo json_encode($response);
+}
+
+function saleList($u, $fromDate, $toDate)
+{
+	SaleOrPurchaseList($u, $fromDate, $toDate, "sale");
+}
+
+function PurchaseList($u, $fromDate, $toDate)
+{
+	SaleOrPurchaseList($u, $fromDate, $toDate, "purchase");
+}
+
+function saveReceiptOrPayment($u, $data, $transactionType)
+{
+	global $response;
+	if ($transactionType == "receipt")
+		$masterTableName = "receipts";
+	else
+		$masterTableName = "payments";
+	$str = "";
+	$next = 0;
+
+	foreach ($data as $row) //Preparing In Clause Here
+	{
+		if (strtotime($row->transactionDate) != strtotime(date("Y-m-d", time()))) {
+			if ($next)
+				$str .= ",";
+			$str .= " concat($row->accountId,DATE_FORMAT('$row->transactionDate','%d/%m/%Y')) ";
+			$next = 1;
+		}
+	}
+	$err = false;
+	$index = 0;
+	$maxdata=[];
+
+	if (strlen($str)) {
+		$select = "SELECT a.accountid accountId,  a.date date
+  from 
+  (SELECT accountId, max(transactionDate) date from $masterTableName";
+		$where = " where concat(accountid,DATE_FORMAT(transactionDate, '%d/%m/%Y') )";
+		$in = " in( " . $str . ")";
+		$groupby = "  group by accountId,DATE_FORMAT(transactionDate, '%d/%m/%Y') ) a ";
+		$orderby = "order by a.accountId,a.date;";
+
+		$getData = $select . $where . $in . $groupby . $orderby;
+
+		$maxdata = $u->queryObject($getData);
+	}
+
+	if (is_array($maxdata)) {
+		$str = "";
+		$found = false;
+		$prevAccountId = -1;
+		$prevTransactionDate = -1;
+		$addsecondsintoday = 0;
+		$addsecondsinmaxdate = 0;
+		foreach ($data as $row) //Read All receipts 
+		{
+			$accountId = $row->accountId;
+			$transactionDate = strtotime($row->transactionDate);
+			if ($transactionDate == strtotime(date("Y-m-d", time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->transactionDate
+			{
+				$addsecondsinmaxdate = 0; // Reset $addsecondsinmaxdate
+				if ($accountId != $prevAccountId) {
+					$prevAccountId = $accountId;
+					$addsecondsintoday = 0;
+				}
+				$addsecondsintoday++;
+				$row->transactionDate = date("Y-m-d H:i:s", time() + $addsecondsintoday);
+			} else // //The receipt was received earlier but is recorded today -- There is no time in $row->transactionDate
+			{
+
+				$addsecondsintoday = 0;  // Reset $addsecondsintoday
+				foreach ($maxdata as $r) // Is there  an entry of this account with same date
+				{
+					$maxDate = strtotime(explode(" ", $r->date)[0]);
+
+					if ($r->accountId == $accountId && $maxDate == $transactionDate) {
+						if ($prevAccountId !=  $accountId) {
+							$addsecondsinmaxdate = 0;
+							$prevAccountId =  $accountId;
+							$prevTransactionDate =  $transactionDate;
+						} else if (($prevTransactionDate !=  $transactionDate)) {
+							$addsecondsinmaxdate = 0;
+							$prevTransactionDate =  $transactionDate;
+						}
+						$addsecondsinmaxdate++;
+						$row->transactionDate = date("Y-m-d H:i:s", strtotime($r->date) + $addsecondsinmaxdate);
+						$found = true;
+						// Break the loop here
+					}
+				}
+				if (!$found) // No entry is found in the receipts table for this customer on this date
+				{
+
+					if ($prevAccountId !=  $accountId) {
+						$addsecondsinmaxdate = 0;
+						$prevAccountId =  $accountId;
+						$prevTransactionDate =  $transactionDate;
+					} else if (($prevTransactionDate !=  $transactionDate)) {
+						$addsecondsinmaxdate = 0;
+						$prevTransactionDate =  $transactionDate;
+					}
+					$addsecondsinmaxdate++;
+					$row->transactionDate = date("Y-m-d H:i:s", strtotime($row->transactionDate) + (22 * 60 * 60) + $addsecondsinmaxdate);
+				}
+			}
+			$found = false;
+			if ($index > 0)
+				$str .= ",";
+			$str .= getParams($row);
+			$index++;
+		} // All receipts/payments are read and time added
+
+		$insertMaster = "INSERT INTO $masterTableName VALUES$str;";
+		if ($u->rawQuery($insertMaster)) {
+			$response["status"] = true;
+			$response["message"] = "$transactionType saved successfully!";
+		} else
+			$response["message"] =  "Insertion of " . $transactionType . " Failed: Error: " . $u->errno();
+	} else
+		$response["message"] =  "Query for " . $transactionType . " Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function saveReceipt($u, $data)
+{
+	saveReceiptOrPayment($u, $data, "receipt");
+}
+
+function savePayment($u, $data)
+{
+	saveReceiptOrPayment($u, $data, "payment");
+}
+
+
+function updateReceiptOrPayment($u, $data, $transactionType)
+{
+	global $response;
+	if ($transactionType == "receipt")
+		$masterTableName = "receipts";
+
+	else
+		$masterTableName = "payments";
+
+	$id = $data->id;
+	$updateMaster =  getUpdateQuery($masterTableName, (array)$data, array("id", "accountId"), "id=$id");
+
+	if ($u->rawQuery($updateMaster)) {
+		$response["status"] = true;
+		$response["message"] = "$transactionType updated successfully!";
+	} else
+		$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function updateReceipt($u, $data)
+{
+	updateReceiptOrPayment($u, $data, "receipt");
+}
+
+function updatePayment($u, $data)
+{
+	updateReceiptOrPayment($u, $data, "payment");
+}
+
+
+
+function deleteReceipt($u, $id)
+{
+	deleteReceiptOrPayment($u, $id, "receipt");
+}
+
+function deletePayment($u, $id)
+{
+	deleteReceiptOrPayment($u, $id, "payment");
+}
+
+function getReceiptOrPayment($u, $condition, $transactionType)
+{
+	global $response;
+	if ($transactionType == "receipt")
+		$masterTableName = "receipts";
+	else
+		$masterTableName = "payments";
+
+	$getData = "SELECT  
+	a.id 
+	,a.accountId 
+	,a.entryDate
+	,DATE_FORMAT(a.entryDate, '%d-%b-%Y') 'entryDateDMY'
+	,a.transactionDate
+	,DATE_FORMAT(a.transactionDate, '%d-%b-%Y') 'transactionDateDMY'
+	,mode 'codeOfmode'
+	,case  when mode = 0 then 'Cash'  when mode = 1 then 'Bank' when mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode'
+	,a.amount 
+	,a.remarks
+	,b.name
+	,b.printName
+	,b.address
+	,b.mobile
+	from  $masterTableName a 
+	left join accounts b 
+	ON a.accountid = b.id WHERE  $condition  ORDER by a.transactionDate, a.accountId;";
+	$data = $u->queryObject($getData);
+
+	if (is_array($data)) {
+		$response["status"] = true;
+		$response["data"] = $data;
+	} else
+		$response["message"] = $getData .  "Query for " . $transactionType . " Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function getReceipt($u, $condition)
+{
+	getReceiptOrPayment($u, $condition, "receipt");
+}
+
+function getPayment($u, $condition)
+{
+	getReceiptOrPayment($u, $condition, "payment");
+}
+
+
+
+function setData($u, $type, $data)
+{
+	global $response;
+	$dt = [];
+	$dt["status"] = false;
+	$dt["message"] = "";
+	if (is_array($data)) {
+		$dt["status"] = true;
+		$dt["data"] = $data;
+	} else
+		$dt["message"] = "Error!(" . $u->errno() . ")";
+
+	$response["$type"] = $dt;
 }

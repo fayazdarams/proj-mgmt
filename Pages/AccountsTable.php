@@ -20,6 +20,9 @@ if (!isset($include_all))
 
 		<div tab-index="0" id="allAccountsTableContainer" class="" style="">
 		</div>
+		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+			Indicates a successful action
+		</div>
 
 
 		<script>
@@ -40,14 +43,7 @@ if (!isset($include_all))
 			AccountsTable.init = function() {
 				this.tabRef = SideBar.account;
 				AccountsTable.table = new Tabulator("#allAccountsTableContainer", {
-					//ajaxURL:"../functions.php?action=getallitems",
-					//  layout:"fitData", //fit columns to width of table (optional)
 					layout: "fitColumns", //fit columns to width of table
-					//responsiveLayout:"hide",  //hide columns that dont fit on the table
-					// tooltips:true,            //show tool tips on cells
-					//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-					// history:true,             //allow undo and redo actions on the table
-					// pagination:"local",       //paginate the data
 					paginationSize: 10, //allow 7 rows per page of data
 					height: 490,
 					placeholder: "No Data!..",
@@ -86,7 +82,7 @@ if (!isset($include_all))
 							field: "id",
 							width: 140,
 							formatter: function(cell, formatterParams, onRendered) {
-								//  console.log(cell);
+
 								var p = document.createElement("hr");
 								return AccountsTable.getActionField(cell, formatterParams, onRendered);
 								var str = '<div><span onclick="showAccount(' + cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
@@ -127,7 +123,7 @@ if (!isset($include_all))
 					showAccount(cell._cell.row.data);
 				};
 				del.onclick = function() {
-					// console.log(cell);
+
 					if (confirm("Delete Account?")) {
 						AccountsTable.deleteAccount(cell.getRow().getData().id);
 						this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
@@ -135,14 +131,17 @@ if (!isset($include_all))
 				};
 				ledger.onclick = function() {
 					var rowData = cell.getRow().getData();
-					AccountsTable.queryServer("../functions.php?action=accountledger&accountId=" + rowData.id)
+					AccountsTable.sendJSON("../functions.php?action=getaccountledger&id=" + rowData.id, {})
 						.then(function(response) {
-							// console.log(response);
-							response = JSON.parse(response);
-							showAccountLedgerPrintPage(response);
+							if (response.status)
+								showAccountLedgerPrintPage(response);
+							else
+								/*DAR this error should be dispalyed in a a global message box */
+								AccountsTable.showError(response.message);
+
+						}).catch(function(e) {
+							console.log(e);
 						});
-
-
 				};
 				del.setAttribute("class", "text-danger pl-3");
 				edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
@@ -155,27 +154,32 @@ if (!isset($include_all))
 			};
 			AccountsTable.refresh = function(callback) {
 				AccountsTable.showShortcutBanner();
-				this.table.setData("../functions.php?action=getallaccounts")
-					.then(function(e) {
-						if (callback)
-							callback();
-						else
-							AccountsTable.focus();
+				this.sendJSON("../functions.php?action=getaccountdetails", {})
+					.then(function(response) {
+						if (response.status) {
+							AccountsTable.table.setData(response.accountDetails);
+							if (callback)
+								callback();
+							else
+								AccountsTable.focus();
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							AccountsTable.showError(response.message);
+					}).catch(function(e) {
+						alert(e)
 					});
-			};
-			AccountsTable.deleteAccount = function(row) {
 
-				var xhttp = new XMLHttpRequest();
-				xhttp.onreadystatechange = function() {
-					if (this.readyState == 4 && this.status == 200) {
-						console.log(this.responseText);
-						var obj = JSON.parse(this.responseText);
-						if (obj.success)
-							AccountsTable.table.deleteRow(row);
-					};
-				}
-				xhttp.open("GET", "../functions.php?action=deleteaccount&id=" + row, true);
-				xhttp.send();
+			};
+			AccountsTable.deleteAccount = function(id) {
+
+				this.sendJSON("../functions.php?action=deleteaccount&id=" + id, {})
+					.then(function(response) {
+						if (response.status) {
+							AccountsTable.table.deleteRow(id);
+							AccountsTable.showSuccess(response.message);
+						} else
+							AccountsTable.showError(response.message);
+					});
 
 			};
 		</script>

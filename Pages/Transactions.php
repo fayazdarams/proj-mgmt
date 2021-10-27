@@ -45,15 +45,7 @@
 		Transactions.init = function() {
 			this.tabRef = SideBar.transactions;
 			Transactions.table = new Tabulator("#allTransactionsContainer", {
-				//ajaxURL:"../functions.php?action=getallitems",
-				// height:120, // set height of table to enable virtual DOM
-				// data:tabledata, //load initial data into table
-				//layout:"fitData", //fit columns to width of table (optional)
 				layout: "fitColumns", //fit columns to width of table
-				//responsiveLayout:"hide",  //hide columns that dont fit on the table
-				// tooltips:true,            //show tool tips on cells
-				//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-				//  autoColumns:true,
 				placeholder: "No Data....",
 				//  pagination:"local",       //paginate the data
 				paginationSize: 14, //allow 7 rows per page of data
@@ -152,12 +144,11 @@
 		Transactions.refresh = function(callback) {
 			var from = Transactions.fromDate.value;
 			var to = Transactions.toDate.value;
-			this.queryServer("../functions.php?action=transactionslist&from=" + from + "&to=" + to)
-				.then(
-					function(response) {
-						// console.log(response);
-						var data = JSON.parse(response);
-						Transactions.table.setData(data)
+
+			this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
+				.then(function(response) {
+					if (response.status) {
+						Transactions.table.setData(response.data)
 							.then(function(e) {
 								if (callback)
 									callback();
@@ -166,7 +157,9 @@
 							});
 
 					}
-				);
+				}).catch(function(e) {
+					console.log(e)
+				});
 
 		};
 	</script>

@@ -13,7 +13,7 @@ if (!isset($include_all))
 				<span class="input-group-text"><i class="fa fa-table fa-fw"></i></span>
 			</div>
 			<div style="display:inline-block; width:250px; position:relative;">
-				<input data-id="itemName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=itemlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Search Item">
+				<input data-id="itemName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getitemlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Search Item">
 			</div>
 			<button data-id="print" type="button" class="fw btn btn-sm btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
 
@@ -26,6 +26,9 @@ if (!isset($include_all))
 		<div data-id="total" class="col-4"></div>
 
 	</div>
+	<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+				Indicates a successful action
+			</div>
 
 
 
@@ -53,7 +56,7 @@ if (!isset($include_all))
 		ItemLedger.init = function() {
 			this.tabRef = SideBar.itemLedger;
 			this.print.onclick = function(e) {
-				if (ItemLedger.itemName.selectedAutocompleteData)
+				if (ItemLedger.itemName.selectedAutocompleteData && this.printData)
 					showItemLedgerPrintPage(this.printData);
 			};
 
@@ -63,16 +66,7 @@ if (!isset($include_all))
 				});
 			};
 			ItemLedger.table = new Tabulator("#ItemLedgerContainer", {
-				//ajaxURL:"../functions.php?action=getallitems",
-				// height:120, // set height of table to enable virtual DOM
-				// data:tabledata, //load initial data into table
-				//  layout:"fitData", //fit columns to width of table (optional)
 				layout: "fitColumns", //fit columns to width of table
-				//responsiveLayout:"hide",  //hide columns that dont fit on the table
-				// tooltips:true,            //show tool tips on cells
-				//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-				// history:true,             //allow undo and redo actions on the table
-				// pagination:"local",       //paginate the data
 				paginationSize: 14, //allow 7 rows per page of data
 				height: 480,
 				placeholder: "No Data!..",
@@ -142,35 +136,43 @@ if (!isset($include_all))
 			// this.table.s
 			var item = this.itemName.selectedAutocompleteData;
 			if (item)
-				ItemLedger.queryServer("../functions.php?action=itemledger&itemId=" + item.id)
+				this.sendJSON("../functions.php?action=getitemledger&id=" + item.id, {})
 				.then(function(response) {
-					response = JSON.parse(response);
-					var newObj = {};
-					Object.assign(newObj, response);
-					ItemLedger.print.printData = response;
-					response = newObj;
-					var item = response.item[0];
-					var qIn = 0,
-						qOut = 0;
-					var ledger = [];
-					ledger.insert(0, {
-						type: "Opening Quantity",
-						quantityIn: item.openingStockQuantity,
-						quantityOut: ""
-					});
-					response.itemLedger.forEach(function(row) {
-						ledger.push(Object.assign({}, row));
-					});
-					ledger.forEach(function(row) {
-						qIn += Number(row.quantityIn);
-						qOut += Number(row.quantityOut);
-					});
-					ItemLedger.total.innerHTML = "<b>Available Quantity:&nbsp;&nbsp; " + (qIn - qOut) + "</b>";
-					ItemLedger.table.setData(ledger);
-					if (callback)
-						callback();
-				});
+					if (response.status) {
+						console.log(response);
+						//response = JSON.parse(response);
+						var newObj = {};
+						Object.assign(newObj, response);
+						ItemLedger.print.printData = response;
+						response = newObj;
+						var item = response.itemDetails[0];
+						var qIn = 0,
+							qOut = 0;
+						var ledger = [];
+						ledger.insert(0, {
+							type: "Opening Quantity",
+							quantityIn: item.openingStockQuantity,
+							quantityOut: ""
+						});
+						response.itemLedger.forEach(function(row) {
+							ledger.push(Object.assign({}, row));
+						});
+						ledger.forEach(function(row) {
+							qIn += Number(row.quantityIn);
+							qOut += Number(row.quantityOut);
+						});
+						ItemLedger.total.innerHTML = "<b>Available Quantity:&nbsp;&nbsp; " + (qIn - qOut) + "</b>";
+						ItemLedger.table.setData(ledger);
+						if (callback)
+							callback();
+					} else {
+						/*DAR this error should be dispalyed in a a global message box */
+						ItemLedger.showError(response.message);
 
+					}
+				}).catch(function(e) {
+					alert(e)
+				});
 
 		};
 	</script>

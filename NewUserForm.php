@@ -194,17 +194,17 @@
 			};
 			NewUserForm.sendJSON("functions.php?action=newuser", obj)
 				.then(function(res) {
-					// console.log(res);
-					if (res.success) {
+					
+					if (response.success) {
 
-						NewUserForm.showSuccess(res.message);
+						NewUserForm.showSuccess(response.message);
 						// alert ("Your demo ends on ---------");
 						// window.location="../index.php";
 						window.location = "index.php";
 						//SettingsForm.showSuccess("Password updated Successfully");
 
 					} else
-						NewUserForm.showError(res.message);
+						NewUserForm.showError(response.message);
 
 				})
 				.catch(function(e) {

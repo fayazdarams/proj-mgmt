@@ -216,11 +216,11 @@
 				"functionality": overridenKeys[r]
 			});
 		});
-		if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration) {
-			var keyConfiguration = SettingsForm.DATA.keyConfiguration;
+		if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration.data) {
+			var keyConfiguration = SettingsForm.DATA.keyConfiguration.data;
 			keyConfiguration.forEach(function(r) {
 				var k = r.key.trim();
-				//  console.log(eventStack.keyCodeToMethod(r.keyCode)+" "+r.key+!(_this[eventStack.keyCodeToMethod(r.keyCode)]));
+
 				if (!keys.includes(k) && !(_this[eventStack.keyCodeToMethod(r.keyCode)]))
 					allKeys.push(r);
 			});
@@ -241,7 +241,7 @@
 			});
 			banner.innerHTML = inner;
 			this.root.appendChild(banner);
-			// console.log(inner);
+
 		}
 
 	}
@@ -260,7 +260,7 @@
 	DataForm.prototype.focus = function() {
 		var _this = this;
 		setTimeout(function() {
-			//console.log(_this.firstFocus);
+
 			if (_this.firstFocus.length > 0) {
 				_this.firstFocus[0].focus();
 				if (_this.firstFocus[0].nodeName.toLowerCase() == "input")
@@ -497,7 +497,7 @@
 			},
 			complete: function() {
 				_this.LOCKED = false;
-				// console.log("complete ");
+
 			}
 		});
 	}
@@ -548,11 +548,11 @@
 				link = input.getAttribute("data-autocomplete-url")
 			else
 				return;
-			// console.log(link+input.value);  
+
 			sup.queryServer(link + input.value)
 				.then(function(response) {
 					var obj = JSON.parse(response);
-					// console.log(obj);
+
 					input.autocompleteData = obj.values;
 					DataForm.prototype.autocomplete(input, obj.values);
 				})
@@ -560,8 +560,7 @@
 					console.log("Data form QueryServer error: " + ex)
 				});
 
-			// xhttp.open("GET", "../functions.php?action=itemlistname&key="+ ItemPromotion.itemname.value, true);
-
+			
 		}
 
 	}
@@ -635,7 +634,7 @@
 		/*execute a function presses a key on the keyboard:*/
 		inp.onkeydown = function(e) {
 			var x = this.autocompleteList;
-			// console.log("as  "+x);
+			
 			if (x)
 				x = x.getElementsByTagName("div");
 			if (e.keyCode == 40) { // DOWN key

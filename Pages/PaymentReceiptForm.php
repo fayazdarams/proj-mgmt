@@ -1,30 +1,38 @@
 <?php
-if (!isset($include_all))
-	exit();
+  // if (!isset($include_all))
+  //	exit();
 ?>
-<div id="PaymentSingleEntryForm" style="min-height:100%;  min-width:100%; " class="container shadow card  p-0 m-0 pt-1 ">
-	<div class="row-1 container">
-		<fieldset class="cardb px-2 py-1 pb-2">
-			<div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark data-id="title">ADD Payment Voucher</b> </div>
-			<div class="col-8">
-				<div class="row">
-					<input type="hidden" data-field="_1" value="<?php echo time(); ?>">
-					<div class="col-4">Date:&nbsp;&nbsp; <span><?php $t = time();
-																echo date("Y-m-d", $t);  ?></span></div>
-					<div class="col-4">Time:&nbsp; &nbsp;<span><?php $t = time();
-																echo date("H:i", $t);  ?></span></div>
-				</div>
-			</div>
-			<style type="text/css">
-				.tabulator-row {
-					border-bottom: 1px solid rgba(34, 36, 38, .3);
-				}
+<div id="%FormName%" style="min-height:100%;  min-width:100%; " class="container shadow card  p-0 m-0 pt-1 ">
+	
 
-				.tabulator-row .tabulator-cell {
-					border-right: 1px solid rgba(34, 36, 38, .3);
-					padding: 2px 4px;
-				}
-			</style>
+	<div class="container">
+		
+
+<div class="row-12 p-0 m-0" style="">
+<fieldset class=" px-2 pb-2" style="display:inline-block; ">
+	<legend class="ml-1 mb-0 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> <b class=" text-center  text-primary" data-id="title">NEW SALES VOUCHER</b> </legend>
+
+	<div class="input-group input-group-sm mb-0">
+	<div class="input-group-prepend ml-2">
+			<span class="input-group-text"><i class="fa fa-calendar-alt fa-fw"></i></span>
+		</div>
+		<div class="">
+		<input type="hidden" data-field="_1" value="<?php echo time(); ?>">
+			<input value="<?php echo date("Y-m-d",time()); ?>" disabled="true" type="text" class="form-control form-control-sm">
+		</div>
+
+		<div class="input-group-prepend ml-2">
+			<span class="input-group-text"><i class="fa fa-clock fa-fw"></i></span>
+		</div>
+		<div class="">
+			<input value="<?php echo date("H:i",time()); ?>" disabled="true"   type="text" class="form-control form-control-sm">
+		</div>
+	</div>
+</fieldset>
+</div>
+
+
+		<fieldset class="cardb px-2 py-1 pb-2">
 			<div class="wrapper">
 				<div data-id="tableContainer" class="mx-0"></div>
 			</div>
@@ -34,7 +42,7 @@ if (!isset($include_all))
 
 				</div>
 				<div class="col-4">
-					<button data-id="save" type="button" class="btn btn-success">Save</button>
+					<button data-id="_save" type="button" class="btn btn-success">Save</button>
 					<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
 					<button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
 				</div>
@@ -57,106 +65,145 @@ if (!isset($include_all))
 </style>
 
 <script>
-	var PaymentSingleEntryForm = new DataForm("PaymentSingleEntryForm");
-	PaymentSingleEntryForm.numberOfRows = 20;
-	PaymentSingleEntryForm.onS = function() {
-		this.save.onclick();
+	var %FormName% = new DataForm("%FormName%");
+	%FormName%.numberOfRows = 20;
+	%FormName%.onS = function() {
+		this._save.onclick();
 	}
-	PaymentSingleEntryForm.newPayment = function() {
-		this.save.innerHTML = "Save";
+
+
+	%FormName%.onCancel = function() {
+				if (this.hasChanges()) {
+					if (confirm("Save Changes?")) {
+						this._save.click();
+						return false;
+					} else
+						return true;
+				}
+				return true;
+			}
+
+
+
+		%FormName%.hasChanges = function() {
+		var res = false;
+		this.newTableData = this.table.getData();
+		if( ! (Object.arrayEquals(this.newTableData, this.prevTableData)))
+			return true;
+		else
+			return false;
+	
+	}
+
+
+	%FormName%.new = function() {
+		this._save.innerHTML = "Save";
 		this.clear();
-		this._delete._hide();
-		//this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");        
+		this._delete._hide();       
 		this.showShortcutBanner({
 			"Alt + S": "Save"
-		}, "new payment");
-		this.title.innerHTML = "New Payment Voucher";
-		PaymentSingleEntryForm.mode = 0 /// new payment mode 
+		}, "%ExcludeShortcut%");
+		this.title.innerHTML = "%NewFormTitle%";
+		%FormName%.mode = 0 /// new payment mode 
 
-		PaymentSingleEntryForm.save.onclick = PaymentSingleEntryForm.savePayment;
-		PaymentSingleEntryForm.cancel.onclick = function() {
+		%FormName%._save.onclick = function(){ %FormName%.save();};
+		%FormName%.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
-		var colDef = PaymentSingleEntryForm.table.getColumnDefinitions();
+		var colDef = %FormName%.table.getColumnDefinitions();
 		colDef[1].editor = "autocomplete";
-		PaymentSingleEntryForm.table.setColumns(colDef);
+		%FormName%.table.setColumns(colDef);
 		var rows = [];
-		for (var i = 1; i <= PaymentSingleEntryForm.numberOfRows; i++)
+		for (var i = 1; i <= %FormName%.numberOfRows; i++)
 
 			rows.push({
 				serialNo: i,
-				accountName: "",
+				name: "",
 				mode: 0,
-				paymentDate: "",
+				transactionDate: "", 
 				amount: "",
 				remarks: "",
 				ac: "",
 				filled: false,
 			});
 
-		PaymentSingleEntryForm.table.setData(rows);
-
+		this.table.setData(rows);
+		this.prevTableData=this.table.getData();
 	}
 
-	PaymentSingleEntryForm.editPayment = function(data) {
+	%FormName%.edit = function(data) {
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
 		this.showShortcutBanner({
 			"Alt + S": "Update"
 		});
 		if (!(data instanceof Object)) {
-			DataForm.prototype.queryServer("../functions.php?action=getpayment&vchrNo=" + data)
-				.then(function(response) {
-					response = JSON.parse(response);
-					PaymentSingleEntryForm.editPayment(response);
+			this.sendJSON("../functions.php?action=%GetCase%&id=" + data,{})   // %GetCase% = getpayment 
+ 				.then(function(response) {
+					 if (response.status)
+					 	%FormName%.edit(response.data);
+					else {
+								/*DAR this error should be dispalyed in a a global message box */
+								%FormName%.new();
+								%FormName%.showError(response.message);
+								setTimeout(function() {
+									eventStack.restoreState();
+								}, 500);
+							}
+				})
+				.catch(function(err){
+					console.log(err);
 				});
 			// console.log("returning");      
 			return;
 		}
+		
 
-		this.save.innerHTML = "Update";
-		this.title.innerHTML = "Update Payment Voucher";
+		this._save.innerHTML = "Update";
+		this.title.innerHTML = "%EditFormTitle%";
 		this._delete._show();
 		this._delete.onclick = function() {
-			var vchrNo = data[0].vchrNo;
+			var id = data[0].id;
 			if (confirm("Delete Payment?"))
-				ReceiptSingleEntryForm.sendJSON("../functions.php?action=deletepayment", {
-					"vchrNo": vchrNo
+				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {
+					"id": id
 				})
-				.then(function(res) {
-					if (res.success) {
-						PaymentSingleEntryForm.cancel.click();
-					}
+				.then(function(response) {
+					if (response.status) 
+						%FormName%.cancel.click();
+					else
+					%FormName%.showError(response.message);
 				})
 				.catch(function(e) {
 					console.log(e);
 				});
 
 		};
-		PaymentSingleEntryForm.mode = 1; /// edit mode 
-		// PaymentSingleEntryForm.save.onclick=PaymentSingleEntryForm.savePayment;
+		%FormName%.mode = 1; /// edit mode 
+		// %FormName%.save.onclick=%FormName%.save;
 		this.clear();
-		this.save.onclick = function() {
-			PaymentSingleEntryForm.updatePayment()
+		this._save.onclick = function() {
+			%FormName%.update();
 		};
-		PaymentSingleEntryForm.cancel.onclick = function() {
+		%FormName%.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
 		var rows = [];
 		var el = data[0];
-		el.mode = parseInt(el.mode);
+		el.mode = parseInt(el.codeOfmode);
 		el.filled = true;
-		var dt = el.paymentDate.split(" ")[0];
-		dt = moment(dt, "YYYY-MM-DD").format("DD/MM/YYYY");
-		el.paymentDate = dt;
-		var colDef = PaymentSingleEntryForm.table.getColumnDefinitions();
+		var dt = el.transactionDate.split(" ")[0];
+		dt = moment(dt, "YYYY-MM-DD").format("DD-MMM-YYYY");
+		el.transactionDate = dt;
+		var colDef = %FormName%.table.getColumnDefinitions();
 		delete colDef[1].editor;
-		PaymentSingleEntryForm.table.setColumns(colDef);
-		PaymentSingleEntryForm.table.setData(data);
+		%FormName%.table.setColumns(colDef);
+		%FormName%.table.setData(data);
+		this.prevTableData=this.table.getData();
 	}
 
 
-	PaymentSingleEntryForm.init = function() {
-		this.tabRef = SideBar.payment;
+	%FormName%.init = function() {
+		this.tabRef = %TabRef%;
 		var clearNotFilledFormatter = function(cell, formatterParams, onRendered) {
 			var rowData = cell.getRow().getData();
 			if (rowData.filled)
@@ -166,9 +213,8 @@ if (!isset($include_all))
 		};
 
 
-
 		var editAccountCheck = function(cell) {
-			if (PaymentSingleEntryForm.mode == 1) /// edit mode
+			if (%FormName%.mode == 1) /// edit mode
 				return false;
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
 			{
@@ -179,7 +225,7 @@ if (!isset($include_all))
 				if (data.amount > 0)
 					return true;
 			}
-			PaymentSingleEntryForm.showError("Enter the previous row properly");
+			%FormName%.showError("Enter the previous row properly");
 
 			return false;
 		}
@@ -194,25 +240,31 @@ if (!isset($include_all))
 			freetext: false, //allow the user to set the value of the cell to a free text entry
 			allowEmpty: false, //allow empty string values
 			searchFunc: function(term, values) { //search for exact matches
-
 				var _this = this;
 				var matches = [];
-				values.forEach(function(o) {
-					if (o.name.toLowerCase().indexOf(term.toLowerCase()) == 0) {
-						matches.push(o.name);
-					}
-				});
-				if (PaymentSingleEntryForm.prevTerm != term) {
-					PaymentSingleEntryForm.prevTerm = term;
-					PaymentSingleEntryForm.queryServer("../functions.php?action=accountlistname&key=" + term)
+				values
+					.forEach(function(o) {
+						if (o.name.toLowerCase().indexOf(term.toLowerCase()) >= 0) { /// FIX
+							o.value = o.name;
+							o.label = o.name;
+							matches.push(o);
+						}
+					});
+				if (%FormName%.prevTerm != term) {
+					%FormName%.prevTerm = term;
+					%FormName%.queryServer("../functions.php?action=getaccountlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
 							if (obj.values.length > 0) {
-								// _this.values=obj.values;
+								obj.values.forEach(function(r) {
+									r.value = r.name;
+									r.label = r.name;
+								});
 								_this.refreshList(obj.values);
 							}
+
 						}).catch(function(errorCode) {});
-				}
+					}
 				return matches;
 			},
 			searchingPlaceholder: "Filtering ...", //set the search placeholder
@@ -223,74 +275,75 @@ if (!isset($include_all))
 		var dateEditor = function(cell, onRendered, success, cancel, editorParams) {
 
 
-			var editor = document.createElement("input");
-			editor.setAttribute("type", "date");
-			//create and style input
-			editor.style.padding = "3px";
-			editor.style.width = "100%";
-			editor.style.boxSizing = "border-box";
-			editor.value = moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD");
-			onRendered(function() {
-				editor.focus();
-				editor.style.css = "100%";
-			});
+var editor = document.createElement("input");
+editor.setAttribute("type", "date");
+//create and style input
+editor.style.padding = "3px";
+editor.style.width = "100%";
+editor.style.boxSizing = "border-box";
+editor.value = moment(cell.getValue(), "DD-MMM-YYYY").format("YYYY-MM-DD");
+onRendered(function() {
+	editor.focus();
+	editor.style.css = "100%";
+});
 
-			//when the value has been set, trigger the cell to update
-			function successFunc(e) {
-				// success(editor.value);
-				success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY")); // DD/MM/YYYY
+//when the value has been set, trigger the cell to update
+function successFunc(e) {
+	// success(editor.value);
+	success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY")); // DD/MM/YYYY
 
-			}
-			editor.addEventListener("keydown", function(e) { //  change
+}
+editor.addEventListener("keydown", function(e) { //  change
 
-				// console.log("Key:"+e.keyCode);
-				if (e.keyCode == 13 || e.keyCode == 9) {
-					validate(e);
-				} else
-					e.stopPropagation();
+	// console.log("Key:"+e.keyCode);
+	if (e.keyCode == 13 || e.keyCode == 9) {
+		validate(e);
+	} else
+		e.stopPropagation();
 
-			});
+});
 
-			editor.addEventListener("keyup", function(e) { //  change
+editor.addEventListener("keyup", function(e) { //  change
 
-			});
+});
 
-			function validate(e) {
-				// console.log(e.target.value);
-				enteredDate = moment(e.target.value, "YYYY-MM-DD").format("YYYYMMDD");
-				today = moment(new Date()).format("YYYYMMDD");
+function validate(e) {
+	successFunc(e);
+	if(cell.isValid())
+		cell.nav().next();
+	   return;
+}
 
+editor.addEventListener("blur", function(e) {
+	validate(e);
 
-				if (enteredDate == "Invalid date") {
-					PaymentSingleEntryForm.showError("Please correct date");
-					editor.focus();
-					//  successFunc(e);
-					//  cell.nav().next();
-				} else if (enteredDate > today) {
-					PaymentSingleEntryForm.showError("Future date not accepted");
-					editor.focus();
-				} else {
-					successFunc(e);
-					cell.nav().next();
-				}
+}); //successFunc
+// editor.addEventListener("change", function(e){console.log("ch")});
+
+return editor;
+};
 
 
-			}
-			editor.addEventListener("blur", function(e) {
-				validate(e);
+var validateDate = function(cell, value) {
+var enteredDate = moment(value, "DD-MMM-YYYY").format("YYYYMMDD");
+var today = moment(new Date()).format("YYYYMMDD");
 
-
-			}); //successFunc
-			// editor.addEventListener("change", function(e){console.log("ch")});
-
-			return editor;
-		};
+	if (enteredDate == "Invalid date") {
+		%FormName%.showError("Please correct date");
+		return false;
+	} 
+	 if (enteredDate > today) {
+		%FormName%.showError("Future date not accepted");
+		return false;
+	}
+return true;
+}
 		//Validate Amount
 		var validateAmount = function(cell, value) {
 			// console.log ( "Validation on amount",cell.getValue()+" "+cell.getOldValue()+" "+value);
 
 			if (Number(value) < 1) {
-				PaymentSingleEntryForm.showError("Amount can not be empty or zero");
+				%FormName%.showError("Amount can not be empty or zero");
 				// cell.getElement().focus();
 				return false;
 			}
@@ -308,9 +361,9 @@ if (!isset($include_all))
 			tabEndNewRow: function(row) {
 				return {
 					serialNo: row.getData().serialNo + 1,
-					accountName: "",
+					name: "",
 					mode: "",
-					paymentDate: "",
+					transactionDate: "",
 					amount: "",
 					remarks: "",
 					ac: "",
@@ -328,27 +381,26 @@ if (!isset($include_all))
 
 				{
 					title: "Account",
-					field: "accountName",
-					validator: "required",
+					field: "name",
 					width: 300,
 					editable: editAccountCheck,
 					editor: "autocomplete",
 					cellEdited: function(cell) {
 						var val = cell.getValue();
 						var rowData = cell.getRow().getData();
-						var accounts = PaymentSingleEntryForm.table.getColumnDefinitions()[1].editorParams.values;
+						var accounts = %FormName%.table.getColumnDefinitions()[1].editorParams.values;
 						accounts.forEach(function(a) {
 							if (a.name == val) {
 								rowData.accountId = a.id;
 								rowData.filled = true;
 								rowData.mode = 0;
-								rowData.paymentDate = moment(new Date()).format("DD/MM/YYYY");
-								cell.getRow().getCells()[3].setValue(rowData.paymentDate);
+								rowData.transactionDate = moment(new Date()).format("DD-MMM-YYYY"),
+								cell.getRow().getCells()[3].setValue(rowData.transactionDate);
 								cell.getRow().getCells()[2].setValue(rowData.mode);
 								cell.getRow().getCells()[6].setValue("---");
-								// cell.getRow().getCells()[3].getElement().innerHTML= rowData.paymentDate;
-								//PaymentSingleEntryForm.table.updateRow(cell.getRow(),{paymentDate:rowData.paymentDate});
-								//PaymentSingleEntryForm.table.redraw(true);
+								// cell.getRow().getCells()[3].getElement().innerHTML= rowData.transactionDate;
+								//%FormName%.table.updateRow(cell.getRow(),{transactionDate:rowData.transactionDate});
+								//%FormName%.table.redraw(true);
 								// cell.nav().next();
 								// Editors.paintRow(cell.getRow(),cell);
 								cell.getRow().getCells()[4].getElement().focus();
@@ -360,9 +412,6 @@ if (!isset($include_all))
 					editorParams: nameEditorParams
 
 				},
-
-
-
 
 				{
 					title: "Mode",
@@ -415,11 +464,14 @@ if (!isset($include_all))
 
 				{
 					title: "Date",
-					field: "paymentDate",
+					field: "transactionDate",
 					validator: "required",
 					width: 160,
 					editable: editCheck,
 					editor: dateEditor,
+					validator: [{
+						type: validateDate
+					}],
 					formatter: clearNotFilledFormatter
 				},
 
@@ -489,12 +541,12 @@ if (!isset($include_all))
 								row = cell.getRow().getNextRow(); //Fetch next row only if the to be deleted row is not the last one.
 							else row = cell.getRow(); //Fetch the to be deleted row if the it is the last one.
 
-							PaymentSingleEntryForm.table.deleteRow(cell.getRow()) //Delete the Current Row , Row will shift up
+							%FormName%.table.deleteRow(cell.getRow()) //Delete the Current Row , Row will shift up
 								.then(function() {
 
-									for (var i = cellValue; i <= PaymentSingleEntryForm.table.getRows().length; i++) // Renumber all rows which were shifted up due to deletion
+									for (var i = cellValue; i <= %FormName%.table.getRows().length; i++) // Renumber all rows which were shifted up due to deletion
 									{
-										PaymentSingleEntryForm.table.updateRow(row, {
+										%FormName%.table.updateRow(row, {
 											serialNo: i
 										});
 										row = row.getNextRow();
@@ -506,11 +558,11 @@ if (!isset($include_all))
 								});
 
 
-							PaymentSingleEntryForm.table.addRow({
-									serialNo: PaymentSingleEntryForm.table.getRows().length,
-									accountName: "",
+							%FormName%.table.addRow({
+									serialNo: %FormName%.table.getRows().length,
+									name: "",
 									mode: "",
-									paymentDate: "",
+									transactionDate: "",
 									amount: "",
 									remarks: "",
 									ac: "",
@@ -528,7 +580,7 @@ if (!isset($include_all))
 
 						var rowData = cell.getRow().getData();
 
-						if (rowData.filled && PaymentSingleEntryForm.mode == 0)
+						if (rowData.filled && %FormName%.mode == 0)
 							return p;
 						else
 							return "";
@@ -543,12 +595,11 @@ if (!isset($include_all))
 	}; //End init function
 
 
-	PaymentSingleEntryForm.getFilledPaymentTableData = function() {
+	%FormName%.getTableData = function() {
 		var _data = [];
 		var row;
-		var currentData = PaymentSingleEntryForm.table.getData();
+		var currentData = %FormName%.table.getData();
 		var rowsCount = currentData.length;
-
 		var serialNo = 1;
 		for (var i = 0; i < rowsCount; i++)
 			if (currentData[i].filled) {
@@ -559,51 +610,52 @@ if (!isset($include_all))
 		return _data;
 	}
 
-	PaymentSingleEntryForm.savePayment = function() {
-
-		var paymentTableData = [];
-		var data = PaymentSingleEntryForm.getFilledPaymentTableData();
-		if (data.length == 0) {
-			// alert("Nothing to save!");
-			PaymentSingleEntryForm.showError("Nothing to save!");
+	%FormName%.save = function() { 
+		if (this.table.getInvalidCells().length  > 0 )
 			return;
-		}
-
+		var tableData = [];
+		var data = this.getTableData();
+		if (data.length == 0) {
+			this.showError("Nothing to save!");
+			return;
+           }
 		data.forEach(function(row) {
 
 			var obj = {
-				vchrNo: "",
+				id: "",
 				accountId: row.accountId, //Todo Account Id to be collected Here
 				entryDate: "",
-				paymentDate: moment(row.paymentDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.paymentDate,
+				transactionDate: moment(row.transactionDate, "DD-MMM-YYYY").format("YYYY-MM-DD"), // row.transactionDate,
 				mode: row.mode,
 				amount: row.amount,
 				remarks: row.remarks,
 			};
-			paymentTableData.push(obj);
+			tableData.push(obj);
 
 		});
-		PaymentSingleEntryForm.sort(paymentTableData);
+		
+		this.sort(tableData);
 		var totalData = {
-			paymentData: JSON.stringify(paymentTableData)
+			data: JSON.stringify(tableData)
 		};
-
+		
 
 		// console.log(totalData.paymentData);
-		PaymentSingleEntryForm.sendJSON("../functions.php?action=savepayment", totalData)
-			.then(function(res) {
-				if (res.success) {
-					PaymentSingleEntryForm.showSuccess(res.message);
-					PaymentSingleEntryForm.newPayment();
+		this.sendJSON("../functions.php?action=%SaveCase%", totalData)
+			.then(function(response) {
+					if (response.status) {
+					%FormName%.showSuccess(response.message);
+					%FormName%.new();
 				} else
-					PaymentSingleEntryForm.showError(res.message);
+					%FormName%.showError(response.message);
+								
 			}).
 		catch(function(e) {
 			console.log(e);
 		});
 	}
 
-	PaymentSingleEntryForm.sort = function(data) {
+%FormName%.sort = function(data) {
 		data.sort(function(a, b) {
 
 			if (a.accountId > b.accountId)
@@ -611,9 +663,9 @@ if (!isset($include_all))
 			else if (a.accountId < b.accountId)
 				return -1
 			else {
-				if (a.paymentDate > b.paymentDate)
+				if (a.transactionDate > b.transactionDate)
 					return 1;
-				else if (a.paymentDate < b.paymentDate)
+				else if (a.transactionDate < b.transactionDate)
 					return -1;
 			}
 			//return comparison;
@@ -622,8 +674,8 @@ if (!isset($include_all))
 	}
 
 
-	PaymentSingleEntryForm.updatePayment = function() {
-		var editedCells = PaymentSingleEntryForm.table.getEditedCells();
+	%FormName%.update = function() {
+		var editedCells = this.table.getEditedCells();
 		var rows = [];
 		var row = [];
 		editedCells.forEach(function(cell) {
@@ -634,35 +686,27 @@ if (!isset($include_all))
 		var paymentTableData = [];
 		var obj;
 		//   rows.forEach(function(r){
-		var d = PaymentSingleEntryForm.table.getData()[0];
+		var d = %FormName%.table.getData()[0];
 		var obj = {
-			vchrNo: d.vchrNo,
+			id: d.id,
 			accountId: d.accountId, //Todo Account Id to be collected Here
 			entryDate: d.entryDate,
-			paymentDate: moment(d.paymentDate, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.paymentDate,
+			transactionDate: moment(d.transactionDate, "DD-MMM-YYYY").format("YYYY-MM-DD"), // row.transactionDate,
 			mode: d.mode,
 			amount: d.amount,
 			remarks: d.remarks
 		};
-		// paymentTableData.push(obj);
-
-		// });
-
 		var totalData = {
-			paymentData: JSON.stringify(obj)
+			data: JSON.stringify(obj)
 		};
-		//  console.log("totalData:",totalData);
-		PaymentSingleEntryForm.sendJSON("../functions.php?action=updatepayment", totalData)
-			.then(function(res) {
+		%FormName%.sendJSON("../functions.php?action=%UpdateCase%", totalData)
+			.then(function(response) {
 				// console.log(res);
-				res = JSON.parse(res);
-				// console.log(res);
-				if (res.success) {
-					PaymentSingleEntryForm.showSuccess(res.message);
+				if (response.status) {
+					%FormName%.showSuccess(response.message);
 				} else
-					PaymentSingleEntryForm.showError(res.message);
-			}).
-		catch(function(e) {
+					%FormName%.showError(response.message);
+			}).catch(function(e) {
 			console.log(e);
 		});
 	};

@@ -95,7 +95,7 @@ if (!isset($include_all))
 
 	PaymentPrintPage.populate = function(obj) {
 
-		console.log(obj)
+	
 		var party, payment;
 
 		party = obj.party;
@@ -123,7 +123,7 @@ if (!isset($include_all))
 				row = {};
 				row.name = " "
 				row.entryDate = " ";
-				row.paymentDate = " ";
+				row.transactionDate = " ";
 				row.mode = " ";
 				row.amount = " ";
 				row.remarks = " "
@@ -140,7 +140,7 @@ if (!isset($include_all))
 			tr.setAttribute("class", "payment_temp");
 			str = '<td align="center" class="payment">' + sno + '</td>';
 			str += '<td align="center" class="payment">' + row.entryDate + "</td>";
-			str += '<td align="center" class="payment">' + row.paymentDate + "</td>";
+			str += '<td align="center" class="payment">' + row.transactionDate + "</td>";
 			str += '<td align="center" class="payment">' + row.mode + "</td>";
 			str += '<td align="right" class="payment">' + row.amount + "</td>";
 			str += '<td cell-padding="10" class="payment"> &nbsp;&nbsp;' + row.remarks + "</td>";

@@ -1,148 +1,179 @@
-<div id="ReceiptPromotionTable" class="container shadow card  pb-4 pt-3 my-2">
-	<div id="tabulator-controls" class="table-controls  hidden-xs">
-		<div class="input-group input-group mb-1">
-			<div class="input-group-prepend">
-				<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
-			</div>
-			<input autocomplete="google-stop-doing-this" style="max-width:300px;" onkeyup="filterReceiptPromotion(this)" type="text" class="form-control" placeholder="Search Here">
-			<button onclick="showReceiptPromotion()" data-id="vbvbvb" type="button" class="btn btn-success ml-3">Add new Receipt Promotion</button>
-
+<?php
+if (!isset($include_all))
+	exit();
+?>
+<div id="ReceiptPromotionTable" class="py-1" style="height:100%;">
+	<div class="container shadow card px-4 pb-4 pt-1" style="border-color:#766dff">
+		<div class="row mb-1">
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ITEM PROMOTION </b> </div>
 		</div>
-	</div>
-	<div id="ReceiptPromotionTableContainer" class="" style="">
-	</div>
+		<div id="tabulator-controls" class="table-controls  hidden-xs">
+			<div class="input-group input-group-sm  btn-group-sm mb-0">
+				<button onclick=" eventStack.saveState(),showReceiptPromotion()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new Receipt Promotion </button>
+				<div class="input-group-prepend ml-2">
+					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
+				</div>
+				<div class="input-group-append" style="border-left: 1px solid #9f9ffb;">
+					<div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fa fa-angle-down fa-fw"></i>
+					</div>
+					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
+						<a class="dropdown-item pl-2" onclick="ReceiptPromotionTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Promotion Name</a>
+						<a class="dropdown-item pl-2" onclick="ReceiptPromotionTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="ReceiptPromotionTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
+					</div>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
+			</div>
+		</div>
+		<div tab-index="0" id="allReceiptPromotionTableContainer" class="" style="">
+		</div>
+		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+			Indicates a successful action
+		</div>
+
+
+		<script>
+			var ReceiptPromotionTable = new DataForm("ReceiptPromotionTable");
 
 
 
-
-
-	<script>
-		var ReceiptPromotionTable = new DataForm("ReceiptPromotionTable");
-
-		function filterReceiptPromotion(el) {
-			//  var filtername=document.getElementById("filterName");
-			ReceiptPromotionTable.table.setFilter("DESCRIPTION", "like", el.value);
-
-		}
-
-
-		ReceiptPromotionTable.init = function() {
-			ReceiptPromotionTable.table = new Tabulator("#ReceiptPromotionTableContainer", {
-				//ajaxURL:"../functions.php?action=getallitems",
-				// height:120, // set height of table to enable virtual DOM
-				// data:tabledata, //load initial data into table
-				//  layout:"fitData", //fit columns to width of table (optional)
-				layout: "fitColumns", //fit columns to width of table
-				//responsiveLayout:"hide",  //hide columns that dont fit on the table
-				// tooltips:true,            //show tool tips on cells
-				//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-				// history:true,             //allow undo and redo actions on the table
-				pagination: "local", //paginate the data
-				paginationSize: 10, //allow 7 rows per page of data
-				// movableColumns:true,  
-
-				columns: [ //Define Table Columns
-					{
-						title: "Promotion Name",
-						field: "DESCRIPTION",
-						sorter: "string"
-					}, //width:890
-					{
-						title: "Fixed Discount",
-						field: "FIXED_DISCOUNT",
-						sorter: "string"
-					}, //width:890
-					{
-						title: "Percent Discount",
-						field: "PERCENT_DISCOUNT",
-						sorter: "string"
-					}, //width:890
-					{
-						title: "VALID_FROM",
-						field: "VALID_FROM",
-						sorter: "string"
-					},
-					{
-						title: "VALID_TO",
-						field: "VALID_TO",
-						sorter: "string",
-						formatter: function(cell, formatterParams, onRendered) {
-							// console.log(cell._cell.row.data.id);
-							return "";
-						}
-					},
-					{
-						title: "Action",
-						field: "PROMO_ID",
-						formatter: function(cell, formatterParams, onRendered) {
-							//  console.log(cell);
-							var p = document.createElement("hr");
-							return ReceiptPromotionTable.getActionField(cell, formatterParams, onRendered);
-							var str = '<div><span onclick="showReceiptPromotion(' + cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-							str += '<span onclick="showReceiptPromotion(' + cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-							str += "</div>";
-							return str;
-						}
-					}
-
-				]
-
-			});
-		};
-		ReceiptPromotionTable.getActionField = function(cell, formatterParams, onRendered) {
-			var div = document.createElement("div");
-			var edit = document.createElement("span");
-			var del = document.createElement("span");
-			edit.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
-			edit.onclick = function() {
-				// console.log(cell);
-				showReceiptPromotion(cell._cell.row.data);
+			ReceiptPromotionTable.FILTER_MAP = {
+				"description": "Search By Promotion Name",
+				"validFromDMY": "Search By ValidFrom",
+				"validToDMY": "Search By validTo",
 			};
-			del.onclick = function() {
-				// console.log(cell);
-				if (confirm("Delete item?")) {
-					ReceiptPromotionTable.deleteItem(cell._cell.row.data);
-					this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-				}
-			};
-			del.setAttribute("class", "text-danger pl-3");
-			edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
-			del.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
-			div.appendChild(edit);
-			div.appendChild(del);
-			return div;
-		};
-		ReceiptPromotionTable.refresh = function() {
-			//var x= ReceiptPromotionTable.getElementsByClassName("tabulator-table")[0];
-			//x.style.height="";
-			ReceiptPromotionTable.table.setData("../functions.php?action=getallreceiptpromotions")
-				.then(function(e) {
-					//alert("ld") 
-					// var x=document.getElementById("ReceiptPromotionTableContainer");
-					//  var x= ReceiptPromotionTable.getElementsByClassName("tabulator-table")[0];
-					// var pheight=x.getBoundingClientRect().height;
 
-					// console.log(ReceiptPromotionTable)
-
-					// x.style.height=pheight+"px";
-
-				})
-		};
-		ReceiptPromotionTable.deleteItem = function(row) {
-
-			var xhttp = new XMLHttpRequest();
-			xhttp.onreadystatechange = function() {
-				if (this.readyState == 4 && this.status == 200) {
-					var obj = JSON.parse(this.responseText);
-					if (obj.success)
-						ReceiptPromotionTable.table.deleteRow(row.id);
-				};
+			ReceiptPromotionTable.onSaveInstanceState = function() {
+				this.table.saveScroll();
 			}
-			xhttp.open("GET", "../functions.php?action=deleteitem&id=" + row.id, true);
-			xhttp.send();
 
-		};
-	</script>
+			ReceiptPromotionTable.onRestoreInstanceState = function() {
+				this.refresh(function() {
+					ReceiptPromotionTable.table.restoreScroll();
+					ReceiptPromotionTable.table.focus();
+				});
+
+			}
+
+			ReceiptPromotionTable.toggleSearchBy = function(t, filter) {
+				this.FILTER_NAME = filter;
+				this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
+				this.search.value = "";
+				ReceiptPromotionTable.table.clearFilter();
+				this.search.oninput();
+			}
+
+			ReceiptPromotionTable.init = function() {
+				this.tabRef = SideBar.receiptPromotion;
+				ReceiptPromotionTable.table = new Tabulator("#allReceiptPromotionTableContainer", {
+					//ajaxURL:"../functions.php?action=getallitems",
+					//  layout:"fitData", //fit columns to width of table (optional)
+					layout: "fitColumns", //fit columns to width of table
+					//responsiveLayout:"hide",  //hide columns that dont fit on the table
+					// tooltips:true,            //show tool tips on cells
+					//  addRowPos:"top",          //when adding a new row, add it to the top of the table
+					// history:true,             //allow undo and redo actions on the table
+					// pagination:"local",       //paginate the data
+					paginationSize: 10, //allow 7 rows per page of data
+					height: 490,
+					placeholder: "No Data!..",
+					maxHeight: "100%",
+					selectable: 1,
+
+					columns: [ //Define Table Columns
+
+						{
+							title: "promoId",
+							field: "id",
+							hozAlign: "left",
+							visible: false,
+							headerSort: false
+						},
+						{
+							title: "Promotion Name",
+							field: "description",
+							sorter: "string"
+						},
+						
+						{
+							title: "Threshold",
+							field: "threshAmount",
+							headerSort: false
+						},
+						{
+							title: "Fixed Discount",
+							field: "fixedDiscount",
+							headerSort: false
+						},
+						{
+							title: "Percent Discount",
+							field: "percentDiscount",
+							headerSort: false
+						},
+						{
+							title: "Max Discount",
+							field: "maxDiscount",
+							headerSort: false
+						},
+						{
+							title: "Valid-From",
+							field: "validFromDMY",
+							sorter: "date"
+						},
+						{
+							title: "Valid-To",
+							field: "validToDMY",
+							sorter: "date"
+						},
+
+					]
+
+				});
 
 
+				this.search._onselect = function(e) {
+					ReceiptPromotionTable.table.focus();
+				}
+				this.search.oninput = function() {
+					var val = this.value.trim();
+					if (val.length > 0)
+						ReceiptPromotionTable.table.setFilter(ReceiptPromotionTable.FILTER_NAME, "like", val);
+					else
+						ReceiptPromotionTable.table.clearFilter();
+				}
+
+				this.toggleSearchBy(null, "description"); /// Default Search filter 
+
+				this.table.setRowSelectListener(function(row) {
+					showReceiptPromotion(row.getData().id);
+				});
+
+
+			};
+			ReceiptPromotionTable.refresh = function(callback) {
+				ReceiptPromotionTable.showShortcutBanner();
+				this.sendJSON("../functions.php?action=getreceiptpromotions", {})
+					.then(function(response) {
+						if (response.status) {
+							ReceiptPromotionTable.table.setData(response.data);
+							if (callback)
+								callback();
+							else
+								ReceiptPromotionTable.focus();
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							ReceiptPromotionTable.showError(response.message);
+					}).catch(function(e) {
+						console.log(e)
+					});
+
+
+			};
+
+			
+		</script>
+
+
+	</div>
 </div>

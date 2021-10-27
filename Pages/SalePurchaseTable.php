@@ -1,15 +1,11 @@
-<?php
-if (!isset($include_all))
-	exit();
-?>
-<div id="PurchaseTable" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+<div id="%FormName%" class="py-1" style="height:100%;">
+	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
 		<div class="row mb-1" style="">
-			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>PURCHASE </b> </div>
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>%Title%</b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group input-group-sm  btn-group-sm mb-0">
-				<button <?= $expiryDays < -10 ? 'disabled="true"' : ""; ?> onclick="eventStack.saveState(),showPurchaseForm()" data-id="vbv" type="button" class="btn btn-success"> New Purchase</button>
+				<button %NewButtonDisabled% onclick="eventStack.saveState(),%NewButtonClick%" data-id="vbv" type="button" class="btn btn-success">%NewButtonText%</button>
 				<div class="input-group-prepend ml-2">
 					<span class="input-group-text">From</span>
 				</div>
@@ -27,28 +23,31 @@ if (!isset($include_all))
 
 		</div>
 
-		<div id="allPurchaseTableContainer" data-focus="" tab-index="0" class="" style="">
+		<div data-id="tableContainer" data-focus="" tab-index="0" class="" style="">
+		</div>
+		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+			Indicates a successful action
 		</div>
 
 
 		<script>
-			var PurchaseTable = new DataForm("PurchaseTable");
+			var %FormName% = new DataForm("%FormName%");
 
 
-			PurchaseTable.onSaveInstanceState = function() {
+			%FormName%.onSaveInstanceState = function() {
 				this.table.saveScroll();
 			}
 
-			PurchaseTable.onRestoreInstanceState = function() {
+			%FormName%.onRestoreInstanceState = function() {
 				this.refresh(function() {
-					PurchaseTable.table.restoreScroll();
-					PurchaseTable.table.focus();
+					%FormName%.table.restoreScroll();
+					%FormName%.table.focus();
 				});
 			}
 
-			PurchaseTable.init = function() {
-				this.tabRef = SideBar.purchase;
-				PurchaseTable.table = new Tabulator("#allPurchaseTableContainer", {
+	%FormName%.init = function() {
+				this.tabRef = %TabRef%; //SideBar.purchase;
+				%FormName%.table = new Tabulator(this.tableContainer, {
 					placeholder: "No Data",
 					//ajaxURL:"../functions.php?action=getallitems",
 					// height:120, // set height of table to enable virtual DOM
@@ -73,8 +72,8 @@ if (!isset($include_all))
 							field: "Date"
 						}, //width:890
 						{
-							title: "Vch/Bill No",
-							field: "Vch/Bill No",
+							title: "VchrNo",
+							field: "VchrNo",
 							sorter: "string",
 							hozAlign: "left"
 						},
@@ -95,10 +94,10 @@ if (!isset($include_all))
 						},
 						{
 							title: "Price",
-							field: "price",
+							field: "overridenPrice",    //price
 							sorter: "string"
 						},
-						{
+						/*{
 							title: "Action",
 							field: "id",
 							formatter: function(cell, formatterParams, onRendered) {
@@ -106,33 +105,34 @@ if (!isset($include_all))
 								if (!cell.getRow().getData().isParent)
 									return "";
 								var p = document.createElement("hr");
-								return PurchaseTable.getActionField(cell, formatterParams, onRendered);
+								return %FormName%.getActionField(cell, formatterParams, onRendered);
 
 
 
 							}
-						}
+						}*/
 
 					]
 
 				});
 				this.search.oninput = function(e) {
-					PurchaseTable.table.setFilter("_name", "like", this.value);
+					%FormName%.table.setFilter("_name", "like", this.value);
 				}
 				this.search._onselect = function() {
-					PurchaseTable.table.focus();
+					%FormName%.table.focus();
 				}
 				this.fromDate._onselect = function() {
-					PurchaseTable.refresh(function() {})
+					%FormName%.refresh(function() {})
 				};
 				this.toDate._onselect = function() {
-					PurchaseTable.refresh(function() {})
+					%FormName%.refresh(function() {})
 				};
 				this.table.setRowSelectListener(function(row) {
-					showPurchaseForm(row.getData().id);
+					%RowEnter%(row.getData().id);
 				});
 			};
-			PurchaseTable.getActionField = function(cell, formatterParams, onRendered) {
+			/*
+			%FormName%.getActionField = function(cell, formatterParams, onRendered) {
 				var div = document.createElement("div");
 				var edit = document.createElement("span");
 				var print = document.createElement("span");
@@ -144,6 +144,8 @@ if (!isset($include_all))
 				// del.setAttribute("title","Delete"); 
 				edit.onclick = function(e) {
 					e.stopPropagation();
+                    %RowEnter%(cell.getRow().getData().id);
+                    
 					eventStack.saveState();
 					var vno = cell.getRow().getData()["Vch/Bill No"];
 					DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno=" + vno)
@@ -152,7 +154,7 @@ if (!isset($include_all))
 							// console.log(response)
 							showPurchaseForm(response);
 						});
-
+                       
 
 				};
 				print.onclick = function(e) {
@@ -166,14 +168,6 @@ if (!isset($include_all))
 
 				};
 
-				/* del.onclick=function(e){
-				       e.stopPropagation();
-				       if(confirm("Delete Purchase?")){  
-				       PurchaseTable.deletePurchase(cell.getRow(),this);
-				       
-				       }
-				 };*/
-				// del.setAttribute("class","text-danger pl-3");
 				edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
 				print.innerHTML = '<i class="fa fa-print fa-fw"></i>';
 				// del.innerHTML='<i class="fa fa-trash fa-fw"></i>';
@@ -182,16 +176,18 @@ if (!isset($include_all))
 				// div.appendChild(del);
 				return div;
 			};
+			*/
 
-			PurchaseTable.refresh = function(callback) {
-				PurchaseTable.showShortcutBanner();
-				var from = PurchaseTable.fromDate.value;
-				var to = PurchaseTable.toDate.value;
-				this.queryServer("../functions.php?action=purchaselist&from=" + from + "&to=" + to)
+			%FormName%.refresh = function(callback) {
+				%FormName%.showShortcutBanner();
+				var from = %FormName%.fromDate.value;
+				var to = %FormName%.toDate.value;
+				this.sendJSON("../functions.php?action=%ListCaseName%&from=" + from + "&to=" + to,{})  // purchaselist
 					.then(
 						function(response) {
-							// console.log(response);
-							var data = JSON.parse(response);
+							if (response.status)
+							{
+							var data = response.data; //JSON.parse(response);
 							var rowsCount = data.length;
 							var vno = null;
 							var groups = [];
@@ -199,9 +195,9 @@ if (!isset($include_all))
 							var _data;
 							for (var i = 0; i < rowsCount; i++) {
 								_data = data[i];
-								_data.id = _data["Vch/Bill No"];
-								if (vno != _data["Vch/Bill No"]) {
-									vno = _data["Vch/Bill No"];
+								_data.id = _data["VchrNo"];
+								if (vno != _data["VchrNo"]) {
+									vno = _data["VchrNo"];
 									var p = {};
 									Object.assign(p, _data);
 									p.isParent = true;
@@ -214,44 +210,25 @@ if (!isset($include_all))
 								}
 								_data["_name"] = _data["Account Name"]; /// for searching
 								_data["Date"] = "";
-								_data["Vch/Bill No"] = "";
+								_data["VchrNo"] = "";
 								_data["Account Name"] = "";
 								groups[groups.length - 1]._children.push(_data);
-
-
-
 							}
-							PurchaseTable.table.setData(groups).then(function(e) {
+							%FormName%.table.setData(groups).then(function(e) {
 								if (callback)
 									callback();
 								else
-									PurchaseTable.focus();
+									%FormName%.focus();
+								}).catch(function(e) {
+								console.log(e);
 							});
-						}
-					);
-
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							SalesPurchaseTable.showError(response.message);
+					}).catch(function(e) {
+						console.log(e);
+					});
 			};
-
-
-
-			/* PurchaseTable.deletePurchase=function(row,el){
-			   el.innerHTML='<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-			   var vno=row.getData()["Vch/Bill No"];
-			  this.queryServer("../functions.php?action=deletepurchase&id="+vno)
-			  .then(function(response){
-			   var obj=JSON.parse(response);
-			             if(obj.success)
-			             PurchaseTable.table.deleteRow(row);
-			             else {
-			             el.innerHTML='<i class="fa fa-spinner fa-trash fa-fw"></i>';
-			             }
-			  }).
-			  catch(function(err){});
-			 
-
-			 }; */
 		</script>
-
-
 	</div>
 </div>

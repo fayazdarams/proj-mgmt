@@ -71,10 +71,7 @@ class User
 		];
 		$hash = hash("sha256", $pswd);
 		$uname = hash("sha256", $uname);
-		//  $q="update auth set loggedIn=1  WHERE username='".$uname."' and  password = '".$hash."';";
-		//  $s= mysqli_query($this->con,$q);
-		// $ct = mysqli_affected_rows($this->con);
-		// if($s){
+
 		$q = "SELECT id, 
           DATE_FORMAT(IFNULL(validUpTo,CURRENT_DATE+100), '%Y%m%d')  validUpTo ,
           databaseHost,
@@ -94,12 +91,9 @@ class User
 				$createdOn = date("Y-m-d H:i:s", time());
 				$validUpTo = date("Y-m-d H:i:s", time() +  (43200));
 				$sessionValue = hash("sha256", $id . $hash . $createdOn);    //// CREATE NEW SESSION
-
-				if ($this->rawQuery("INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');")) {
-					// setcookie("usr_h", $hash, time() + (43200), "/"); // 86400 = 1 day
-					//  $hash=$User::encrypt($hash);  
+				$insertSessions = "INSERT INTO sessions VALUES($id,'$sessionValue','$createdOn','$validUpTo');";
+				if ($this->rawQuery($insertSessions)) {
 					$id = User::encrypt($id);
-					// $sessionValue=User::encrypt($sessionValue);
 					$databaseHost = User::encrypt($databaseHost);
 					$databaseUser = User::encrypt($databaseUser);
 					$databasePasswd = User::encrypt($databasePasswd);
@@ -112,30 +106,33 @@ class User
 					setcookie("d_n",  $databaseName, time() + (43200), "/");
 					$response["verified"] = true;
 					$response["message"] = "Login successful!";
-				}
+				} else
+					$response["message"] = $this->error();
 			} else
 				$response["message"] = "Invalid credentials!";
 		} else {
 			$response["message"] = $this->error();
 		}
-
 		echo json_encode($response);
 	}
 
 	function logout()
 	{
 		$response = [
-			"success" => false,
-			"redirect" => ""
+			"status" => false,
+			"message" => ""
 		];
 		$id = $_COOKIE["usr_i"];
 		$id = User::decrypt($id);
-		$q = "DELETE FROM sessions WHERE userId='" . $id . "';";
-		if ($this->authWithCookies() && $res = $this->rawQuery($q)) {
+		$deleteSessions = "DELETE FROM sessions WHERE userId='" . $id . "';";
+		if ($this->authWithCookies() && $this->rawQuery($deleteSessions)) {
 			$this->clearCookies();
-			$response["success"] = true;
+			$response["status"] = true;
+			$response["message"] = "Logout Successful";
 			$response["redirect"] = "https://www.google.com";
 		}
+		else
+			$response["message"] = $this->error();
 		return json_encode($response);
 	}
 	/*
@@ -165,14 +162,19 @@ function getExpiryDate(){
 	{
 		$id = $_COOKIE['usr_i'];
 		$id = User::decrypt($id);
+		$response =	[
+			"status" => false,
+			"message" => ""
+		];
 		// $oldPassword=$_REQUEST["oldPswd"];
 		// $newPassword=$_REQUEST["newPswd"];
 		// $confirmPassword=$_REQUEST["confirmPswd"];
 
 		if (strcmp($newPassword, $confirmPassword)) {
-			return '{"success":false,"message":"New Password does not match with confirm password"}';
+
+			$response["message"] = "New Password does not match with confirm password";
 		} else if (!strcmp($oldPassword, $newPassword))
-			return '{"success":false,"message":"New Password and Old password can\'t be same"}';
+			$response["message"] = "New Password and Old password can\'t be same";
 		else {
 			$oldPassword = hash("sha256", $oldPassword);
 			$newPassword = hash("sha256", $newPassword);
@@ -180,23 +182,22 @@ function getExpiryDate(){
 			//// Check if the master password is valid
 			if ($res = $this->rawQuery("SELECT 1 FROM auth WHERE id='$id' AND masterPassword='$masterPassword'")) {
 				if (mysqli_num_rows($res) == 0)
-					return '{"success":false ,"message":"Invalid Master Password"}';
+					$response["message"] = "Invalid Master Password";
 			} else
-				return '{"success":false ,"message":"Q err"}';
-
-
-			$q = "update auth set password = '" . $newPassword . "'  WHERE id='" . $id . "' and  password = '" . $oldPassword . "' AND masterPassword='" . $masterPassword . "';";
-			$res = $this->rawQuery($q);
-			$ct = mysqli_affected_rows($this->getConnection());
-			if ($res) {  // If query succ
+				$response["message"] = $this->error();
+			$updateAuth = "UPDATE auth set password = '" . $newPassword . "'  WHERE id='" . $id . "' and  password = '" . $oldPassword . "' AND masterPassword='" . $masterPassword . "';";
+			if ($this->rawQuery($updateAuth)) {
+				$ct = mysqli_affected_rows($this->getConnection());
 				if ($ct == 1) {
 					$this->logout();
-					return '{"success":true ,"message":"Password changed successfully!"}';
+					$response["status"] = true;
+					$response["message"] = "Password changed successfully!";
 				} else
-					return '{"success":false ,"message":"Invalid Old password"}';
+					$response["message"] = "Invalid Master/Old password";
 			} else
-				return $this->error();
+				$response["message"] = $this->error();
 		}
+		return json_encode($response);
 	}
 
 
@@ -259,36 +260,6 @@ function getExpiryDate(){
 		return $encryption;
 	}
 
-
-
-	function getAllItems()
-	{
-		$q = "SELECT * FROM items ORDER BY id DESC;";
-		$res = $this->query($q);
-		// return '{"items":' . $res . "}";  
-		return $res;
-	}
-	function getAllAccounts()
-	{
-		$q = "SELECT * FROM accounts ORDER BY `name` ASC;";
-		$res = $this->query($q);
-		// return '{"items":' . $res . "}";  
-		return $res;
-	}
-
-	function getAllItemPromotions()
-	{
-		$q = "SELECT * FROM item_promotion;";
-		$res = $this->query($q);
-		return $res;
-	}
-	function getAllReceiptPromotions()
-	{
-		$q = "SELECT * FROM receipt_promotion;";
-		$res = $this->query($q);
-		return $res;
-	}
-
 	function query($q)
 	{          // ToDo  Fix JSon encoding
 		$res = "";
@@ -311,6 +282,8 @@ function getExpiryDate(){
 		if ($result = mysqli_query($this->con, $q))
 			while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
 				array_push($arr, (object)$row);
+		else 
+		 return false;		
 		return $arr;              // RETURNS an array of Objects
 	}
 

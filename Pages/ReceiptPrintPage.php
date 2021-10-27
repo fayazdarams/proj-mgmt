@@ -95,18 +95,14 @@ if (!isset($include_all))
 
 	ReceiptPrintPage.populate = function(obj) {
 
-		var party, receipt;
-
-		party = obj.party;
-		receipt = obj.receipt;
-
-
+		var receipt;
+		receipt = obj.data;
 		this.header;
 		var total = 0;
 
-		ReceiptPrintPage.partyName.innerText = party.printName;
-		ReceiptPrintPage.address.innerText = party.address;
-		ReceiptPrintPage.mobile.innerText = party.mobile;
+		ReceiptPrintPage.partyName.innerText = receipt[0].printName;
+		ReceiptPrintPage.address.innerText = receipt[0].address;
+		ReceiptPrintPage.mobile.innerText = receipt[0].mobile;
 
 		var tr = document.createElement("TR");
 		var str = "";
@@ -121,8 +117,8 @@ if (!isset($include_all))
 			if (index > actualLength - 1) {
 				row = {};
 				row.name = " "
-				row.entryDate = " ";
-				row.receiptDate = " ";
+				row.entryDateDMY = " ";
+				row.transactionDateDMY = " ";
 				row.mode = " ";
 				row.amount = " ";
 				row.remarks = " "
@@ -137,8 +133,8 @@ if (!isset($include_all))
 			var tr = document.createElement("TR");
 			tr.setAttribute("class", "receipt_temp");
 			str = '<td align="center" class="receipt">' + sno + '</td>';
-			str += '<td align="center" class="receipt">' + row.entryDate + "</td>";
-			str += '<td align="center" class="receipt">' + row.receiptDate + "</td>";
+			str += '<td align="center" class="receipt">' + row.entryDateDMY + "</td>";
+			str += '<td align="center" class="receipt">' + row.transactionDateDMY + "</td>";
 			str += '<td align="center" class="receipt">' + row.mode + "</td>";
 			str += '<td align="right" class="receipt">' + row.amount + "</td>";
 			str += '<td cell-padding="10" class="receipt"> &nbsp;&nbsp;' + row.remarks + "</td>";

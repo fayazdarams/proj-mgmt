@@ -16,7 +16,7 @@ if (!isset($include_all))
 					<span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
 				</div>
 				<div style="display:inline-block; width:250px; position:relative;">
-					<input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Party Name">
+					<input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Party Name">
 				</div>
 				<div class="input-group-append" data-id="transferOption">
 					<div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -29,7 +29,7 @@ if (!isset($include_all))
 				</div>
 				<div class="input-group-prepend ml-3">
 					<div class="balance-banner" data-id="balanceBanner" style=""></div>
-				</div>	
+				</div>
 
 
 				<div class="input-group-prepend ml-2">
@@ -48,44 +48,6 @@ if (!isset($include_all))
 
 			</div>
 
-
-
-			<!--
-    <div class="row">
-           <div class="col">
-                    <div class="row">
-                      <div class="col">Party</div>
-                        <div class="col-8">
-                        <input data-first-focus=" " data-focus=" " data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&type=6&key=" autocomplete="google-stop-doing-this" data-id="account" data-field="_3" type="text" class="form-control form-control-sm" placeholder="">
-                        </div>  
-                      </div>
-              </div>
-
-              <div class="col">
-                <div class="row ">
-                        <div class="col">Invoice No</div>
-                        <div class="col-7"> 
-                        <input type="hidden" data-id="id" data-field="_1"  >  
-                        <input  disabled="true" autocomplete="google-stop-doing-this" data-id="invoice" data-field="_2" type="text" class="form-control form-control-sm" placeholder="">
-                        </div>  
-                 </div>
-                   
-              </div>
-
-              
-             <div class="col-5">
-                 <div class="row">
-                      <div class="col">Date & Time</div>
-                      <div class="col-6">
-                        <input disabled="true" autocomplete="google-stop-doing-this" data-id="dateTime" data-field="_4" type="datetime" class="form-control form-control-sm" placeholder="" value="">
-                      </div>  
-                  </div>
-            </div>   
-
-      </div>
-     
--->
-
 		</fieldset>
 
 	</div>
@@ -98,39 +60,21 @@ if (!isset($include_all))
 		</div>
 		<div class="col-4" style="">
 			<div data-id="sundryTableContainer" class="" style=""></div>
-			<fieldset class="cardb px-3" style="">
-				<legend class="ml-1 p-0  text-left" style="display:inline-block; font-size:1em; width:inherit;">
-					<span class="text-center  text-primary ">Sales Info</span>
-				</legend>
-				<div class="row">
-					<div class="col-7">Sales Amount</div>
-					<div data-id="salesTotal" class="col-5">--</div>
-				</div>
-				<div class="row">
-					<div class="col-7">Discount</div>
-					<div data-id="discount" class="col-5">--</div>
-				</div>
-				<div class="row">
-					<div class="col-7">Tax</div>
-					<div data-id="tax" class="col-5">--</div>
-				</div>
-				<div class="row">
-					<div class="col-7">Total</div>
-					<div data-id="totalAmount" class="col-5">--</div>
-				</div>
-			</fieldset>
-			<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-				Indicates a successful action
-			</div>
+			<div data-id="infoTableContainer" class="" style=""></div>
+
+
+
 			<div class="text-center m-0">
 
-				<button data-id="save" <?= $expiryDays > 0 ? "" : 'disabled="true"'; ?> type="button" class="btn btn-success">Save</button>
+				<button data-id="save" type="button" class="btn btn-success">Save</button>
+				<button data-id="refund" type="button" class="btn btn-success" style="display: none;">Refund</button>
+				<button data-id="bank" type="button" class="btn btn-success" style="display: none;">Bank</button>
 				<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-				<!--
-          <button data-id="transfer" type="button" class="btn  btn-dark" data-toggle="modal" data-target="#tranferBill">Transfer</button>
-          -->
 				<button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
 
+			</div>
+			<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+				Indicates a successful action
 			</div>
 		</div>
 
@@ -151,7 +95,7 @@ if (!isset($include_all))
 								<span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
 							</div>
 							<div style="display:inline-block; width:300px; position:relative;">
-								<input data-focus=" " data-id="transferAccount" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Party Name">
+								<input data-focus=" " data-id="transferAccount" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Party Name">
 							</div>
 						</div>
 
@@ -166,10 +110,6 @@ if (!isset($include_all))
 			</div>
 		</div>
 	</div>
-
-
-
-
 </div>
 
 
@@ -187,11 +127,6 @@ if (!isset($include_all))
 	}
 </style>
 
-
-
-
-
-
 <script>
 	var SalesForm = new DataForm("SalesForm");
 
@@ -204,38 +139,64 @@ if (!isset($include_all))
 		this.table.setVerticalScroll(Number(this.vs));
 		this.sundryTable.redraw(true);
 	}
-	SalesForm.onP= function() {
+	SalesForm.onP = function(buttonText) {
 
 		var partyData = SalesForm.account.selectedAutocompleteData;
 		if (!partyData)
 			return;
 		var vno = this.invoice.value;
 		var isNewSale = SalesForm.isNewSale();
-		this.queryServer("../functions.php?action=getsale&vno=" + vno)
+		var iscreditNote = false;
+		var isrefund = false;
+		var ispaid = false;
+
+		if (buttonText) {
+			iscreditNote = (buttonText == "creditnote");
+			isrefund = (buttonText == "refund");
+			ispaid = (buttonText == "cash") || (buttonText == "bank");
+		}
+
+		this.sendJSON("../functions.php?action=getsale&vno=" + vno, {})
 			.then(function(response) {
-				response = JSON.parse(response);
-				var prevDetails = {
-					"isCash": partyData.name.toLowerCase() == "cash",
-					"newSale": isNewSale,
-					"credit": Number(response.party.credit) + Number(response.party.openingBalanceCr),
-					"debit": Number(response.party.debit) + Number(response.party.openingBalanceDr),
-					"lastPayment": Number(response.party.lastPayment)
-				};
-				prevDetails.netBalance = Math.abs(prevDetails.debit - prevDetails.credit);
-				//  if(prevDetails.netBalance==0)
-				//    prevDetails.netBalanceSign="";
-				//  else
-				prevDetails.netBalanceSign = prevDetails.netBalance == 0 ? "" : prevDetails.debit > prevDetails.credit ? " Dr" : " Cr";
-				response.prevDetails = prevDetails;
-				showSalesPrintPage(response);
+				if (response.status) {
+					var prevDetails = {
+						"isCash": partyData.name.toLowerCase() == "cash",
+						"newSale": isNewSale,
+						"credit": Number(response.party[0].credit) + Number(response.party[0].openingBalanceCr),
+						"debit": Number(response.party[0].debit) + Number(response.party[0].openingBalanceDr),
+						"lastPayment": Number(response.party[0].lastPayment)
+					};
+					prevDetails.netBalance = Math.abs(prevDetails.debit - prevDetails.credit);
+					prevDetails.netBalanceSign = prevDetails.netBalance == 0 ? "" : prevDetails.debit > prevDetails.credit ? " Dr" : " Cr";
+					response.prevDetails = prevDetails;
+					var printInfo = {
+						"header": OPTIONS.billHeader,
+						"specialMessage": OPTIONS.specialMessage,
+						"statusText": ""
+					};
+					if (iscreditNote)
+						printInfo.header = "CREDITNOTE";
+					else if (isrefund)
+						printInfo.statusText = "Refunded";
+					else if (ispaid)
+						printInfo.statusText = "Paid";
+
+					response.printInfo = printInfo;
+					showSalesPrintPage(response);
+				} else {
+					/*DAR this error should be dispalyed in a a global message box */
+					SalesForm.newSale();
+					SalesForm.showError(response.message);
+					setTimeout(function() {
+						eventStack.restoreState();
+					}, 500);
+				}
+			}).catch(function(e) {
+				console.log(e);
 			});
 	};
 
 
-
-	SalesForm.onS = function() { /// Save
-		this.save.click();
-	};
 
 	SalesForm.onT = function() {
 		if (this.transferOption._isVisible())
@@ -244,85 +205,50 @@ if (!isset($include_all))
 
 	SalesForm.onL = function() {
 		var partyData = SalesForm.account.selectedAutocompleteData;
-		//if(!partyData)
-		//   return;
 		showAccountLedger(partyData);
-
 	}
 
-
 	SalesForm.onS = function() {
-		this.save.click();
+		this.save.onclick(null, null);
 	};
 
 	SalesForm.onCancel = function() {
 		if (this.hasChanges() && confirm("Save Changes?")) {
-			if (this.isNewSale()) {
-				this.saveSale(function() {
-					eventStack.restoreState()
-				});
-			} else {
-				this.updateSale(function() {
-					eventStack.restoreState()
-				});
-			}
+			SalesForm.save.onclick(null, function() {
+				eventStack.restoreState()
+			});
 			return false;
+
 		} else
 			return true;
-
 	};
 
 	SalesForm.hasChanges = function() {
 		var res = false;
-		if (this.DELETED) //  If the sale is deleted 
-			return res;
-		if (Object.keys(SalesForm.salesDetailsDeleted).length > 0 ||
-			SalesForm.getEditedSalesTableData().length > 0 ||
-			SalesForm.getEditedSundryTableData().length > 0
-		) /// Deleted rows
+		SalesForm.newTableData = this.table.getData();
+		SalesForm.newSundryTableData = this.sundryTable.getData();
+		var ret1 = Object.arrayEquals(SalesForm.newTableData, SalesForm.prevTableData);
+		var ret2 = Object.arrayEquals(SalesForm.newSundryTableData, SalesForm.prevSundryTableData);
+		if ((!ret1) || (!ret2))
 			return true;
-
-		function rowChanged(row) {
-			if (row.serialNumber)
-				row.serialNumber = row.serialNumber.trim();
-			return (row.filled && !row.serialNumber && row.serialNumber.length == 0) // new ROw
-			;
-		}
-
-		var data = this.table.getData(); // SalesTableData
-		var _row;
-		for (var i = 0; i < data.length; i++) {
-			_row = data[i];
-			if (rowChanged(_row)) {
-				res = true;
-				break;
-			}
-		}
-		if (!res) {
-			data = this.sundryTable.getData();
-			for (var i = 0; i < data.length; i++) {
-				_row = data[i];
-				if (rowChanged(_row)) {
-					res = true;
-					break;
-				}
-			}
-		}
-
-		return res;
+		else
+			return false;
+		if (this.DELETED) //DAR What to do with this
+			return res;
 	}
-
 	SalesForm.isNewSale = function() {
 		return SalesForm.transferOption._isHidden();
 	}
+
 	SalesForm.newSale = function() {
-		// this.clear();
 		SalesForm.clearForm();
+		//this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add New Party # Alt+R: New Receipt");    
 		this.focus();
 		// this.addKeyConfigurationFunction("new sale");
 		this.showShortcutBanner({
 			"Alt + S": "Save",
-			"Alt + L": "Account Legder"
+			"Alt + L": "Account Legder",
+			"right Click": "Toggle Sale/Return"
 		}, "new sale");
 		this.transferOption._hide();
 		// SalesForm.balanceBanner._hide();
@@ -331,132 +257,229 @@ if (!isset($include_all))
 		this.save.innerHTML = "save";
 		this.title.innerHTML = "NEW SALES VOUCHER";
 		SalesForm.delete_._hide();
+		SalesForm.refund._hide();
+		SalesForm.bank._hide();
 		this.account._enable();
 
-		SalesForm.save.onclick = function() {
-			SalesForm.saveSale()
+		SalesForm.save.onclick = function(e, callback) {
+			var buttonText = this.innerHTML.toLowerCase();
+			var netAmount = Number(SalesForm.getNetAmount());
+			var isCash = buttonText == "cash";
+			if (isCash && OPTIONS.showCurrencyNotes == 1) {
+				if (netAmount > 0) {
+					CurrencyForm.setOnSubmit(function(netAmount, paidAmount) {
+						if (paidAmount >= netAmount)
+							SalesForm.saveSale(callback, buttonText);
+					});
+					CurrencyForm.show(netAmount);
+				} else
+					SalesForm.saveSale(callback, buttonText); //This will show error Empty Table
+			} else
+				SalesForm.saveSale(callback, buttonText);
+		};
+		SalesForm.refund.onclick = function() {
+			SalesForm.saveSale(null, this.innerHTML.toLowerCase());
+		};
+		SalesForm.bank.onclick = function() {
+			SalesForm.saveSale(null, this.innerHTML.toLowerCase());
 		};
 
-		this.queryServer("../functions.php?action=newsaledetails")
+
+		this.sendJSON("../functions.php?action=getnewsaledetails", {})
 			.then(function(response) {
-				//console.log(response);
-				var o = JSON.parse(response);
-				SalesForm.invoice.value = o.voucherNo;
-				SalesForm.dateTime.value = o.date;
-			})
-			.catch(function(e) {
-				console.log("Quey server err " + e)
+				if (response.status) {
+					SalesForm.invoice.value = response.vno;
+					SalesForm.dateTime.value = response.date;
+				} else
+					SalesForm.showError(response.message);
+			}).catch(function(e) {
+				console.log(e);
 			});
-		// this.registerAutocomplete(this.account); 
+
 	}
 
 	SalesForm.clearForm = function() {
+	//	SalesForm.balanceBanner._hide();
 		this.DELETED = false;
-		SalesForm.balanceBanner._hide();
 		SalesForm.account.selectedAutocompleteData = null;
 		SalesForm.account.value = "";
-		SalesForm.salesTotal.innerHTML = "--";
-		SalesForm.discount.innerHTML = "--";
-		SalesForm.tax.innerHTML = "--";
-		SalesForm.totalAmount.innerHTML = "--";
 		SalesForm.nameEditorParams.values = [];
 		this.fillDummyData();
 		SalesForm.salesDetailsDeleted = {};
 		SalesForm.salesSundryDeleted = {};
 	};
 
-
 	SalesForm.fillDummyData = function() {
 		var rows = [];
 		for (var i = 1; i < 101; i++)
 			rows.push({
 				serialNumber: "",
+				type: "",
 				name: "",
 				quantity: 0,
 				unit: 1,
-				price: 0,
+				orgPrice: 0,
+				overridenPrice: 0,
 				amount: 0,
 				ac: "",
 				id: "",
 				filled: false
 			});
 		SalesForm.table.setData(rows);
+		SalesForm.newTableData = JSON.parse(JSON.stringify(rows));
+		SalesForm.prevTableData = JSON.parse(JSON.stringify(rows));
 		var sundryRows = [];
 		for (var i = 1; i < 17; i++)
 			sundryRows.push({
 				serialNumber: "",
 				type: "",
-				value: 12,
-				unit: 1,
-				price: "",
+				percent: "",
 				amount: "",
 				ac: "",
 				id: "",
 				filled: false
 			});
 		SalesForm.sundryTable.setData(sundryRows);
-		// SalesForm.updateUi();   
+		SalesForm.SundryTableData = JSON.parse(JSON.stringify(sundryRows));
+		SalesForm.prevSundryTableData = JSON.parse(JSON.stringify(sundryRows));
+		var infoRows = [];
+		infoRows.push({
+			description: "Sale amt",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		infoRows.push({
+			description: "Discount",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		infoRows.push({
+			description: "Tot. amt",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		infoRows.push({
+			description: "Tax. amt",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		infoRows.push({
+			description: "Grd. tot",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		infoRows.push({
+			description: "Ret. amt",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		infoRows.push({
+			description: "Net. amt",
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		});
+		SalesForm.infoTable.setData(infoRows);
 	}
 
 	SalesForm.editSale = function(obj) {
-		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+P : Print # Alt+I : Add Item # Alt+A : Add new Party # Alt+T : Transfer # Alt+R: New Receipt"); 
 		this.showShortcutBanner({
 			"Alt + S": "Update",
 			"Alt + P": "Print",
-			"Alt + L": "Account Legder"
+			"Alt + L": "Account Legder",
+			"right Click": "Toggle Sale/Return"
 		});
 		if (!(obj instanceof Object)) {
-			DataForm.prototype.queryServer("../functions.php?action=getsale&vno=" + obj)
+			this.sendJSON("../functions.php?action=getsale&vno=" + obj, {})
 				.then(function(response) {
-					response = JSON.parse(response);
-					SalesForm.editSale(response);
+					if (response.status)
+						SalesForm.editSale(response);
+					else {
+						/*DAR this error should be dispalyed in a a global message box */
+						SalesForm.newSale();
+						SalesForm.showError(response.message);
+						setTimeout(function() {
+							eventStack.restoreState();
+						}, 500);
+					}
+				}).catch(function(e) {
+					console.log(e);
 				});
-			// console.log("returning");      
 			return;
 		}
-
 		this.clear();
 		SalesForm.clearForm();
 		SalesForm.transferOption._show();
-		SalesForm.balanceBanner._hide();
+	//	SalesForm.balanceBanner._hide();
+		SalesForm.refund._hide();
+		SalesForm.bank._hide();
 		this.save.innerHTML = "Update";
 		this.title.innerHTML = "UPDATE SALES VOUCHER";
 		SalesForm.delete_.style.display = "inline-block";
-		// SalesForm.transfer.style.display="inline-block";
-		this.save.onclick = function() {
-			SalesForm.updateSale()
+		SalesForm.save.onclick = function(e, callback) {
+			var buttonText = this.innerHTML.toLowerCase();
+			var netAmount = Number(SalesForm.getNetAmount());
+			var isCash = buttonText == "cash";
+			if (isCash && OPTIONS.showCurrencyNotes == 1) {
+				if (netAmount > 0) {
+					CurrencyForm.setOnSubmit(function(netAmount, paidAmount) {
+						if (paidAmount >= netAmount)
+							SalesForm.updateSale(callback, buttonText);
+					});
+					CurrencyForm.show(netAmount);
+				} else
+					SalesForm.updateSale(callback, buttonText); //This will show error No Changes
+			} else
+				SalesForm.updateSale(callback, buttonText);
 		};
-		// this.transfer.onclick=function(){SalesForm.transferSale(obj.sale.id)};
+
+		SalesForm.refund.onclick = function() {
+			SalesForm.updateSale(null, this.innerHTML.toLowerCase());
+		};
+		SalesForm.bank.onclick = function() {
+			SalesForm.updateSale(null, this.innerHTML.toLowerCase());
+		};
 		this.nameEditorParams.values = [];
 		this.account._disable();
 		this.dateTime._disable();
 		var party, sale, salesDetail, salesSundry;
-		party = obj.party;
-		sale = obj.sale;
-		salesDetail = obj.salesDetail;
-		salesSundry = obj.salesSundry;
+		party = obj.party[0];
+		sale = obj.master[0];
+		salesDetail = obj.detail;
+		salesSundry = obj.sundry;
 		SalesForm.account.selectedAutocompleteData = party;
 		this.account.value = party.name;
 		this.invoice.value = sale.id;
-		this.dateTime.value = sale.dateTimestamp; //.replace(" ","T");
-		// console.log(sale);
+		this.dateTime.value = sale.dateTimestamp;
 		salesDetail.forEach(function(e) {
 			e.filled = true;
-			e.unit = parseInt(e.unit);
+			e.ac = "";
+			e.type = parseInt(e.type);
+			if (e.type == 2) //This is a return item
+				e.amount = -e.amount;
 		});
 		salesSundry.forEach(function(e) {
 			e.filled = true;
+			e.ac = "";
 			e.type = parseInt(e.type);
-			// e.sign="%";
+			e.percent = (e.percent == null ? "" : e.percent);
 		});
 		for (var i = salesDetail.length; i < 100; i++)
 			salesDetail.push({
 				transactionId: sale.id,
 				serialNumber: "",
+				type: "",
 				name: "",
 				quantity: 0,
 				unit: 1,
-				price: 0,
+				orgPrice: 0,
+				overridenPrice: 0,
 				amount: 0,
 				ac: "",
 				id: "",
@@ -467,52 +490,56 @@ if (!isset($include_all))
 				transactionId: sale.id,
 				serialNumber: "",
 				type: "",
-				value: 12,
-				unit: 1,
-				price: "",
+				percent: "",
 				amount: "",
 				ac: "",
 				id: "",
 				filled: false
 			});
-
-		// console.log( salesSundry);
 		SalesForm.table.setData(salesDetail);
 		SalesForm.sundryTable.setData(salesSundry);
-		this.updateSundryTable();
-		this.updateUi();
+		var data = SalesForm.infoTable.getData();
+		data[0].oldAmount = data[0].newAmount = sale.amount; //Sale amt
+		data[1].oldAmount = data[1].newAmount = sale.discount; //Discount
+		data[2].oldAmount = data[2].newAmount = Math.round((sale.amount - sale.discount) * 100) / 100; //Tot. Amt.
+		data[3].oldAmount = data[3].newAmount = sale.taxAmount;
+		data[4].oldAmount = data[4].newAmount = Math.round((data[2].newAmount + Number(data[3].newAmount)) * 100) / 100; //Grd.tot
+		data[5].oldAmount = data[5].newAmount = -sale.retAmount; //Ret.amt
+		data[6].oldAmount = data[6].newAmount = Math.round(data[4].newAmount + data[5].newAmount)
+
+		/*	data[0].oldAmount = data[0].newAmount = NumberFormat(data[0].newAmount);
+			data[1].oldAmount = data[1].newAmount = NumberFormat(data[1].newAmount);
+			data[2].oldAmount = data[2].newAmount = NumberFormat(data[2].newAmount);
+			data[3].oldAmount = data[3].newAmount = NumberFormat(data[3].newAmount);
+			data[4].oldAmount = data[4].newAmount = NumberFormat(data[4].newAmount);
+			data[5].oldAmount = data[5].newAmount = NumberFormat(data[5].newAmount);
+			data[6].oldAmount = data[6].newAmount = NumberFormat(data[6].newAmount);
+		*/
+
+		SalesForm.infoTable.setData(data);
+		SalesForm.newTableData = JSON.parse(JSON.stringify(SalesForm.table.getData()));
+		SalesForm.prevTableData = JSON.parse(JSON.stringify(SalesForm.table.getData()));
+
+		SalesForm.newSundryTableData = JSON.parse(JSON.stringify(SalesForm.sundryTable.getData()));
+		SalesForm.prevSundryTableData = JSON.parse(JSON.stringify(SalesForm.sundryTable.getData()));
 		SalesForm.delete_.onclick = function() {
 			SalesForm.deleteSale(sale.id);
 		}
-
 	}
 
-	SalesForm.post = function(e) {
-		console.log("s")
-	};
 	SalesForm.init = function() {
-		/*
-    var observer = new ResizeObserver(function(entries) {
-        console.log(entries);
-    entries.forEach(function(entry) {
-     // SalesForm.tableContainer.style.width=(entry.contentRect.width-40)+"px"; 
-     // SalesForm.tableContainer.style.height=(entry.contentRect.height-30)+"px"; 
-     // console.log(entry.target + ': ' + JSON.stringify(entry.contentRect));
-    });
-  });
-  //observer.observe(this.tableContainerParent);
-*/
 		this.tabRef = SideBar.sales;
-		SalesForm.balanceBanner._hide();
+	//	SalesForm.balanceBanner._hide();
 
 		this.account._onselect = function(e) {
 			if (!e)
 				return; /// May return null 
 			SalesForm.balanceBanner.innerHTML = SalesForm.getBalance(e);
-			SalesForm.balanceBanner._show();
-
-
+			//SalesForm.balanceBanner._show();
+			var data = SalesForm.infoTable.getData();
+			SalesForm.resetbuttons(data[6].newAmount);
 		}
+
 		SalesForm.cancel.onclick = function() {
 			if (eventStack.restoreState())
 				SalesForm.clearForm();
@@ -520,41 +547,57 @@ if (!isset($include_all))
 
 		var validate = function(cell, value) {
 			var field = cell.getField();
+			if (field == "percent") {
+				if (cell.getRow().getData().filled) {
+					if (value === "")
+						return true;
+					else if (Number(value) < 0.01 || Number(value) > 100) {
+						SalesForm.showError("Percent should be between 0.01 and 100");
+						return false;
+					}
+				}
+			}
+			if ((field == "amount") || (field == "overridenPrice")) {
+				if (cell.getRow().getData().filled && value < 0.01) {
+					str = field + "can't be zero or negative";
+					SalesForm.showError(str);
+					return false;
+				}
 
-			if (cell.getRow().getData().filled && Number(value) < 1) {
-				str = field + " can't be empty or zero";
-				SalesForm.showError(str);
-				// cell.getElement().focus();
-				return false;
 			}
 
 			if (field == "quantity") {
-				if (SETTINGS.stockAlerts == true) //If the user has set stock alerts on.
-				{
-					var name = cell.getRow().getData().name;
+				if (cell.getRow().getData().filled && Number(value) < 1) {
+					str = field + " can't be zero or negative";
+					SalesForm.showError(str);
+					return false;
+				}
+				if (cell.getRow().getData().type == 1) {
+					if (Number(OPTIONS.stockAlerts)) {
+						var name = cell.getRow().getData().name;
+						var items = SalesForm.table.getColumnDefinitions()[1].editorParams.values;
+						items.forEach(function(k) {
+							if (k.name == name) {
+								if (k.minStockLevel) {
+									totalQuantity = 0;
+									diffValue = value - cell.getValue(); // (New value - Old value)
+									var data = SalesForm.getFilledSalesTableData();
+									data.forEach(function(row) {
+										if (row.name == name) {
+											if (row.type == 1)
+												totalQuantity = totalQuantity + Number(row.quantity);
+											else
+												totalQuantity = totalQuantity - Number(row.quantity);
+										}
 
-					var items = SalesForm.table.getColumnDefinitions()[1].editorParams.values;
-
-					items.forEach(function(k) {
-						if (k.name == name) {
-
-							if (k.minStockLevel) //If the minimum stock level is defined for this item
-							{
-								quantity = 0;
-								diffValue = value - cell.getValue(); // (New value - Old value)
-								var data = SalesForm.getFilledSalesTableData();
-								data.forEach(function(row) {
-									if (row.name == name)
-										quantity = quantity + Number(row.quantity);
-
-								});
-								quantity = quantity + diffValue;
-								if (k.stockBalance <= (quantity + Number(k.minStockLevel))) {
-									SalesForm.showWarning("Item is running out of stock. Threshhold =" + k.minStockLevel + " Remaining stock=" + (k.stockBalance - quantity));
+									});
+									totalQuantity = totalQuantity + diffValue;
+									if (k.stockBalance <= (totalQuantity + Number(k.minStockLevel)))
+										SalesForm.showWarning("Item is running out of stock. Threshhold =" + k.minStockLevel + " Remaining stock=" + (k.stockBalance - totalQuantity));
 								}
 							}
-						}
-					})
+						})
+					}
 				}
 			}
 
@@ -573,10 +616,10 @@ if (!isset($include_all))
 		}
 		var nameEditorParams;
 		nameEditorParams = {
-			showListOnEmpty: true, //show all values when the list is empty,
-			freetext: false, //allow the user to set the value of the cell to a free text entry
-			allowEmpty: true, //allow empty string values
-			searchFunc: function(term, values) { //search for exact matches
+			showListOnEmpty: true,
+			freetext: false,
+			allowEmpty: true,
+			searchFunc: function(term, values) {
 				var _this = this;
 				var matches = [];
 				values
@@ -589,27 +632,27 @@ if (!isset($include_all))
 					});
 				if (SalesForm.prevTerm != term) {
 					SalesForm.prevTerm = term;
-					SalesForm.queryServer("../functions.php?action=itemlistname&key=" + term)
+					SalesForm.queryServer("../functions.php?action=getitemlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
-							if (obj.values.length > 0) {
-								// _this.values=obj.values;
-								obj.values.forEach(function(r) {
-									r.value = r.name;
-									r.label = r.name;
-								});
-								_this.refreshList(obj.values);
-								// SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
-							}
+							if (obj.status) {
+								if (obj.values.length > 0) {
+									// _this.values=obj.values;
+									obj.values.forEach(function(r) {
+										r.value = r.name;
+										r.label = r.name;
+									});
+									_this.refreshList(obj.values);
+									// SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
+								}
+							} else
+								SalesForm.showError(obj.message);
 
 						}).catch(function(errorCode) {});
 				}
 				return matches;
 			},
-			searchingPlaceholder: "Filtering ..." //set the search placeholder
-				// emptyPlaceholder:"(Not found)", //set the empty list placeholder
-				// ,elementAttributes :{onkeyup:SalesForm.post}    
-				,
+			searchingPlaceholder: "Filtering ...",
 			values: [],
 			highlightFirst: true
 		};
@@ -617,57 +660,65 @@ if (!isset($include_all))
 		SalesForm.nameEditorParams = nameEditorParams;
 		var bl = function() {};
 		this.table = new Tabulator(this.tableContainer, {
-			//  layout:"fitData",
-			layout: "fitColumns", //fit columns to width of table
-
-			//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-			// history:true,             //allow undo and redo actions on the table
-
-			// height:"100%",
-			// paginationSize:16,         //allow 10 rows per page of data
+			layout: "fitColumns",
 			headerSort: false,
-			//cellEditCancelled:function(cell){ },
-			//  dataChanged:function(data){
-			//  console.log("data changed");  
-			//data - the updated table data
-			// }, 
+			rowContextMenu: function(row, e) {
+				var menu = [];
+				var rowData = row.getData();
+				if (!rowData.serialNumber) {
+					if (rowData.filled) {
 
-			// selectable:true,        
-			// movableColumns:true,
-			/*
-			     onRowContextMenu:function(e,row){
-			       var rowData=row.getData();
-			       return rowData.filled && !rowData.serialNumber;
-			     },  
-			     rowContextMenu:[
-			        {
-			            label:"Return",
-			            action:function(e, row){
-			               var rowData= row.getData();
-			               // row.delete();
-			               if(rowData.filled){
-			                 if(rowData.type==1)
-			                 rowData.type=2;
-			                 else
-			                 rowData.type=1;
-			               row.update({type:rowData.type,name:rowData.name,amount:-Math.abs(rowData.amount)});
-			               row.reformat();
-			               }
-			            }
-			        },
-			    ],
-			    */
-			columns: [ //Define Table Columns
-				{
+						if (rowData.type == 1) {
+							menu.push({
+								label: "Return",
+								action: function(e, column) {
+									rowData.type = 2;
+									row.update({
+										type: rowData.type,
+										name: rowData.name,
+										amount: -rowData.amount
+									});
+									row.reformat();
+									SalesForm.updateAll();
+
+								}
+							})
+						} else if (rowData.type == 2) {
+							menu.push({
+								label: "Sale",
+								action: function(e, column) {
+									rowData.type = 1;
+									row.update({
+										type: rowData.type,
+										name: rowData.name,
+										amount: -rowData.amount
+									});
+									row.reformat();
+									SalesForm.updateAll();
+								}
+							})
+						}
+
+					}
+				}
+				return menu;
+			},
+			rowFormatter: function(row) {
+				var rowData = row.getData();
+				if (rowData.type == 1)
+
+					row.getElement().style.color = "black";
+				if (rowData.type == 2)
+
+					row.getElement().style.color = "#A6A6DF";
+			},
+			columns: [{
 					title: "#",
 					field: "serialNumber",
 					headerSort: false,
-					width: 50,
+					width: 10,
 					formatter: "rownum"
 				},
-				//  {title:"type", field:"111",headerSort:false,width:50,editor:"select", editorParams:{
-				//  "Sale":"Sale", "Ret":"Return"}
-				// },
 				{
 					title: "Product Name",
 					field: "name",
@@ -676,26 +727,13 @@ if (!isset($include_all))
 						SalesForm.autoFillSalesRow(cell)
 						Editors.paintRow(cell.getRow(), cell);
 						cell.nav().next();
-						// var rowData=cell.getRow().getData();
-						//  if(!rowData.filled && rowData.serialNumber.length==0)
-						//      cell.getRow().reformat();
 
 					},
 					cellEditCancelled: function(cell) {
-
 						if (cell.getRow().getData().filled && cell.getValue() && cell.getValue().length > 0)
 							cell.nav().next();
-
-
 					},
 					editorParams: nameEditorParams,
-					formatter: function(cell, formatterParams, onRendered) {
-						var rowData = cell.getRow().getData();
-						if (rowData.type == 2)
-							return '<span style="color:red">' + cell.getValue() + "</span>";
-						else
-							return cell.getValue();
-					}
 				},
 				{
 					title: "Qty.",
@@ -703,6 +741,7 @@ if (!isset($include_all))
 					width: 60,
 					bottomCalc: "sum",
 					headerSort: false,
+					hozAlign: "right",
 					editor: Editors.input,
 					formatter: clearNotFilledFormatter,
 					validator: [{
@@ -710,7 +749,9 @@ if (!isset($include_all))
 					}],
 					cellEdited: function(cell) {
 						var rowData = cell.getRow().getData();
-						rowData.amount = rowData.price * rowData.quantity;
+						rowData.amount = rowData.overridenPrice * rowData.quantity;
+						if (rowData.type == 2)
+							rowData.amount = -rowData.amount;
 
 						if (!rowData.filled)
 							cell.getRow().update({
@@ -718,21 +759,11 @@ if (!isset($include_all))
 							});
 						else
 							cell.getRow().update({
-								amount: rowData.price * rowData.quantity
+								amount: rowData.amount
 							});
 						Editors.paintRow(cell.getRow(), cell);
+						SalesForm.updateAll();
 
-
-						// if (rowData.filled && cell.getValue()> 0 )        
-						//      cell.nav().next();
-
-						// else  
-						//        cell.getElement().focus();
-						// if(!rowData.filled)
-						// cell.getElement().focus();
-
-						SalesForm.updateSundryTable();
-						SalesForm.updateUi();
 					},
 					editorParams: {
 						properties: {
@@ -741,12 +772,12 @@ if (!isset($include_all))
 						}
 					}
 				},
-
 				{
 					title: "Price(Rs)",
-					field: "price",
-					width: 120,
+					field: "overridenPrice",
+					width: 90,
 					headerSort: false,
+					hozAlign: "right",
 					editor: Editors.input,
 					editorParams: {
 						min: 1,
@@ -755,7 +786,13 @@ if (!isset($include_all))
 							type: "number"
 						}
 					},
-					formatter: clearNotFilledFormatter,
+					formatter: function(cell, formatterParams, onRendered) {
+
+						if (cell.getRow().getData().filled)
+							return cell.getValue();
+						else
+							return "";
+					},
 					validator: [{
 						type: validate
 					}],
@@ -763,18 +800,18 @@ if (!isset($include_all))
 						var rowData = cell.getRow().getData();
 						if (!rowData.filled)
 							return "";
-						rowData.amount = rowData.price * rowData.quantity;
+						//rowData.overridenPrice= Math.floor(cell.getValue() * 100) /100; //Ignore Off all decimal digits beyond 2nd decimal digit.
+						rowData.overridenPrice = Math.round(cell.getValue() * 100) / 100; //Round to two decimal digits
+						rowData.amount = rowData.overridenPrice * rowData.quantity;
+						if (rowData.type == 2)
+							rowData.amount = -(rowData.amount);
+
 						cell.getRow().update({
+							overridenPrice: rowData.overridenPrice,
 							amount: rowData.amount
 						});
 						Editors.paintRow(cell.getRow(), cell);
-						// if (cell.getValue()> 0 )       
-						//  cell.nav().next();
-						// else 
-						// cell.getElement().focus();
-
-						SalesForm.updateSundryTable();
-						SalesForm.updateUi();
+						SalesForm.updateAll();
 					}
 				},
 				{
@@ -782,8 +819,14 @@ if (!isset($include_all))
 					field: "amount",
 					width: 120,
 					headerSort: false,
-					sorter: "string",
-					formatter: clearNotFilledFormatter,
+					hozAlign: "right",
+					formatter: function(cell, formatterParams, onRendered) {
+
+						if (cell.getRow().getData().filled)
+							return cell.getValue();
+						else
+							return "";
+					},
 					bottomCalc: "sum",
 					bottomCalcParams: {
 						precision: 2
@@ -792,48 +835,68 @@ if (!isset($include_all))
 				{
 					title: "",
 					field: "ac",
-					width: 50,
+					width: 40,
 					headerSort: false,
 					formatter: function(cell, formatterParams, onRendered) {
 						var rowData = cell.getRow().getData();
 						var p = document.createElement("span");
-						p.setAttribute("class", "text-danger pl-1");
+						p.setAttribute("class", "text-danger");
 						p.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
 						p.onclick = function(e) {
 							if (SalesForm.getFilledSalesTableDataCount() <= 1 && rowData.serialNumber) {
-								SalesForm.delete_.click(); // Delete sale
+								SalesForm.delete_.click();
+								return;
+							} else if (SalesForm.getFilledSalesTableDataCount() <= 1) {
+								SalesForm.fillDummyData();
 								return;
 							}
+
 							if (rowData.serialNumber) {
 								SalesForm.salesDetailsDeleted[rowData.serialNumber] = rowData.serialNumber;
 
-							} //else {
+							}
 							cell.getTable().deleteRow(cell.getRow());
-							cell.getTable().addRow({
-								filled: false,
-								name: ""
-							});
-							// }
-
+							if (rowData.transactionId) //DAR why should we add a record with transactionId
+								cell.getTable().addRow({
+									transactionId: rowData.transactionId,
+									serialNumber: "",
+									type: "",
+									name: "",
+									quantity: 0,
+									unit: 1,
+									orgPrice: 0,
+									overridenPrice: 0,
+									amount: 0,
+									ac: "",
+									id: "",
+									filled: false
+								});
+							else
+								cell.getTable().addRow({
+									serialNumber: "",
+									type: "",
+									name: "",
+									quantity: 0,
+									unit: 1,
+									orgPrice: 0,
+									overridenPrice: 0,
+									amount: 0,
+									ac: "",
+									id: "",
+									filled: false
+								});
+							SalesForm.updateAll();
 						}
-
-						// var  rowData=cell.getRow().getData();
 						if (rowData.filled)
 							return p;
 						else
 							return "";
 					}
 				},
-				// {title:"Id", field:"id", visible:false}
-
 			]
-
 		});
-		this.table.redrawRow = function(cell) { /// REDRAWS ROW AND NAVIGATES TO THE NEXT CELL
+		this.table.redrawRow = function(cell) {
 			var rowData = cell.getRow().getData();
-			// if(!rowData.filled)
-			//   return;
-
 			var table = cell.getTable();
 			var cells = cell.getRow().getCells();
 			var i = 0;
@@ -846,19 +909,36 @@ if (!isset($include_all))
 				}
 			}
 			var rowNo = cell.getRow().getPosition();
-			//table.redraw(true);
+
 			cell.getRow().reformat();
 			table.getRowFromPosition(rowNo).getCells()[colNo].nav().next();
 		};
 
+		var editCheckType = function(cell) {
 
+			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
+			{
+				var data = SalesForm.infoTable.getData();
+				if (Number(data[0].newAmount) > 0) //If there is some sales amount
+					return true;
+			} else //If the Previous Record is filled (this also means sales amount will be > 0 )then only is the row editable
+			{
+				var data = cell.getRow().getPrevRow().getData();
+				if (data.amount > 0)
+					return true;
+			}
+			return false;
+		}
 
-
+		var editCheck = function(cell) {
+			var data = cell.getRow().getData();
+			return data.filled; // only allow other cells of the row to be  edited if account is filled
+		}
 
 		var sundryEditorParams = {
-			showListOnEmpty: true, //show all values when the list is empty,
-			freetext: false, //allow the user to set the value of the cell to a free text entry
-			// allowEmpty:true, //allow empty string values
+			showListOnEmpty: true,
+			freetext: false,
+
 			values: [{
 					label: "Discount",
 					value: 6
@@ -870,44 +950,45 @@ if (!isset($include_all))
 
 			]
 
-			// searchingPlaceholder:"Filtering ...", //set the search placeholder
-			// emptyPlaceholder:"(Not found)", //set the empty list placeholder
 		};
 
-		// SUNDRY TABLE
 		this.sundryTable = new Tabulator(this.sundryTableContainer, {
-			// layout:"fitData",
-			layout: "fitColumns", //fit columns to width of table
+			layout: "fitColumns",
 			height: 180,
-			paginationSize: 10, //allow 7 rows per page of data
+			paginationSize: 10,
 			headerSort: false,
 			keybindings: {
 				"navRight": 40,
 			},
-			// movableColumns:true,  
-			columns: [ //Define Table Columns
-				{
+			columns: [{
 					title: "#",
 					field: "serialNumber",
 					formatter: "rownum",
-					width: 50,
+					width: 10,
 					headerSort: false
 				},
 				{
 					title: "Bill Sundry",
 					field: "type",
-					width: 120,
-					editor: "select",
+					width: 80,
+					editor: "autocomplete",
+					editable: editCheckType,
 					cellEdited: function(cell) {
 						var rowData = cell.getRow().getData();
 						rowData.filled = true;
 						this.updateRow(cell.getRow(), {
-							value: 0,
-							amount: 0
+							filled: true,
+							percent: "",
+							amount: ""
 						});
-						cell.nav().next();
-						SalesForm.updateUi();
 
+						if (cell.getValue())
+							cell.nav().next();
+					},
+					cellEditCancelled: function(cell) {
+
+						if (cell.getRow().getData().filled)
+							cell.nav().next();
 					},
 					editorParams: sundryEditorParams,
 					formatter: function(cell, r, p) {
@@ -927,25 +1008,46 @@ if (!isset($include_all))
 
 				{
 					title: "@",
-					field: "value",
+					field: "percent",
 					headerSort: false,
-					editor: "number",
-					width: 70,
+					editor: Editors.input,
+					width: 45,
+					editable: editCheck,
+					validator: [{
+						type: validate
+					}],
 					cellEdited: function(cell) {
 						var rowData = cell.getRow().getData();
-						var am = SalesForm.getTotalAmountOfSalesTable();
-						rowData.amount = (cell.getValue() * am / 100);
-						Editors.paintRow(cell.getRow(), cell);
-						// SalesForm.sundryTable.redraw(true);
-						SalesForm.updateUi();
+						var rowPosition = cell.getRow().getPosition(false);
+
+						if (cell.getValue() === "") // If percent is made empty
+						{
+							if (!(rowData.amount === "")) // If amount is filled
+								cell.getRow().update({
+									amount: ""
+								});
+						} else
+							rowData.percent = Math.round(cell.getValue() * 100) / 100;
+
+
+						if (SalesForm.updateAll()) //Error Occured
+							this.focusOnCell(rowPosition, 2);
+						else
+							this.focusOnCell(rowPosition, 3);
+
+
+
 					},
 					editorParams: {
-						min: 0,
-						max: 99
+						properties: {
+							type: "number",
+							min: 1,
+							max: 99
+						}
 					},
 					formatter: function(cell) {
 						var rowData = cell.getRow().getData();
-						if (rowData.filled)
+						if (rowData.filled && cell.getValue() > 0)
 							return cell.getValue() + "%";
 						else
 							return "";
@@ -956,39 +1058,182 @@ if (!isset($include_all))
 					title: "Amount",
 					field: "amount",
 					headerSort: false,
+					editor: Editors.input,
+					editable: editCheck,
+					validator: [{
+						type: validate
+					}],
+					hozAlign: "right",
 					sorter: "string",
+					cellEdited: function(cell) {
+						var rowData = cell.getRow().getData();
+						var rowPosition = cell.getRow().getPosition(false);
+						var amount = Number(SalesForm.getSalesAmountOfSalesTable());
+						var totalDiscount = Number(SalesForm.getTotalDiscount());
+						var rate = 0;
+						rowData.amount = Math.round(cell.getValue() * 100) / 100;
+						if (!(rowData.percent === "")) // If percent is filled , recalculate percent
+						{
+							rate = rowData.amount * 100 / (Number(amount));
+
+							if (rowData.type == 7) //It is a tax record, Discount needs to be taken into consideration
+								rate = rowData.amount * 100 / (amount - totalDiscount);
+
+							rate = Math.round(rate * 100) / 100;
+							cell.getRow().update({
+								amount: rowData.amount,
+								percent: rate
+							});
+
+						}
+
+						if (SalesForm.updateAll()) //Error Occured
+							this.focusOnCell(rowPosition, 3);
+						else
+							this.focusOnCell(rowPosition + 1, 1);
+
+
+					},
+					editorParams: {
+						properties: {
+							type: "number"
+						}
+					},
 					formatter: function(cell) {
 						if (cell.getRow().getData().filled)
-							return SalesForm.number(cell.getValue());
+							return cell.getValue();
 						else
 							return "";
 					}
 				},
 
-				// {title:"Id", field:"id", visible:false}
+				{
+					title: "",
+					field: "ac",
+					width: 40,
+					headerSort: false,
+					formatter: function(cell, formatterParams, onRendered) {
+						var rowData = cell.getRow().getData();
+						var p = document.createElement("span");
+						p.setAttribute("class", "text-danger");
+						p.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
+						p.onclick = function(e) {
 
+							if (rowData.serialNumber) {
+								SalesForm.salesSundryDeleted[rowData.serialNumber] = rowData.serialNumber;
+
+							}
+							cell.getTable().deleteRow(cell.getRow());
+							if (rowData.transactionId) //DAR why should we add a record with transactionId
+								cell.getTable().addRow({
+									transactionId: rowData.transactionId,
+									serialNumber: "",
+									type: "",
+									percent: "",
+									amount: "",
+									ac: "",
+									id: "",
+									filled: false
+								});
+							else
+								cell.getTable().addRow({
+									serialNumber: "",
+									type: "",
+									percent: "",
+									amount: "",
+									ac: "",
+									id: "",
+									filled: false
+								});
+							SalesForm.updateAll();
+						}
+						if (rowData.filled)
+							return p;
+						else
+							return "";
+					}
+				},
 			]
 
 		});
 
+		this.infoTable = new Tabulator(this.infoTableContainer, {
+			layout: "fitColumns",
+			paginationSize: 10,
+			headerSort: false,
+			rowFormatter: function(row) {
+				var rowData = row.getData();
+				row.getElement().style.backgroundColor = "#e6e6e6";
 
+
+			},
+			columns: [{
+					title: "Desc",
+					field: "description",
+					headerSort: false
+				},
+
+				{
+					title: "New",
+					field: "newAmount",
+					width: 95,
+					headerSort: false,
+					hozAlign: "right",
+					formatter: function(cell, formatterParams, onRendered) {
+						cell.getElement().style.fontWeight = "bold";
+						return NumberFormat(cell.getValue());
+					}
+				},
+
+				{
+					title: "Old",
+					field: "oldAmount",
+					width: 95,
+					headerSort: false,
+					hozAlign: "right",
+					formatter: function(cell, formatterParams, onRendered) {
+						cell.getElement().style.fontWeight = "bold";
+						if (cell.getValue() === "")
+							return "";
+						else
+							return NumberFormat(cell.getValue());
+
+					}
+				},
+
+				{
+					title: "Variation",
+					field: "variation",
+					width: 95,
+					headerSort: false,
+					hozAlign: "right",
+					formatter: function(cell, formatterParams, onRendered) {
+
+						cell.getElement().style.fontStyle = "italic";
+						if (cell.getValue() === "")
+							return "";
+						else
+							return NumberFormat(cell.getValue());
+					}
+
+				}
+			]
+
+		});
 		SalesForm.fillDummyData();
-	};
-
-
-
+	}; // End of init function 
 
 	SalesForm.getFilledSalesTableData = function() {
 		var _data = [];
 		var row;
 		var currentData = SalesForm.table.getData();
 		var rowsCount = currentData.length;
-		// var serialNumber=1;
+
 		for (var i = 0; i < rowsCount; i++)
 			if (currentData[i].filled) {
 				row = {};
 				Object.assign(row, currentData[i]);
-				// row.serialNumber=""; //serialNumber++;
+
 				row.transactionType = 1;
 				_data.push(row);
 			}
@@ -1005,52 +1250,63 @@ if (!isset($include_all))
 		return count;
 	}
 
-
-	SalesForm.saveSale = function(callback) {
+	SalesForm.saveSale = function(callback, buttonText) {
 		if (SalesForm.LOCKED)
 			return;
 		var partyData = SalesForm.account.selectedAutocompleteData;
+		var amount = Number(SalesForm.getSalesAmountOfSalesTable());
+		var totalDiscount = Number(SalesForm.getTotalDiscount());
 		if (!partyData) {
 			SalesForm.showError("Please specify Party Name");
 			SalesForm.account.focus();
 			return;
 		}
+		if (totalDiscount > amount) {
+			SalesForm.showError("Weired Discount!! Please correct discounts and then save!");
+			return;
+		}
+		var data = SalesForm.infoTable.getData();
 		var partyData = {
-			id: SalesForm.invoice.value, /// id
-			accountId: partyData.id, // accountId
-			mode: 1, // trainig/
+			id: SalesForm.invoice.value,
+			accountId: partyData.id,
+			mode: 1,
 			status: 1,
-			dateTimestamp: ""
-
+			dateTimestamp: "",
+			amount: data[0].newAmount,
+			discount: data[1].newAmount,
+			taxAmount: data[3].newAmount,
+			retAmount: Math.abs(data[5].newAmount)
 		};
-
 		var salesTableData = [];
 		var sundryTableData = [];
 		var data = SalesForm.getFilledSalesTableData();
 		data.forEach(function(row) {
 			var obj = {
 				transactionId: partyData.id,
-				serialNumber: "", // row.serialNumber,     ///name field is skipped
-				type: 1,
+				serialNumber: "",
+				type: row.type,
 				itemId: row.itemId,
 				promoId: 1,
 				quantity: row.quantity,
-				price: row.price,
-				overridenAmount: row.price,
+				orgPrice: row.orgPrice,
+				overridenPrice: row.overridenPrice
 
 			};
 			salesTableData.push(obj);
 		});
-
 		var data = SalesForm.getFilledSundryTableData();
 		data.forEach(function(row) {
-			var obj = {
-				transactionId: partyData.id,
-				serialNumber: "", //row.serialNumber,
-				type: row.type, // type;
-				value: row.value
-			};
-			sundryTableData.push(obj);
+			if (row.amount > 0) {
+				var obj = {
+					transactionId: partyData.id,
+					serialNumber: "",
+					type: row.type,
+					percent: row.percent,
+					amount: row.amount
+				};
+				sundryTableData.push(obj);
+			}
+
 		});
 
 		var totalData = {
@@ -1064,170 +1320,168 @@ if (!isset($include_all))
 			return;
 		}
 
-		SalesForm.sendJSON("../functions.php?action=savesales", totalData)
-			.then(function(res) {
-				//res=JSON.parse(res);
-				if (res.status) {
-					SalesForm.showSuccess(res.message);
-					SalesForm.invoice.value = res.vno;
+		SalesForm.sendJSON("../functions.php?action=savesale", totalData)
+			.then(function(response) {
+				if (response.status) {
+					SalesForm.showSuccess(response.message);
+					//SalesForm.invoice.value = response.vno;
 					if (confirm("Print voucher?")) {
-						SalesForm.onP();
-
+						SalesForm.onP(buttonText);
 					}
-					SalesForm.clearForm();
 					SalesForm.newSale();
 					if (callback)
 						callback();
 
 				} else
-					SalesForm.showError(res.message);
-
-
-			}).
-		catch(function(e) {
-			console.log(e);
-		});
-
-
+					SalesForm.showError(response.message);
+			}).catch(function(e) {
+				console.log(e);
+			});
 	}
 
-	SalesForm.getEditedSalesTableData = function() {
-		return this.getEditedTableData(this.table);
-	}
+	SalesForm.updateSale = function(callback, buttonText) {
 
-	SalesForm.getEditedSundryTableData = function() {
-		return this.getEditedTableData(this.sundryTable);
-	}
-
-	SalesForm.getEditedTableData = function(table) {
-		var rows = [];
-		var editedCells = table.getEditedCells();
-		editedCells.forEach(function(cell) {
-			var row = cell.getRow().getData();
-			if (!rows.includes(row) && row.filled)
-				rows.push(row);
-		});
-		return rows;
-	}
-
-	SalesForm.updateSale = function(callback) {
 		if (SalesForm.LOCKED)
 			return;
 
-		var editedCells = SalesForm.table.getEditedCells();
-		var rows = [];
-		editedCells.forEach(function(cell) {
-			var row = cell.getRow();
-			if (!rows.includes(row) && row.getData().filled)
-				rows.push(row);
-		});
+		SalesForm.newTableData = this.table.getData();
+		SalesForm.newSundryTableData = this.sundryTable.getData();
+
+		var salesDetailChanges = Object.getChangedData(SalesForm.newTableData, SalesForm.prevTableData);
+		var salesSundryChanges = Object.getChangedData(SalesForm.newSundryTableData, SalesForm.prevSundryTableData);
+
+		if (!salesDetailChanges || !salesSundryChanges) {
+			this.showError("Something went wrong!");
+			return false;
+		}
+		if (!salesDetailChanges.length && !salesSundryChanges.length) {
+			this.showInfo("No Changes!");
+			return false;
+		}
+
+		for (var i = 0; i < salesDetailChanges.length; i++) {
+			if (!salesDetailChanges[i].filled) { //This row has been deleted
+				salesDetailChanges.splice([i, 1]);
+				i--;
+			}
+
+		}
+
+		for (var i = 0; i < salesSundryChanges.length; i++) {
+			if (!salesSundryChanges[i].filled) { //This row has been deleted
+				salesSundryChanges.splice([i, 1]);
+				i--;
+			}
+
+		}
+		var amount = Number(SalesForm.getSalesAmountOfSalesTable());
+		var totalDiscount = Number(SalesForm.getTotalDiscount());
+		if (totalDiscount > amount) {
+			SalesForm.showError("Weired Discount!! Please correct discounts and then save!");
+			return;
+		}
 		var salesDetails = [];
 		var sundryDetails = [];
-		rows.forEach(function(r) {
-			var d = r.getData();
+		salesDetailChanges.forEach(function(r) {
+			var d = r;
+
 			var obj = {
 				transactionId: d.transactionId,
 				serialNumber: d.serialNumber,
-				type: 1,
+				type: d.type,
 				itemId: d.itemId,
 				promoId: 1,
 				quantity: d.quantity,
-				price: d.price,
-				overridenAmount: d.price,
+				price: d.orgPrice,
+				overridenAmount: d.overridenPrice
 
 			};
 			salesDetails.push(obj);
 		});
-		rows = [];
-		editedCells = SalesForm.sundryTable.getEditedCells();
-		editedCells.forEach(function(cell) {
-			var row = cell.getRow();
-			if (!rows.includes(row) && row.getData().filled)
-				rows.push(row);
+		salesSundryChanges.forEach(function(r) {
+			var d = r;
+			if (d.amount > 0) {
+				var obj = {
+					transactionId: d.transactionId,
+					serialNumber: d.serialNumber,
+					type: d.type,
+					percent: d.percent,
+					amount: d.amount
+				};
+				sundryDetails.push(obj);
+			} else {
+				if (d.serialNumber && d.serialNumber.length > 0)
+					SalesForm.salesSundryDeleted[d.serialNumber] = d.serialNumber;
+			}
 		});
-
-		rows.forEach(function(r) {
-			var d = r.getData();
-			var obj = {
-				transactionId: d.transactionId,
-				serialNumber: d.serialNumber,
-				type: d.type, // type;
-				value: d.value
-			};
-			sundryDetails.push(obj);
-		});
-
-
-		//console.log(salesDetails);
-
+		var data = SalesForm.infoTable.getData();
+		var partyData = {
+			id: SalesForm.invoice.value,
+			accountId: SalesForm.account.selectedAutocompleteData.id,
+			mode: 1,
+			status: 1,
+			dateTimestamp: "",
+			amount: data[0].newAmount,
+			discount: data[1].newAmount,
+			taxAmount: data[3].newAmount,
+			retAmount: Math.abs(data[5].newAmount)
+		};
 		var totalData = {
-			sales: JSON.stringify({}),
+
+			sales: JSON.stringify(partyData),
 			salesDetails: JSON.stringify(salesDetails),
 			salesSundry: JSON.stringify(sundryDetails),
-			salesDetailsDeleted: JSON.stringify(SalesForm.salesDetailsDeleted)
+			salesDetailsDeleted: JSON.stringify(SalesForm.salesDetailsDeleted),
+			salesSundryDeleted: JSON.stringify(SalesForm.salesSundryDeleted)
 		};
-		//console.log(totalData); 
 
-		SalesForm.sendJSON("../functions.php?action=updatesales", totalData)
+		SalesForm.sendJSON("../functions.php?action=updatesale", totalData)
 			.then(function(res) {
-				if (res.success) {
+				if (response.status) {
+					SalesForm.showSuccess(response.message);
 					var vno = SalesForm.invoice.value;
-					DataForm.prototype.queryServer("../functions.php?action=getsale&vno=" + vno)
+					SalesForm.sendJSON("../functions.php?action=getsale&vno=" + vno, {})
 						.then(function(response) {
-							response = JSON.parse(response);
-							showSalesForm(response);
-							SalesForm.showSuccess(res.message);
-							if (confirm("Print voucher?")) {
-								SalesForm.onP();
-
-								if (callback)
-									callback();
-							}
-
-						}).
-					catch(function(e) {
-						alert(e)
-					});
+							if (response.status) {
+								if (confirm("Print voucher?")) {
+									SalesForm.onP(buttonText);
+									if (callback)
+										callback();
+								}
+								SalesForm.editSale(response);
+							} else
+								SalesForm.showError(response.message);
+						}).catch(function(e) {
+							console.log(e);
+						});
 				} else
-					SalesForm.showError(res.message);
-			}).
-		catch(function(e) {
-			console.log(e);
-		});
-
-
-
+					SalesForm.showError(response.message);
+			}).catch(function(e) {
+				console.log(e);
+			});
 	};
-
-
-
 
 	SalesForm.transferSale = function(party) {
 		if (party == null)
 			return;
 		var vno = this.invoice.value;
 		var accountId = party.id;
-		// console.log(party);
-
 		SalesForm.sendJSON("../functions.php?action=transfersale&vno=" + vno + "&accountId=" + accountId)
 			.then(function(res) {
-				if (res.success) {
-					SalesForm.showSuccess(res.message);
-					// SalesForm.editSale(vno);
+				if (response.status) {
+					SalesForm.showSuccess(response.message);
+
 					$('#tranferBill').modal('hide');
 					SalesForm.transferAccount.value = "";
 					SalesForm.transferAccount.selectedAutocompleteData = null;
 					SalesForm.account.selectedAutocompleteData = party;
 					SalesForm.account.value = party.name;
-
 				} else
-					SalesForm.showError(res.message);
+					SalesForm.showError(response.message);
 			}).catch(function(e) {
-				alert(e)
+				console.log(e);
 			});
 	};
-
-
 
 	SalesForm.autoFillSalesRow = function(cell) {
 		var val = cell.getValue();
@@ -1236,54 +1490,39 @@ if (!isset($include_all))
 		// var items=SalesForm.table.getColumnDefinitions()[1].editorParams.values;
 		var rval = null;
 		var selectedItem = cell.getColumn().getDefinition().editorParams.selectedItem;
-		// console.log(selectedItem);
 		rowData.filled = false;
-		// rval= cell.getRow().update({filled:false});
+		if (!rowData.type) {
+			rowData.type = 1;
+		}
+
 		rval = cell.getRow().update({
 				quantity: 1,
-				unit: parseInt(selectedItem.unitId),
-				price: selectedItem.salesPrice,
-				filled: true,
-				amount: selectedItem.salesPrice * 1,
+				orgPrice: selectedItem.salesPrice,
+				overridenPrice: selectedItem.salesPrice,
+				amount: rowData.type == 1 ? selectedItem.salesPrice : -selectedItem.salesPrice,
 				itemId: selectedItem.id,
+				type: rowData.type,
+				filled: true,
 				ac: ""
+
 
 			}
 
 		);
-		/*
-		                    items.forEach(function(k){
-		                       if(k.name==val){  /// K represents Item table Row
-		                       // rowData.quantity=1;  
-		                       // rowData.unit=parseInt(k.unitId);
-		                       // rowData.price=k.salesPrice;
-		                       // rowData.filled=true;
-		                       // rowData.amount=rowData.price*rowData.quantity;
-		                       // rowData.itemId=k.id;
 
-		                      rval= cell.getRow().update(
-		                          {
-		                            quantity:1,
-		                            unit:parseInt(k.unitId),
-		                            price:k.salesPrice,
-		                            filled:true,
-		                            amount:k.salesPrice*1,
-		                            itemId:k.id,
-		                            ac:""
-
-		                          }
-		                          
-		                          );
-
-		                         
-		                       } 
-		                    });
-		                 */
-		SalesForm.updateSundryTable();
-		SalesForm.updateUi();
+		SalesForm.updateAll();
 		return rval;
 	}
 
+	SalesForm.getFilledSundryTableDataCount = function() {
+		var currentData = SalesForm.sundryTable.getData();
+		var count = Number(0);
+		currentData.forEach(function(row) {
+			if (row.filled)
+				count++;
+		});
+		return count;
+	}
 
 
 	SalesForm.getFilledSundryTableData = function() {
@@ -1296,98 +1535,242 @@ if (!isset($include_all))
 			if (currentData[i].filled) {
 				row = {};
 				Object.assign(row, currentData[i]);
-				//  row.serialNumber=""; //serialNumber++;
-				//row.transactionType=1;
+
 				_data.push(row);
 			}
 		return _data;
 	}
 
-	SalesForm.updateSundryTable = function() {
-		var data = this.sundryTable.getData();
-		var amount = this.getTotalAmountOfSalesTable();
-		for (var i = 0; i < data.length; i++) {
-			row = data[i];
-			if (row.filled) {
-				row.amount = (amount * row.value / 100);
-				// console.log(row.amount);
-			}
-
-		}
-		SalesForm.sundryTable.replaceData(data);
-		// SalesForm.sundryTable.redraw(true);
-	}
-	SalesForm.getTotalAmountOfSalesTable = function() {
+	SalesForm.getSalesAmountOfSalesTable = function() {
 		var data = this.getFilledSalesTableData();
 		var amount = 0;
 		data.forEach(function(row) {
-			amount += Number(row.amount);
+			if (row.type == 1)
+				amount += Number(row.amount);
 		});
+
+		return amount;
+		//return Math.Round(amount;
+	}
+
+	SalesForm.getReturnedAmountOfSalesTable = function() {
+		var data = this.getFilledSalesTableData();
+		var amount = 0;
+		data.forEach(function(row) {
+			if (row.type == 2)
+				amount += Number(row.amount);
+		});
+
 		return amount;
 	}
 
+
 	SalesForm.getTotalDiscount = function() {
-		var data = this.getFilledSundryTableData();
-		var discount = 0;
-		data.forEach(function(row) {
-			if (row.type == 6) /// Discount 6 ,  GST 7
-				discount += Number(row.amount);
-		});
-		return discount;
+		var data = SalesForm.infoTable.getData();
+		return data[1].newAmount;
 	}
+
 
 	SalesForm.getTotalTax = function() {
-		var data = this.getFilledSundryTableData();
-		var tax = 0;
-		data.forEach(function(row) {
-			if (row.type == 7) /// Discount 6 ,  GST 7
-				tax += row.amount;
-		});
-		return tax;
+		var data = SalesForm.infoTable.getData();
+		return data[3].newAmount;
 	}
 
-
-	SalesForm.updateUi = function() {
-		var taxP = 0,
-			dscP = 0;
-		var data = this.getFilledSundryTableData();
-		data.forEach(function(row) {
-			if (row.type == 6) /// Discount 6 ,  GST 7
-				dscP += Number(row.value);
-			else if (row.type == 7)
-				taxP += Number(row.value);
-		});
-
-
-		var amount = this.number(SalesForm.getTotalAmountOfSalesTable());
-		var discount = this.number(amount * dscP / 100);
-		var tax = this.number((amount - discount) * taxP / 100);
-		SalesForm.salesTotal.innerText = amount;
-		SalesForm.discount.innerText = discount;
-		SalesForm.tax.innerText = tax;
-		SalesForm.totalAmount.innerText = this.number((amount - discount) + Number(tax));
-
+	SalesForm.getNetAmount = function() {
+		var data = SalesForm.infoTable.getData();
+		return data[6].newAmount;
 	}
+
+	SalesForm.updateAll = function() { // Updates Sundrytable and info table 
+		var data = SalesForm.sundryTable.getData();
+		var totalSalesAmount = SalesForm.getSalesAmountOfSalesTable();
+		var totalRetAmount = SalesForm.getReturnedAmountOfSalesTable();
+		var rate = 0;
+		var totalDiscount = 0;
+		var totalTax = 0;
+		var errorOccured = 0;
+		for (var i = 0; i < data.length; i++) //Process Discount records and add it up  
+		{
+			row = data[i];
+			if (row.filled) {
+				if (row.type == 6) {
+					if (!(row.percent === "")) //If Percent is filled
+					{
+						row.amount = (totalSalesAmount * row.percent) / 100;
+						row.amount = Math.round(row.amount * 100) / 100;
+						if (row.amount < 0.01) {
+
+							SalesForm.showError("Amount can not be 0!!");
+							errorOccured++;
+						}
+					}
+
+					if (totalDiscount + row.amount > totalSalesAmount) {
+						row.percent = "";
+						row.amount = "";
+						SalesForm.showError("Discount can not be higher than sales Amount!!");
+						errorOccured++;
+					} else {
+						totalDiscount = Number(totalDiscount) + Number(row.amount);
+					}
+
+					/*var diffAmount = totalDiscount - totalSalesAmount;
+
+					if (diffAmount >= 1) {
+						totalDiscount = Number(totalDiscount) - Number(row.amount);
+						row.percent = "";
+						row.amount = "";
+						SalesForm.showError("Discount can not be higher than sales Amount!!");
+					} else if (Math.abs(diffAmount) > 0 && Math.abs(diffAmount) < 1) {
+						totalDiscount = Number(totalDiscount) - Number(row.amount);
+						row.amount = NumberFormat(totalSalesAmount - totalDiscount);
+						totalDiscount = totalSalesAmount;
+						console.log("totalDiscount" + totalDiscount, row.amount);
+					}
+					*/
+				}
+			}
+		};
+
+
+		taxable_amount = Math.round((totalSalesAmount - totalDiscount) * 100) / 100;
+
+		for (var i = 0; i < data.length; i++) //Process tax records and add it up  
+		{
+			row = data[i];
+			if (row.filled) {
+				if (row.type == 7) {
+
+					if (taxable_amount <= 0) {
+						row.percent = "";
+						row.amount = "";
+						SalesForm.showError("There is no Taxable amount in the bill!!");
+						errorOccured++;
+					} else if (!(row.percent === "")) //If Percent is filled
+					{
+
+						row.amount = (taxable_amount * row.percent) / 100;
+						row.amount = Math.round(row.amount * 100) / 100;
+						if (row.amount < 0.01) {
+							SalesForm.showError("Amount can not be 0!!");
+							errorOccured++;
+						}
+					}
+
+					totalTax = totalTax + row.amount;
+					if (totalTax > taxable_amount) {
+						totalTax = Number(totalTax) - Number(row.amount);
+						row.percent = "";
+						row.amount = "";
+						SalesForm.showError("Tax can not be higher than taxable Amount!!");
+						errorOccured++;
+					}
+
+				}
+			}
+
+		};
+		SalesForm.sundryTable.replaceData(data);
+
+		var data = SalesForm.infoTable.getData();
+		data[0].newAmount = totalSalesAmount;
+		data[1].newAmount = totalDiscount;
+		data[2].newAmount = Math.round((totalSalesAmount - totalDiscount) * 100) / 100;
+		data[3].newAmount = Math.round(totalTax * 100) / 100;
+		data[4].newAmount = Math.round((data[2].newAmount + data[3].newAmount) * 100) / 100;
+		data[5].newAmount = totalRetAmount;
+		data[6].newAmount = Math.round(data[4].newAmount + data[5].newAmount);
+		if (data[0].oldAmount) {
+			if (data[0].oldAmount != data[0].newAmount)
+				data[0].variation = Math.round((data[0].newAmount - data[0].oldAmount) * 100) / 100;
+			else
+				data[0].variation = "";
+		}
+		if (!(data[1].oldAmount === "")) {
+			if (data[1].oldAmount != data[1].newAmount)
+				data[1].variation = Math.round((data[1].newAmount - data[1].oldAmount) * 100) / 100;
+			else
+				data[1].variation = "";
+		}
+		if (!(data[2].oldAmount === "")) {
+
+			if (data[2].oldAmount != data[2].newAmount)
+				data[2].variation = Math.round((data[2].newAmount - data[2].oldAmount) * 100) / 100;
+			else
+				data[2].variation = "";
+		}
+		if (!(data[3].oldAmount === "")) {
+			if (data[3].oldAmount != data[3].newAmount)
+				data[3].variation = Math.round((data[3].newAmount - data[3].oldAmount) * 100) / 100;
+			else
+				data[3].variation = "";
+		}
+		if (!(data[4].oldAmount === "")) {
+			if (data[4].oldAmount != data[4].newAmount)
+				data[4].variation = Math.round((data[4].newAmount - data[4].oldAmount) * 100) / 100;
+			else
+				data[4].variation = "";
+		}
+		if (!(data[5].oldAmount === "")) {
+
+			if (data[5].oldAmount != data[5].newAmount)
+				data[5].variation = Math.round((data[5].newAmount - data[5].oldAmount) * 100) / 100;
+			else
+				data[5].variation = "";
+		}
+		if (!(data[6].oldAmount === "")) {
+			if (data[6].oldAmount != data[6].newAmount)
+				data[6].variation = Math.round(data[6].newAmount - data[6].oldAmount);
+			else
+				data[6].variation = "";
+		}
+		SalesForm.infoTable.replaceData(data);
+		SalesForm.resetbuttons(data[6].newAmount);
+		return errorOccured;
+	}
+
+	SalesForm.resetbuttons = function(netAmount) {
+		if (SalesForm.account.value.toUpperCase() == "CASH") {
+			if (Number(netAmount) < 0) {
+				this.save.innerHTML = "creditNote";
+				SalesForm.refund._show();
+				SalesForm.bank._hide();
+			} else {
+				this.save.innerHTML = "Cash";
+				SalesForm.refund._hide();
+				SalesForm.bank._show();
+			}
+		} else {
+			SalesForm.refund._hide();
+			SalesForm.bank._hide();
+
+			if (SalesForm.isNewSale())
+				this.save.innerHTML = "Save";
+			else {
+				this.save.innerHTML = "Update";
+			}
+
+		}
+	}
+
 	SalesForm.number = function(num) {
-		// num=Number(num);
+
 		return Number(num).toFixed(2);
 	}
 
 	SalesForm.deleteSale = function(vno) {
 		if (confirm("Delete Sale?"))
-			this.queryServer("../functions.php?action=deletesale&id=" + vno)
+			SalesForm.sendJSON("../functions.php?action=deletesale&vno=" + vno, {})
 			.then(function(response) {
-				var obj = JSON.parse(response);
-				if (obj.success) {
+				if (response.status) {
 					SalesForm.clearForm();
 					SalesForm.cancel.click();
-				} else {
-					alert("Failed to Delete....");
-				}
-			}).
-		catch(function(err) {
-			console.log(err)
-		});
+
+				} else
+					SalesForm.showError(response.message);
+			}).catch(function(err) {
+				console.log(err)
+			});
 
 
 	};

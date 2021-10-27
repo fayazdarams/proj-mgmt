@@ -13,7 +13,7 @@ if (!isset($include_all))
 				<span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
 			</div>
 			<div style="display:inline-block; width:250px; position:relative;">
-				<input data-focus="" data-id="partyName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Search Party">
+				<input data-focus="" data-id="partyName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Search Party">
 			</div>
 			<button data-id="print" type="button" class="fw btn btn-sm btn-success ml-3"><i class="fa fa-print faw"></i>&nbsp;Print</button>
 
@@ -58,17 +58,25 @@ if (!isset($include_all))
 			if (party && party.id != undefined && party.id >= 0) {
 				AccountLedger.partyName.selectedAutocompleteData = party;
 				AccountLedger.partyName.value = party.name;
-				AccountsTable.queryServer("../functions.php?action=accountledger&accountId=" + party.id)
+
+				this.sendJSON("../functions.php?action=getaccountledger&id=" + party.id, {})
 					.then(function(response) {
-						response = JSON.parse(response);
-						AccountLedger.print.printData = response;
-						response = AccountLedgerPrintPage.modify(response);
-						AccountLedger.table.setData(response.data);
-						AccountLedger.total.innerHTML = "<b>" + response.metadata.balanceText + "&nbsp;&nbsp; " + response.metadata.balance + "</b>";
-						AccountLedger.table.focus();
-						if (callback) {
-							callback();
-						}
+						if (response.status) {
+							console.log(response);
+							AccountLedger.print.printData = response;
+							response = AccountLedgerPrintPage.modify(response);
+							AccountLedger.table.setData(response.data);
+							AccountLedger.total.innerHTML = "<b>" + response.metadata.balanceText + "&nbsp;&nbsp; " + response.metadata.balance + "</b>";
+							AccountLedger.table.focus();
+							if (callback) {
+								callback();
+							}
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							AccountsLedger.showError(response.message);
+
+					}).catch(function(e) {
+						console.log(e);
 					});
 			}
 		}
@@ -85,16 +93,7 @@ if (!isset($include_all))
 
 			};
 			AccountLedger.table = new Tabulator("#AccountLedgerContainer", {
-				//ajaxURL:"../functions.php?action=getallitems",
-				// height:120, // set height of table to enable virtual DOM
-				// data:tabledata, //load initial data into table
-				//  layout:"fitData", //fit columns to width of table (optional)
 				layout: "fitColumns", //fit columns to width of table
-				//responsiveLayout:"hide",  //hide columns that dont fit on the table
-				// tooltips:true,            //show tool tips on cells
-				//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-				// history:true,             //allow undo and redo actions on the table
-				// pagination:"local",       //paginate the data
 				paginationSize: 14, //allow 7 rows per page of data
 				height: 480,
 				placeholder: "No Data!..",
@@ -184,12 +183,11 @@ if (!isset($include_all))
 				}
 
 
-				// console.log(row.getData());
+
 			});
 
 
 		};
-
 
 		AccountLedger.refresh = function() {
 			AccountLedger.table.clearData();

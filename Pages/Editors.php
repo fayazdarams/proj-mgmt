@@ -22,7 +22,7 @@
 			editor.style.css = "100%";
 			editor.focus();
 			editor.select();
-			// console.log(editorParams);
+			
 		});
 
 		//when the value has been set, trigger the cell to update
@@ -77,7 +77,7 @@
 			editor.style.css = "100%";
 			editor.focus();
 			editor.select();
-			// console.log(editorParams);
+			
 		});
 
 		editor.addEventListener("keydown", function(e) { //  change
@@ -100,9 +100,7 @@
 			cell.nav().next();
 		}
 		editor.addEventListener("blur", function(e) { // blur
-			//  console.log("blur");
-			// validate(e);
-			// cancel();
+		
 			if (editorParams.onBlur)
 				editorParams.onBlur(cell, editor.value);
 			success(editor.value);
@@ -123,7 +121,7 @@
 		for (var i = 1; i < cells.length; i++) { // Ignore first
 			c = cells[i];
 			if (c != cellNo) {
-				// console.log(c.getColumn().getDefinition());
+				
 				c.setValue(data[c.getField()]);
 				// if(c.getColumn().getDefinition().formatter)
 				// c.getElement().innerHTML=c.getColumn().getDefinition().formatter(c); 
@@ -135,7 +133,7 @@
 	Editors.setValue = function(row, fieldName, value) { /// Excluding
 		var cells = row.getCells();
 		var data = row.getData();
-		// console.log(cell.getColumn().getDefinition());
+		
 		var def, c;
 		//cells[5].getElement().innerHTML=;
 		for (var i = 0; i < cells.length; i++) {

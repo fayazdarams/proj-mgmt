@@ -301,16 +301,25 @@ if (!isset($include_all))
 	}
 
 	AccountForm.editAccount = function(obj) {
-		this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
+		//this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 		if (!(obj instanceof Object)) {
-			this.queryServer("../functions.php?action=accountdetails&id=" + obj)
+			this.sendJSON("../functions.php?action=getaccountdetails&id=" + obj, {})
 				.then(function(response) {
-					response = JSON.parse(response);
-					AccountForm.editAccount(response[0]);
+					if (response.status)
+						AccountForm.editAccount(response.accountDetails[0]);
+					else {
+						/*DAR this error should be dispalyed in a a global message box */
+						AccountForm.newAccount();
+						AccountForm.showError(response.message);
+						setTimeout(function() {
+							eventStack.restoreState();
+						}, 500);
+					}
+				}).catch(function(e) {
+					alert(e)
 				});
 			return;
 		}
-
 
 		//AccountForm.group.onchange=function(e){};  /// Must be empty 
 		AccountForm.openingBalanceCrDr._disable();
@@ -375,19 +384,16 @@ if (!isset($include_all))
 		};
 
 		AccountForm.sendJSON("../functions.php?action=saveaccount", obj)
-			.then(function(res) {
-				var obj = res; //JSON.parse(res);  // receives parsed   
-				if (obj.success) {
-					AccountForm.showSuccess(obj.message);
+			.then(function(response) {
+				if (response.status) {
+					AccountForm.showSuccess(response.message);
 					AccountForm.clear();
 					AccountForm.openingBalance.value = 0;
 					AccountForm.name.focus();
 					AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
 				} else
-					AccountForm.showError(obj.message);
-
-			})
-			.catch(function(e) {
+					AccountForm.showError(response.message);
+			}).catch(function(e) {
 				console.log(e);
 				//AccountForm.showError(e);
 			});
@@ -407,13 +413,13 @@ if (!isset($include_all))
 			data: AccountForm.getDataFieldsAsObject()
 		};
 		AccountForm.sendJSON("../functions.php?action=updateaccount", obj)
-			.then(function(res) {
-				if (res.success) {
-					AccountForm.showSuccess(res.message);
+			.then(function(response) {
+				if (response.status) {
+					AccountForm.showSuccess(response.message);
 					AccountForm.name.focus();
-					AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
 				} else
-					AccountForm.showError(res.message);
+					AccountForm.showError(response.message);
+				AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
 			});
 
 	}
@@ -422,6 +428,7 @@ if (!isset($include_all))
 		if (obj) {
 			var _cr = Number(obj.openingBalanceCr);
 			var _dr = Number(obj.openingBalanceDr);
+
 			AccountForm.openingBalance.value = Math.max(_cr, _dr);
 
 			// if(Number(obj.type)==6)   // sale

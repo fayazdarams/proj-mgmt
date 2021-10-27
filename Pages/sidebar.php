@@ -38,7 +38,7 @@ if (!isset($include_all))
 				<li style="display:none;" data-id="transactions"><a href="#"><i class="fas fa-circle fa-fw"></i> Transactions</a></li>
 			</ul>
 		</li>
-		<!--
+		
                 <li>
                     <a href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
                     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
@@ -47,8 +47,8 @@ if (!isset($include_all))
                              <li><a onclick="showReceiptPromotionTable()"><i class="fas fa-chevron-right"></i> Receipt Promotion</a></li>
                     </ul>
                 </li> 
-                -->
-		<li data-id="settings" onmousedown="showSettings()">
+        
+		<li data-id="options" onmousedown="showSettings()">
 			<a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</a>
 
 		</li>

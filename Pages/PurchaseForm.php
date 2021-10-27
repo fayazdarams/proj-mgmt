@@ -17,7 +17,7 @@ if (!isset($include_all))
 					<span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
 				</div>
 				<div style="display:inline-block; width:250px; position:relative;">
-					<input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=accountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Party Name">
+					<input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Party Name">
 				</div>
 				<div class="input-group-prepend ml-2">
 					<div class="balance-banner" data-id="balanceBanner" style=""></div>
@@ -146,7 +146,7 @@ if (!isset($include_all))
 		};
 		this.queryServer("../functions.php?action=newpurchasedetails") /// ToDo
 			.then(function(response) {
-				// console.log(response);
+
 				var o = JSON.parse(response);
 				PurchaseForm.invoice.value = o.voucherNo;
 				PurchaseForm.dateTime.value = o.date;
@@ -238,7 +238,7 @@ if (!isset($include_all))
 		this.account.value = party.name;
 		this.invoice.value = purchase.id;
 		this.dateTime.value = purchase.dateTimestamp; //.replace(" ","T");
-		// console.log(purchase);
+
 		purchaseDetail.forEach(function(e) {
 			e.filled = true;
 			e.unit = parseInt(e.unit);
@@ -274,7 +274,7 @@ if (!isset($include_all))
 				filled: false
 			});
 
-		// console.log( purchaseSundry);
+
 		PurchaseForm.table.setData(purchaseDetail);
 		PurchaseForm.sundryTable.setData(purchaseSundry);
 		this.updateSundryTable();
@@ -292,7 +292,7 @@ if (!isset($include_all))
   entries.forEach(function(entry) {
    // PurchaseForm.tableContainer.style.width=(entry.contentRect.width-40)+"px"; 
    // PurchaseForm.tableContainer.style.height=(entry.contentRect.height-30)+"px"; 
-   // console.log(entry.target + ': ' + JSON.stringify(entry.contentRect));
+  
   });
 });
 //observer.observe(this.tableContainerParent);
@@ -348,13 +348,21 @@ if (!isset($include_all))
 					});
 				if (PurchaseForm.prevTerm != term) {
 					PurchaseForm.prevTerm = term;
-					PurchaseForm.queryServer("../functions.php?action=itemlistname&key=" + term)
+					PurchaseForm.queryServer("../functions.php?action=getitemlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
-							if (obj.values.length > 0) {
-								// _this.values=obj.values;
-								_this.refreshList(obj.values);
-							}
+							if (obj.status) {
+								if (obj.values.length > 0) {
+									// _this.values=obj.values;
+									obj.values.forEach(function(r) {
+										r.value = r.name;
+										r.label = r.name;
+									});
+									_this.refreshList(obj.values);
+									// SalesForm.table.updateColumnDefinition("name",SalesForm.table.getColumnDefinitions()[1]);
+								}
+							} else
+								SalesForm.showError(obj.message);
 
 						}).catch(function(errorCode) {});
 				}
@@ -379,7 +387,7 @@ if (!isset($include_all))
 			// paginationSize:16,         //allow 10 rows per page of data
 			headerSort: false,
 			cellEditCancelled: function(cell) {
-				// console.log("Cancelled")
+
 				// cell.getTable().redrawRow(cell); 
 			},
 			dataChanged: function(data) {
@@ -807,7 +815,7 @@ if (!isset($include_all))
 			purchaseDetails: JSON.stringify(purchaseTableData),
 			purchaseSundry: JSON.stringify(sundryTableData)
 		};
-		//console.log(totalData);
+
 		//return;
 
 		if (purchaseTableData.length == 0) {
@@ -819,13 +827,13 @@ if (!isset($include_all))
 		PurchaseForm.sendJSON("../functions.php?action=savepurchase", totalData)
 			.then(function(res) {
 				res = JSON.parse(res);
-				if (res.status) {
+				if (response.status) {
 					// PurchaseForm.newpurchase();              
-					PurchaseForm.showSuccess(res.message);
+					PurchaseForm.showSuccess(response.message);
 					PurchaseForm.clearForm();
 					PurchaseForm.newPurchase();
 				} else
-					PurchaseForm.showError(res.message);
+					PurchaseForm.showError(response.message);
 			}).
 		catch(function(e) {
 			console.log(e);
@@ -880,7 +888,7 @@ if (!isset($include_all))
 		});
 
 
-		//console.log(purchaseDetails);
+
 
 		var totalData = {
 			purchase: JSON.stringify({}),
@@ -888,24 +896,24 @@ if (!isset($include_all))
 			purchaseSundry: JSON.stringify(sundryDetails),
 			purchaseDetailsDeleted: JSON.stringify(PurchaseForm.purchaseDetailsDeleted)
 		};
-		//console.log(totalData); 
+
 
 		PurchaseForm.sendJSON("../functions.php?action=updatepurchase", totalData)
 			.then(function(res) {
-				if (res.success) {
+				if (response.success) {
 					// PurchaseForm.newpurchase(); 
 					var vno = PurchaseForm.invoice.value;
 					DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno=" + vno)
 						.then(function(response) {
 							response = JSON.parse(response);
 							showPurchaseForm(response);
-							PurchaseForm.showSuccess(res.message);
+							PurchaseForm.showSuccess(response.message);
 
 
 						});
 
 				} else
-					PurchaseForm.showError(res.message);
+					PurchaseForm.showError(response.message);
 			}).
 		catch(function(e) {
 			console.log(e);
@@ -979,7 +987,7 @@ if (!isset($include_all))
 			row = data[i];
 			if (row.filled) {
 				row.amount = (amount * row.value / 100);
-				// console.log(row.amount);
+
 			}
 
 		}
@@ -1034,7 +1042,7 @@ if (!isset($include_all))
 		PurchaseForm.purchaseTotal.innerText = amount;
 		PurchaseForm.discount.innerText = discount;
 		PurchaseForm.tax.innerText = tax;
-		// console.log((amount-discount)+Number(tax));
+
 		PurchaseForm.totalAmount.innerText = this.number((amount - discount) + Number(tax));
 
 	}

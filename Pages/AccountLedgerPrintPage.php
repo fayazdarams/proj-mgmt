@@ -102,7 +102,6 @@ if (!isset($include_all))
 
 	AccountLedgerPrintPage.populate = function(obj) {
 
-		console.log(obj);
 		var party;
 		var ledger;
 
