@@ -2,14 +2,14 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ItemsTable" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+<div id="ItemsTable" class="py-1" style="height:100%;">
+	<div class="container shadow card px-4 pb-4 pt-1" style="border-color:#766dff">
 		<div class="row mb-1">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ITEMS </b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 
-			<div class="input-group input-group mb-1">
+			<div class="input-group input-group-sm  btn-group-sm mb-0">
 				<button onclick="eventStack.saveState(),showItem()" type="button" class="btn btn-success mr-3">Add new Item</button>
 
 				<div class="input-group-prepend">

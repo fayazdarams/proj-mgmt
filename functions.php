@@ -7,7 +7,7 @@ $response = [
 ];
 if (isset($_REQUEST["action"])) {
 	$action = $_REQUEST["action"];
-	//sleep(2);
+	//sleep(1);
 	$action = $_REQUEST["action"];
 
 

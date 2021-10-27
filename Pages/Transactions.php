@@ -1,46 +1,47 @@
-<div id="Transactions" class="container shadow card  pb-1 pt-1 my-2 ">
-	<div class="row mb-1" style="">
-		<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>TRANSACTIONS</b> </div>
-	</div>
-	<div id="tabulator-controls" class="table-controls  hidden-xs">
-		<div class="input-group btn-group-sm input-group-sm mb-0">
-			<div class="input-group-prepend ml-1">
-				<span class="input-group-text">From</span>
-			</div>
-			<input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
+<div id="Transactions" class="card" style="height:100%;background-color:initial">
+	<div class="container shadow card px-4 pb-4 pt-1 my-4">
+		<div class="row mb-1" style="">
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>TRANSACTIONS</b> </div>
+		</div>
+		<div id="tabulator-controls" class="table-controls  hidden-xs">
+			<div class="input-group btn-group-sm input-group-sm mb-0">
+				<div class="input-group-prepend ml-1">
+					<span class="input-group-text">From</span>
+				</div>
+				<input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
 
-			<div class="input-group-prepend ml-2">
-				<span class="input-group-text">To</span>
+				<div class="input-group-prepend ml-2">
+					<span class="input-group-text">To</span>
+				</div>
+				<input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
+				<div class="input-group-prepend ml-2">
+					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by name">
+
 			</div>
-			<input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
-			<div class="input-group-prepend ml-2">
-				<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
-			</div>
-			<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by name">
 
 		</div>
 
-	</div>
-
-	<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
-	</div>
+		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
+		</div>
 
 
-	<script>
-		var Transactions = new DataForm("Transactions");
+		<script>
+			var Transactions = new DataForm("Transactions");
 
 
-		Transactions.onSaveInstanceState = function() {
-			this.table.saveScroll();
-		}
+			Transactions.onSaveInstanceState = function() {
+				this.table.saveScroll();
+			}
 
-		Transactions.onRestoreInstanceState = function() {
-			this.refresh(function() {
-				Transactions.table.restoreScroll();
-				Transactions.table.focus();
-			});
-			// this.table.setVerticalScroll(Number(this.vs));
-		}
+			Transactions.onRestoreInstanceState = function() {
+				this.refresh(function() {
+					Transactions.table.restoreScroll();
+					Transactions.table.focus();
+				});
+				// this.table.setVerticalScroll(Number(this.vs));
+			}
 
 		Transactions.init = function() {
 			this.tabRef = SideBar.transactions;
@@ -102,46 +103,84 @@
 							decimal: ".",
 							thousand: ","
 						},
-					},
-					{
-						title: "Narration",
-						field: "narration",
-						headerSort: false
-					}
+						{
+							title: "Name",
+							field: "name",
+							width: 250,
+							sorter: "string"
+						},
+						{
+							title: "Date",
+							field: "date",
+							width: 150,
+							sorter: "date",
+							hozAlign: "left"
+						},
+						{
+							title: "Type",
+							field: "type",
+							width: 100
+						},
+						{
+							title: "vchrNo",
+							field: "vchrNo",
+							headerSort: false,
+							hozAlign: "left",
+							width: 80,
+							sorter: "string"
+						},
+						{
+							title: "Amount",
+							field: "amount",
+							headerSort: false,
+							width: 100,
+							formatter: "money",
+							hozAlign: "right",
+							formatterParams: {
+								decimal: ".",
+								thousand: ","
+							},
+						},
+						{
+							title: "Narration",
+							field: "narration",
+							headerSort: false
+						}
 
-				]
+					]
 
-			});
-			this.search._onselect = function(e) {
-				Transactions.table.focus();
-			}
-			this.search.oninput = function() {
-				Transactions.table.setFilter("name", "like", this.value);
-			}
-			this.toDate._onselect = function() {
-				Transactions.refresh(function() {})
-			};
-			this.fromDate._onselect = function() {
-				Transactions.refresh(function() {})
-			};
-			this.table.setRowSelectListener(function(row) {
-				var rowData = row.getData();
-				var type = rowData.type.toLowerCase();
-				if (type == "sale")
-					showSalesForm(rowData.vchrNo);
-				else if (type == "purc")
-					showPurchaseForm(rowData.vchrNo);
-				else if (type == "rcpt")
-					showReceiptSingleEntryForm(rowData.vchrNo);
-				else if (type == "pymt")
-					showPaymentSingleEntryForm(rowData.vchrNo);
-				else if (type == "op") { // account
-					showAccount(AccountLedger.partyName.selectedAutocompleteData.id);
+				});
+				this.search._onselect = function(e) {
+					Transactions.table.focus();
 				}
-			});
-		};
+				this.search.oninput = function() {
+					Transactions.table.setFilter("name", "like", this.value);
+				}
+				this.toDate._onselect = function() {
+					Transactions.refresh(function() {})
+				};
+				this.fromDate._onselect = function() {
+					Transactions.refresh(function() {})
+				};
+				this.table.setRowSelectListener(function(row) {
+					var rowData = row.getData();
+					var type = rowData.type.toLowerCase();
+					if (type == "sale")
+						showSalesForm(rowData.vchrNo);
+					else if (type == "purc")
+						showPurchaseForm(rowData.vchrNo);
+					else if (type == "rcpt")
+						showReceiptSingleEntryForm(rowData.vchrNo);
+					else if (type == "pymt")
+						showPaymentSingleEntryForm(rowData.vchrNo);
+					else if (type == "op") { // account
+						showAccount(AccountLedger.partyName.selectedAutocompleteData.id);
+					}
+				});
+			};
 
 		Transactions.refresh = function(callback) {
+			Transactions.showShortcutBanner();
 			var from = Transactions.fromDate.value;
 			var to = Transactions.toDate.value;
 
@@ -161,6 +200,7 @@
 					console.log(e)
 				});
 
-		};
-	</script>
+			};
+		</script>
+	</div>
 </div>
