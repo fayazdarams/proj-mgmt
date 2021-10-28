@@ -28,10 +28,10 @@ if ( $res= $this->rawQuery("SELECT * from auth WHERE userId='".$u."' AND value='
 //$ex=;
 $expiryDays = null;
 $authData = $u->getAuthData();
- if(!$authData){   /// Couldn't get data from cookies
+if (!$authData) {   /// Couldn't get data from cookies
 	header("Location: ../index.php");
 	exit();
- }
+}
 $days = strtotime($authData["validUpTo"]) - time();
 $days = $days / (60 * 60 * 24);
 $expiryDays = $days;
@@ -96,8 +96,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<!-- 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
   -->
-  
-  <script src="https://apis.google.com/js/platform.js" async defer></script>
+
+	<script src="https://apis.google.com/js/platform.js" async defer></script>
 
 	<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
 
@@ -116,12 +116,12 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
-  	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<!--
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<!--
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
 
-  <link rel="stylesheet" href="style.css?a=2">
+	<link rel="stylesheet" href="style.css?a=2">
 
 
 
@@ -161,9 +161,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 		::-webkit-scrollbar-thumb {
-		/*	background-color: rgba(80, 80, 150, 0.4);*/
+			/*	background-color: rgba(80, 80, 150, 0.4);*/
 			background: #d0d0f0;
-   			background-image: linear-gradient(to right,#e0e0ff, #c0c0ff);
+			background-image: linear-gradient(to right, #e0e0ff, #c0c0ff);
 			border: 1px solid rgba(0, 0, 100, 0.1);
 			border-width: 1px 0px 1px 1px;
 			border-radius: 3px 0px 0px 3px;
@@ -179,39 +179,45 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			flex-flow: column;
 			display: flex;
 		}
-		
+
 		.strip .tag {
-			cursor:default;
+			cursor: default;
 			position: relative;
 			z-index: 2;
 			margin-bottom: -2px;
 			display: inline-block;
 			border-bottom: 3px solid #007bff;
 			/*font-weight: bold; */
-			
+
 			font-size: 1.2em;
 		}
-		.strip > .tag:hover {
+
+		.strip>.tag:hover {
 			border-bottom: 3px solid #5bBf00;
-			transition: all 0.8s;	
+			transition: all 0.8s;
 		}
+
 		.strip .content {
-   		 border-top: 1px solid #1da8bf;
-   		 color: #606060;
+			border-top: 1px solid #1da8bf;
+			color: #606060;
 		}
-		[id='mainContainer'] > div {    /* MAIN CONTAINER */
-			position:relative;
+
+		[id='mainContainer']>div {
+			/* MAIN CONTAINER */
+			position: relative;
 		}
+
 		[draggable='true'] {
 			cursor: move !important;
-		 }
+		}
+
 		.progress {
 			height: 5px;
 			border-radius: 0px;
 			position: absolute;
-    		left: 0px;
-    		top: 0px;
-    		width: 100%;
+			left: 0px;
+			top: 0px;
+			width: 100%;
 		}
 
 
@@ -223,7 +229,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			flex-direction: row;
 			align-items: flex-start;
 			cursor: default;
-			box-shadow:0px 1px 5px rgba(0, 0, 255,0.2);
+			box-shadow: 0px 1px 5px rgba(0, 0, 255, 0.2);
 		}
 
 		.balance-banner {
@@ -284,9 +290,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		.input-group-text {
 			color: #1010A0;
 		}
+
 		.dropdown-item {
 			color: #346aa1;
 		}
+
 		#sidebar {
 			max-width: 160px;
 			min-width: 160px;
@@ -314,10 +322,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			color: #A0A0FF;
 		}
 
-		
+
 		.tabulator-row {
 			border-bottom: 1px solid rgba(34, 36, 38, .3);
-		 }
+		}
 
 		.tabulator-row .tabulator-cell {
 			border-right: 1px solid rgba(34, 36, 38, .3);
@@ -362,7 +370,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
 			border-bottom-color: #218832;
-			
+
 		}
 
 		.tabulator .tabulator-footer {
@@ -401,8 +409,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			border-bottom: 2px solid #8397a7;
 		}
 
-		[data-id='infoTableContainer'] .tabulator-row .tabulator-cell  {
-			/*height: 20px;*/ 
+		[data-id='infoTableContainer'] .tabulator-row .tabulator-cell {
+			/*height: 20px;*/
 			padding: 1px 3px;
 			font-size: 0.95em;
 		}
@@ -431,6 +439,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		.strike div {
 			text-decoration: line-through;
 		}
+
 		/*  AUTOCOMPLETE START */
 		.autocomplete {
 			position: relative;
@@ -471,63 +480,65 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		/*  AUTOCOMPLETE END */
 
 		.bounce {
-            height: 50px;
-            overflow: hidden;
-            position: relative;
-            background: #c4def1fc;
-            color: #333;
-        }
-        
-        .bounce p {
-			font-size:2.2em;
-			color:#36acff;
-			font-weight:800;
-            -moz-transform: translateX(50%);
-            -webkit-transform: translateX(50%);
-            transform: translateX(50%);
-            -moz-animation: bouncing-text 5s linear infinite alternate;
-            -webkit-animation: bouncing-text 5s linear infinite alternate;
-            animation: bouncing-text 10s linear infinite alternate;
-        }
-        
-        @-moz-keyframes bouncing-text {
-            0% {
-                -moz-transform: translateX(50%);
-            }
-            100% {
-                -moz-transform: translateX(-50%);
-            }
-        }
-        
-        @-webkit-keyframes bouncing-text {
-            0% {
-                -webkit-transform: translateX(50%);
-            }
-            100% {
-                -webkit-transform: translateX(-50%);
-            }
-        }
-        
-        @keyframes bouncing-text {
-            0% {
-                -moz-transform: translateX(50%);
-                -webkit-transform: translateX(50%);
-                transform: translateX(100%);
-				text-shadow: 0px 0px 1px white,-7px 3px 5px black;
-				
-            }
-			50%{
-			  
+			height: 50px;
+			overflow: hidden;
+			position: relative;
+			background: #c4def1fc;
+			color: #333;
+		}
+
+		.bounce p {
+			font-size: 2.2em;
+			color: #36acff;
+			font-weight: 800;
+			-moz-transform: translateX(50%);
+			-webkit-transform: translateX(50%);
+			transform: translateX(50%);
+			-moz-animation: bouncing-text 5s linear infinite alternate;
+			-webkit-animation: bouncing-text 5s linear infinite alternate;
+			animation: bouncing-text 10s linear infinite alternate;
+		}
+
+		@-moz-keyframes bouncing-text {
+			0% {
+				-moz-transform: translateX(50%);
 			}
-            100% {
-                -moz-transform: translateX(-50%);
-                -webkit-transform: translateX(-50%);
-                transform: translateX(-100%);
-				text-shadow:  0px 0px 1px white,7px 3px 5px black;
-				
-            }
-        }
-		
+
+			100% {
+				-moz-transform: translateX(-50%);
+			}
+		}
+
+		@-webkit-keyframes bouncing-text {
+			0% {
+				-webkit-transform: translateX(50%);
+			}
+
+			100% {
+				-webkit-transform: translateX(-50%);
+			}
+		}
+
+		@keyframes bouncing-text {
+			0% {
+				-moz-transform: translateX(50%);
+				-webkit-transform: translateX(50%);
+				transform: translateX(100%);
+				text-shadow: 0px 0px 1px white, -7px 3px 5px black;
+
+			}
+
+			50% {}
+
+			100% {
+				-moz-transform: translateX(-50%);
+				-webkit-transform: translateX(-50%);
+				transform: translateX(-100%);
+				text-shadow: 0px 0px 1px white, 7px 3px 5px black;
+
+			}
+		}
+
 
 		li[disabled] {
 			color: yellow;
@@ -541,11 +552,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 	<div class="expiration-banner mr-3" style="display:<?= $expiryDays > 0 ? "none;" : "block;"; ?>">
-        <i class="fa fw fa-exclamation-triangle"></i> Licence expired
-        <div class="close ml-4">
-        <span id='close' onclick="$(this.parentNode.parentNode).animate({marginTop:-40},500,function(){this.remove()})"><i class="fas fa-times-circle fa-fw"></i></span>
-    	</div>
-    </div>
+		<i class="fa fw fa-exclamation-triangle"></i> Licence expired
+		<div class="close ml-4">
+			<span id='close' onclick="$(this.parentNode.parentNode).animate({marginTop:-40},500,function(){this.remove()})"><i class="fas fa-times-circle fa-fw"></i></span>
+		</div>
+	</div>
 
 
 	<?php
@@ -560,21 +571,21 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		};
 
 		Object.getChangedData = function(arr1, arr2) {
-            var res = [];
-            if (Array.isArray(arr1) && Array.isArray(arr2)) {
-                var length = arr1.length;
-                if (arr1.length != arr2.length)
-                    return false;
-                for (var i = 0; i < length; i++) {
-                    if (!Object.equals(arr1[i], arr2[i])) {
-                        res.push(arr1[i]);
-                    }
-                }
-            } else
-                return false;
+			var res = [];
+			if (Array.isArray(arr1) && Array.isArray(arr2)) {
+				var length = arr1.length;
+				if (arr1.length != arr2.length)
+					return false;
+				for (var i = 0; i < length; i++) {
+					if (!Object.equals(arr1[i], arr2[i])) {
+						res.push(arr1[i]);
+					}
+				}
+			} else
+				return false;
 
-            return res;
-        }
+			return res;
+		}
 		Object.arrayEquals = function(arr1, arr2) {
 			var eq = true;
 			if (Array.isArray(arr1) && Array.isArray(arr2)) {
@@ -618,7 +629,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		}
 
-		Object.clone=function(obj){
+		Object.clone = function(obj) {
 			return JSON.parse(JSON.stringify(obj));
 		}
 
@@ -630,52 +641,63 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				console.log("tab is inactive")
 			}
 		})
-var idleTime=0;
+		var idleTime = 0;
 		$(document).ready(function() {
 			showDashboard();
 			$("#mainProgress")
-			.fadeOut(700,function(){
-				this.remove();
-			});
-			$("#mainWrapper").animate({marginTop:0,opacity:1},800);	
+				.fadeOut(700, function() {
+					this.remove();
+				});
+			$("#mainWrapper").animate({
+				marginTop: 0,
+				opacity: 1
+			}, 800);
 
 			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
-			$(this).mousemove(function (e) {
-				if(idleTime > 0)
-				showMainScreen();
+			$(this).mousemove(function(e) {
+				if (idleTime > 0)
+					showMainScreen();
 				idleTime = 0;
 			});
-			$(this).keydown(function (e) {
-				if(idleTime > 0)
-				showMainScreen();
+			$(this).keydown(function(e) {
+				if (idleTime > 0)
+					showMainScreen();
 				idleTime = 0;
 				//console.log("Keydown");
-				
+
 			});
 
 		});
-   function showMainScreen(){
-	$("#mainWrapper").animate({marginTop:0,opacity:1},800);	
-	$("#idle")[0].style.display="none";
-   }	
-   function timerIncrement() {
-        idleTime++;
-        if (idleTime > 1) { //  get time blah blah
-			$("#mainWrapper").animate({marginTop:"-100%",opacity:0},800);		
-		  // console.log("gooodddd  mmooo");
-		  $("#idle")[0].style.display="flex";
-		  var greetingsContainer= document.querySelector("#idle p");
+
+		function showMainScreen() {
+			$("#mainWrapper").animate({
+				marginTop: 0,
+				opacity: 1
+			}, 800);
+			$("#idle")[0].style.display = "none";
+		}
+
+		function timerIncrement() {
+			idleTime++;
+			if (idleTime > 1) { //  get time blah blah
+				$("#mainWrapper").animate({
+					marginTop: "-100%",
+					opacity: 0
+				}, 800);
+				// console.log("gooodddd  mmooo");
+				$("#idle")[0].style.display = "flex";
+				var greetingsContainer = document.querySelector("#idle p");
 
 				var today = new Date()
 				var curHr = today.getHours()
-				if (curHr < 12) 
-					greetingsContainer.innerHTML='GOOD MORNING..';
-				 else if (curHr < 18) 
-					greetingsContainer.innerHTML='GOOD AFTERNOON..'; 
-				 else 
-				greetingsContainer.innerHTML='GOOD EVENING..';
-        }
-    }		
+				if (curHr < 12)
+					greetingsContainer.innerHTML = 'GOOD MORNING..';
+				else if (curHr < 18)
+					greetingsContainer.innerHTML = 'GOOD AFTERNOON..';
+				else
+					greetingsContainer.innerHTML = 'GOOD EVENING..';
+			}
+		}
 
 		Tabulator.prototype.saveScroll = function() {
 			this._vs = this.getVerticalScroll();
@@ -906,15 +928,15 @@ var idleTime=0;
               abcd 
             </div>
 -->
-<div id="mainProgress" style=" z-index:100; display:flex; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
-    <div  class="progress" style="position:relative; height:20px;width:250px; border-radius:5px;">
-		<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+	<div id="mainProgress" style=" z-index:100; display:flex; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
+		<div class="progress" style="position:relative; height:20px;width:250px; border-radius:5px;">
+			<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+		</div>
 	</div>
-</div>
 
-<div class="bounce" id="idle" style="z-index:100; display:none; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
-   <p> ------- IDLE  ------- </p>
-</div>
+	<div class="bounce" id="idle" style="z-index:100; display:none; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
+		<p> ------- IDLE ------- </p>
+	</div>
 
 	<div id="mainWrapper" class="wrapper" style="opacity:0;margin-top:-100%; height:100%;">
 
@@ -966,112 +988,113 @@ var idleTime=0;
 	</script>
 
 	<div id="hiddenContainer" style="display:none;">
-<?php
-			//// MAPS
-			$purchaseTableMap=[
-				"%FormName%"=>"PurchaseTable",
-				"%Title%"=>"Purchase",
-				"%NewButtonText%"=>"New Parchase",
-				"%NewButtonClick%"=>"showPurchaseForm()",
-				"%NewButtonDisabled%"=> $expiryDays < -10 ? 'disabled="true"' : "",
-				"%TabRef%"=>"SideBar.purchase", 
-				 "%RowEnter%"=>"showPurchaseForm",
-				 "%ListCaseName%"=>"getpurchaselist"
-			  ];
-			  $salesTableMap=[
-				"%FormName%" => "SalesTable",
-				"%Title%"	=>	"Sales",
-				"%NewButtonText%"	=>	"New Sale",
-				"%NewButtonClick%"	=>	"showSalesForm()",
-				"%NewButtonDisabled%"=> $expiryDays < -15 ? 'disabled="true"' : "",
-				"%TabRef%"		=>	"SideBar.sales", 
-				 "%RowEnter%"	=>	"showSalesForm",
-				 "%ListCaseName%" =>	"getsaleslist"
-			  ];
-			  $paymentTableMap=[
-				"%FormName%"=>"PaymentSingleEntryTable",
-				"%Title%"=>"Payments",
-				"%NewButtonText%"=>"New Payment",
-				"%NewButtonClick%"=>"showPaymentSingleEntryForm()",
-				"%NewButtonDisabled%"=> $expiryDays < 0 ? 'disabled="true"' : "",
-				"%TabRef%"=>"SideBar.payment", 
-				 "%RowEnter%"=>"showPaymentSingleEntryForm",
-				 "%GetCase%"=>"getpayment",
-				 "%IsPaymentTable%"=> true
-			  ];
-			  $receiptTableMap=[
-				"%FormName%"=>"ReceiptSingleEntryTable",
-				"%Title%"=>"Receipts",
-				"%NewButtonText%"=>"New Receipt",
-				"%NewButtonClick%"=>"showReceiptSingleEntryForm()",
-				"%NewButtonDisabled%"=> $expiryDays < -5 ? 'disabled="true"' : "",
-				"%TabRef%"=>"SideBar.receipt",
-				 "%RowEnter%"=>"showReceiptSingleEntryForm",
-				 "%GetCase%"=>"getreceipt",
-				 "%IsPaymentTable%"=> false
-			  ];
+		<?php
+		//// MAPS
+		$purchaseTableMap = [
+			"%FormName%" => "PurchaseTable",
+			"%Title%" => "Purchase",
+			"%NewButtonText%" => "New Parchase",
+			"%NewButtonClick%" => "showPurchaseForm()",
+			"%NewButtonDisabled%" => $expiryDays < -10 ? 'disabled="true"' : "",
+			"%TabRef%" => "SideBar.purchase",
+			"%RowEnter%" => "showPurchaseForm",
+			"%ListCaseName%" => "getpurchaselist"
+		];
+		$salesTableMap = [
+			"%FormName%" => "SalesTable",
+			"%Title%"	=>	"Sales",
+			"%NewButtonText%"	=>	"New Sale",
+			"%NewButtonClick%"	=>	"showSalesForm()",
+			"%NewButtonDisabled%" => $expiryDays < -15 ? 'disabled="true"' : "",
+			"%TabRef%"		=>	"SideBar.sales",
+			"%RowEnter%"	=>	"showSalesForm",
+			"%ListCaseName%" =>	"getsaleslist"
+		];
+		$paymentTableMap = [
+			"%FormName%" => "PaymentSingleEntryTable",
+			"%Title%" => "Payments",
+			"%NewButtonText%" => "New Payment",
+			"%NewButtonClick%" => "showPaymentSingleEntryForm()",
+			"%NewButtonDisabled%" => $expiryDays < 0 ? 'disabled="true"' : "",
+			"%TabRef%" => "SideBar.payment",
+			"%RowEnter%" => "showPaymentSingleEntryForm",
+			"%GetCase%" => "getpayment",
+			"%IsPaymentTable%" => true
+		];
+		$receiptTableMap = [
+			"%FormName%" => "ReceiptSingleEntryTable",
+			"%Title%" => "Receipts",
+			"%NewButtonText%" => "New Receipt",
+			"%NewButtonClick%" => "showReceiptSingleEntryForm()",
+			"%NewButtonDisabled%" => $expiryDays < -5 ? 'disabled="true"' : "",
+			"%TabRef%" => "SideBar.receipt",
+			"%RowEnter%" => "showReceiptSingleEntryForm",
+			"%GetCase%" => "getreceipt",
+			"%IsPaymentTable%" => false
+		];
 
-			  $paymentFormMap=[
-				"%FormName%"=>"PaymentSingleEntryForm",
-				"%NewFormTitle%"=>"New Payment Voucher",
-				"%EditFormTitle%"=>"Edit Payment Voucher",
-				"%GetCase%"=>"getpayment",
-				"%SaveCase%" => "savepayment",
-				"%DeleteCase%"=> "deletepayment",
-				"%TabRef%"=>"SideBar.payment",
-				 "%UpdateCase%"=>"updatepayment",
-				 "%ExcludeShortcut%" => "new payment",
-				 "%IsPaymentForm%" => "true"
-			  ];
-			  $receiptFormMap=[
-				"%FormName%"=>"ReceiptSingleEntryForm",
-				"%NewFormTitle%"=>"New Receipt Voucher",
-				"%EditFormTitle%"=>"Edit Receipt Voucher",
-				"%GetCase%"=>"getreceipt",
-				"%SaveCase%" => "savereceipt",
-				"%DeleteCase%"=> "deletereceipt",
-				"%TabRef%"=>"SideBar.receipt",
-				 "%UpdateCase%"=>"updatereceipt",
-				 "%ExcludeShortcut%" => "new receipt",
-				 "%IsPaymentForm%" => "false"
-			  ];
+		$paymentFormMap = [
+			"%FormName%" => "PaymentSingleEntryForm",
+			"%NewFormTitle%" => "New Payment Voucher",
+			"%EditFormTitle%" => "Edit Payment Voucher",
+			"%GetCase%" => "getpayment",
+			"%SaveCase%" => "savepayment",
+			"%DeleteCase%" => "deletepayment",
+			"%TabRef%" => "SideBar.payment",
+			"%UpdateCase%" => "updatepayment",
+			"%ExcludeShortcut%" => "new payment",
+			"%IsPaymentForm%" => "true"
+		];
+		$receiptFormMap = [
+			"%FormName%" => "ReceiptSingleEntryForm",
+			"%NewFormTitle%" => "New Receipt Voucher",
+			"%EditFormTitle%" => "Edit Receipt Voucher",
+			"%GetCase%" => "getreceipt",
+			"%SaveCase%" => "savereceipt",
+			"%DeleteCase%" => "deletereceipt",
+			"%TabRef%" => "SideBar.receipt",
+			"%UpdateCase%" => "updatereceipt",
+			"%ExcludeShortcut%" => "new receipt",
+			"%IsPaymentForm%" => "false"
+		];
 
-			  $saleFormMap=[
-				"%FormName%"=>"SalesForm",
-				"%NewFormTitle%"=>"NEW SALES VOUCHER",
-				"%EditFormTitle%"=>"UPDATE SALES VOUCHER",  //
-				"%NewDetailsCase%" => "getnewsaledetails",
-				"%GetCase%"=>"getsale",
-				"%SaveCase%" => "savesale",
-				"%DeleteCase%"=> "deletesale",
-				"%TabRef%"=>"SideBar.sales",
-				 "%UpdateCase%"=>"updatesale",
-				 "%ExcludeShortcut%" => "new sale",
-				 "%TransferCase%" => "transfersale",
-				 "%IsSaleForm%" => "true"
-			  ];
-			  $purchaseFormMap=[
-				"%FormName%"=>"PurchaseForm",
-				"%NewFormTitle%"=>"NEW PURCHASE VOUCHER",
-				"%EditFormTitle%"=>"UPDATE PURCHASE VOUCHER",  //
-				"%NewDetailsCase%" => "getnewpurchasedetails",
-				"%GetCase%"=>"getpurchase",
-				"%SaveCase%" => "savepurchase",
-				"%DeleteCase%"=> "deletepurchase",
-				"%TabRef%"=>"SideBar.purchase",
-				 "%UpdateCase%"=>"updatepurchase",
-				 "%ExcludeShortcut%" => "new purchase",
-				 "%TransferCase%" => "transferpurchase",
-				 "%IsSaleForm%" => "false"
-			  ];
+		$saleFormMap = [
+			"%FormName%" => "SalesForm",
+			"%NewFormTitle%" => "NEW SALES VOUCHER",
+			"%EditFormTitle%" => "UPDATE SALES VOUCHER",  //
+			"%NewDetailsCase%" => "getnewsaledetails",
+			"%GetCase%" => "getsale",
+			"%SaveCase%" => "savesale",
+			"%DeleteCase%" => "deletesale",
+			"%TabRef%" => "SideBar.sales",
+			"%UpdateCase%" => "updatesale",
+			"%ExcludeShortcut%" => "new sale",
+			"%TransferCase%" => "transfersale",
+			"%IsSaleForm%" => "true"
+		];
+		$purchaseFormMap = [
+			"%FormName%" => "PurchaseForm",
+			"%NewFormTitle%" => "NEW PURCHASE VOUCHER",
+			"%EditFormTitle%" => "UPDATE PURCHASE VOUCHER",  //
+			"%NewDetailsCase%" => "getnewpurchasedetails",
+			"%GetCase%" => "getpurchase",
+			"%SaveCase%" => "savepurchase",
+			"%DeleteCase%" => "deletepurchase",
+			"%TabRef%" => "SideBar.purchase",
+			"%UpdateCase%" => "updatepurchase",
+			"%ExcludeShortcut%" => "new purchase",
+			"%TransferCase%" => "transferpurchase",
+			"%IsSaleForm%" => "false"
+		];
 
-         function getFile($path,$arr){
-			$content =file_get_contents($path);
-		    $content= str_replace(array_keys($arr),array_values($arr),$content);
+		function getFile($path, $arr)
+		{
+			$content = file_get_contents($path);
+			$content = str_replace(array_keys($arr), array_values($arr), $content);
 			return eval('?>' . $content . '<?php ');
-		 }
-		
-		 
+		}
+
+
 
 		if ($role & (1))
 			include "AccountForm.php";
@@ -1082,69 +1105,64 @@ var idleTime=0;
 		if ($role & (1 << 3))
 			include "ItemsTable.php";
 		if ($role & (1 << 4))
-		echo getFile("SalePurchaseForm.php",$GLOBALS["saleFormMap"]);
+			echo getFile("SalePurchaseForm.php", $GLOBALS["saleFormMap"]);
 		//include "SalesForm.php";
 		if ($role & (1 << 5))
-		echo getFile("SalePurchaseTable.php",$GLOBALS["salesTableMap"]);
-		   // echo getSaleTable();
-			//include "SalesTable.php";
-
-	//	include "ItemPromotion.php";
-	//	include "ItemPromotionTable.php";
-	//	include "ReceiptPromotionTable.php";
-	//	include "ReceiptPromotion.php";
-
+			echo getFile("SalePurchaseTable.php", $GLOBALS["salesTableMap"]);
 
 		if ($role & (1 << 6))
-		echo getFile("SalePurchaseForm.php",$GLOBALS["purchaseFormMap"]);
-			//include "PurchaseForm.php";
+			echo getFile("SalePurchaseForm.php", $GLOBALS["purchaseFormMap"]);
+		//include "PurchaseForm.php";
 		if ($role & (1 << 7))
-		   echo getFile("SalePurchaseTable.php",$GLOBALS["purchaseTableMap"]);
+			echo getFile("SalePurchaseTable.php", $GLOBALS["purchaseTableMap"]);
 		//	echo getPurchaseTable();
-			//include "PurchaseTable.php";
+		//include "PurchaseTable.php";
 
 		if ($role & (1 << 8))
-		echo  getFile("PaymentReceiptForm.php",$GLOBALS["receiptFormMap"]);
-			//include "receiptSingleEntryForm.php";
-		if ($role & (1 << 9)) 
-		   echo  getFile("PaymentReceiptTable.php",$GLOBALS["receiptTableMap"]);
-			//echo getReceiptTable();
+			echo  getFile("PaymentReceiptForm.php", $GLOBALS["receiptFormMap"]);
+		//include "receiptSingleEntryForm.php";
+		if ($role & (1 << 9))
+			echo  getFile("PaymentReceiptTable.php", $GLOBALS["receiptTableMap"]);
+		//echo getReceiptTable();
 		//	include "receiptSingleEntryTable.php";
 
 		if ($role & (1 << 10))
-		echo  getFile("PaymentReceiptForm.php",$GLOBALS["paymentFormMap"]);
+			echo  getFile("PaymentReceiptForm.php", $GLOBALS["paymentFormMap"]);
 		//	include "paymentSingleEntryForm.php";
 		if ($role & (1 << 11))
-		echo  getFile("PaymentReceiptTable.php",$GLOBALS["paymentTableMap"]);
+			echo  getFile("PaymentReceiptTable.php", $GLOBALS["paymentTableMap"]);
 		//	echo getPaymentTable();
 		//	include "paymentSingleEntryTable.php";
-		
+
 		if ($role & (1 << 12))
 			include "AccountLedger.php";
 		if ($role & (1 << 13))
 			include "ItemLedger.php";
 		if ($role & (1 << 14))
 			include "Transactions.php";
-			if ($role & (1 << 15))
-			include "ItemPromotionTable.php";
-		
+		//if ($role & (1 << 15))
+		include "PromotionItemTable.php";
 		//	if ($role & (1 << 16))
-			include "ItemPromotion.php";
+		include "PromotionItem.php";
 		//if ($role & (1 << 17))
-			include "GroupPromotionTable.php";
+		include "PromotionGroupItemsTable.php";
 		//if ($role & (1 << 18))
-			include "GroupPromotion.php";
+		include "PromotionGroupItems.php";
+		//if ($role & (1 << 17))
+		include "PromotionGroupTable.php";
+		//if ($role & (1 << 18))
+		include "PromotionGroup.php";
 		//if ($role & (1 << 19))
-			include "ReceiptPromotionTable.php";
-	//	if ($role & (1 << 20))
-			include "ReceiptPromotion.php";
+		include "PromotionReceiptTable.php";
+		//	if ($role & (1 << 20))
+		include "PromotionReceipt.php";
 
 
 		include "SettingsForm.php";
 		include "SalePurchasePrintPage.php";
 
 		//include "PaymentPrintPage.php";
-		include "PaymentReceiptPrintPage.php"; 
+		include "PaymentReceiptPrintPage.php";
 		include "AccountLedgerPrintPage.php";
 		include "ItemLedgerPrintPage.php";
 		?>
@@ -1194,7 +1212,7 @@ var idleTime=0;
 									captureEvent(e);
 									return;
 								}
-							} 
+							}
 							//else if (!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
 							//	dataForm = element._getForm();
 							else
@@ -1443,7 +1461,7 @@ var idleTime=0;
 
 		Dashboard.refresh();
 
-	
+
 
 
 		if (SalesForm)
@@ -1469,7 +1487,7 @@ var idleTime=0;
 			ItemLedger.init();
 		if (Transactions)
 			Transactions.init();
-			
+
 		if (PromotionItem)
 			PromotionItem.init();
 		if (PromotionItemTable)
@@ -1488,9 +1506,9 @@ var idleTime=0;
 			PromotionReceiptTable.init();
 
 
-		
 
-			
+
+
 		SettingsForm.init();
 		SalePurchasePrintPage.init();
 
@@ -1498,63 +1516,83 @@ var idleTime=0;
 		///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
 		//eventStack.saveState();
 		////////////////////////////////////////////////////////////////////////////////////////
-		
-			// PROMOS START
-			function showItemPromotion(obj) {
+
+		// PROMOS START
+		function showPromotionItem(obj) {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ItemPromotion.getRoot());
+			mainContainer.appendChild(PromotionItem.getRoot());
 			if (obj)
-				ItemPromotion.editPromo(obj);
+				PromotionItem.editPromo(obj);
 			else
-				ItemPromotion.newPromo();
+				PromotionItem.newPromo();
 		}
 
-		function showItemPromotionTable() {
+		function showPromotionItemTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ItemPromotionTable.getRoot());
-			ItemPromotionTable.refresh();
+			mainContainer.appendChild(PromotionItemTable.getRoot());
+			PromotionItemTable.refresh();
 
 		}
 
 
-		function showGroupPromotion(obj) {
+		function showPromotionGroupItems(obj) {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(GroupPromotion.getRoot());
+			mainContainer.appendChild(PromotionGroupItems.getRoot());
 			if (obj)
-				GroupPromotion.editPromo(obj);
+				PromotionGroupItems.editPromo(obj);
 			else
-				GroupPromotion.newPromo();
+				PromotionGroupItems.newPromo();
 		}
 
-		function showGroupPromotionTable() {
+		function showPromotionGroupItemsTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(GroupPromotionTable.getRoot());
-			GroupPromotionTable.refresh();
+			mainContainer.appendChild(PromotionGroupItemsTable.getRoot());
+			PromotionGroupItemsTable.refresh();
 		}
 
-		function showReceiptPromotion(obj) {
+
+
+
+		function showPromotionGroup(obj) {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ReceiptPromotion.getRoot());
+			mainContainer.appendChild(PromotionGroup.getRoot());
 			if (obj)
-				ReceiptPromotion.editPromo(obj);
+				PromotionGroup.editPromo(obj);
 			else
-				ReceiptPromotion.newPromo();
+				PromotionGroup.newPromo();
 		}
 
-		function showReceiptPromotionTable() {
+		function showPromotionGroupTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ReceiptPromotionTable.getRoot());
-			ReceiptPromotionTable.refresh();
+			mainContainer.appendChild(PromotionGroupTable.getRoot());
+			PromotionGroupTable.refresh();
+		}
+
+		function showPromotionReceipt(obj) {
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(PromotionReceipt.getRoot());
+			if (obj)
+			PromotionReceipt.editPromo(obj);
+			else
+			PromotionReceipt.newPromo();
+		}
+
+		function showPromotionReceiptTable() {
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(PromotionReceiptTable.getRoot());
+			PromotionReceiptTable.refresh();
 
 
 		}
-		
+
 		//PROMOS END
 
 		function showSalesTable() {
@@ -1763,21 +1801,21 @@ var idleTime=0;
 
 		}
 
-		function showSalePurchasePrintPage(data,isSale) {
-			SalePurchasePrintPage.populate(data,isSale);
+		function showSalePurchasePrintPage(data, isSale) {
+			SalePurchasePrintPage.populate(data, isSale);
 			printPage(SalePurchasePrintPage);
 		}
 
-		function showPaymentReceiptPrintPage(data,isPaymentTable) {
-			PaymentReceiptPrintPage.populate(data,isPaymentTable);
+		function showPaymentReceiptPrintPage(data, isPaymentTable) {
+			PaymentReceiptPrintPage.populate(data, isPaymentTable);
 			printPage(PaymentReceiptPrintPage);
 		}
-/*
-		function showReceiptPrintPage(data) {
-			ReceiptPrintPage.populate(data);
-			printPage(ReceiptPrintPage);
-		}
-*/
+		/*
+				function showReceiptPrintPage(data) {
+					ReceiptPrintPage.populate(data);
+					printPage(ReceiptPrintPage);
+				}
+		*/
 
 		// AccountLedgerPrintPage
 		function showAccountLedgerPrintPage(data) {

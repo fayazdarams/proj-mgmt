@@ -180,6 +180,53 @@ if (isset($_REQUEST["action"])) {
 			save($u, $data, "item promotion", "item_promotion");
 			break;
 
+
+		case "savegroup":
+
+			$master = json_decode($_POST['master']);
+			$articles = json_decode($_POST['articles']);
+			$id = 0; //$master->id;
+			$err = false;
+			$q1 = "INSERT INTO group_master VALUES";
+			$q1 .= getParams($master) . ";";
+			// $q.=";";
+			$q2 = "INSERT INTO group_articles VALUES";
+			$response = [
+				"status" => false,
+				"message" => "",
+			];
+
+			if ($u->rawQuery($q1)) {
+				$id = mysqli_insert_id($u->getConnection());
+				$index = 0;
+				$str = "";
+				foreach ($articles as $row) {
+					$row->groupId = $id;
+					if ($index > 0)
+						$str .= ",";
+					$str .= getParams($row);
+					$index++;
+				}
+				$q2 .= $str . ";";
+				if ($u->rawQuery($q2)) {
+					$response["status"] = true;
+					$response["message"] = "Done";
+				} else
+					$response["message"] = $u->error();
+				/// rollback
+			} else
+				$response["message"] = $u->error();
+
+
+
+			//  var_dump($articles);
+			//  $response["message"]=$q1 . " " . $q2;
+			echo json_encode($response);
+			break;
+
+
+
+
 		case "savegrouppromo":
 			$data = $_REQUEST['data'];
 			save($u, $data, "group promotion", "group_promotion");
@@ -231,6 +278,63 @@ if (isset($_REQUEST["action"])) {
 			$data = $_REQUEST['data'];
 			update($u, $data, "item promotion", "item_promotion");
 			break;
+
+
+		case "updategroup":
+
+			$articles = json_decode($_POST['articles']);
+			$groupId = 5; // $_REQUEST['groupId'];
+			//$err = false;
+
+
+			$str = "";
+			$index = 0;
+			$groupDetailsDeleted = json_decode($_POST['groupDetailsDeleted']);
+			$groupDetailsDeletedCount = count((array)$groupDetailsDeleted);
+			if ($groupDetailsDeletedCount > 0) {
+				$groupDetailsDeleted = "DELETE  FROM `group_articles` WHERE serialNumber IN " . getParams($groupDetailsDeleted) . ";";
+				if ($u->rawQuery($groupDetailsDeleted)) {
+				}
+			}
+
+			foreach ($articles as $row) {
+				if ($index > 0)
+					$str .= ",";
+				$str .= getParams($row);
+				$index++;
+			}
+			$q = "
+			  INSERT into `group_articles` 
+				   VALUES
+				   $str
+				ON DUPLICATE KEY UPDATE
+			 serialNumber= VALUES(serialNumber),
+			 groupId=VALUES(groupId),
+			 itemId = VALUES(itemId),
+			 threshQuantity=  VALUES(threshQuantity),
+			 validFrom =VALUES(validFrom),
+			 validTo = VALUES(validTo) ;
+			 ";
+
+
+			//  $q =  getUpdateQuery("group_articles", $articles, array("action", "groupId"), "groupId=$groupId");
+			$response = [
+				"status" => false,
+				"message" => "",
+			];
+			if ($index == 0 || $u->rawQuery($q)) {
+				$response["status"] = true;
+				$response["message"] = "Done";
+			} else
+				$response["message"] = $u->error();
+
+
+			echo json_encode($response);
+			break;
+
+
+
+
 
 		case "updategrouppromo":
 			$data = $_REQUEST['data'];
@@ -303,6 +407,10 @@ if (isset($_REQUEST["action"])) {
 
 		case "deleteitempromo":
 			delete($u, $_REQUEST['id'], "item promotion", "item_promotion");
+			break;
+
+		case "deletegroup":
+			delete($u, $_REQUEST['id'], "group", "group_Items");
 			break;
 
 		case "deletegrouppromo":
@@ -1315,7 +1423,7 @@ function saveReceiptOrPayment($u, $data, $transactionType)
 	}
 	$err = false;
 	$index = 0;
-	$maxdata=[];
+	$maxdata = [];
 
 	if (strlen($str)) {
 		$select = "SELECT a.accountid accountId,  a.date date
@@ -1523,17 +1631,14 @@ function setData($u, $type, $data)
 	$response["$type"] = $dt;
 }
 
-function _delete($u,$table,$columnName,$value,$msg)
+function _delete($u, $table, $columnName, $value, $msg)
 {
-    global $response;
-    $delete = "DELETE FROM  $table WHERE $columnName = '$value';";
-    if ($u->rawQuery($delete)) {
-        $response["status"] = true;
-        $response["message"] = "$msg deleted successfully!";
-    } else
-        $response["message"] = "Deletion of $msg failed! Error: " . $u->errno();
-    echo json_encode($response);
+	global $response;
+	$delete = "DELETE FROM  $table WHERE $columnName = '$value';";
+	if ($u->rawQuery($delete)) {
+		$response["status"] = true;
+		$response["message"] = "$msg deleted successfully!";
+	} else
+		$response["message"] = "Deletion of $msg failed! Error: " . $u->errno();
+	echo json_encode($response);
 }
-
-
-
