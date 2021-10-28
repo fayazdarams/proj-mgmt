@@ -904,28 +904,6 @@ function deleteReceiptOrPayment($u, $vchrNo, $transactionType)
 	echo json_encode($response);
 }
 
-			if (isset($_REQUEST["id"]))
-				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
-			else
-				$getAccountDetails = "SELECT * FROM accounts;";
-			$data = $u->queryObject($getAccountDetails);
-			if (is_array($data)) {
-				$response["status"] = true;
-				$response["accountDetails"] = $data;
-				if (isset($_REQUEST["Id"])) // We are expecting only one record
-				{
-					if (count($data) > 1) {
-						$response["status"] = false;
-						$response["message"] = "Query returned too many rows ";
-					} else if (count($data) < 1) {
-						$response["status"] = false;
-						$response["message"] = "Account does not exist";
-					}
-				}
-			} else
-				$response["message"] = "Query for Account Failed! Error: " . $u->errno();
-			echo json_encode($response);
-			break;
 
 function getNewSaleOrPurchaseNumber($u, $tableName)
 {
