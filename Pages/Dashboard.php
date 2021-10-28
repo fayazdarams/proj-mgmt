@@ -1,4 +1,3 @@
-
 <!-- 
 
 <div class="strip ml-2">
@@ -11,15 +10,15 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="dashboard" class="card" style="height:100%;background-color:initial">
-	
+
 	<div class="container shadow card pb-4 my-4 px-0" style="border-color:#766dff;height:80%">
 		<div class=" mb-1 global-title">
 			<div class=" text-center  text-primary" style="flex-grow:1;font-size:1.2em; "> <b>DASHBOARD</b> </div>
 		</div>
 
 		<div class="strip ml-2">
-		<div class="tag ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
-		<div class="content" style="width:300px;">    </div>
+			<div class="tag ml-6 text-primary" style="font-size:large"><i class="fa fw fa-store-alt"></i> <span data-id="storeName"><?= htmlspecialchars($authData["storeName"]); ?><span> </div>
+			<div class="content" style="width:300px;"> </div>
 		</div>
 
 		<div class="row m-0 my-3">
@@ -195,7 +194,6 @@ if (!isset($include_all))
 				this.productsCount.innerHTML = '<i class="fa fa-spinner fa-pulse"></i>';
 				this.sendJSON("../functions.php?action=dashboardinfo", {})
 					.then(function(response) {
-						 console.log(response);
 						if (response.accounts.status)
 							Dashboard.accountsCount.innerHTML = response.accounts.data[0].accountCount;
 						else
