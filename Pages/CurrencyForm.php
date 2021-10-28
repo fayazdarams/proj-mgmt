@@ -281,7 +281,7 @@
 					var infoNode = this.querySelector(".info-node");
 					infoNode.innerHTML = this.getAttribute("val") + " x " + this.getAttribute("count");
 					nc._paint();
-					// console.log(paid); 
+					
 				};
 
 
@@ -309,7 +309,7 @@
 	CurrencyForm.init();
 
 	CurrencyForm.setOnSubmit(function(amountToPay, paidAmount) {
-		console.log(amountToPay + " " + paidAmount);
+		null;
 	});
 </script>
 

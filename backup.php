@@ -36,7 +36,7 @@ if ($con) {
 		if ($res = mysqli_query($con, $q)) {
 			if (($count = mysqli_num_rows($res)) > 0) {
 				while ($record = mysqli_fetch_array($res, MYSQLI_ASSOC)) {
-					$q = "select distinct email from auth where databaseHost = '" . $record["databaseHost"] . "' and databaseName = '" . $record["databaseName"] . "';";
+					$q = "SELECT distinct email from auth where databaseHost = '" . $record["databaseHost"] . "' and databaseName = '" . $record["databaseName"] . "';";
 					if ($result = mysqli_query($con, $q)) {
 						$first = 0;
 						$emailAddresses = "";
@@ -134,7 +134,7 @@ if ($con) {
 											if ($rlt = mysqli_query($con, $q)) {
 												if (($count = mysqli_num_rows($rlt)) > 0) {
 													$val = mysqli_fetch_array($rlt, MYSQLI_ASSOC);
-													$q = "delete from backups where date <=  DATE_SUB(CURDATE(), INTERVAL '" . $val["value"] . "' DAY) ;";
+													$q = "DELETE from backups where date <=  DATE_SUB(CURDATE(), INTERVAL '" . $val["value"] . "' DAY) ;";
 													if (!(mysqli_query($con, $q))) {
 														$adminmessage = 'Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);
 														$clientmessage = 'Could not delete records before ' . $val["value"] . ' days. error: ' . mysqli_error($con);

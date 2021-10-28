@@ -1,59 +1,52 @@
-<div id="Transactions" class="container shadow card  pb-1 pt-1 my-2 ">
-	<div class="row mb-1" style="">
-		<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>TRANSACTIONS</b> </div>
-	</div>
-	<div id="tabulator-controls" class="table-controls  hidden-xs">
-		<div class="input-group btn-group-sm input-group-sm mb-0">
-			<div class="input-group-prepend ml-1">
-				<span class="input-group-text">From</span>
-			</div>
-			<input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
+<div id="Transactions" class="card" style="height:100%;background-color:initial">
+	<div class="container shadow card px-4 pb-4 pt-1 my-4">
+		<div class="row mb-1" style="">
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>TRANSACTIONS</b> </div>
+		</div>
+		<div id="tabulator-controls" class="table-controls  hidden-xs">
+			<div class="input-group btn-group-sm input-group-sm mb-0">
+				<div class="input-group-prepend ml-1">
+					<span class="input-group-text">From</span>
+				</div>
+				<input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
 
-			<div class="input-group-prepend ml-2">
-				<span class="input-group-text">To</span>
+				<div class="input-group-prepend ml-2">
+					<span class="input-group-text">To</span>
+				</div>
+				<input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
+				<div class="input-group-prepend ml-2">
+					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by name">
+
 			</div>
-			<input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
-			<div class="input-group-prepend ml-2">
-				<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
-			</div>
-			<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by name">
 
 		</div>
 
-	</div>
-
-	<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
-	</div>
+		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
+		</div>
 
   <!--
 	<script>
 		var Transactions = new DataForm("Transactions");
 
 
-		Transactions.onSaveInstanceState = function() {
-			this.table.saveScroll();
-		}
+			Transactions.onSaveInstanceState = function() {
+				this.table.saveScroll();
+			}
 
-		Transactions.onRestoreInstanceState = function() {
-			this.refresh(function() {
-				Transactions.table.restoreScroll();
-				Transactions.table.focus();
-			});
-			// this.table.setVerticalScroll(Number(this.vs));
-		}
+			Transactions.onRestoreInstanceState = function() {
+				this.refresh(function() {
+					Transactions.table.restoreScroll();
+					Transactions.table.focus();
+				});
+				// this.table.setVerticalScroll(Number(this.vs));
+			}
 
 		Transactions.init = function() {
 			this.tabRef = SideBar.transactions;
 			Transactions.table = new Tabulator("#allTransactionsContainer", {
-				//ajaxURL:"../functions.php?action=getallitems",
-				// height:120, // set height of table to enable virtual DOM
-				// data:tabledata, //load initial data into table
-				//layout:"fitData", //fit columns to width of table (optional)
 				layout: "fitColumns", //fit columns to width of table
-				//responsiveLayout:"hide",  //hide columns that dont fit on the table
-				// tooltips:true,            //show tool tips on cells
-				//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-				//  autoColumns:true,
 				placeholder: "No Data....",
 				//  pagination:"local",       //paginate the data
 				paginationSize: 14, //allow 7 rows per page of data
@@ -151,14 +144,14 @@
 		};
 
 		Transactions.refresh = function(callback) {
+			Transactions.showShortcutBanner();
 			var from = Transactions.fromDate.value;
 			var to = Transactions.toDate.value;
-			this.queryServer("../functions.php?action=transactionslist&from=" + from + "&to=" + to)
-				.then(
-					function(response) {
-						// console.log(response);
-						var data = JSON.parse(response);
-						Transactions.table.setData(data)
+
+			this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
+				.then(function(response) {
+					if (response.status) {
+						Transactions.table.setData(response.data)
 							.then(function(e) {
 								if (callback)
 									callback();
@@ -167,7 +160,9 @@
 							});
 
 					}
-				);
+				}).catch(function(e) {
+					console.log(e)
+				});
 
 		};
 	</script>

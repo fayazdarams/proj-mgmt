@@ -34,7 +34,6 @@
 <script>
 			var %FormName% = new DataForm("%FormName%");
 
-
 			%FormName%.onSaveInstanceState = function() {
 				this.table.saveScroll();
 			}
@@ -149,7 +148,7 @@
                     
 					eventStack.saveState();
 					var vno = cell.getRow().getData()["Vch/Bill No"];
-					DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno=" + vno)
+					DataForm.prototype.sendJSON("../functions.php?action=getpurchase&vno=" + vno)
 						.then(function(response) {
 							response = JSON.parse(response);
 							// console.log(response)
@@ -161,7 +160,7 @@
 				print.onclick = function(e) {
 					e.stopPropagation();
 					var vno = cell.getRow().getData()["Vch/Bill No"];
-					DataForm.prototype.queryServer("../functions.php?action=getpurchase&vno=" + vno)
+					DataForm.prototype.sendJSON("../functions.php?action=getpurchase&vno=" + vno)
 						.then(function(response) {
 							response = JSON.parse(response);
 							printReceipt(response);

@@ -46,58 +46,39 @@ if (!isset($include_all))
 					<div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Master Password"></div>
 				</div>
 
-				<div class="row m-1 mt-0">
-					<div class="col">Old Password</div>
-					<div class="col-9"><input data-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div>
-				</div>
 
-				<div class="row m-1">
-					<div class="col">New Password</div>
-					<div class="col-9"><input data-id="newPswd" data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div>
-				</div>
 
-				<div class="row m-1">
-					<div class="col">Confirm Password</div>
-					<div class="col-9"><input data-id="confirmPswd" data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div>
-				</div>
-				<div class="text-center pt-4 pr-4">
-					<button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
-					<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-
-				</div>
-
-			</div>
-			<div class="tab-pane fade p-4" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-				<div class="backupscontainer" data-id="backupsTableContainer" style="">
-				</div>
-
+			<div class="row m-1 mt-0">
+				<div class="col">Master Password</div>
+				<div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Master Password"></div>
 			</div>
 
-			<div class="tab-pane fade p-4" id="options" role="tabpanel" aria-labelledby="options-tab">
-				<div class="optionscontainer" data-id="optionsContainer" style="color:#1d4db7;">
-					<div class="row m-3">
-						<!-- <div class="wrapper"> -->
-						<div class="col-4">Apply Gst automatically</div>
-						<div class="col-1 custom-control custom-switch">
-							<input data-id="autoApplyGst" type="checkbox" class="custom-control-input" id="autoApplyGst" data-field="autoApplyGst">
-							<label class="custom-control-label " for="autoApplyGst"></label>
-						</div>
+			<div class="row m-1 mt-0">
+				<div class="col">Old Password</div>
+				<div class="col-9"><input data-focus="" data-id="oldPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Old Password"></div>
+			</div>
 
-						<div class="col-4">Apply Discount automatically</div>
-						<div class="col-1 custom-control custom-switch">
-							<input data-id="autoApplyDiscount" data-field="autoApplyDiscount" type="checkbox" class="custom-control-input " id="autoApplyDiscount" data-field="">
-							<label class="custom-control-label " for="autoApplyDiscount"></label>
-						</div>
-						<!-- </div> -->
-					</div>
+			<div class="row m-1">
+				<div class="col">New Password</div>
+				<div class="col-9"><input data-id="newPswd" data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="New Password"></div>
+			</div>
 
-					<div class="row m-3">
-						<!-- <div    class="wrapper">    -->
-						<div class="col-4">Allow Override price </div>
-						<div class="col-1 custom-control custom-switch">
-							<input type="checkbox" class="custom-control-input" id="overridePrice" data-id="overridePrice" data-field="overridePrice">
-							<label class="custom-control-label " for="overridePrice"></label>
-						</div>
+			<div class="row m-1">
+				<div class="col">Confirm Password</div>
+				<div class="col-9"><input data-id="confirmPswd" data-focus="" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Confirm Password"></div>
+			</div>
+			<div class="text-center pt-4 pr-4">
+				<button data-focus="" onclick="SettingsForm.updatePassword()" data-id="save" type="button" class="btn btn-success">Save</button>
+				<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+
+			</div>
+
+		</div>
+		<div class="tab-pane fade p-4" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+			<div class="backupscontainer" data-id="backupsTableContainer" style="">
+			</div>
+
+		</div>
 
 						<div class="col-4">show Currency Notes</div>
 						<div class="col-1 custom-control custom-switch">
@@ -128,7 +109,13 @@ if (!isset($include_all))
 							<input data-focus=" " data-field="cashHistory" data-id="cashHistory" style="width:65px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
 						</div>
 
+					<div class="col-4">show Currency Notes</div>
+					<div class="col-1 custom-control custom-switch">
+						<input type="checkbox" class="custom-control-input " data-id="showCurrencyNotes" data-field="showCurrencyNotes" id="showCurrencyNotes">
+						<label class="custom-control-label " for="showCurrencyNotes"></label>
 					</div>
+					<!-- </div>  -->
+				</div>
 
 
 					<div class="row m-3">
@@ -141,16 +128,22 @@ if (!isset($include_all))
 								<label class="form-check-label px-md-3" for="menuPositionLeft">Left</label>
 								<input class="form-check-input" type="radio" name="Menuposition" data-id="menuPositionLeft" id="menuPositionLeft" value="1">
 
-								<label class="form-check-label  px-md-3" style="Margin:5;" for="menuPositionRight">Right</label>
-								<input class="form-check-input" type="radio" name="Menuposition" data-id="menuPositionRight" id="menuPositionRight" value="1">
-							</div>
+
+				<div class="row m-3">
+					<label for="Fontsize" class="form-label col-4">Font Size</label>
+					<input type="range" value="0" class="form-range col-2" min="0.7" max="1.25" step="0.05" data-id="fontSize" data-field="fontSize">
+
+					<label class="col-3 form-check-label">Reposition Menu at</label>
+					<div class="col-3">
+						<div style="border:solid 1px;" class=" form-check form-check-inline">
+							<label class="form-check-label px-md-3" for="menuPositionLeft">Left</label>
+							<input class="form-check-input" type="radio" name="Menuposition" data-id="menuPositionLeft" id="menuPositionLeft" value="1">
+
+							<label class="form-check-label  px-md-3" style="Margin:5;" for="menuPositionRight">Right</label>
+							<input class="form-check-input" type="radio" name="Menuposition" data-id="menuPositionRight" id="menuPositionRight" value="1">
 						</div>
-
-
 					</div>
-					<hr />
 
-					<div class="row m-3">
 
 						<div class="col-4">Lines per page</div>
 						<div class="col-2">
@@ -163,92 +156,95 @@ if (!isset($include_all))
 							<label class="custom-control-label " for="printQRcode"></label>
 						</div>
 
+					<div class="col-4">Lines per page</div>
+					<div class="col-2">
+						<input min="1" max="46" data-focus=" " data-field="linesPerPage" data-id="linesPerPage" style="max-width:40px;" type="number" value="46" class="form-control form-control-sm" placeholder="">
 					</div>
 
-					<div class="row m-3">
-						<div class="col-4">Bill Header</div>
-						<div class="col-2">
-							<input data-focus=" " data-field="billHeader" data-id="billHeader" type="text" value="" class="form-control form-control-sm" placeholder="">
-						</div>
+					<div class="col-4">Print QR code in bills</div>
+					<div class="col-2 custom-control custom-switch ">
+						<input type="checkbox" class="custom-control-input " data-id="printQRcode" id="printQRcode" data-field="printQRcode">
+						<label class="custom-control-label " for="printQRcode"></label>
 					</div>
-
-					<div class="row m-3">
-						<div class="col-4">Special Message</div>
-						<div class="col-8">
-							<input data-focus=" " data-field="specialMessage" data-id="specialMessage" type="text" value="" class="form-control form-control-sm" placeholder="">
-						</div>
-					</div>
-					<hr />
-
-					<div class="text-center pt-4 pr-4">
-						<button data-focus="" onclick="SettingsForm.updateOptions()" data-id="saveOptions" type="button" class="btn btn-success">Save</button>
-						<button data-id="cancelOptions" type="button" class="btn btn-warning">Cancel</button>
-
-					</div>
-
 
 				</div>
+
+				<div class="row m-3">
+					<div class="col-4">Bill Header</div>
+					<div class="col-2">
+						<input data-focus=" " data-field="billHeader" data-id="billHeader" type="text" value="" class="form-control form-control-sm" placeholder="">
+					</div>
+				</div>
+
+				<div class="row m-3">
+					<div class="col-4">Special Message</div>
+					<div class="col-8">
+						<input data-focus=" " data-field="specialMessage" data-id="specialMessage" type="text" value="" class="form-control form-control-sm" placeholder="">
+					</div>
+				</div>
+				<hr />
+
+				<div class="text-center pt-4 pr-4">
+					<button data-focus="" onclick="SettingsForm.updateOptions()" data-id="saveOptions" type="button" class="btn btn-success">Save</button>
+					<button data-id="cancelOptions" type="button" class="btn btn-warning">Cancel</button>
+
+				</div>
+
 
 			</div>
 
-			<!-- CONTACT INFO START -->
-			<div class="tab-pane fade p-4" id="contact" role="tabpanel" aria-labelledby="contact-tab">
-				<div class="contactContainer" data-id="contactContainer" style="color:#1d4db7;">
+		</div>
 
-					<div class="row m-1 mt-0">
-						<div class="col">Store Name</div>
-						<div class="col-9"><input data-focus="" data-first-focus="" data-id="storeName" autocomplete="google-stop-doing-this" type="text" value="<?= $authData["storeName"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
-					</div>
+		<!-- CONTACT INFO START -->
+		<div class="tab-pane fade p-4" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+			<div class="contactContainer" data-id="contactContainer" style="color:#1d4db7;">
 
-					<div class="row m-1 mt-0">
-						<div class="col">Email</div>
-						<div class="col-9"><input data-focus="" data-id="email" autocomplete="google-stop-doing-this" type="email" value="<?= $authData["email"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
-					</div>
+				<div class="row m-1 mt-0">
+					<div class="col">Store Name</div>
+					<div class="col-9"><input data-focus="" data-first-focus="" data-id="storeName" autocomplete="google-stop-doing-this" type="text" value="<?= $authData["storeName"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
+				</div>
 
-					<div class="row m-1">
-						<div class="col">Contact</div>
-						<div class="col-9"><input data-id="contact" data-focus="" autocomplete="google-stop-doing-this" type="tel" value="<?= $authData["mobile"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
-					</div>
+				<div class="row m-1 mt-0">
+					<div class="col">Email</div>
+					<div class="col-9"><input data-focus="" data-id="email" autocomplete="google-stop-doing-this" type="email" value="<?= $authData["email"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
+				</div>
 
-					<div class="row m-1">
-						<div class="col">WhatsApp</div>
-						<div class="col-9"><input data-id="whatsApp" data-focus="" autocomplete="google-stop-doing-this" type="tel" value="<?= $authData["whatsApp"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
-					</div>
+				<div class="row m-1">
+					<div class="col">Contact</div>
+					<div class="col-9"><input data-id="contact" data-focus="" autocomplete="google-stop-doing-this" type="tel" value="<?= $authData["mobile"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
+				</div>
 
-
+				<div class="row m-1">
+					<div class="col">WhatsApp</div>
+					<div class="col-9"><input data-id="whatsApp" data-focus="" autocomplete="google-stop-doing-this" type="tel" value="<?= $authData["whatsApp"] ?>" style="max-width:200px;" class="form-control form-control-sm" placeholder=""></div>
 				</div>
 
 
-
-
-
-				<div class="text-center pt-4 pr-4">
-					<button data-focus="" onclick="SettingsForm.updateContact()" data-id="saveContact" type="button" class="btn btn-success">Save</button>
-					<button data-id="cancelContact" onclick="SettingsForm.restoreContactState()" type="button" class="btn btn-warning">Cancel</button>
-
-				</div>
 			</div>
 
-			<!-- CONTACT INFO -->
-
-			<!-- BEGIN KEY Config -->
-			<div class="tab-pane fade p-4" id="keysConfiguration" role="tabpanel" aria-labelledby="keysConfiguration-tab">
-				<div class="keysConfigurationContainer" data-id="keysConfigurationContainer" style="color:#1d4db7; border: 1px solid #A0A0FF; max-width:600px;  border-radius:3px; ">
-					<div class="row m-0" style="background-color:#90A0FF;color:#FFFFFF; text-shadow: 0px 1px 1px black;">
-						<div class="col-6 p-0"><b class="ml-2"> KEYS</b></div>
-						<div class="col-6 p-0"><b class="ml-2"> FUNCTIONALITY</b></div>
-					</div>
-					<div class="row m-0">
-						<div class="col-6 p-0" style="border-right:1px solid #A0B0FF;" data-id="keyNameContainer"></div>
-						<div class="col-6 p-0" data-id="keyFunctionContainer"></div>
-
-					</div>
 
 
+
+
+			<div class="text-center pt-4 pr-4">
+				<button data-focus="" onclick="SettingsForm.updateContact()" data-id="saveContact" type="button" class="btn btn-success">Save</button>
+				<button data-id="cancelContact" onclick="SettingsForm.restoreContactState()" type="button" class="btn btn-warning">Cancel</button>
+
+			</div>
+		</div>
+
+		<!-- CONTACT INFO -->
+
+		<!-- BEGIN KEY Config -->
+		<div class="tab-pane fade p-4" id="keysConfiguration" role="tabpanel" aria-labelledby="keysConfiguration-tab">
+			<div class="keysConfigurationContainer" data-id="keysConfigurationContainer" style="color:#1d4db7; border: 1px solid #A0A0FF; max-width:600px;  border-radius:3px; ">
+				<div class="row m-0" style="background-color:#90A0FF;color:#FFFFFF; text-shadow: 0px 1px 1px black;">
+					<div class="col-6 p-0"><b class="ml-2"> KEYS</b></div>
+					<div class="col-6 p-0"><b class="ml-2"> FUNCTIONALITY</b></div>
 				</div>
-				<div class="text-center pt-4 pr-4">
-					<button data-focus="" onclick="SettingsForm.updateKeyConfiguration()" data-id="saveKeys" type="button" class="btn btn-success">Save</button>
-					<button data-id="cancelKeys" onclick="SettingsForm.populateKeyConfiguration(),eventStack.restoreState()" type="button" class="btn btn-warning">Cancel</button>
+				<div class="row m-0">
+					<div class="col-6 p-0" style="border-right:1px solid #A0B0FF;" data-id="keyNameContainer"></div>
+					<div class="col-6 p-0" data-id="keyFunctionContainer"></div>
 
 				</div>
 
@@ -264,58 +260,65 @@ if (!isset($include_all))
 					}
 				}
 
-				function dragLeave(e) {
-					if (e.target != dragSource) {
-						e.target.style.color = "";
-						e.target.style.borderLeft = "";
-					}
+			</div>
+
+		</div>
+
+		<script>
+			var dragSource = null;
+
+			function dragEnter(e) {
+				if (e.target != dragSource) {
+					e.target.style.color = "red";
+					e.target.style.borderLeft = "1px solid red";
 				}
+			}
 
-				function dragStart(e) {
-					//  e.preventDefault();
-					dragSource = e.target;
-					e.target.style.color = "green";
-					e.target.style.borderLeft = "1px solid green";
-					//  e.dataTransfer.setData("d",e.target.id);
+			function dragLeave(e) {
+				if (e.target != dragSource) {
+					e.target.style.color = "";
+					e.target.style.borderLeft = "";
 				}
+			}
 
-				function dragEnd(e) {
-					dragSource.style.color = "";
-					dragSource.style.borderLeft = "";
-					// console.log(e.target);
-				}
+			function dragStart(e) {
+				//  e.preventDefault();
+				dragSource = e.target;
+				e.target.style.color = "green";
+				e.target.style.borderLeft = "1px solid green";
+				//  e.dataTransfer.setData("d",e.target.id);
+			}
 
-				function drop(e) {
-					var s = dragSource; //document.getElementById( e.dataTransfer.getData("d"));
-					var t = e.target;
-					//  console.log(s.innerHTML+" : "+ t.innerHTML);
-					if (s != null && s != t)
-						swap(s, t);
-					t.style.color = "";
-					t.style.borderLeft = "";
-				}
+			function dragEnd(e) {
+				dragSource.style.color = "";
+				dragSource.style.borderLeft = "";
+				// console.log(e.target);
+			}
 
-				function swap(node1, node2) {
-					// var afterNode2 = node2.nextElementSibling;
-					var parent = node1.parentNode;
-					// node1.replaceWith(node2);
+			function drop(e) {
+				var s = dragSource; //document.getElementById( e.dataTransfer.getData("d"));
+				var t = e.target;
+				//  console.log(s.innerHTML+" : "+ t.innerHTML);
+				if (s != null && s != t)
+					swap(s, t);
+				t.style.color = "";
+				t.style.borderLeft = "";
+			}
 
+			function swap(node1, node2) {
+				// var afterNode2 = node2.nextElementSibling;
+				var parent = node1.parentNode;
+				// node1.replaceWith(node2);
 
-					var t = document.createElement("hr");
-					parent.insertBefore(t, node1);
-					parent.insertBefore(node1, node2);
-					parent.insertBefore(node2, t);
-					parent.removeChild(t);
-
-
-				}
-			</script>
 
 			<!-- END KEY Config  -->
 		</div>
 		
 
 	
+
+
+
 
 
 
