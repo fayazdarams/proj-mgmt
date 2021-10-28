@@ -170,7 +170,7 @@ if (!isset($include_all))
 			};
 			PromotionGroupTable.refresh = function(callback) {
 				PromotionGroupTable.showShortcutBanner();
-				this.table.setData("../functions.php?action=getallgrouppromotions")
+				this.table.setData("../functions.php?action=getgrouppromo")
 					.then(function(e) {
 						if (callback)
 							callback();
@@ -182,7 +182,7 @@ if (!isset($include_all))
 			PromotionGroupTable.deleteItemPromotion = function(cell) {
 
 
-				this.sendJSON("../functions.php?action=deletepromotion&promoId=" + cell.getRow().getData().promoId, {})
+				this.sendJSON("../functions.php?action=deletegrouppromo&id=" + cell.getRow().getData().promoId, {})
 					.then(function(response) {
 					//	console.log(response);
 						//var obj = response;//JSON.parse(response);

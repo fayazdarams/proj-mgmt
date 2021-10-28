@@ -165,7 +165,7 @@ if (!isset($include_all))
 			PromotionGroup.editPromo = function(obj) {
 				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 				if (!(obj instanceof Object)) {
-					this.sendJSON("../functions.php?action=getitempromotions&id=" + obj, {})
+					this.sendJSON("../functions.php?action=getgrouppromo&id=" + obj, {})
 						.then(function(response) {
 							if (response.status) {
 								PromotionGroup.editPromo(response.data[0]);
@@ -327,7 +327,7 @@ if (!isset($include_all))
 
 				obj.data.groupId = this.groupId.value; //DAR What is this
 
-				this.sendJSON("../functions.php?action=saveitempromo", obj)
+				this.sendJSON("../functions.php?action=savegrouppromo", obj)
 					.then(function(response) {
 							if (response.status) {
 								PromotionGroup.showSuccess(response.message);
@@ -351,7 +351,7 @@ if (!isset($include_all))
 				};
 				obj.data.groupId = this.groupId.value; // PromotionGroup.itemName.selectedAutocompleteData.id;
 				delete obj.data.itemName;
-				PromotionGroup.sendJSON("../functions.php?action=updateitempromo", obj)
+				PromotionGroup.sendJSON("../functions.php?action=updategrouppromo", obj)
 					.then(function(response) {
 						if (response.status)
 							PromotionGroup.showSuccess(response.message);
@@ -366,7 +366,7 @@ if (!isset($include_all))
 			};
 			PromotionGroup.deletePromotion = function(id) {
 
-				PromotionGroup.sendJSON("../functions.php?action=deleteitempromo&id=" + id, {})
+				PromotionGroup.sendJSON("../functions.php?action=deletegrouppromo&id=" + id, {})
 					.then(function(response) {
 						if (response.status) {
 							PromotionGroup.showSuccess(response.message);

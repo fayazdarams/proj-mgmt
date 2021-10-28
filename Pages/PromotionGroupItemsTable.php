@@ -154,7 +154,7 @@ if (!isset($include_all))
 			PromotionGroupItemsTable.refresh = function(callback) {
 				PromotionGroupItemsTable.showShortcutBanner();
 				//console.log(this)
-				this.sendJSON("../functions.php?action=getallgroups",{})
+				this.sendJSON("../functions.php?action=getpromogroupitems",{})
 				.then(function(response) {
 					var groups = [];
 					var data;

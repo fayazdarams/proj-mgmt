@@ -181,7 +181,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-		case "savegroup":
+		case "savegroupitemspromo":
 
 			$master = json_decode($_POST['master']);
 			$articles = json_decode($_POST['articles']);
@@ -280,7 +280,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-		case "updategroup":
+		case "updategroupitemspromo":
 
 			$articles = json_decode($_POST['articles']);
 			$groupId = 5; // $_REQUEST['groupId'];
@@ -409,7 +409,7 @@ if (isset($_REQUEST["action"])) {
 			delete($u, $_REQUEST['id'], "item promotion", "item_promotion");
 			break;
 
-		case "deletegroup":
+		case "deletegroupitemspromo":
 			delete($u, $_REQUEST['id'], "group", "group_Items");
 			break;
 
@@ -528,7 +528,7 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
-		case "getitempromotions":
+		case "getitempromo":
 			$getItemPromotion = "SELECT a.*
 			,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 			,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
@@ -562,7 +562,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-		case "getgrouppromotions":
+		case "getgrouppromo":
 			$getGroupPromotion = "SELECT a.*
 				,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 				,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
@@ -600,7 +600,7 @@ if (isset($_REQUEST["action"])) {
 			updateMultipleRows($u,  $data, "key configuration", "key_configuration");
 			break;
 
-		case "getreceiptpromotions":
+		case "getreceiptpromo":
 			$getReceiptPromotion = "SELECT a.*
 					,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 					,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'

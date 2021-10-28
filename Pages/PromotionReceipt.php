@@ -145,7 +145,7 @@ if (!isset($include_all))
 			PromotionReceipt.editPromo = function(obj) {
 				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Receipt # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 				if (!(obj instanceof Object)) {
-					this.sendJSON("../functions.php?action=getreceiptpromotions&id=" + obj, {})
+					this.sendJSON("../functions.php?action=getreceiptpromo&id=" + obj, {})
 						.then(function(response) {
 							console.l
 							if (response.status) {

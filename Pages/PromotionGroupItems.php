@@ -103,7 +103,7 @@ if (!isset($include_all))
 		});
 		//	console.log(obj);
 		if (!(obj instanceof Object)) {
-			DataForm.prototype.queryServer("../functions.php?action=groupdetails&groupId=" + obj)
+			DataForm.prototype.queryServer("../functions.php?action=getpromogroupitem&id=" + obj)
 				.then(function(response) {
 					response = JSON.parse(response);
 					PromotionGroupItems.editGroup(response);
@@ -513,7 +513,7 @@ if (!isset($include_all))
 			return;
 		}
 		//console.log(totalData);
-		PromotionGroupItems.sendJSON("../functions.php?action=savegroup", totalData)
+		PromotionGroupItems.sendJSON("../functions.php?action=savegroupitemspromo", totalData)
 			.then(function(res) {
 				PromotionGroupItems.save._enable();
 				//	console.log(res);
@@ -569,7 +569,7 @@ if (!isset($include_all))
 			groupDetailsDeleted: JSON.stringify(PromotionGroupItems.groupDetailsDeleted)
 		};
 		console.log(totalData);
-		PromotionGroupItems.sendJSON("../functions.php?action=updategroup", totalData)
+		PromotionGroupItems.sendJSON("../functions.php?action=updategroupitemspromo", totalData)
 			.then(function(res) {
 				if (res.status) {
 					PromotionGroupItems.editGroup(gId);
@@ -585,7 +585,7 @@ if (!isset($include_all))
 	PromotionGroupItems.deleteGroup = function() {
 		if (confirm("Delete Group?"))
 			//console.log(obj);
-		this.queryServer("../functions.php?action=deletegroup&id=" + obj)
+		this.queryServer("../functions.php?action=deletegroupitemspromo&id=" + obj)
 			.then(function(response) {
 				var obj = JSON.parse(response);
 				console.log(response);
