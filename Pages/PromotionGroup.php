@@ -1,26 +1,26 @@
-itemId<?php
-		if (!isset($include_all))
-			exit();
-		?>
+<?php
+if (!isset($include_all))
+	exit();
+?>
 <div id="PromotionGroup" class="card" style="height:100%;background-color:initial">
 	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
 		<div class="row p-0">
 			<div class="col-12 text-center  text-primary" style="">
-				<b data-id="title">Create Promotion On Groups</b>
+				<b data-id="title">ADD GROUP Promotion</b>
 			</div>
 		</div>
-
 
 		<fieldset class="card px-2 pb-2" style="">
 			<legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Promotions Details </legend>
 			<div class="row m-1">
 				<div class="col">Promotion Name</div>
-				<div class="col-9 ">
-					<input data-id="promoId" data-field="promoId" type="hidden">
+				<div class="col-9">
+					<input data-id="id" data-field="id" type="hidden">
 
-					<input data-id="description" data-focus=" " type="text" data-first-focus=" " type="text" data-field="description" required="required" data-trigger="manual" data-toggle="tooltip" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="" value="">
+					<input data-id="description" data-focus=" " type="text" data-first-focus=" " type="text" data-field="description" required="required" data-trigger="manual" data-toggle="tooltip" style="max-width:300px;" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="Promotion Name" value="abc">
 				</div>
 			</div>
+
 
 			<div class="row m-1">
 				<div class="col">Group Name</div>
@@ -30,37 +30,53 @@ itemId<?php
 				</div>
 			</div>
 
-
-			<div class="row m-1 ">
-				<div class=" form-check form-check-inline" style="border:dotted 1px;">
-					<input class="form-check-input ml-2" type="radio" id="_percent" name="percentFixed" data-id="percent" required="required" value="">
+			<div class="row m-1">
+				<div class="form-check form-check-inline">
+					<div class="col">Discount Type</div>
+					<input class="form-check-input ml-2" type="radio" onchange="PromotionGroup.showMaxDiscount()" data-focus=" " id="_percent" name="percentFixed" data-id="percent" required="required" value="">
 					<label class="ml-1 mb-0" for="_percent">Percent</label>
-					<input class="form-check-input ml-3" type="radio" id="_fixed" name="percentFixed" data-id="fixed">
+					<input class="form-check-input ml-3" onchange="PromotionGroup.showMaxDiscount()" data-focus=" " type="radio" id="_fixed" name="percentFixed" data-id="fixed">
 					<label class="ml-1 mb-0" for="_fixed">Fixed</label>
-					<div class="ml-3">Discount</div>
-					<div class="">
-						<input data-focus=" " data-id="discount" style="max-width:80px;" type="number" value="" class="form-control form-control-sm m-1" placeholder="">
-						<input type="hidden" data-id="percentDiscount" data-field="percentDiscount" value="0">
-						<input type="hidden" data-id="fixedDiscount" data-field="fixedDiscount" value="0">
-					</div>
-
 				</div>
+			</div>
+
+			<div class="row m-1">
+				<div class="col" data-id="discountText">Discount</div>
+				<div class="col-9"><input data-focus=" " data-id="discount" style="max-width:80px;" type="number" value="" class="form-control form-control-sm " placeholder="" min=1></div>
+				<input type="hidden" data-id="percentDiscount" data-field="percentDiscount" value="">
+				<input type="hidden" data-id="fixedDiscount" data-field="fixedDiscount" value="0">
+			</div>
+
+			<div class="row m-1">
+				<div class="col">Max.Discount</div>
+				<div class="col-9"><input data-focus=" " data-field="maxDiscount" data-id="maxDiscount" style="max-width:80px;" type="number" value="" class="form-control form-control-sm"></div>
 			</div>
 
 
 			<div class="row m-1">
+				<div class="col">Bonuscard Required.</div>
+				<div class="col-9"><input data-focus=" " data-id="bonusCardRequired" data-field="bonusCardRequired" style="" type="checkbox"></div>
+			</div>
+
+			<div class="row m-1">
+				<div class="col">Coupon Code</div>
+				<div class="col-9"><input data-focus=" " data-id="couponCode" data-field="couponCode" style="max-width:120px;" type="number" value="" class="form-control form-control-sm" placeholder=""></div>
+			</div>
+
+			<div class="row m-1">
 				<div class="col">Valid from</div>
-				<div class="col-9"><input data-focus=" " data-id="validFrom" data-field="validFrom" style="max-width:160px;" type="date" class="form-control form-control-sm" value=<?php echo date('Y-m-d'); ?>></div>
+				<div class="col-9"><input data-focus="" class="form-control form-control-sm" style="max-width:170px" type="date" data-id="validFrom" data-field="validFrom" value=""></div>
 			</div>
 
 			<div class="row m-1">
 				<div class="col">Valid to</div>
-				<div class="col-9"><input data-focus=" " data-id="validTo" data-field="validTo" style="max-width:160px;" type="date" value=<?php echo date('Y-m-d'); ?> class="form-control form-control-sm"></div>
+				<div class="col-9"><input data-focus="" class="form-control form-control-sm" style="max-width:170px" type="date" data-id="validTo" data-field="validTo" value=""></div>
 			</div>
 
 			<div class="text-center pt-4 pr-4">
-				<button data-focus=" " data-id="save" type="button" class="btn btn-success">Save</button>
+				<button data-focus=" " data-id="save" onclick="PromotionGroup.savePromo();" type="button" class="btn btn-success">Save</button>
 				<button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
+				<button data-id="delete" type="button" class="btn btn-danger">Delete</button>
 			</div>
 
 			<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
@@ -95,21 +111,43 @@ itemId<?php
 
 			PromotionGroup.init = function() {
 				this.tabRef = SideBar.PromotionGroup;
-					
-			}
-			
-			PromotionGroup.newPromo = function() {
-				//PromotionGroup.itemName._enable();
+
 				this.save.onclick = function() {
-					PromotionGroup.savePromotion();
+					PromotionGroup.savePromo();
 				};
+
+				var _this = this;
+				this.discount.addEventListener("blur", function() {
+					if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
+						var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
+						if (Number(this.value) >= Number(itemPrice)) {
+							//console.log("err");
+							_this.showWarning("Discount cannot be greater than item price");
+							this.focus();
+						}
+
+					}
+
+				});
+
+
+			};
+			PromotionGroup.newPromo = function() {
+				this.save.onclick = function() {
+					PromotionGroup.savePromo();
+				};
+				this.maxDiscount._disable();
+				PromotionGroup.delete._hide();
 				this.discount.value = "";
-				this.groupName.value="";
-				this.groupName._enable();
-				this.clear();
 				this.percent.checked = false;
 				this.fixed.checked = false;
-				this.setTitle("Create Promotion on Groups");
+				this.groupName.value = "";
+				this.groupName._enable();
+				this.bonusCardRequired.checked = false;
+				this.clear();
+				this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");
+				this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
+				this.setTitle("Add New Group Promotion");
 				this.save.innerHTML = "Save";
 				// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 				this.showShortcutBanner({
@@ -119,42 +157,68 @@ itemId<?php
 				this.cancel.onclick = function() {
 					eventStack.restoreState();
 				};
+
 				this.focus();
 				this.previousFields = this.getDataFieldsAsObject();
 
 			}
-			PromotionGroup.editPromotion = function(obj) {
-				//console.log(obj);
+			PromotionGroup.editPromo = function(obj) {
 				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 				if (!(obj instanceof Object)) {
-					this.queryServer("../functions.php?action=grouppromotiondetails&promoId=" + obj)
+					this.sendJSON("../functions.php?action=getitempromotions&id=" + obj, {})
 						.then(function(response) {
-							response = JSON.parse(response);
-							//console.log(response);
-							PromotionGroup.editPromotion(response[0]);
+							if (response.status) {
+								PromotionGroup.editPromo(response.data[0]);
+							} else {
+								/*DAR this error should be dispalyed in a a global message box */
+								PromotionGroup.newPromo();
+								PromotionGroup.showError(response.message);
+								setTimeout(function() {
+									eventStack.restoreState();
+								}, 500);
+							}
+						}).catch(function(e) {
+							console.log(e)
 						});
 					return;
 				}
 				this.groupName._disable();
 				this.groupName.value = obj.groupName;
-				PromotionGroup.clear();
+
+
 				if (obj.percentDiscount == 0) {
 					PromotionGroup.discount.value = obj.fixedDiscount;
 					PromotionGroup.fixed.checked = true;
+					PromotionGroup.showMaxDiscount();
+
 				} else {
 					PromotionGroup.discount.value = obj.percentDiscount;
 					PromotionGroup.percent.checked = true;
+					PromotionGroup.showMaxDiscount();
 				}
+				if (obj.bonusCardRequired == 1)
+					PromotionGroup.bonusCardRequired.checked = true;
+				else
+					PromotionGroup.bonusCardRequired.checked = false;
+
 				this.populateWith(obj);
 				this.save.onclick = function() {
-					PromotionGroup.updatePromotion();
+					PromotionGroup.updatePromo();
 				};
+
+				PromotionGroup.delete.onclick = function() {
+					PromotionGroup.deletePromotion(PromotionGroup.id.value);
+				}
+
 				this.cancel.onclick = function() {
 					eventStack.restoreState();
 				}
 				this.save.innerHTML = "Update";
-				this.setTitle("Update Group Promotion");
+				this.setTitle("Update Item Promotion");
 				this.focus();
+				PromotionGroup.delete.style.display = "inline-block";
+
+
 				//eventStack.addKeyConfigurationMethod(this, "new account");
 				this.showShortcutBanner({
 					"Alt + S": "Update"
@@ -169,49 +233,73 @@ itemId<?php
 				this.title.innerHTML = t;
 			};
 
+			PromotionGroup.showMaxDiscount = function() {
+
+				if (PromotionGroup.percent.checked == true) {
+					this.maxDiscount._enable();
+					this.discountText.innerHTML = "% Discount";
+				} else {
+					this.maxDiscount._disable();
+					this.maxDiscount.value = "";
+					this.discountText.innerHTML = "Discount Amount";
+				}
+			}
 
 			PromotionGroup.validate = function() {
 				var rval = true;
+				var $today = moment(new Date()).format("YYYY-MM-DD");
+				//var percentFixed = document.getElementsByName("percentFixed");
 				if (this.description.value.length == 0) {
 					rval = false;
+					// alert("Empty Item Name");
 					PromotionGroup.showError("Empty promotion Name");
 					this.description.focus();
 				} else if (this.groupName.value.length == 0) {
 					rval = false;
 					PromotionGroup.showError("Empty group Name");
 					this.groupName.focus();
+				} else if (this.threshQuantity.value.length == 0) {
+					rval = false;
+					PromotionGroup.showError("Empty threshhold quantity");
+					this.threshQuantity.focus();
+				} else if (Number(this.threshQuantity.value < 1)) {
+					rval = false;
+					PromotionGroup.showError("Threshold quantity can not be less than 0");
+					this.threshQuantity.focus();
+				} else if (!((PromotionGroup.fixed.checked) || (PromotionGroup.percent.checked))) {
+					rval = false;
+					PromotionGroup.showError("Select either percent or fixed discout")
+					this.percent.focus();
+				} else if (PromotionGroup.discount.value.length == 0) {
+					rval = false;
+					PromotionGroup.showError("Please fill discount amount");
+					this.discount.focus();
+				} else if (Number(PromotionGroup.discount.value < 1)) {
+					rval = false;
+					PromotionGroup.showError("Discount can not be less than 0");
+					this.discount.focus();
+				} else if (PromotionGroup.validFrom.value.length == 0) {
+					rval = false;
+					PromotionGroup.showError("Please fill Valid from");
+					this.validFrom.focus();
+				} else if (PromotionGroup.validFrom.value < $today) {
+					rval = false;
+					PromotionGroup.showError("valid From can not be in past!");
+					this.validFrom.focus();
+				} else if (PromotionGroup.validTo.value.length > 0) {
+					if (PromotionGroup.validTo.value < $today) {
+						rval = false;
+						PromotionGroup.showError("valid to can not be in past!");
+						this.validTo.focus();
+					} else if (PromotionGroup.validFrom.value > PromotionGroup.validTo.value) {
+						rval = false;
+						PromotionGroup.showError("Valid from can not be greater than valid to");
+						this.validFrom.focus();
+					}
 				}
+
 				return rval;
 			}
-			PromotionGroup.updatePromotion = function() {
-				if (!this.validate())
-					return;
-				this.adjustDiscount();
-				//	PromotionGroup.groupId.value = PromotionGroup.groupName.selectedAutocompleteData.id;
-				var obj = {
-					data: PromotionGroup.getDataFieldsAsObject()
-				};
-				
-				obj.data.groupId = this.groupId.value; // PromotionGroup.itemName.selectedAutocompleteData.id;
-				PromotionGroup.sendJSON("../functions.php?action=updatepromotion", obj)
-					.then(function(res) {
-						
-
-						if (res.success)
-							PromotionGroup.showSuccess(res.message);
-						else
-							PromotionGroup.showError(res.message);
-						PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
-
-
-					})
-					.catch(function(e) {
-						//	console.log(e)
-					});
-
-
-			};
-
 
 
 			PromotionGroup.adjustDiscount = function() {
@@ -225,39 +313,72 @@ itemId<?php
 				}
 
 			};
-			PromotionGroup.savePromotion = function() { //ToDo Fix
+			PromotionGroup.savePromo = function() { //ToDo Fix
 				if (!this.validate())
 					return;
 				this.adjustDiscount();
+				
 				PromotionGroup.groupId.value = PromotionGroup.groupName.selectedAutocompleteData.id;
 
 
 				var obj = {
 					data: PromotionGroup.getDataFieldsAsObject()
 				};
-				//console.log(obj);
 
-				this.sendJSON("../functions.php?action=savepromotion", obj)
-					.then(
-						function(response) {
-							var obj = response; //JSON.parse(response);
-							//console.log(response);
-							if (obj.success) {
-								PromotionGroup.showSuccess(obj.message);
-								PromotionGroup.clear();
-								PromotionGroup.newProm();
+				obj.data.groupId = this.groupId.value; //DAR What is this
+
+				this.sendJSON("../functions.php?action=saveitempromo", obj)
+					.then(function(response) {
+							if (response.status) {
+								PromotionGroup.showSuccess(response.message);
+								PromotionGroup.newPromo();
 							} else
-								PromotionGroup.showError(obj.message);
+								PromotionGroup.showError(response.message);
 						}
 
-					).catch(function(errCode) {
-						//console.log(errCode);
-						PromotionGroup.showError("Failed" + errCode);
+					).catch(function(e) {
+						console.log(e);
 					});
 				//	PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
 			}
 
+			PromotionGroup.updatePromo = function() {
+				if (!this.validate())
+					return;
+				this.adjustDiscount();
+				var obj = {
+					data: PromotionGroup.getDataFieldsAsObject()
+				};
+				obj.data.groupId = this.groupId.value; // PromotionGroup.itemName.selectedAutocompleteData.id;
+				delete obj.data.itemName;
+				PromotionGroup.sendJSON("../functions.php?action=updateitempromo", obj)
+					.then(function(response) {
+						if (response.status)
+							PromotionGroup.showSuccess(response.message);
+						else
+							PromotionGroup.showError(response.message);
+						PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
 
+					}).catch(function(e) {
+						console.log(e)
+					});
+
+			};
+			PromotionGroup.deletePromotion = function(id) {
+
+				PromotionGroup.sendJSON("../functions.php?action=deleteitempromo&id=" + id, {})
+					.then(function(response) {
+						if (response.status) {
+							PromotionGroup.showSuccess(response.message);
+							eventStack.restoreState();
+						} else
+							PromotionGroup.showError(response.message);
+						PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
+
+					}).catch(function(e) {
+						console.log(e)
+					});
+			}
 
 		}
 	)();
