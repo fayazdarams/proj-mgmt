@@ -290,10 +290,6 @@ if (isset($_REQUEST["action"])) {
 			updateMultipleRows($u,  $data, "options", "options");
 			break;
 
-		case "saveaccount":
-			$data = $_REQUEST['data'];
-			save($u, $data, "account", "accounts");
-			break;
 
 			////////////////////////////////////Start delete switches//////////////////////////////
 
@@ -487,10 +483,6 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
-		case "updatekeyconfiguration":
-			$data = $_REQUEST['data'];
-			updateMultipleRows($u,  $data, "key configuration", "key_configuration");
-			break;
 
 		case "getreceiptpromotions":
 			$getReceiptPromotion = "SELECT a.*
@@ -672,9 +664,6 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
-		case "deletepurchase":
-			delete($u, $_REQUEST['id'], "purchase", "purchase");
-			break;
 
 		case "getsettings":
 
@@ -904,28 +893,6 @@ function deleteReceiptOrPayment($u, $vchrNo, $transactionType)
 	echo json_encode($response);
 }
 
-			if (isset($_REQUEST["id"]))
-				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
-			else
-				$getAccountDetails = "SELECT * FROM accounts;";
-			$data = $u->queryObject($getAccountDetails);
-			if (is_array($data)) {
-				$response["status"] = true;
-				$response["accountDetails"] = $data;
-				if (isset($_REQUEST["Id"])) // We are expecting only one record
-				{
-					if (count($data) > 1) {
-						$response["status"] = false;
-						$response["message"] = "Query returned too many rows ";
-					} else if (count($data) < 1) {
-						$response["status"] = false;
-						$response["message"] = "Account does not exist";
-					}
-				}
-			} else
-				$response["message"] = "Query for Account Failed! Error: " . $u->errno();
-			echo json_encode($response);
-			break;
 
 function getNewSaleOrPurchaseNumber($u, $tableName)
 {
