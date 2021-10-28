@@ -254,13 +254,23 @@ if (!isset($include_all))
 
 				});
 				if (!(obj instanceof Object)) {
-					this.queryServer("../functions.php?action=itemdetails&id=" + obj)
+					this.sendJSON("../functions.php?action=getitemdetails&id=" + obj, {})
 						.then(function(response) {
-							response = JSON.parse(response);
-							ItemForm.editItem(response[0]);
-						});
+							if (response.status)
+								ItemForm.editItem(response.itemDetails[0]);
+							else {
+								/*DAR this error should be dispalyed in a a global message box */
+								ItemForm.newItem();
+								ItemForm.showError(response.message);
+								setTimeout(function() {
+									eventStack.restoreState();
+								}, 500);
+							}
+						}).catch(function(e) {	console.log(e)	});
 					return;
 				}
+
+
 
 				//  ItemForm.item=obj;
 				this.populateWith(obj);
@@ -327,15 +337,15 @@ if (!isset($include_all))
 					data: ItemForm.getDataFieldsAsObject()
 				};
 				ItemForm.sendJSON("../functions.php?action=updateitem", obj)
-					.then(function(res) {
-						//res=JSON.parse(res);
-						// console.log(res);
-						if (res.success)
-							ItemForm.showSuccess(res.message);
+					.then(function(response) {
+						if (response.status)
+						{
+							ItemForm.showSuccess(response.message);
+							ItemForm.name.focus();
+						}
 						else
-							ItemForm.showError(res.message);
+							ItemForm.showError(response.message);
 						ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
-
 					})
 					.catch(function(e) {
 						console.log(e)
@@ -350,20 +360,19 @@ if (!isset($include_all))
 					data: ItemForm.getDataFieldsAsObject()
 				};
 				this.sendJSON("../functions.php?action=saveitem", obj)
-					.then(
-						function(response) {
-							var obj = response; //JSON.parse(response);
-							if (obj.success) {
-								ItemForm.showSuccess(obj.message);
-								ItemForm.clear();
-							} else
-								ItemForm.showError(obj.message);
-						},
-						function(errCode) {
-							ItemForm.showError("Failed");
-						}
-					);
-				ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
+					.then(function(response) {
+						if (response.status) {
+							ItemForm.showSuccess(response.message);
+							ItemForm.clear();
+							ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
+						} else
+							ItemForm.showError(response.message);
+							
+					}).catch(function(e) {
+						console.log(e);
+						//AccountForm.showError(e);
+					});
+			
 			}
 
 			ItemForm.toggleThreshold = function(ch) {

@@ -2,7 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-2" style="min-height:550px;">
+
+<div id="SettingsForm" class="container shadow card px-4 pb-4 pt-1 my-1" style="min-height:550px;">
 	<div class="row p-0">
 		<div class="col-12 text-center  text-primary" style="font-size:1.2em;"> <b data-id="title">SETTINGS </b> </div>
 	</div>
@@ -12,9 +13,9 @@ if (!isset($include_all))
 		<ul class="nav nav-tabs" id="myTab" role="tablist">
 			<li class="nav-item" role="presentation">
 				<a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Change Password</a>
-			</li>
+			</li> 
 			<li class="nav-item" role="presentation">
-				<a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Backups</a>
+				<a onclick="SettingsForm.parseTags()" class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Backups</a>
 			</li>
 
 			<li class="nav-item" role="presentation">
@@ -34,11 +35,13 @@ if (!isset($include_all))
 		</ul>
 
 	</div>
-	<div>
+			
 		<div class="tab-content" id="myTabContent" style="color:#1d4db7;border:1px solid #3080FF; border-top:0px solid transparent; ">
 			<div class="tab-pane fade show active p-4" id="home" role="tabpanel" aria-labelledby="home-tab">
-
-				<div class="row m-1 mt-0">
+				
+			
+			
+			<div class="row m-1 mt-0">
 					<div class="col">Master Password</div>
 					<div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Master Password"></div>
 				</div>
@@ -98,29 +101,13 @@ if (!isset($include_all))
 
 						<div class="col-4">show Currency Notes</div>
 						<div class="col-1 custom-control custom-switch">
-							<input type="checkbox" class="custom-control-input " data-id="showCurrencyNotes" data-field="showCurrencyNotes" id="showCurrencyNotes" data-field="">
+							<input type="checkbox" class="custom-control-input " data-id="showCurrencyNotes" data-field="showCurrencyNotes" id="showCurrencyNotes" >
 							<label class="custom-control-label " for="showCurrencyNotes"></label>
 						</div>
 						<!-- </div>  -->
 					</div>
-					<hr />
-					<div class="row m-3">
-
-						<div class="col-4">Delete backup before</div>
-						<div class="col-1">
-							<input data-focus=" " data-field="backupHistory" data-id="backupHistory" style="width:65px" type="text" value="1" class="form-control form-control-sm" placeholder="">
-						</div>
-
-						<div class="col-4">Delete Cash bills before</div>
-						<div class="col-1">
-							<input data-focus=" " data-field="cashHistory" data-id="cashHistory" style="width:65px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
-						</div>
-
-					</div>
 
 					<div class="row m-3">
-
-
 						<div class="col-4">Check Stock Level</div>
 						<div class="col-1 custom-control custom-switch ">
 							<input type="checkbox" class="custom-control-input " data-id="stockAlerts" id="stockAlerts" data-field="stockAlerts">
@@ -128,12 +115,28 @@ if (!isset($include_all))
 						</div>
 					</div>
 
+					<hr />
 					<div class="row m-3">
-						<label for="Fontsize" class="form-label col-3">Font Size</label>
-						<input type="range" value="0" class="form-range " min="0.7" max="1.25" step="0.05" data-id="fontSize" data-field="fontSize">
+
+						<div class="col-4">Delete backup before</div>
+						<div class="col-2">
+							<input data-focus=" " data-field="backupHistory" data-id="backupHistory" style="width:65px" type="text" value="1" class="form-control form-control-sm" placeholder="">
+						</div>
+
+						<div class="col-4">Delete Cash bills before</div>
+						<div class="col-2">
+							<input data-focus=" " data-field="cashHistory" data-id="cashHistory" style="width:65px;" type="text" value="1" class="form-control form-control-sm" placeholder="">
+						</div>
+
+					</div>
+
+
+					<div class="row m-3">
+						<label for="Fontsize" class="form-label col-4">Font Size</label>
+						<input type="range" value="0" class="form-range col-2" min="0.7" max="1.25" step="0.05" data-id="fontSize" data-field="fontSize">
 
 						<label class="col-3 form-check-label">Reposition Menu at</label>
-						<div class="col-4">
+						<div class="col-3">
 							<div style="border:solid 1px;" class=" form-check form-check-inline">
 								<label class="form-check-label px-md-3" for="menuPositionLeft">Left</label>
 								<input class="form-check-input" type="radio" name="Menuposition" data-id="menuPositionLeft" id="menuPositionLeft" value="1">
@@ -150,12 +153,12 @@ if (!isset($include_all))
 					<div class="row m-3">
 
 						<div class="col-4">Lines per page</div>
-						<div class="col-1">
+						<div class="col-2">
 							<input min="1" max="46" data-focus=" " data-field="linesPerPage" data-id="linesPerPage" style="max-width:40px;" type="number" value="46" class="form-control form-control-sm" placeholder="">
 						</div>
 
 						<div class="col-4">Print QR code in bills</div>
-						<div class="col-1 custom-control custom-switch ">
+						<div class="col-2 custom-control custom-switch ">
 							<input type="checkbox" class="custom-control-input " data-id="printQRcode" id="printQRcode" data-field="printQRcode">
 							<label class="custom-control-label " for="printQRcode"></label>
 						</div>
@@ -248,12 +251,9 @@ if (!isset($include_all))
 					<button data-id="cancelKeys" onclick="SettingsForm.populateKeyConfiguration(),eventStack.restoreState()" type="button" class="btn btn-warning">Cancel</button>
 
 				</div>
+
 			</div>
-			<style type="text/css">
-				[draggable='true'] {
-					cursor: move !important;
-				}
-			</style>
+			
 			<script>
 				var dragSource = null;
 
@@ -313,8 +313,9 @@ if (!isset($include_all))
 
 			<!-- END KEY Config  -->
 		</div>
+		
 
-	</div>
+	
 
 
 
@@ -344,7 +345,7 @@ if (!isset($include_all))
 		border: 1px solid transparent;
 	}
 
-	.my,
+	
 	.my1 {
 		color: #0050EF;
 		background-color: rgb(235, 235, 250);
@@ -373,7 +374,20 @@ if (!isset($include_all))
 		background-color: rgb(245, 245, 250);
 	}
 
+	.my {
+		color: #0050EF;
+		font-size: 1em;
+		border-bottom: 1px solid #C0D0FF;
+		border-left: 1px solid transparent;
+		margin-top: 0px;
+		padding: 5px 8px 5px 8px;
+		cursor: default;
+		display:flex;
 
+	}
+	.my .info {
+		flex-grow:1;
+	}
 	.my:nth-child(odd) {
 		background-color: rgb(240, 240, 250);
 	}
@@ -389,8 +403,7 @@ if (!isset($include_all))
 	.my .download {
 		color: #3080FF;
 		padding: 3px 8px 3px 8px;
-		display: inline-block;
-		float: right;
+		
 	}
 
 	.my .download:hover {
@@ -495,6 +508,10 @@ if (!isset($include_all))
 		this.backupHistory.getValue = getValueFormatter;
 		this.cashHistory.getValue = getValueFormatter;
 		///////////////////////////////////////
+		this.fontSize.oninput = function() {
+			this.setAttribute("title", this.value);
+		};
+
 		var linesPerPage = 0;
 		this.tabRef = SideBar.settings;
 		this.saveContactState();
@@ -508,31 +525,26 @@ if (!isset($include_all))
 		};
 		this.sendJSON("../functions.php?action=getsettings", {})
 			.then(function(response) {
+
 				SettingsForm.DATA = response;
-
-				var _settings = {};
-				if (Array.isArray(response.settings))
-					response.settings.forEach(function(r) {
-						_settings[r.optionName] = r.value;
-						if ((r.optionName == 'billHeader') || (r.optionName == 'specialMessage'))
-
-							_settings[r.optionName] = r.info;
-
+				var _options = {};
+				if (response.options.status) {
+					row = response.options.data;
+					row.forEach(function(r) {
+						_options[r.optionName] = r.value;
 					});
-				console.log(_settings);
-				_settings["backupHistory"] = Number(_settings["backupHistory"]);
-				_settings["cashHistory"] = Number(_settings["cashHistory"]);
-				_settings["linesPerPage"] = Number(_settings["linesPerPage"]);
 
-				//linesPerPage
-				SETTINGS = _settings;
-				SettingsForm.applySettings();
-				SettingsForm.queryServer("../functions.php?action=init&days=" + SETTINGS.cashHistory)
+				}
+				OPTIONS = _options;
+				
+				SettingsForm.sendJSON("../functions.php?action=init&days=" + OPTIONS.cashHistory, {})
 					.then(function(response) {
+					
 
 					}).catch(function(e) {
 						console.log(e);
 					});
+				SettingsForm.applySettings();
 				Dashboard.showShortcutBanner({});
 				SettingsForm.populateBackupFiles();
 				SettingsForm.populateKeyConfiguration();
@@ -542,45 +554,73 @@ if (!isset($include_all))
 			});
 		this.backupsTableContainer.innerHTML = "";
 	};
+
 	SettingsForm.populateBackupFiles = function() {
 
-		this.DATA.backups.forEach(function(row) {
+		backups = this.DATA.backups.data;
+		backups.forEach(function(row) {
 			var el = document.createElement("DIV");
 			el.setAttribute("class", "my");
+			var info = document.createElement("DIV");
+			info.setAttribute("class", "info");
+			info.innerHTML = row.date;
 			var dw = document.createElement("DIV");
 			dw.setAttribute("class", "download");
+			dw.setAttribute("title", "download");
 			dw.innerHTML = '<i class="fa fa-download fw"></i>';
 			dw.onclick = function(e) {
 				SettingsForm.download("../functions.php?action=downloadfile&link=" + row.link);
 			};
-			el.innerHTML = row.date;
+
+			var gdrive = document.createElement("DIV");
+			gdrive.setAttribute("class", "save-to-drive");
+			gdrive.data_src = "../functions.php?action=downloadfile&link=" + row.link;
+			gdrive.data_filename = "File-" + row.date;
+
+			el.appendChild(info);
 			el.appendChild(dw);
+			el.appendChild(gdrive);
 			SettingsForm.backupsTableContainer.appendChild(el);
 		});
 
-
+		//	var sc=gdrive= document.createElement("SCRIPT");
+		//	sc.setAttribute("src","https://apis.google.com/js/platform.js");
+		//		document.body.appendChild(sc);
 	}
+	SettingsForm.parseTags = function() {
+		var buttons = document.querySelectorAll(".save-to-drive");
+		buttons.forEach(function(b) {
+			b.setAttribute("class", "");
+			gapi.savetodrive.render(b, {
+				"src": b.data_src,
+				"filename": b.data_filename,
+				"sitename": "BillSoft"
+			})
+
+		});
+	}
+
 	SettingsForm.updateKeyConfiguration = function() {
 		var keyNameContainer = this.keyNameContainer;
 		var keyFunctionContainer = this.keyFunctionContainer;
-		var keys = JSON.parse(JSON.stringify(this.DATA.keyConfiguration));
+		var keys = JSON.parse(JSON.stringify(this.DATA.keyConfiguration.data));
 
 		var c = keyFunctionContainer.children;
 		for (var i = 0; i < keys.length; i++) {
 			keys[i].functionality = c[i].getAttribute("functionality");
 			keys[i].functionalityCode = c[i].getAttribute("functionalityCode");
 		}
-		console.log(keys);
+		//console.log(keys);
 
 		SettingsForm.sendJSON("../functions.php?action=updatekeyconfiguration", {
-				"keys": keys
+				"data": keys
 			})
-			.then(function(res) {
-				if (res.success) {
-					SettingsForm.DATA.keyConfiguration = keys;
-					SettingsForm.showSuccess(res.message);
+			.then(function(response) {
+				if (response.status) {
+					SettingsForm.DATA.keyConfiguration.data = keys;
+					SettingsForm.showSuccess(response.message);
 				} else
-					SettingsForm.showError(res.message);
+					SettingsForm.showError(response.message);
 
 			})
 			.catch(function(e) {
@@ -593,7 +633,9 @@ if (!isset($include_all))
 		var keyFunctionContainer = this.keyFunctionContainer;
 		keyNameContainer.innerHTML = "";
 		keyFunctionContainer.innerHTML = "";
-		this.DATA.keyConfiguration.forEach(function(r) {
+		keyConfiguration = this.DATA.keyConfiguration.data;
+
+		keyConfiguration.forEach(function(r) {
 			var key = document.createElement("div");
 			key.setAttribute("class", "my1");
 			key.setAttribute("key", r.key);
@@ -644,15 +686,14 @@ if (!isset($include_all))
 			"masterPswd": SettingsForm.masterPswd.value
 		};
 		SettingsForm.sendJSON("../functions.php?action=updatepassword", obj)
-			.then(function(res) {
-				if (res.success) {
+			.then(function(response) {
+				if (response.status) {
 					SettingsForm.showSuccess("Password updated Successfully");
 					// window.location="../index.php";
 					location.reload();
-					//SettingsForm.showSuccess("Password updated Successfully");
 
 				} else
-					SettingsForm.showError(res.message);
+					SettingsForm.showError(response.message);
 
 			})
 			.catch(function(e) {
@@ -666,90 +707,81 @@ if (!isset($include_all))
 		var options = [{
 				a: "autoApplyGst",
 				b: this.autoApplyGst.checked ? 1 : 0,
-				c: null
+				//	c: null
 			},
 			{
 				a: "autoApplyDiscount",
 				b: this.autoApplyDiscount.checked ? 1 : 0,
-				c: null
+				//	c: null
 			},
 			{
 				a: "overridePrice",
 				b: this.overridePrice.checked ? 1 : 0,
-				c: null
+				//c: null
 			},
 			{
 				a: "showCurrencyNotes",
 				b: this.showCurrencyNotes.checked ? 1 : 0,
-				c: null
+				//c: null
 			},
 			{
 				a: "backupHistory",
 				b: this.backupHistory.getValue(),
-				c: null
+				//	c: null
 			}, /// Must invoke custome getValue function
 			{
 				a: "cashHistory",
 				b: this.cashHistory.getValue(),
-				c: null
+				//	c: null
 			},
 			{
 				a: "fontSize",
 				b: this.fontSize.value,
-				c: null
+				//	c: null
 			},
 			{
 				a: "menuPosition",
 				b: menuPos,
-				c: null
+				//	c: null
 			},
 			{
 				a: "stockAlerts",
 				b: this.stockAlerts.checked ? 1 : 0,
-				c: null
+				//	c: null
 			},
 			{
 				a: "linesPerPage",
 				b: this.linesPerPage.value,
-				c: null
+				//	c: null
 			},
 			{
 				a: "printQRcode",
 				b: this.printQRcode.checked ? 1 : 0,
-				c: null
+				//	c: null
 			},
 			{
 				a: "billHeader",
-				b: null,
-				c: this.billHeader.value
+				//b: null,
+				b: this.billHeader.value
 			},
 			{
 				a: "specialMessage",
-				b: null,
-				c: this.specialMessage.value
+				//b: null,
+				b: this.specialMessage.value
 			}
-
-
 		];
 		// console.log(obj); 
 
 		SettingsForm.sendJSON("../functions.php?action=updateoptions", {
-				"options": options
-			})
-			.then(function(res) {
-				if (res.success) {
-					// SETTINGS=obj;
+				"data": options
+			}).then(function(response) {
+				if (response.status) {
 					SettingsForm.showSuccess("Settings updated Successfully");
-					// UPDATE settings Field
 					options.forEach(function(row) {
-						SETTINGS[row.a] = row.b;
-
-						if ((row.a == 'billHeader') || (row.a == 'specialMessage'))
-
-							SETTINGS[row.a] = row.c;
+						OPTIONS[row.a] = row.b;
 					});
 				} else {
-					SettingsForm.showError(res.message);
+					SettingsForm.showError(response.message);
 				}
 				SettingsForm.applySettings();
 
@@ -758,11 +790,9 @@ if (!isset($include_all))
 				console.log();
 			});
 
-
-
 	}
-	
-SettingsForm.updateContact = function() {
+
+	SettingsForm.updateContact = function() {
 		var obj = {
 			"storeName": SettingsForm.storeName.value,
 			"email": SettingsForm.email.value,
@@ -770,15 +800,15 @@ SettingsForm.updateContact = function() {
 			"whatsApp": SettingsForm.whatsApp.value
 		}
 		SettingsForm.sendJSON("../functions.php?action=updatecontact", obj)
-			.then(function(res) {
-				if (res.success) {
+			.then(function(response) {
+				if (response.status) {
 					SettingsForm.showSuccess("Contacts updated Successfully");
 					SettingsForm.saveContactState();
 					if (Dashboard) {
 						Dashboard.storeName.innerText = SettingsForm.storeName.value;
 					}
 				} else
-					SettingsForm.showError(res.message);
+					SettingsForm.showError(response.message);
 
 			})
 			.catch(function(e) {
@@ -788,12 +818,12 @@ SettingsForm.updateContact = function() {
 	}
 
 	SettingsForm.applySettings = function() {
-		SettingsForm.populateWith(SETTINGS);
-		SettingsForm.backupHistory.setValue(SETTINGS.backupHistory);
-		SettingsForm.cashHistory.setValue(SETTINGS.cashHistory);
-		document.body.style.fontSize = SETTINGS.fontSize + "em";
-		this.fontSize.setAttribute("title", SETTINGS.fontSize);
-		var menuP = Number(SETTINGS.menuPosition);
+		SettingsForm.populateWith(OPTIONS);
+		SettingsForm.backupHistory.setValue(OPTIONS.backupHistory);
+		SettingsForm.cashHistory.setValue(OPTIONS.cashHistory);
+		document.body.style.fontSize = OPTIONS.fontSize + "em";
+		this.fontSize.setAttribute("title", OPTIONS.fontSize);
+		var menuP = Number(OPTIONS.menuPosition);
 		if (menuP == 0) {
 			SettingsForm.menuPositionLeft.checked = true
 			SideBar.NavigateLeft();

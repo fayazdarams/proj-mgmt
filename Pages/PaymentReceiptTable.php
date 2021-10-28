@@ -1,15 +1,12 @@
-<?php
-if (!isset($include_all))
-	exit();
-?>
-<div id="ReceiptSingleEntryTable" class="py-1" style="height:100%;">
+
+<div id="%FormName%" class="py-1" style="height:100%;">
 	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
 		<div class="row mb-1" style="">
-			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>RECEIPT </b> </div>
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>%Title% </b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group btn-group-sm input-group-sm mb-0">
-				<button <?= $expiryDays < -5 ? 'disabled="true"' : ""; ?> onclick="eventStack.saveState(),showReceiptSingleEntryForm()" data-id="vbv" type="button" style="" class="btn btn-success"> New Receipt</button>
+				<button %NewButtonDisabled% onclick="eventStack.saveState(),%NewButtonClick%" data-id="vbv" type="button" style="" class="btn btn-success">%NewButtonText%</button>
 				<div class="input-group-prepend ml-1">
 					<span class="input-group-text">From</span>
 				</div>
@@ -22,35 +19,57 @@ if (!isset($include_all))
 				<div class="input-group-prepend ml-2">
 					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 				</div>
-				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by name">
-
+				<div class="input-group-append" style="border-left: 1px solid #9f9ffb;">
+					<div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fa fa-angle-down fa-fw"></i>
+					</div>
+					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Name</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'vchrNo')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'transactionDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
+					</div>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
+				
 			</div>
 
 		</div>
 
-		<div id="allReceiptSingleEntryTableContainer" data-focus="" tab-index="0" class="" style="">
+		<div data-id="tableContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
 
+	</div>
+</div>
 
-		<script>
-			var ReceiptSingleEntryTable = new DataForm("ReceiptSingleEntryTable");
+<script>
+			var %FormName% = new DataForm("%FormName%");
 
-
-			ReceiptSingleEntryTable.onSaveInstanceState = function() {
+			%FormName%.FILTER_MAP={
+				"name" : "Search By Name",
+				"id" :"Search By VchrNo",
+				"transactionDateDMY" :"Search By Date"
+			};
+			%FormName%.onSaveInstanceState = function() {
 				this.table.saveScroll();
 			}
 
-			ReceiptSingleEntryTable.onRestoreInstanceState = function() {
+			%FormName%.onRestoreInstanceState = function() {
 				this.refresh(function() {
-					ReceiptSingleEntryTable.table.restoreScroll();
-					ReceiptSingleEntryTable.table.focus();
+					%FormName%.table.restoreScroll();
+					%FormName%.table.focus();
 				});
 				// this.table.setVerticalScroll(Number(this.vs));
 			}
+			%FormName%.toggleSearchBy=function(t,filter){
+				this.FILTER_NAME=filter;
+				this.search.setAttribute("placeholder",this.FILTER_MAP[filter]);
+				this.table.clearFilter();
+				this.search.oninput();
 
-			ReceiptSingleEntryTable.init = function() {
-				this.tabRef = SideBar.receipt;
-				ReceiptSingleEntryTable.table = new Tabulator("#allReceiptSingleEntryTableContainer", {
+			}
+			%FormName%.init = function() {
+				this.tabRef = %TabRef%;
+				%FormName%.table = new Tabulator(this.tableContainer, {
 					//ajaxURL:"../functions.php?action=getallitems",
 					// height:120, // set height of table to enable virtual DOM
 					// data:tabledata, //load initial data into table
@@ -81,15 +100,15 @@ if (!isset($include_all))
 						},
 						{
 							title: "Date",
-							field: "receiptDate",
+							field: "transactionDateDMY",
 							width: 150,
-							sorter: "date",
+							sorter: "date", sorterParams:{format:"%DD-MMM-YYYY"},
 							hozAlign: "left"
 						},
 
 						{
 							title: "vchrNo",
-							field: "vchrNo",
+							field: "id",
 							headerSort: false,
 							hozAlign: "left",
 							width: 80,
@@ -117,7 +136,7 @@ if (!isset($include_all))
 						},
 						{
 							title: "Name",
-							field: "Name",
+							field: "name",
 							width: 250,
 							sorter: "string"
 						},
@@ -133,14 +152,14 @@ if (!isset($include_all))
 							headerSort: false,
 							formatter: function(cell, formatterParams, onRendered) {
 								//  console.log(cell);
-								if (!cell.getRow().getData().isParent) {
-									var p = document.createElement("hr");
-									return ReceiptSingleEntryTable.getFieldEditDelete(cell, formatterParams, onRendered);
+								//if (!cell.getRow().getData().isParent) {
+								//	var p = document.createElement("hr");
+									return %FormName%.getActionFieldPrint(cell, formatterParams, onRendered);
 									//return "";
-								} else {
-									var p = document.createElement("hr");
-									return ReceiptSingleEntryTable.getActionFieldPrint(cell, formatterParams, onRendered);
-								}
+								//} else {
+								//	var p = document.createElement("hr");
+							//		return %FormName%.getActionFieldPrint(cell, formatterParams, onRendered);
+							//	}
 
 
 
@@ -151,23 +170,28 @@ if (!isset($include_all))
 
 				});
 				this.search._onselect = function(e) {
-					ReceiptSingleEntryTable.table.focus();
+					%FormName%.table.focus();
 				}
 				this.search.oninput = function() {
-					ReceiptSingleEntryTable.table.setFilter("Name", "like", this.value);
+					var val= this.value.trim();
+					if(val.length>0)
+					%FormName%.table.setFilter(%FormName%.FILTER_NAME, "like",val);
+					else 
+					%FormName%.table.clearFilter();
 				}
 				this.toDate._onselect = function() {
-					ReceiptSingleEntryTable.refresh(function() {})
+					%FormName%.refresh(function() {});
 				};
 				this.fromDate._onselect = function() {
-					ReceiptSingleEntryTable.refresh(function() {})
+					%FormName%.refresh(function() {});
 				};
 				this.table.setRowSelectListener(function(row) {
-					showReceiptSingleEntryForm(row.getData().vchrNo);
+					%RowEnter%(row.getData().id);
 					// console.log(row);
 				});
+				this.toggleSearchBy(null,"name");   /// Default Search filter 
 			};
-			ReceiptSingleEntryTable.getFieldEditDelete = function(cell, formatterParams, onRendered) {
+			%FormName%.getFieldEditDelete = function(cell, formatterParams, onRendered) {
 				var div = document.createElement("div");
 				var edit = document.createElement("span");
 				//var del=document.createElement("span");
@@ -176,19 +200,13 @@ if (!isset($include_all))
 				// del.setAttribute("title","Delete"); 
 				edit.onclick = function(e) {
 					e.stopPropagation();
-					var vno = cell.getRow().getData().vchrNo;
-					DataForm.prototype.queryServer("../functions.php?action=getreceipt&vchrNo=" + vno)
-						.then(function(response) {
-							response = JSON.parse(response);
-							showReceiptSingleEntryForm(response);
-						});
-
+                    %RowEnter%(cell.getRow().getData().id);
 				};
 
 				/* del.onclick=function(){
 				       if(confirm("Delete Receipt?"))
 				       {
-				      ReceiptSingleEntryTable.deleteReceipt(cell.getRow(),this);
+				      %FormName%.deleteReceipt(cell.getRow(),this);
 				      
 				       }
 				 };*/
@@ -200,7 +218,7 @@ if (!isset($include_all))
 				return div;
 			};
 
-			ReceiptSingleEntryTable.getActionFieldPrint = function(cell, formatterParams, onRendered) {
+			%FormName%.getActionFieldPrint = function(cell, formatterParams, onRendered) {
 				var div = document.createElement("div");
 				var print = document.createElement("span");
 
@@ -212,42 +230,43 @@ if (!isset($include_all))
 					// e.captureEvent();
 					e.stopPropagation();
 					var accountId = cell.getRow().getData().accountId;
-					DataForm.prototype.queryServer("../functions.php?action=getreceipts&accountId=" + accountId)
-						.then(function(response) {
-							response = JSON.parse(response);
-							// console.log(response);
-							showReceiptPrintPage(response);
-						});
 
+					%FormName%.sendJSON("../functions.php?action=%GetCase%&accountId=" + accountId, {})
+						.then(function(response) {
+							if (response.status)
+								showPaymentReceiptPrintPage(response,%IsPaymentTable%);
+							else
+							%FormName%.showError(response.message);
+						}).catch(function(e) {	console.log(e)	});
 				};
 				print.innerHTML = '<i class="fa fa-print fa-fw"></i>';
 				div.appendChild(print);
 				return div;
 			};
 
-
-
-
-			ReceiptSingleEntryTable.refresh = function(callback) {
-				ReceiptSingleEntryTable.showShortcutBanner();
-				var from = ReceiptSingleEntryTable.fromDate.value;
-				var to = ReceiptSingleEntryTable.toDate.value;
-				this.queryServer("../functions.php?action=receiptsingleentrylist&from=" + from + "&to=" + to)
-					.then(
-						function(response) {
-							var data = JSON.parse(response);
-							ReceiptSingleEntryTable.table.setData(data)
+	%FormName%.refresh = function(callback) {
+		%FormName%.showShortcutBanner();
+		 var from = %FormName%.fromDate.value;
+		 var to = %FormName%.toDate.value;
+		this.sendJSON("../functions.php?action=%GetCase%&from=" + from + "&to=" + to,{})
+			.then(function(response) {
+				   console.log(response);
+					if (response.status) {
+							%FormName%.table.setData(response.data)
 								.then(function(e) {
 									if (callback)
 										callback();
 									else
-										ReceiptSingleEntryTable.focus();
+									%FormName%.focus();
+								}).catch(function(e) {
+									console.log(e);
 								});
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							%FormName%.showError(response.message);
+					}).catch(function(e) {
+						console.log(e)
+					});
 
-						}
-					);
-
-			};
+	};
 		</script>
-	</div>
-</div>

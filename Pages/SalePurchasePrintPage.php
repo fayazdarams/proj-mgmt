@@ -2,8 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="SalesPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
- 	<style type="text/css">
+<div id="SalePurchasePrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
+	<style type="text/css">
 		.invoice-item {
 			border-right: 1px solid #707070;
 			padding-left: 3px;
@@ -65,8 +65,8 @@ if (!isset($include_all))
 		<thead>
 			<tr>
 				<td style="text-align:center;" colspan="20">
-				<div data-id="backgroundText" style="transform: rotate(-45deg); opacity:0.3;font-weight:800; display:flex; justify-content: center;  align-items: center;  font-size:5em; position:fixed; padding:auto; width:100%; height:100%; margin:auto;">CANCELLED</div>
-					<strong style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">ESTIMATE</strong>
+					<div data-id="statusText" style="transform: rotate(-45deg); opacity:0.3;font-weight:800; display:flex; justify-content: center;  align-items: center;  font-size:5em; position:fixed; padding:auto; width:100%; height:100%; margin:auto;"></div>
+					<strong data-id="title" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">INVOICE</strong>
 				</td>
 			</tr>
 			<!--
@@ -91,7 +91,7 @@ if (!isset($include_all))
 						</tr>
 						<tr>
 							<td align="left" height="25"><strong>Address :</strong></td>
-							<td align="left" data-id="partyAddress">KP Roas</td>
+							<td align="left" data-id="partyAddress">KP Road</td>
 						</tr>
 						<tr>
 							<td align="left" width="40%" height="25"><strong>Cell :</strong></td>
@@ -132,14 +132,17 @@ if (!isset($include_all))
 			<td colspan="3" class="invoice-item-heading"><strong>PRICE</strong></td>
 			<td colspan="4" class="invoice-item-heading"><strong>AMOUNT</strong></td>
 		</tr>
+		<div data-id="status" style=font-size:1.2em;></div>
+
 	</thead>
 
 	<tr data-id="header">
 	</tr>
 	<tr data-id="footer" height="35">
 		<td colspan="13" class="invoice-item-heading"><strong data-id="itemsCount">Total Quantity</strong></td>
-		<td colspan="7" class="invoice-item-heading"><strong data-id="total">86767</strong></td>
+		<td colspan="7" class="invoice-item-heading"><strong align="right" data-id="salesAmount">86767</strong> </td>
 	</tr>
+
 
 	<!-- </table>
 -->
@@ -149,25 +152,41 @@ if (!isset($include_all))
 		<td colspan="12" style="padding:10px">
 			<div style=font-size:1.2em;>Total Payable Amount:</div>
 			<div data-id="amountInFigures"></div>
+			<canvas data-id="qrcode" id="qrcode" class="qrcode"></canvas>
+
+
+
+
+			<!--end class head -->
+
 		</td>
 		<td colspan="8" style="padding:5px;">
 			<table style=font-size:1.4em width="100%" border="0" cellspacing="0" cellpadding="0">
 				<tr>
-					<td>Discount </td>
-					<td align="left" data-id="discount">200</td>
+					<td data-id="discountPercent">0</td>
+					<td align="right" data-id="discount">200</td>
 				</tr>
 				<tr>
-					<td>Net Amount </td>
-					<td align="left" data-id="netAmount">200</td>
+					<td>Tot. amt </td>
+					<td align="right" data-id="totAmount">200</td>
 				</tr>
 				<tr>
-					<td>GST </td>
-					<td align="left" data-id="gst">200</td>
+					<td data-id="gstPercent">0</td>
+					<td align="right" data-id="taxAmount">200</td>
 				</tr>
 				<tr>
-					<td>Grand Total</td>
-					<td align="left" data-id="grandAmount">200</td>
+					<td>Grd. tot</td>
+					<td align="right" data-id="grandAmount">200</td>
 				</tr>
+				<tr>
+					<td>Ret. amt </td>
+					<td align="right" data-id="retAmount">200</td>
+				</tr>
+				<tr>
+					<td>Net. amt </td>
+					<td align="right" data-id="netAmount">200</td>
+				</tr>
+
 			</table>
 		</td>
 	</tr>
@@ -196,41 +215,72 @@ if (!isset($include_all))
 	</tr>
 
 	</table>
+	<div style="font-size:1.2em;" data-id="specialMessage"></div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
 <script type="text/javascript">
-	var SalesPrintPage = new DataForm("SalesPrintPage");
-	SalesPrintPage.init = function() {
+	var SalePurchasePrintPage = new DataForm("SalePurchasePrintPage");
+	SalePurchasePrintPage.init = function() {
 
 	};
 
-	SalesPrintPage.populate = function(obj) {
+	SalePurchasePrintPage.populate = function(obj,isSale) {
 
+		/// process Is sale
 		var party, sale, salesDetail, salesSundry, prevDetails;
-		party = obj.party;
-		sale = obj.sale;
-		salesDetail = obj.salesDetail;
-		salesSundry = obj.salesSundry;
+		party = obj.party[0];
+		sale = obj.master[0];
+		salesDetail = obj.detail;
+		salesSundry = obj.sundry;
 		prevDetails = obj.prevDetails;
-
 		this.header;
-		var total = 0;
-		var grandTotal = 0;
-		var itemsCount = 0;
-		SalesPrintPage.partyName.innerText = party.name;
-		SalesPrintPage.partyAddress.innerText = party.address;
-		SalesPrintPage.partyCell.innerText = party.mobile;
-		SalesPrintPage.invoiceNumber.innerText = sale.id;
-		SalesPrintPage.invoiceDate.innerText = sale.date;
+		var totAmount = Number(sale.amount) - Number(sale.discount);
+		var grandAmount = totAmount + Number(sale.taxAmount);
+		var netAmount = Math.round(grandAmount - sale.retAmount);;
 
+		var itemsCount = 0;
+		this.partyName.innerText = party.name;
+		this.partyAddress.innerText = party.address;
+		this.partyCell.innerText = party.mobile;
+		this.invoiceNumber.innerText = sale.id;
+		this.invoiceDate.innerText = sale.date;
+
+		if (obj.printInfo.header)
+		this.title.innerHTML = obj.printInfo.header; 
+		if(!isSale)
+		this.title.innerHTML+="<small>(Purchase)</small>"
+		if (obj.printInfo.specialMessage)
+		this.specialMessage.innerHTML = "<b>" + obj.printInfo.specialMessage + "</b>";
+		if (obj.printInfo.statusText)
+			this.statusText.innerHTML = "<b>" + obj.printInfo.statusText + "</b>";
+
+		this.qrcode.width = this.qrcode.width; //(Re)Update Property
+		if (OPTIONS.printQRcode == 1) {
+			var qrcode = "(" + sale.id + ") (" + netAmount + ")"; //+ "(" + sale.amount + ")" + "(" + sale.discount + ")"  +  "(" + sale.taxAmount + ")" + "(" + sale.returnAmount + ")" ;
+			var qrcodeContainer = document.getElementById("qrcode");
+			qrcodeContainer.innerHTML = "";
+
+			var qrcode = new QRious({
+				element: document.getElementById("qrcode"),
+				backgroundAlpha: 1,
+				foregroundAlpha: 1,
+				level: 'H',
+				padding: 0,
+				size: 180,
+				value: qrcode
+			});
+			//	document.getElementById("qrcode-container").style.display = "block";
+		}
 
 		var tr = document.createElement("TR");
 		var str = "";
 		var i = 0;
 		var j = 0;
 		var totalItemsToPrint = salesDetail.length;
-		var NumberOfItemsPerpage = SETTINGS.linesPerPage; //SalesPrintPage.NumberOfItemsPerpage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
-		var NumberOfItemsWithFooter = 33; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
+		var NumberOfItemsPerpage = OPTIONS.linesPerPage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
+		var NumberOfItemsWithFooter = 30; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
 		var NumberOfItemsWithoutFooter = 46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
 		var pageLength = NumberOfItemsWithoutFooter;
 		var length = 0;
@@ -277,72 +327,97 @@ if (!isset($include_all))
 					row.name = " "
 					row.quantity = " ";
 					row.unitName = " ";
-					row.price = " ";
+					row.overridenPrice = " ";
 					row.printName = "";
 					row.amount = " ";
 					sno = "&nbsp;";
 				} else {
-
 					row = salesDetail[serialnumber];
+
+					if (row.type == 2) {
+						row.printName = '<del>' + row.printName + '</del>';
+						row.amount = -row.amount;
+					}
 					sno = (serialnumber + 1) + ".";
-					total += (row.quantity * row.price);
+					//total+= (row.quantity* row.price); 
 					itemsCount += parseInt(row.quantity);
 					serialnumber++;
 				}
+
+
 				var tr = document.createElement("TR");
 				tr.setAttribute("class", "invoice-item_temp");
 				str = '<td colspan="1" align="center" class="invoice-item">' + sno + '</td>';
 				str += '<td colspan="8" class="invoice-item">' + row.printName + "</td>";
-				str += '<td colspan="2" align="center" class="invoice-item">' + row.quantity + "</td>";
+				str += '<td colspan="2" align="right" class="invoice-item">' + row.quantity + "</td>";
 				str += '<td colspan="2" align="center" class="invoice-item">' + row.unitName + "</td>";
-				str += '<td colspan="3" align="center" class="invoice-item">' + row.price + "</td>";
-				str += '<td colspan="4" class="invoice-item">' + row.amount + "</td>";
+				if (row.overridenPrice > 0)
+					str += '<td colspan="3" align="right" class="invoice-item">' + NumberFormat(row.overridenPrice) + "</td>";
+				else
+					str += '<td colspan="3" align="right" class="invoice-item">' + row.overridenPrice + "</td>";
+				if (row.amount != 0)
+					str += '<td colspan="4" align="right" class="invoice-item">' + NumberFormat(row.amount) + "</td>";
+				else
+					str += '<td colspan="4" align="right" class="invoice-item">' + row.amount + "</td>";
 				tr.innerHTML = str;
-				SalesPrintPage.header.parentNode.insertBefore(tr, SalesPrintPage.footer);
+				this.header.parentNode.insertBefore(tr, this.footer);
 				//document.body.appendChild(tr);
 				tr.setAttribute('style', 'page-break-after:always');
 			}
 		}
 
 		// Total Quantity    
-		SalesPrintPage.itemsCount.innerText = "Total Quantity:  " + itemsCount;
-		SalesPrintPage.total.innerText = "Total Amount: " + total; ///
+		this.itemsCount.innerText = "Total Quantity:  " + itemsCount;
+		this.salesAmount.innerText = "Sales Amt: " + NumberFormat(sale.amount); ///
 
 		//Footer starts Here
 
 		var tax = 0;
 		var discount = 0;
 		salesSundry.forEach(function(s) {
-			if (s.type == 6)
-				discount += parseInt(s.value);
-			else if (s.type == 7)
-				tax += parseInt(s.value);
+			if (s.type == 6) {
+				if (s.percent)
+					discount += parseInt(s.percent);
+			} else if (s.type == 7) {
+				if (s.percent)
+					tax += parseInt(s.percent);
+			}
 		});
 
-		var discountAmount, taxableAmount, netAmount;
-		discountAmount = (discount * total / 100);
-		netAmount = total - discountAmount;
-		taxableAmount = (tax * (netAmount) / 100);
-		grandTotal = total - discountAmount + taxableAmount; // apply tax
-
-
-		SalesPrintPage.discount.innerText = Number(discountAmount).toFixed(2) + " (" + discount + "%)";
-		SalesPrintPage.netAmount.innerText = Number(netAmount).toFixed(2); //netAmount
-		SalesPrintPage.gst.innerText = Number(taxableAmount).toFixed(2) + " (" + tax + "%)";
-
-		SalesPrintPage.grandAmount.innerHTML = "<b>" + Number(grandTotal).toFixed(2) + "</b>";
-		SalesPrintPage.amountInFigures.innerHTML = "<b>Rupees " + numToString(Math.round(grandTotal)) + " Only</b>";
-
+		this.discountPercent.innerText = "Discount";
+		if (Number(sale.discount) > 0) {
+			if (Number(discount) > 0)
+			this.discountPercent.innerText = "Discount(" + discount + "%)";
+			else
+			this.discountPercent.innerText = "Discount(Fixed)";
+		}
+		this.gstPercent.innerText = "Gst";
+		if (Number(sale.taxAmount)) {
+			if (Number(tax) > 0)
+			this.gstPercent.innerText = "Gst(" + tax + "%)";
+			else
+			this.gstPercent.innerText = "Gst(Fixed)";
+		}
+		this.discount.innerText = NumberFormat(sale.discount);
+		this.totAmount.innerText = NumberFormat(totAmount);
+		this.taxAmount.innerText = NumberFormat(sale.taxAmount);
+		this.grandAmount.innerText = NumberFormat(grandAmount);
+		this.retAmount.innerText = NumberFormat(-(sale.retAmount));
+		this.netAmount.innerHTML = "<b>" + NumberFormat(netAmount) + "</b>";
+		var sign = '';
+		if (netAmount < 0)
+			sign = '-';
+			this.amountInFigures.innerHTML = "<b>Rupees " + sign + " (" + numToString(Math.round(Math.abs(netAmount))) + " Only) </b>";
 		this.lastPayment.innerHTML = "";
 		this.lastBalance.innerHTML = "";
 		this.netBalance.innerHTML = "";
 		if (prevDetails && !prevDetails.isCash) {
 			if (prevDetails.newSale) {
 				this.lastPayment.innerHTML = "[Last Payment]<br> " + prevDetails.lastPayment;
-				var lBalance = Math.abs((prevDetails.debit - Math.round(grandTotal)) - prevDetails.credit);
-				var lBalanceSign = (prevDetails.debit - Math.round(grandTotal)) > prevDetails.credit ? " Dr" : " Cr";
+				var lBalance = Math.abs((prevDetails.debit - Math.round(netAmount)) - prevDetails.credit);
+				var lBalanceSign = (prevDetails.debit - Math.round(netAmount)) > prevDetails.credit ? " Dr" : " Cr";
 				this.lastBalance.innerHTML = "[Last Balance]<br> " + lBalance + lBalanceSign;
-				// this.thisBill.innerHTML="[This Bill]<br> "+Math.round(grandTotal);
+				// this.thisBill.innerHTML="[This Bill]<br> "+Math.round(netAmount);
 			}
 			this.netBalance.innerHTML = "[Net Balance]<br> " + prevDetails.netBalance + prevDetails.netBalanceSign;
 		}
@@ -350,10 +425,10 @@ if (!isset($include_all))
 	};
 
 
-	SalesPrintPage.show = function() {
+	SalePurchasePrintPage.show = function() {
 		this.getRoot().style.display = "block";
 	}
-	SalesPrintPage.hide = function() {
+	SalePurchasePrintPage.hide = function() {
 		this.getRoot().style.display = "none";
 	};
 

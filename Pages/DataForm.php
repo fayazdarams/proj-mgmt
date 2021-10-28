@@ -144,35 +144,26 @@
 	}
 
     DataForm.prototype.showProgress=function(){
-		var progress=this.getRoot().querySelector(".progress");
-		//var target=this.getRoot().querySelector(".progress-container");
+		var progress=this.getRoot().querySelector("._progress");
 		 if(!progress){
 			 progress=document.createElement("DIV");
 			 progress.setAttribute("class","_progress");
 			 progress.setAttribute("style","background-color:rgba(0,0,0,0.1); color:#6a6aff; display:flex; justify-content: center;  align-items: center;  font-size:5em; position:absolute; left:0px; top:0px; padding:auto; width:100%; height:100%; margin:auto;");
-			 //var child=document.createElement("DIV");
-			 // child.setAttribute("class","progress-bar progress-bar-striped progress-bar-animated");
-			 // child.setAttribute("style","width: 100%;");
-			 // progress.appendChild(child);
 			 progress.innerHTML='<div><i class="fa fa-spinner fa-pulse"></i></div>';
 			  this.getRoot().appendChild(progress); 
 
+			}
+	
+
 	}
+
 	DataForm.prototype.hideProgress=function(){
 		var progress=this.getRoot().querySelector("._progress");
 		if(progress)
 		   progress.parentNode.removeChild(progress);
 
 	}
-	    //	<div data-id="progress" class="progress">
-	//		<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
-	//							</div>
 
-	  // var target=this.getRoot().querySelector(".progress-container");
-	   //   if(target)
-		     //target.appendChid(progress);
-
-	}
 	DataForm.emptyFunction = function() {};
 
 	DataForm.prototype.addKeyConfigurationFunction = function(keyFunctionality) {
@@ -246,15 +237,16 @@
 				"functionality": overridenKeys[r]
 			});
 		});
-		if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration) {
-			var keyConfiguration = SettingsForm.DATA.keyConfiguration;
+		if (typeof SettingsForm !="undefined" && SettingsForm.DATA && SettingsForm.DATA.keyConfiguration.data) {
+			var keyConfiguration = SettingsForm.DATA.keyConfiguration.data;
 			keyConfiguration.forEach(function(r) {
 				var k = r.key.trim();
-				//  console.log(eventStack.keyCodeToMethod(r.keyCode)+" "+r.key+!(_this[eventStack.keyCodeToMethod(r.keyCode)]));
+
 				if (!keys.includes(k) && !(_this[eventStack.keyCodeToMethod(r.keyCode)]))
 					allKeys.push(r);
 			});
 		}
+
 		if (allKeys.length > 0) {
 			var banner = this.root.querySelector(".shortcut-banner");
 			if (!banner) {

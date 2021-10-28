@@ -287,6 +287,7 @@
 
 				nc.appendChild(newNode);
 				newNode._paint();
+				newNode.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 			} else {
 				var tag = t[0];
 				var count = Number(tag.getAttribute("count"));
@@ -294,6 +295,7 @@
 				tag.setAttribute("count", count);
 				tag._paint();
 				nc._paint();
+				tag.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				// tag.innerHTML=tag.getAttribute("val")+" x "+count;
 
 			}

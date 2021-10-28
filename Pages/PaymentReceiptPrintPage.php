@@ -2,10 +2,10 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ReceiptPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
+<div id="PaymentReceiptPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
 
 	<style type="text/css">
-		.receipt {
+		.receipt { 
 			border-right: 1px solid #c8c8c8;
 			padding-left: 4px;
 		}
@@ -39,7 +39,7 @@ if (!isset($include_all))
 	<table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
 		<tr>
 			<td height="" style="text-align:center;">
-				<strong style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">RECEIPTS</strong>
+				<strong data-id="title" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">RECEIPTS</strong>
 			</td>
 		</tr>
 
@@ -89,24 +89,22 @@ if (!isset($include_all))
 
 
 <script type="text/javascript">
-	var ReceiptPrintPage = new DataForm("ReceiptPrintPage");
+	var PaymentReceiptPrintPage = new DataForm("PaymentReceiptPrintPage");
 
-	ReceiptPrintPage.init = function() {};
+	PaymentReceiptPrintPage.init = function() {};
 
-	ReceiptPrintPage.populate = function(obj) {
+	PaymentReceiptPrintPage.populate = function(obj,isPaymentTable) {
 
-		var party, receipt;
-
-		party = obj.party;
-		receipt = obj.receipt;
-
-
+		 //if()
+		    this.title.innerText=(isPaymentTable?"PAYMENTS":"RECEIPTS");
+		var receipt;
+		receipt = obj.data;
 		this.header;
 		var total = 0;
 
-		ReceiptPrintPage.partyName.innerText = party.printName;
-		ReceiptPrintPage.address.innerText = party.address;
-		ReceiptPrintPage.mobile.innerText = party.mobile;
+		this.partyName.innerText = receipt[0].printName;
+		this.address.innerText = receipt[0].address;
+		this.mobile.innerText = receipt[0].mobile;
 
 		var tr = document.createElement("TR");
 		var str = "";
@@ -121,8 +119,8 @@ if (!isset($include_all))
 			if (index > actualLength - 1) {
 				row = {};
 				row.name = " "
-				row.entryDate = " ";
-				row.receiptDate = " ";
+				row.entryDateDMY = " ";
+				row.transactionDateDMY = " ";
 				row.mode = " ";
 				row.amount = " ";
 				row.remarks = " "
@@ -137,22 +135,22 @@ if (!isset($include_all))
 			var tr = document.createElement("TR");
 			tr.setAttribute("class", "receipt_temp");
 			str = '<td align="center" class="receipt">' + sno + '</td>';
-			str += '<td align="center" class="receipt">' + row.entryDate + "</td>";
-			str += '<td align="center" class="receipt">' + row.receiptDate + "</td>";
+			str += '<td align="center" class="receipt">' + row.entryDateDMY + "</td>";
+			str += '<td align="center" class="receipt">' + row.transactionDateDMY + "</td>";
 			str += '<td align="center" class="receipt">' + row.mode + "</td>";
 			str += '<td align="right" class="receipt">' + row.amount + "</td>";
 			str += '<td cell-padding="10" class="receipt"> &nbsp;&nbsp;' + row.remarks + "</td>";
 			tr.innerHTML = str;
-			ReceiptPrintPage.header.parentNode.insertBefore(tr, ReceiptPrintPage.footer);
+			PaymentReceiptPrintPage.header.parentNode.insertBefore(tr, PaymentReceiptPrintPage.footer);
 		}
-		ReceiptPrintPage.total.innerText = total;
+		PaymentReceiptPrintPage.total.innerText = total;
 	};
 
-	ReceiptPrintPage.show = function() {
+	PaymentReceiptPrintPage.show = function() {
 		this.getRoot().style.display = "block";
 	}
 
-	ReceiptPrintPage.hide = function() {
+	PaymentReceiptPrintPage.hide = function() {
 		this.getRoot().style.display = "none";
 	};
 </script>

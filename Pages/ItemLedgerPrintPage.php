@@ -97,7 +97,7 @@ if (!isset($include_all))
 	ItemLedgerPrintPage.init = function() {};
 
 	ItemLedgerPrintPage.populate = function(obj) {
-		var item = obj.item[0];
+		var item = obj.itemDetails[0];
 		var ledger = obj.itemLedger;
 
 		this.header;
@@ -143,12 +143,7 @@ if (!isset($include_all))
 
 	};
 
-	ItemLedgerPrintPage.modify = function(data) {
-		var item = data.item;
-		var itemLedger = data.itemLedger;
-
-
-	}
+	
 
 	ItemLedgerPrintPage.show = function() {
 		this.getRoot().style.display = "block";

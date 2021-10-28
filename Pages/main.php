@@ -1,6 +1,10 @@
 <?php
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Headers: Range");
+header("Access-Control-Expose-Headers: Cache-Control, Content-Encoding, Content-Range");
 header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
+
 include "../user.php";
 
 $include_all = true;
@@ -62,7 +66,7 @@ $settings = [
 
 // $s=$u->rawQuery("SELECT  * from settings");
 
-if ($s = $u->rawQuery("SELECT  * from settings")) {
+if ($s = $u->rawQuery("SELECT  * from options;")) {
 	while ($row = mysqli_fetch_array($s, MYSQLI_ASSOC)) {
 		$k = $row["optionName"];
 		$settings[$k] = $row["value"];
@@ -92,6 +96,8 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 	<!-- 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/js/tabulator.min.js"></script>
   -->
+  
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
 
 	<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
 
@@ -151,11 +157,16 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		::-webkit-scrollbar-track {
 			width: 6px;
 			background: rgba(200, 200, 200, 0.5);
+			border-left: 1px solid rgba(0, 0, 100, 0.1);
 		}
 
 		::-webkit-scrollbar-thumb {
-			background-color: rgba(50, 50, 150, 0.4);
-			border: 1px solid rgba(0, 0, 100, 0.4);
+		/*	background-color: rgba(80, 80, 150, 0.4);*/
+			background: #d0d0f0;
+   			background-image: linear-gradient(to right,#e0e0ff, #c0c0ff);
+			border: 1px solid rgba(0, 0, 100, 0.1);
+			border-width: 1px 0px 1px 1px;
+			border-radius: 3px 0px 0px 3px;
 		}
 
 		html {
@@ -191,6 +202,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		[id='mainContainer'] > div {    /* MAIN CONTAINER */
 			position:relative;
 		}
+		[draggable='true'] {
+			cursor: move !important;
+		 }
 		.progress {
 			height: 5px;
 			border-radius: 0px;
@@ -270,7 +284,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		.input-group-text {
 			color: #1010A0;
 		}
-
+		.dropdown-item {
+			color: #346aa1;
+		}
 		#sidebar {
 			max-width: 160px;
 			min-width: 160px;
@@ -298,15 +314,16 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			color: #A0A0FF;
 		}
 
+		
 		.tabulator-row {
 			border-bottom: 1px solid rgba(34, 36, 38, .3);
-		}
+		 }
 
 		.tabulator-row .tabulator-cell {
 			border-right: 1px solid rgba(34, 36, 38, .3);
-			padding: 8px 4px;
+			padding: 3px 4px;
+			/* padding: 8px 4px; */
 		}
-
 
 		.tabulator-edit-select-list {
 			border: 1px solid rgba(34, 36, 38, .5);
@@ -319,6 +336,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		.tabulator .tabulator-header {
 			background: #d0d0f0;
 			background-image: linear-gradient(#e2e2fc, #c8c8ff);
+			font-weight: 500;
 			/* Tabulator header   */
 		}
 
@@ -344,7 +362,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 		.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
 			border-bottom-color: #218832;
-			;
+			
 		}
 
 		.tabulator .tabulator-footer {
@@ -383,9 +401,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			border-bottom: 2px solid #8397a7;
 		}
 
-		[data-id='infoTableContainer'] .tabulator-row {
-			height: 20px;
-			min-height: 12px;
+		[data-id='infoTableContainer'] .tabulator-row .tabulator-cell  {
+			/*height: 20px;*/ 
+			padding: 1px 3px;
 			font-size: 0.95em;
 		}
 
@@ -410,7 +428,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 
 
-
+		.strike div {
+			text-decoration: line-through;
+		}
 		/*  AUTOCOMPLETE START */
 		.autocomplete {
 			position: relative;
@@ -426,7 +446,6 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			z-index: 99;
 			width: inherit;
 			/*position the autocomplete items to be the same width as the container:*/
-
 			left: 0;
 			right: 0;
 		}
@@ -451,7 +470,64 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 		/*  AUTOCOMPLETE END */
 
-
+		.bounce {
+            height: 50px;
+            overflow: hidden;
+            position: relative;
+            background: #c4def1fc;
+            color: #333;
+        }
+        
+        .bounce p {
+			font-size:2.2em;
+			color:#36acff;
+			font-weight:800;
+            -moz-transform: translateX(50%);
+            -webkit-transform: translateX(50%);
+            transform: translateX(50%);
+            -moz-animation: bouncing-text 5s linear infinite alternate;
+            -webkit-animation: bouncing-text 5s linear infinite alternate;
+            animation: bouncing-text 10s linear infinite alternate;
+        }
+        
+        @-moz-keyframes bouncing-text {
+            0% {
+                -moz-transform: translateX(50%);
+            }
+            100% {
+                -moz-transform: translateX(-50%);
+            }
+        }
+        
+        @-webkit-keyframes bouncing-text {
+            0% {
+                -webkit-transform: translateX(50%);
+            }
+            100% {
+                -webkit-transform: translateX(-50%);
+            }
+        }
+        
+        @keyframes bouncing-text {
+            0% {
+                -moz-transform: translateX(50%);
+                -webkit-transform: translateX(50%);
+                transform: translateX(100%);
+				text-shadow: 0px 0px 1px white,-7px 3px 5px black;
+				
+            }
+			50%{
+			  
+			}
+            100% {
+                -moz-transform: translateX(-50%);
+                -webkit-transform: translateX(-50%);
+                transform: translateX(-100%);
+				text-shadow:  0px 0px 1px white,7px 3px 5px black;
+				
+            }
+        }
+		
 
 		li[disabled] {
 			color: yellow;
@@ -463,9 +539,14 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 <body class="bg-ligh" style="background-color:#d0d0ff;font-size:<?= $settings["fontSize"] . "em;" ?>">
 
-	<div class="expiration-banner" style="display:<?= $expiryDays > 0 ? "none;" : "block;"; ?>">
-		<i class="fa fw fa-exclamation-triangle"></i> Licence expired
-	</div>
+
+	<div class="expiration-banner mr-3" style="display:<?= $expiryDays > 0 ? "none;" : "block;"; ?>">
+        <i class="fa fw fa-exclamation-triangle"></i> Licence expired
+        <div class="close ml-4">
+        <span id='close' onclick="$(this.parentNode.parentNode).animate({marginTop:-40},500,function(){this.remove()})"><i class="fas fa-times-circle fa-fw"></i></span>
+    	</div>
+    </div>
+
 
 	<?php
 	include "DataForm.php"; //   JS 
@@ -473,11 +554,27 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 	?>
 
 	<script>
-		var SETTINGS = {};
+		var OPTIONS = {};
 		Array.prototype.insert = function(index, item) {
 			this.splice(index, 0, item);
 		};
 
+		Object.getChangedData = function(arr1, arr2) {
+            var res = [];
+            if (Array.isArray(arr1) && Array.isArray(arr2)) {
+                var length = arr1.length;
+                if (arr1.length != arr2.length)
+                    return false;
+                for (var i = 0; i < length; i++) {
+                    if (!Object.equals(arr1[i], arr2[i])) {
+                        res.push(arr1[i]);
+                    }
+                }
+            } else
+                return false;
+
+            return res;
+        }
 		Object.arrayEquals = function(arr1, arr2) {
 			var eq = true;
 			if (Array.isArray(arr1) && Array.isArray(arr2)) {
@@ -521,6 +618,10 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 		}
 
+		Object.clone=function(obj){
+			return JSON.parse(JSON.stringify(obj));
+		}
+
 
 		document.addEventListener("visibilitychange", event => {
 			if (document.visibilityState == "visible") {
@@ -529,15 +630,52 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 				console.log("tab is inactive")
 			}
 		})
-
+var idleTime=0;
 		$(document).ready(function() {
 			showDashboard();
-			//  $("#sidebar ul li").on("mouseup",function(){
-			//   $("#sidebar ul li").attr("class","");
-			//      $(this).attr("class","active");
-			//  });
+			$("#mainProgress")
+			.fadeOut(700,function(){
+				this.remove();
+			});
+			$("#mainWrapper").animate({marginTop:0,opacity:1},800);	
+
+			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
+			$(this).mousemove(function (e) {
+				if(idleTime > 0)
+				showMainScreen();
+				idleTime = 0;
+			});
+			$(this).keydown(function (e) {
+				if(idleTime > 0)
+				showMainScreen();
+				idleTime = 0;
+				//console.log("Keydown");
+				
+			});
 
 		});
+   function showMainScreen(){
+	$("#mainWrapper").animate({marginTop:0,opacity:1},800);	
+	$("#idle")[0].style.display="none";
+   }	
+   function timerIncrement() {
+        idleTime++;
+        if (idleTime > 1) { //  get time blah blah
+			$("#mainWrapper").animate({marginTop:"-100%",opacity:0},800);		
+		  // console.log("gooodddd  mmooo");
+		  $("#idle")[0].style.display="flex";
+		  var greetingsContainer= document.querySelector("#idle p");
+
+				var today = new Date()
+				var curHr = today.getHours()
+				if (curHr < 12) 
+					greetingsContainer.innerHTML='GOOD MORNING..';
+				 else if (curHr < 18) 
+					greetingsContainer.innerHTML='GOOD AFTERNOON..'; 
+				 else 
+				greetingsContainer.innerHTML='GOOD EVENING..';
+        }
+    }		
 
 		Tabulator.prototype.saveScroll = function() {
 			this._vs = this.getVerticalScroll();
@@ -768,13 +906,23 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
               abcd 
             </div>
 -->
-	<div id="mainWrapper" class="wrapper" style="height:100%;">
+<div id="mainProgress" style=" z-index:100; display:flex; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
+    <div  class="progress" style="position:relative; height:20px;width:250px; border-radius:5px;">
+		<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+	</div>
+</div>
+
+<div class="bounce" id="idle" style="z-index:100; display:none; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
+   <p> ------- IDLE  ------- </p>
+</div>
+
+	<div id="mainWrapper" class="wrapper" style="opacity:0;margin-top:-100%; height:100%;">
 
 		<?php if ($settings["menuPosition"] == 0)
 			include "sidebar.php";
 		?>
 		<section id="mainContainer" class="" style="width:100%;overflow:hidden; height: calc(100% - (0px));">
-			<?php include "dash.php"; ?>
+			<?php include "Dashboard.php"; ?>
 		</section>
 		<?php if ($settings["menuPosition"] == 1)
 			include "sidebar.php";
@@ -804,13 +952,124 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			PaymentSingleEntryTable = null,
 			AccountLedger = null,
 			ItemLedger = null,
-			Transactions = null
+			Transactions = null,
+			ItemPromotion = null,
+			ItemPromotionTable = null,
+			GroupPromotion = null,
+			GroupPromotionTable = null,
+			ReceiptPromotion = null,
+			ReceiptPromotionTable = null
 
 		;
 	</script>
 
 	<div id="hiddenContainer" style="display:none;">
-		<?php
+<?php
+			//// MAPS
+			$purchaseTableMap=[
+				"%FormName%"=>"PurchaseTable",
+				"%Title%"=>"Purchase",
+				"%NewButtonText%"=>"New Parchase",
+				"%NewButtonClick%"=>"showPurchaseForm()",
+				"%NewButtonDisabled%"=> $expiryDays < -10 ? 'disabled="true"' : "",
+				"%TabRef%"=>"SideBar.purchase", 
+				 "%RowEnter%"=>"showPurchaseForm",
+				 "%ListCaseName%"=>"getpurchaselist"
+			  ];
+			  $salesTableMap=[
+				"%FormName%" => "SalesTable",
+				"%Title%"	=>	"Sales",
+				"%NewButtonText%"	=>	"New Sale",
+				"%NewButtonClick%"	=>	"showSalesForm()",
+				"%NewButtonDisabled%"=> $expiryDays < -15 ? 'disabled="true"' : "",
+				"%TabRef%"		=>	"SideBar.sales", 
+				 "%RowEnter%"	=>	"showSalesForm",
+				 "%ListCaseName%" =>	"getsaleslist"
+			  ];
+			  $paymentTableMap=[
+				"%FormName%"=>"PaymentSingleEntryTable",
+				"%Title%"=>"Payments",
+				"%NewButtonText%"=>"New Payment",
+				"%NewButtonClick%"=>"showPaymentSingleEntryForm()",
+				"%NewButtonDisabled%"=> $expiryDays < 0 ? 'disabled="true"' : "",
+				"%TabRef%"=>"SideBar.payment", 
+				 "%RowEnter%"=>"showPaymentSingleEntryForm",
+				 "%GetCase%"=>"getpayment",
+				 "%IsPaymentTable%"=> true
+			  ];
+			  $receiptTableMap=[
+				"%FormName%"=>"ReceiptSingleEntryTable",
+				"%Title%"=>"Receipts",
+				"%NewButtonText%"=>"New Receipt",
+				"%NewButtonClick%"=>"showReceiptSingleEntryForm()",
+				"%NewButtonDisabled%"=> $expiryDays < -5 ? 'disabled="true"' : "",
+				"%TabRef%"=>"SideBar.receipt",
+				 "%RowEnter%"=>"showReceiptSingleEntryForm",
+				 "%GetCase%"=>"getreceipt",
+				 "%IsPaymentTable%"=> false
+			  ];
+
+			  $paymentFormMap=[
+				"%FormName%"=>"PaymentSingleEntryForm",
+				"%NewFormTitle%"=>"New Payment Voucher",
+				"%EditFormTitle%"=>"Edit Payment Voucher",
+				"%GetCase%"=>"getpayment",
+				"%SaveCase%" => "savepayment",
+				"%DeleteCase%"=> "deletepayment",
+				"%TabRef%"=>"SideBar.payment",
+				 "%UpdateCase%"=>"updatepayment",
+				 "%ExcludeShortcut%" => "new payment",
+				 "%IsPaymentForm%" => "true"
+			  ];
+			  $receiptFormMap=[
+				"%FormName%"=>"ReceiptSingleEntryForm",
+				"%NewFormTitle%"=>"New Receipt Voucher",
+				"%EditFormTitle%"=>"Edit Receipt Voucher",
+				"%GetCase%"=>"getreceipt",
+				"%SaveCase%" => "savereceipt",
+				"%DeleteCase%"=> "deletereceipt",
+				"%TabRef%"=>"SideBar.receipt",
+				 "%UpdateCase%"=>"updatereceipt",
+				 "%ExcludeShortcut%" => "new receipt",
+				 "%IsPaymentForm%" => "false"
+			  ];
+
+			  $saleFormMap=[
+				"%FormName%"=>"SalesForm",
+				"%NewFormTitle%"=>"NEW SALES VOUCHER",
+				"%EditFormTitle%"=>"UPDATE SALES VOUCHER",  //
+				"%NewDetailsCase%" => "getnewsaledetails",
+				"%GetCase%"=>"getsale",
+				"%SaveCase%" => "savesale",
+				"%DeleteCase%"=> "deletesale",
+				"%TabRef%"=>"SideBar.sales",
+				 "%UpdateCase%"=>"updatesale",
+				 "%ExcludeShortcut%" => "new sale",
+				 "%TransferCase%" => "transfersale",
+				 "%IsSaleForm%" => "true"
+			  ];
+			  $purchaseFormMap=[
+				"%FormName%"=>"PurchaseForm",
+				"%NewFormTitle%"=>"NEW PURCHASE VOUCHER",
+				"%EditFormTitle%"=>"UPDATE PURCHASE VOUCHER",  //
+				"%NewDetailsCase%" => "getnewpurchasedetails",
+				"%GetCase%"=>"getpurchase",
+				"%SaveCase%" => "savepurchase",
+				"%DeleteCase%"=> "deletepurchase",
+				"%TabRef%"=>"SideBar.purchase",
+				 "%UpdateCase%"=>"updatepurchase",
+				 "%ExcludeShortcut%" => "new purchase",
+				 "%TransferCase%" => "transferpurchase",
+				 "%IsSaleForm%" => "false"
+			  ];
+
+         function getFile($path,$arr){
+			$content =file_get_contents($path);
+		    $content= str_replace(array_keys($arr),array_values($arr),$content);
+			return eval('?>' . $content . '<?php ');
+		 }
+		
+		 
 
 		if ($role & (1))
 			include "AccountForm.php";
@@ -821,44 +1080,69 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		if ($role & (1 << 3))
 			include "ItemsTable.php";
 		if ($role & (1 << 4))
-			include "SalesForm.php";
+		echo getFile("SalePurchaseForm.php",$GLOBALS["saleFormMap"]);
+		//include "SalesForm.php";
 		if ($role & (1 << 5))
-			include "SalesTable.php";
+		echo getFile("SalePurchaseTable.php",$GLOBALS["salesTableMap"]);
+		   // echo getSaleTable();
+			//include "SalesTable.php";
 
-		include "ItemPromotion.php";
-		include "ItemPromotionTable.php";
-		include "ReceiptPromotionTable.php";
-		include "ReceiptPromotion.php";
+	//	include "ItemPromotion.php";
+	//	include "ItemPromotionTable.php";
+	//	include "ReceiptPromotionTable.php";
+	//	include "ReceiptPromotion.php";
 
 
 		if ($role & (1 << 6))
-			include "PurchaseForm.php";
+		echo getFile("SalePurchaseForm.php",$GLOBALS["purchaseFormMap"]);
+			//include "PurchaseForm.php";
 		if ($role & (1 << 7))
-			include "PurchaseTable.php";
+		   echo getFile("SalePurchaseTable.php",$GLOBALS["purchaseTableMap"]);
+		//	echo getPurchaseTable();
+			//include "PurchaseTable.php";
 
 		if ($role & (1 << 8))
-			include "receiptSingleEntryForm.php";
-		if ($role & (1 << 9))
-			include "receiptSingleEntryTable.php";
+		echo  getFile("PaymentReceiptForm.php",$GLOBALS["receiptFormMap"]);
+			//include "receiptSingleEntryForm.php";
+		if ($role & (1 << 9)) 
+		   echo  getFile("PaymentReceiptTable.php",$GLOBALS["receiptTableMap"]);
+			//echo getReceiptTable();
+		//	include "receiptSingleEntryTable.php";
 
 		if ($role & (1 << 10))
-			include "paymentSingleEntryForm.php";
+		echo  getFile("PaymentReceiptForm.php",$GLOBALS["paymentFormMap"]);
+		//	include "paymentSingleEntryForm.php";
 		if ($role & (1 << 11))
-			include "paymentSingleEntryTable.php";
-
+		echo  getFile("PaymentReceiptTable.php",$GLOBALS["paymentTableMap"]);
+		//	echo getPaymentTable();
+		//	include "paymentSingleEntryTable.php";
+		
 		if ($role & (1 << 12))
 			include "AccountLedger.php";
 		if ($role & (1 << 13))
 			include "ItemLedger.php";
 		if ($role & (1 << 14))
 			include "Transactions.php";
+			if ($role & (1 << 15))
+			include "ItemPromotionTable.php";
+		
+		//	if ($role & (1 << 16))
+			include "ItemPromotion.php";
+		//if ($role & (1 << 17))
+			include "GroupPromotionTable.php";
+		//if ($role & (1 << 18))
+			include "GroupPromotion.php";
+		//if ($role & (1 << 19))
+			include "ReceiptPromotionTable.php";
+	//	if ($role & (1 << 20))
+			include "ReceiptPromotion.php";
 
 
 		include "SettingsForm.php";
-		include "SalesPrintPage.php";
+		include "SalePurchasePrintPage.php";
 
-		include "PaymentPrintPage.php";
-		include "ReceiptPrintPage.php";
+		//include "PaymentPrintPage.php";
+		include "PaymentReceiptPrintPage.php"; 
 		include "AccountLedgerPrintPage.php";
 		include "ItemLedgerPrintPage.php";
 		?>
@@ -908,8 +1192,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 									captureEvent(e);
 									return;
 								}
-							} else if (!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
-								dataForm = element._getForm();
+							} 
+							//else if (!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
+							//	dataForm = element._getForm();
 							else
 								return;
 
@@ -1156,10 +1441,7 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 		Dashboard.refresh();
 
-		ItemPromotion.init();
-		ItemPromotionTable.init();
-		ReceiptPromotion.init();
-		ReceiptPromotionTable.init();
+	
 
 
 		if (SalesForm)
@@ -1186,43 +1468,85 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 		if (Transactions)
 			Transactions.init();
 
+
+			if (ItemPromotion)
+			ItemPromotion.init();
+		if (ItemPromotionTable)
+			ItemPromotionTable.init();
+		if (GroupPromotion)
+			GroupPromotion.init();
+		//if (GroupPromotionTable)
+//			GroupPromotionTable.init();
+		if (ReceiptPromotion)
+			ReceiptPromotion.init();
+		if (ReceiptPromotionTable)
+			ReceiptPromotionTable.init();
+
+
 		SettingsForm.init();
-		SalesPrintPage.init();
+		SalePurchasePrintPage.init();
 
 		SideBar.init();
 		///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
 		//eventStack.saveState();
 		////////////////////////////////////////////////////////////////////////////////////////
-		// PROMOS START
-		function showItemPromotion() {
+		
+			// PROMOS START
+			function showItemPromotion(obj) {
+			eventStack.saveState();
 			clearMainContainer();
 			mainContainer.appendChild(ItemPromotion.getRoot());
-			ItemPromotion.newPromo();
-
+			if (obj)
+				ItemPromotion.editPromo(obj);
+			else
+				ItemPromotion.newPromo();
 		}
 
 		function showItemPromotionTable() {
+			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ItemPromotionTable);
+			mainContainer.appendChild(ItemPromotionTable.getRoot());
 			ItemPromotionTable.refresh();
 
 		}
 
-		function showReceiptPromotion() {
+
+		function showGroupPromotion(obj) {
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(GroupPromotion.getRoot());
+			if (obj)
+				GroupPromotion.editPromo(obj);
+			else
+				GroupPromotion.newPromo();
+		}
+
+		function showGroupPromotionTable() {
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(GroupPromotionTable.getRoot());
+			GroupPromotionTable.refresh();
+		}
+
+		function showReceiptPromotion(obj) {
+			eventStack.saveState();
 			clearMainContainer();
 			mainContainer.appendChild(ReceiptPromotion.getRoot());
-			ReceiptPromotion.newPromo();
-			// ReceiptPromotionTable.refresh();  
-
+			if (obj)
+				ReceiptPromotion.editPromo(obj);
+			else
+				ReceiptPromotion.newPromo();
 		}
 
 		function showReceiptPromotionTable() {
+			eventStack.saveState();
 			clearMainContainer();
 			mainContainer.appendChild(ReceiptPromotionTable.getRoot());
 			ReceiptPromotionTable.refresh();
 
 
 		}
+		
 		//PROMOS END
 
 		function showSalesTable() {
@@ -1244,9 +1568,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			clearMainContainer();
 			mainContainer.appendChild(SalesForm.getRoot());
 			if (obj)
-				SalesForm.editSale(obj);
+				SalesForm.edit(obj);
 			else
-				SalesForm.newSale();
+				SalesForm.new();
 			SideBar.selectTab(SalesForm.tabRef);
 		}
 
@@ -1267,9 +1591,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			clearMainContainer();
 			mainContainer.appendChild(PurchaseForm.getRoot());
 			if (obj)
-				PurchaseForm.editPurchase(obj);
+				PurchaseForm.edit(obj);
 			else
-				PurchaseForm.newPurchase();
+				PurchaseForm.new();
 			SideBar.selectTab(PurchaseForm.tabRef);
 
 		}
@@ -1293,9 +1617,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			clearMainContainer();
 			mainContainer.appendChild(ReceiptSingleEntryForm.getRoot());
 			if (obj)
-				ReceiptSingleEntryForm.editReceipt(obj);
+				ReceiptSingleEntryForm.edit(obj);
 			else
-				ReceiptSingleEntryForm.newReceipt();
+				ReceiptSingleEntryForm.new();
 			SideBar.selectTab(ReceiptSingleEntryForm.tabRef);
 		}
 
@@ -1318,9 +1642,9 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 			clearMainContainer();
 			mainContainer.appendChild(PaymentSingleEntryForm.getRoot());
 			if (obj)
-				PaymentSingleEntryForm.editPayment(obj);
+				PaymentSingleEntryForm.edit(obj);
 			else
-				PaymentSingleEntryForm.newPayment();
+				PaymentSingleEntryForm.new();
 			SideBar.selectTab(PaymentSingleEntryForm.tabRef);
 		}
 
@@ -1431,23 +1755,21 @@ if ($s = $u->rawQuery("SELECT  * from settings")) {
 
 		}
 
-		function showSalesPrintPage(data) {
-
-
-			SalesPrintPage.populate(data);
-			printPage(SalesPrintPage);
+		function showSalePurchasePrintPage(data,isSale) {
+			SalePurchasePrintPage.populate(data,isSale);
+			printPage(SalePurchasePrintPage);
 		}
 
-		function showPaymentPrintPage(data) {
-			PaymentPrintPage.populate(data);
-			printPage(PaymentPrintPage);
+		function showPaymentReceiptPrintPage(data,isPaymentTable) {
+			PaymentReceiptPrintPage.populate(data,isPaymentTable);
+			printPage(PaymentReceiptPrintPage);
 		}
-
+/*
 		function showReceiptPrintPage(data) {
 			ReceiptPrintPage.populate(data);
 			printPage(ReceiptPrintPage);
 		}
-
+*/
 
 		// AccountLedgerPrintPage
 		function showAccountLedgerPrintPage(data) {

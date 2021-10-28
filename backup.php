@@ -129,7 +129,7 @@ if ($con) {
 											$clientmessage = 'Insert Failed.error: ' . mysqli_error($con);
 											$error++;
 										} else {
-											$q = "select value from settings where lower(optionName)='backuphistory' and value >= 0";
+											$q = "select value from options where lower(optionName)='backuphistory' and value >= 0";
 
 											if ($rlt = mysqli_query($con, $q)) {
 												if (($count = mysqli_num_rows($rlt)) > 0) {

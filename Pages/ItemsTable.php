@@ -22,14 +22,11 @@ if (!isset($include_all))
 
 		<div id="allItemsTableContainer" tab-index="0" class="" style="">
 		</div>
+	</div>
+</div>
 
 
-
-
-
-
-
-		<script>
+<script>
 			var ItemsTable = new DataForm("ItemsTable");
 
 
@@ -44,21 +41,10 @@ if (!isset($include_all))
 				});
 			}
 
-
-
 			ItemsTable.init = function() {
 				this.tabRef = SideBar.items;
 				ItemsTable.table = new Tabulator("#allItemsTableContainer", {
-					//ajaxURL:"../functions.php?action=getallitems",
-					// height:120, // set height of table to enable virtual DOM
-					// data:tabledata, //load initial data into table
-					//  layout:"fitData", //fit columns to width of table (optional)
 					layout: "fitColumns", //fit columns to width of table
-					//responsiveLayout:"hide",  //hide columns that dont fit on the table
-					// tooltips:true,            //show tool tips on cells
-					//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-					// history:true,             //allow undo and redo actions on the table
-					// pagination:"local",       //paginate the data
 					paginationSize: 10, //allow 7 rows per page of data
 					height: 490,
 					placeholder: "No Data!..",
@@ -86,7 +72,7 @@ if (!isset($include_all))
 							field: "unitId",
 							sorter: "string",
 							formatter: function(cell, formatterParams, onRendered) {
-								// console.log(cell._cell.row.data.id);
+
 								var unit = cell._cell.row.data.unitId;
 								if (unit == 1)
 									unit = "PCs";
@@ -105,7 +91,7 @@ if (!isset($include_all))
 							title: "Action",
 							field: "id",
 							formatter: function(cell, formatterParams, onRendered) {
-								//  console.log(cell);
+
 								var p = document.createElement("hr");
 								return ItemsTable.getActionField(cell, formatterParams, onRendered);
 								// var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
@@ -137,14 +123,14 @@ if (!isset($include_all))
 				edit.setAttribute("title", "View/Edit");
 				del.setAttribute("title", "Delete");
 				edit.onclick = function() {
-					// console.log(cell);
+
 					eventStack.saveState();
 					showItem(cell._cell.row.data);
 				};
 				del.onclick = function() {
-					// console.log(cell);
+
 					if (confirm("Delete item?")) {
-						ItemsTable.deleteItem(cell._cell.row.data);
+						ItemsTable.deleteItem(cell.getRow().getData().id);
 						this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
 					}
 				};
@@ -157,30 +143,32 @@ if (!isset($include_all))
 			};
 			ItemsTable.refresh = function(callback) {
 				ItemsTable.showShortcutBanner();
-				this.table.setData("../functions.php?action=getallitems")
-					.then(function(e) {
-						if (callback)
-							callback();
-						else
-							ItemsTable.focus();
+
+				this.sendJSON("../functions.php?action=getitemdetails", {})
+					.then(function(response) {
+						if (response.status) {
+							ItemsTable.table.setData(response.itemDetails);
+							if (callback)
+								callback();
+							else
+								ItemsTable.focus();
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							ItemsTable.showError(response.message);
+					}).catch(function(e) {
+						alert(e)
 					});
 			};
-			ItemsTable.deleteItem = function(row) {
-
-				var xhttp = new XMLHttpRequest();
-				xhttp.onreadystatechange = function() {
-					if (this.readyState == 4 && this.status == 200) {
-						var obj = JSON.parse(this.responseText);
-						if (obj.success)
-							ItemsTable.table.deleteRow(row.id);
-					};
-				}
-				xhttp.open("GET", "../functions.php?action=deleteitem&id=" + row.id, true);
-				xhttp.send();
+			ItemsTable.deleteItem = function(id) {
+				console.log("id=", id);
+				this.sendJSON("../functions.php?action=deleteitem&id=" + id, {})
+					.then(function(response) {
+						if (response.status) {
+							ItemsTable.table.deleteRow(id);
+							ItemsTable.showSuccess(response.message);
+						} else
+							ItemsTable.showError(response.message);
+					});
 
 			};
 		</script>
-
-
-	</div>
-</div>

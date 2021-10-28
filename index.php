@@ -456,18 +456,18 @@ $u->clearCookies();
 							data: this.getDataFieldsAsObject()
 						};
 						NewUserForm.sendJSON("functions.php?action=newuser", obj)
-							.then(function(res) {
-								// console.log(res);
-								if (res.success) {
+							.then(function(response) {
+								
+								if (response.status) {
 
-									NewUserForm.showSuccess(res.message);
+									NewUserForm.showSuccess(response.message);
 									// alert ("Your demo ends on ---------");
 									// window.location="../index.php";
 									window.location = "index.php";
 									//SettingsForm.showSuccess("Password updated Successfully");
 
 								} else
-									NewUserForm.showError(res.message);
+									NewUserForm.showError(response.message);
 
 							})
 							.catch(function(e) {
@@ -499,8 +499,8 @@ $u->clearCookies();
 					ForgotPassword.requestPin = function() {
 						ForgotPassword.sendJSON("functions.php?action=forgotpassword", ForgotPassword.getDataFieldsAsObject())
 							.then(function(response) {
-								// console.log(response);
-								if (response.success) {
+								
+								if (response.status) {
 									ForgotPassword.pn.value = response.pn;
 									ForgotPassword.usernameEnc.value = response.un;
 									ForgotPassword.showInfo(response.message);
@@ -521,8 +521,8 @@ $u->clearCookies();
 					ForgotPassword.verifyPin = function() {
 						ForgotPassword.sendJSON("functions.php?action=verifypin", ForgotPassword.getDataFieldsAsObject())
 							.then(function(response) {
-								// console.log(response);
-								if (response.success) {
+								
+								if (response.status) {
 									//  ForgotPassword.pn.value=response.pn;
 									//  ForgotPassword.usernameEnc.value=response.un;
 									// ForgotPassword.showInfo(response.message);
@@ -546,8 +546,8 @@ $u->clearCookies();
 					ForgotPassword.resetPassword = function() {
 						ForgotPassword.sendJSON("functions.php?action=resetpassword", ForgotPassword.getDataFieldsAsObject())
 							.then(function(response) {
-								// console.log(response);
-								if (response.success) {
+								
+								if (response.status) {
 									ForgotPassword.showInfo(response.message);
 									ForgotPassword.next._hide();
 									setTimeout(() => {
