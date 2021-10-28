@@ -28,10 +28,10 @@ if ( $res= $this->rawQuery("SELECT * from auth WHERE userId='".$u."' AND value='
 //$ex=;
 $expiryDays = null;
 $authData = $u->getAuthData();
-if (!$authData) {   /// Couldn't get data from cookies
+ if(!$authData){   /// Couldn't get data from cookies
 	header("Location: ../index.php");
 	exit();
-}
+ }
 $days = strtotime($authData["validUpTo"]) - time();
 $days = $days / (60 * 60 * 24);
 $expiryDays = $days;
@@ -64,7 +64,7 @@ $options = [
 	"cashHistory"   	=>  -1  //Never Delete Cash History
 ];
 
-// $s=$u->rawQuery("SELECT  * from settings");
+// $s=$u->rawQuery("SELECT  * from options");
 
 if ($s = $u->rawQuery("SELECT  * from options;")) {
 	while ($row = mysqli_fetch_array($s, MYSQLI_ASSOC)) {
@@ -99,8 +99,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
   
   <script src="https://apis.google.com/js/platform.js" async defer></script>
 
-	<script src="https://apis.google.com/js/platform.js" async defer></script>
-
 	<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
 
 
@@ -118,12 +116,12 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<!--
+  	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!--
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
 
-	<link rel="stylesheet" href="style.css?a=2">
+  <link rel="stylesheet" href="style.css?a=2">
 
 
 
@@ -181,32 +179,28 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			flex-flow: column;
 			display: flex;
 		}
-
+		
 		.strip .tag {
-			cursor: default;
+			cursor:default;
 			position: relative;
 			z-index: 2;
 			margin-bottom: -2px;
 			display: inline-block;
 			border-bottom: 3px solid #007bff;
 			/*font-weight: bold; */
-
+			
 			font-size: 1.2em;
 		}
-
-		.strip>.tag:hover {
+		.strip > .tag:hover {
 			border-bottom: 3px solid #5bBf00;
-			transition: all 0.8s;
+			transition: all 0.8s;	
 		}
-
 		.strip .content {
-			border-top: 1px solid #1da8bf;
-			color: #606060;
+   		 border-top: 1px solid #1da8bf;
+   		 color: #606060;
 		}
-
-		[id='mainContainer']>div {
-			/* MAIN CONTAINER */
-			position: relative;
+		[id='mainContainer'] > div {    /* MAIN CONTAINER */
+			position:relative;
 		}
 		[draggable='true'] {
 			cursor: move !important;
@@ -215,9 +209,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			height: 5px;
 			border-radius: 0px;
 			position: absolute;
-			left: 0px;
-			top: 0px;
-			width: 100%;
+    		left: 0px;
+    		top: 0px;
+    		width: 100%;
 		}
 
 
@@ -229,7 +223,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			flex-direction: row;
 			align-items: flex-start;
 			cursor: default;
-			box-shadow: 0px 1px 5px rgba(0, 0, 255, 0.2);
+			box-shadow:0px 1px 5px rgba(0, 0, 255,0.2);
 		}
 
 		.balance-banner {
@@ -420,21 +414,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			font-size: 0.95em;
 		}
 
-
-		[data-id='promoTableContainer'] .tabulator-row {
-			height: 25px;
-			min-height: 12px;
-			font-size: 0.95em;
-		}
-
-		[data-id='promoTableContainer'] .tabulator-col {
-			margin: 0px 0;
-			padding-top: 0px;
-			height: 45px;
-			font-size: 0.95em;
-		}
-
-		s fieldset {
+		fieldset {
 			border: 1px solid #a0a0F0;
 			border-radius: 5px;
 			/*background-color: #f9f9FF;  */
@@ -568,7 +548,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
     </div>
 
 
-
 	<?php
 	include "DataForm.php"; //   JS 
 	include "Editors.php"; //   JS 
@@ -637,7 +616,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			}
 			return rval;
 
-
 		}
 
 		Object.clone=function(obj){
@@ -698,36 +676,6 @@ var idleTime=0;
 				greetingsContainer.innerHTML='GOOD EVENING..';
         }
     }		
-
-		function showMainScreen() {
-			$("#mainWrapper").animate({
-				marginTop: 0,
-				opacity: 1
-			}, 800);
-			$("#idle")[0].style.display = "none";
-		}
-
-		function timerIncrement() {
-			idleTime++;
-			if (idleTime > 1) { //  get time blah blah
-				$("#mainWrapper").animate({
-					marginTop: "-100%",
-					opacity: 0
-				}, 800);
-				// console.log("gooodddd  mmooo");
-				$("#idle")[0].style.display = "flex";
-				var greetingsContainer = document.querySelector("#idle p");
-
-				var today = new Date()
-				var curHr = today.getHours()
-				if (curHr < 12)
-					greetingsContainer.innerHTML = 'GOOD MORNING..';
-				else if (curHr < 18)
-					greetingsContainer.innerHTML = 'GOOD AFTERNOON..';
-				else
-					greetingsContainer.innerHTML = 'GOOD EVENING..';
-			}
-		}
 
 		Tabulator.prototype.saveScroll = function() {
 			this._vs = this.getVerticalScroll();
@@ -970,12 +918,6 @@ var idleTime=0;
 
 	<div id="mainWrapper" class="wrapper" style="opacity:0;margin-top:-100%; height:100%;">
 
-	<div class="bounce" id="idle" style="z-index:100; display:none; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
-		<p> ------- IDLE ------- </p>
-	</div>
-
-	<div id="mainWrapper" class="wrapper" style="opacity:0;margin-top:-100%; height:100%;">
-
 		<?php if ($options["menuPosition"] == 0)
 			include "sidebar.php";
 		?>
@@ -1011,12 +953,14 @@ var idleTime=0;
 			AccountLedger = null,
 			ItemLedger = null,
 			Transactions = null,
-			ItemPromotion = null,
-			ItemPromotionTable = null,
-			GroupPromotion = null,
-			GroupPromotionTable = null,
-			ReceiptPromotion = null,
-			ReceiptPromotionTable = null
+			PromotionItem = null,
+			PromotionItemTable = null,
+			PromotionGroupItems = null,
+			PromotionGroupItemsTable = null,
+			PromotionGroup = null,
+			PromotionGroupTable = null,
+			PromotionReceipt = null,
+			PromotionReceiptTable = null
 
 		;
 	</script>
@@ -1525,6 +1469,7 @@ var idleTime=0;
 			ItemLedger.init();
 		if (Transactions)
 			Transactions.init();
+			
 		if (PromotionItem)
 			PromotionItem.init();
 		if (PromotionItemTable)
@@ -1543,37 +1488,9 @@ var idleTime=0;
 			PromotionReceiptTable.init();
 
 
-		PromotionItem.init();
-		PromotionItemTable.init();
-		PromotionGroupItems.init();
-		PromotionGroupItemsTable.init();
-		PromotionGroup.init();
-		PromotionGroupTable.init();
-		PromotionReceipt.init();
-		PromotionReceiptTable.init();
+		
 
-
-
-
-
-
-
-
-
-			if (ItemPromotion)
-			ItemPromotion.init();
-		if (ItemPromotionTable)
-			ItemPromotionTable.init();
-		if (GroupPromotion)
-			GroupPromotion.init();
-		//if (GroupPromotionTable)
-//			GroupPromotionTable.init();
-		if (ReceiptPromotion)
-			ReceiptPromotion.init();
-		if (ReceiptPromotionTable)
-			ReceiptPromotionTable.init();
-
-
+			
 		SettingsForm.init();
 		SalePurchasePrintPage.init();
 
@@ -1599,15 +1516,6 @@ var idleTime=0;
 			mainContainer.appendChild(ItemPromotionTable.getRoot());
 			ItemPromotionTable.refresh();
 
-
-		function showPromotionGroup(obj) {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionGroup.getRoot());
-			if (obj)
-				PromotionGroup.editPromo(obj);
-			else
-				PromotionGroup.newPromo();
 		}
 
 
@@ -1641,8 +1549,8 @@ var idleTime=0;
 		function showReceiptPromotionTable() {
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(PromotionReceiptTable.getRoot());
-			PromotionReceiptTable.refresh();
+			mainContainer.appendChild(ReceiptPromotionTable.getRoot());
+			ReceiptPromotionTable.refresh();
 
 
 		}
@@ -1925,7 +1833,7 @@ return;
 					a: 1
 				})
 				.then(function(response) {
-					if (response.message)
+					if (response.status)
 						window.location = response.redirect;
 					else
 						location.reload();
