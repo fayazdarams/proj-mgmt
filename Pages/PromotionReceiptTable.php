@@ -153,7 +153,7 @@ if (!isset($include_all))
 			};
 			PromotionReceiptTable.refresh = function(callback) {
 				PromotionReceiptTable.showShortcutBanner();
-				this.sendJSON("../functions.php?action=getreceiptpromotions", {})
+				this.sendJSON("../functions.php?action=getreceiptpromo", {})
 					.then(function(response) {
 						if (response.status) {
 							PromotionReceiptTable.table.setData(response.data);

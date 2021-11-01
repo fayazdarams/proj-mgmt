@@ -178,6 +178,28 @@ if (isset($_REQUEST["action"])) {
 		case "saveitempromo":
 			$data = $_REQUEST['data'];
 			save($u, $data, "item promotion", "item_promotion");
+
+			break;
+
+
+		case "savegroupitems":
+
+			if (isset($_POST['group']) && isset($_POST['groupItems'])) {
+				$group = json_decode($_POST['group']);
+				$groupItems = json_decode($_POST['groupItems']);
+				$getgroupId = "SELECT ( IFNULL(MAX(id),0) + 1  ) id from Groups;";
+				$groupid = $u->queryObject($getgroupId);
+				if (is_array($groupid)) {
+					$group->id = $groupid[0]->id;
+					saveGroupItems($u, $group, $groupItems);
+				} else {
+					$response["message"] = "Query for group Failed! Error: " . $u->errno();
+					echo json_encode($response);
+				}
+			} else {
+				$response["message"] = "Invalid Parameters";
+				echo json_encode($response);
+			}
 			break;
 
 		case "savegrouppromo":
@@ -230,6 +252,19 @@ if (isset($_REQUEST["action"])) {
 		case "updateitempromo":
 			$data = $_REQUEST['data'];
 			update($u, $data, "item promotion", "item_promotion");
+			break;
+
+
+		case "updategroupitems":
+			if (isset($_POST['groupId']) && isset($_POST['groupItems']) && isset($_POST['groupItemsDeleted'])) {
+				$groupId = json_decode($_POST['groupId']);
+				$groupItems = json_decode($_POST['groupItems']);
+				$groupItemsDeleted = json_decode($_POST['groupItemsDeleted']);
+				updateGroupItems($u, $groupId, $groupItems, $groupItemsDeleted);
+			} else {
+				$response["message"] = "Invalid Parameters";
+				echo json_encode($response);
+			}
 			break;
 
 		case "updategrouppromo":
@@ -299,6 +334,10 @@ if (isset($_REQUEST["action"])) {
 
 		case "deleteitempromo":
 			delete($u, $_REQUEST['id'], "item promotion", "item_promotion");
+			break;
+
+		case "deletegroupitems":
+			delete($u, $_REQUEST['id'], "group", "group_Items");
 			break;
 
 		case "deletegrouppromo":
@@ -403,20 +442,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-		case "getgrouplistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
-			$response["values"] = [];
-			$getItem = "SELECT  a.id,a.name FROM groups a, group_items b
-					where a.id=b.groupId and a.name LIKE  '%$_REQUEST[key]%' ORDER BY a.name LIMIT 10;";
-			$data = $u->queryObject($getItem);
-			if (is_array($data)) {
-				$response["status"] = true;
-				$response["values"] = $data;
-			} else
-				$response["message"] = "Query for groups Failed! Error: " . $u->errno();
-			echo json_encode($response);
-			break;
-
-		case "getitempromotions":
+		case "getitempromo":
 			$getItemPromotion = "SELECT a.*
 			,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 			,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
@@ -449,8 +475,91 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
+		case "getgrouplistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
+			$response["values"] = [];
+			$getItem = "SELECT  a.id,a.name FROM groups a, group_items b
+						where a.id=b.groupId and a.name LIKE  '%$_REQUEST[key]%' ORDER BY a.name LIMIT 10;";
+			$data = $u->queryObject($getItem);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["values"] = $data;
+			} else
+				$response["message"] = "Query for groups Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
 
-		case "getgrouppromotions":
+		case "getgroupitemslist":
+			$getgroupitemsList = "SELECT 
+			groups.id
+			,groups.name groupName
+			,group_items.itemid
+			,items.name as itemName
+			,group_items.serialNumber,group_items.threshQuantity
+			,case when group_items.validFrom is NULL then '' else DATE_FORMAT(group_items.validFrom, '%d-%b-%Y') end as 'validFromDMY'
+			,case when group_items.validTo is NULL then '' else DATE_FORMAT(group_items.validTo, '%d-%b-%Y') end as 'validToDMY'
+			FROM items,groups,group_items
+			WHERE group_items.itemId=items.id
+			AND group_items.groupId=groups.id ORDER BY groups.name, group_items.serialNumber;";
+
+			$data = $u->queryObject($getgroupitemsList);
+			if (is_array($data)) {
+				$response["status"] = true;
+				$response["data"] = $data;
+				if (isset($_REQUEST["id"])) // We are expecting only one record
+				{
+					if (count($data) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($data) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Group does not exist";
+					}
+				}
+			} else
+				$response["message"] = "Query for Group Items Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
+
+
+		case "getgroupitems":
+
+			$getGroup = "SELECT  id , name from groups where id=$_REQUEST[id];";
+
+			$getGroupItems = "SELECT 
+				group_items.groupId,group_items.itemId
+				,items.name as itemName
+				,group_items.serialNumber,group_items.threshQuantity
+				,validFrom
+				,validTo
+				FROM items,group_items
+				WHERE group_items.itemId=items.id and groupid=$_REQUEST[id] order by serialNumber;";
+
+			$group = $u->queryObject($getGroup);
+			if (is_array($group)) {
+				if (isset($_REQUEST["id"])) // We are expecting only one record
+				{
+					if (count($group) > 1) {
+						$response["status"] = false;
+						$response["message"] = "Query returned too many rows ";
+					} else if (count($group) < 1) {
+						$response["status"] = false;
+						$response["message"] = "Group does not exist";
+					}
+				}
+				$groupItems = $u->queryObject($getGroupItems);
+				if (is_array($groupItems)) {
+					$response["status"] = true;
+					$response["group"] = $group;
+					$response["groupItems"] = $groupItems;
+				} else
+					$response["message"] = $groupItems . "Query for Items Failed! Error: " . $u->errno();
+			} else
+				$response["message"] = $getGroup .  "Query for group Failed! Error: " . $u->errno();
+
+			echo json_encode($response);
+			break;
+
+		case "getgrouppromo":
 			$getGroupPromotion = "SELECT a.*
 				,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 				,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
@@ -484,7 +593,8 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-		case "getreceiptpromotions":
+
+		case "getreceiptpromo":
 			$getReceiptPromotion = "SELECT a.*
 					,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 					,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
@@ -731,7 +841,6 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
-
 		case "downloadfile":
 			$path = $_REQUEST["link"];  //"backups/my.zip";
 			$fileName = basename($path);
@@ -741,6 +850,10 @@ if (isset($_REQUEST["action"])) {
 			header("fileName:$fileName");
 			echo file_get_contents($path);
 			break;
+
+		default:
+			$response["message"] = "Wrong Request";
+			echo json_encode($response);
 	}
 }
 
@@ -807,6 +920,56 @@ function save($u, $data, $type, $masterTable)
 			$response["message"] = "Insertion of $type failed! Error: " . $u->errno();
 	}
 	echo json_encode($response);
+}
+
+
+
+function saveGroupItems($u, $group, $groupItems)
+{
+	global $response;
+	$err = false;
+	$str = getParams($group);
+	if (strlen($str) > 0)
+		$insertGroup = "INSERT INTO Groups VALUES" . $str . ";";
+
+	$index = 0;
+	$str = "";
+	$serialNumber = 0;
+	foreach ($groupItems as $row) {
+		$row->groupId = $group->id;
+		$serialNumber++;
+		$row->serialNumber = $serialNumber;
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if (strlen($str) > 0)
+		$insertGroupItems = "INSERT INTO Group_Items VALUES" . $str . ";";
+
+	$u->autocommit(FALSE);
+	try {
+		$u->beginTransaction();
+		if (isset($insertGroup)) {
+			if (!$u->rawQuery($insertGroup))
+				throw new Exception($u->errno());
+		}
+		if (isset($insertGroupItems)) {
+			if (!$u->rawQuery($insertGroupItems))
+				throw new Exception($u->errno());
+		}
+		$u->commit();
+		$response["status"] = true;
+		$response["message"] = "Group saved successfully!";
+		echo json_encode($response);
+	} catch (Exception $exception) {
+		$u->rollback();
+		if ($exception->getMessage() == 1062)
+			$response["message"] = "A group with same name already exists!";
+		else
+			$response["message"] = "Insertion of Group Failed! Error: " . $exception->getMessage();
+		echo json_encode($response);
+	}
 }
 
 
@@ -1005,6 +1168,81 @@ function savePurchase($u, $master, $details, $sundry)
 {
 	saveSaleOrPurchase($u, $master, $details, $sundry, "purchase");
 }
+
+
+function updateGroupItems($u, $groupId, $groupItems, $itemsDeleted)
+{
+	global $response;
+	$str = "";
+	$index = 0;
+
+	
+	$itemsDeletedCount = count((array)$itemsDeleted);
+
+	if ($itemsDeletedCount > 0)
+		$deletedGroupItems = "DELETE  FROM `group_items` WHERE groupid=$groupId and serialNumber IN " . getParams($itemsDeleted) . ";";
+
+
+	$getNextSerialNumber = "SELECT ( IFNULL(MAX(serialNumber),0) + 1  ) serialNumber from Group_Items where groupid=$groupId;";
+	$nextserialNumber = $u->queryObject($getNextSerialNumber);
+	if (is_array(($nextserialNumber))) {
+		$serialNumber = $nextserialNumber[0]->serialNumber;
+		foreach ($groupItems as $row) {
+
+			if ($row->serialNumber === "") {
+				$row->serialNumber = $serialNumber;
+				$serialNumber++;
+			}
+			if ($index > 0)
+				$str .= ",";
+			$str .= getParams($row);
+			$index++;
+		}
+		if (strlen($str) > 0)
+
+			$updateGroupItems = "
+				INSERT into `group_items` 
+					 VALUES
+					 $str
+				  ON DUPLICATE KEY UPDATE
+			   serialNumber= VALUES(serialNumber),
+			   groupId=VALUES(groupId),
+			   itemId = VALUES(itemId),
+			   threshQuantity=  VALUES(threshQuantity),
+			   validFrom =VALUES(validFrom),
+			   validTo = VALUES(validTo) ;
+			   ";
+
+		$u->autocommit(FALSE);
+		try {
+			$u->beginTransaction();
+
+			if (isset($updateGroupItems))
+				if (!$u->rawQuery($updateGroupItems))
+					throw new Exception($u->errno());
+
+			if (isset($deletedGroupItems))
+				if (!$u->rawQuery($deletedGroupItems))
+					throw new Exception($u->errno());
+
+			$u->commit();
+			$response["status"] = true;
+			$response["message"] = "Group updated successfully!";
+			echo json_encode($response);
+		} catch (Exception $exception) {
+			$u->rollback();
+			$response["message"] = "Updation of Group Failed! Error: " . $exception->getMessage();
+			echo json_encode($response);
+		}
+	} else {
+		$response["message"] = "Query of Group Failed! Error: " . $u->errno();
+		echo json_encode($response);
+	}
+}
+
+
+
+
 
 function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, $transactionType)
 {
@@ -1304,7 +1542,7 @@ function saveReceiptOrPayment($u, $data, $transactionType)
 	}
 	$err = false;
 	$index = 0;
-	$maxdata=[];
+	$maxdata = [];
 
 	if (strlen($str)) {
 		$select = "SELECT a.accountid accountId,  a.date date
@@ -1512,17 +1750,14 @@ function setData($u, $type, $data)
 	$response["$type"] = $dt;
 }
 
-function _delete($u,$table,$columnName,$value,$msg)
+function _delete($u, $table, $columnName, $value, $msg)
 {
-    global $response;
-    $delete = "DELETE FROM  $table WHERE $columnName = '$value';";
-    if ($u->rawQuery($delete)) {
-        $response["status"] = true;
-        $response["message"] = "$msg deleted successfully!";
-    } else
-        $response["message"] = "Deletion of $msg failed! Error: " . $u->errno();
-    echo json_encode($response);
+	global $response;
+	$delete = "DELETE FROM  $table WHERE $columnName = '$value';";
+	if ($u->rawQuery($delete)) {
+		$response["status"] = true;
+		$response["message"] = "$msg deleted successfully!";
+	} else
+		$response["message"] = "Deletion of $msg failed! Error: " . $u->errno();
+	echo json_encode($response);
 }
-
-
-

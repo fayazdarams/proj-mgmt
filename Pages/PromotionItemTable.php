@@ -161,7 +161,7 @@ if (!isset($include_all))
 			};
 			PromotionItemTable.refresh = function(callback) {
 				PromotionItemTable.showShortcutBanner();
-				this.sendJSON("../functions.php?action=getitempromotions", {})
+				this.sendJSON("../functions.php?action=getitempromo", {})
 					.then(function(response) {
 						if (response.status) {
 							PromotionItemTable.table.setData(response.data);

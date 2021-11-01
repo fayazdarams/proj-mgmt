@@ -173,7 +173,7 @@ if (!isset($include_all))
 			PromotionItem.editPromo = function(obj) {
 				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 				if (!(obj instanceof Object)) {
-					this.sendJSON("../functions.php?action=getitempromotions&id=" + obj, {})
+					this.sendJSON("../functions.php?action=getitempromo&id=" + obj, {})
 						.then(function(response) {
 							if (response.status) {
 								PromotionItem.editPromo(response.data[0]);

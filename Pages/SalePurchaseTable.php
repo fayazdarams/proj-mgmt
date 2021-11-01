@@ -207,7 +207,7 @@
 									p.isParent = true;
 									p["Item Name"] = "";
 									p["quantity"] = "";
-									p["price"] = "";
+									p["overridenPrice"] = "";
 									p["_name"] = _data["Account Name"]; // For searching                 
 									p._children = [];
 									groups.push(p);

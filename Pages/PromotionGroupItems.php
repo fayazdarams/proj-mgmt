@@ -13,18 +13,9 @@ if (!isset($include_all))
 					<input data-first-focus=" " data-id="groupName" data-field="groupName" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
 				</div>
 			</div>
-			<style type="text/css">
-				.tabulator-row {
-					border-bottom: 1px solid rgba(34, 36, 38, .3);
-				}
-
-				.tabulator-row .tabulator-cell {
-					border-right: 1px solid rgba(34, 36, 38, .3);
-					padding: 2px 4px;
-				}
-			</style>
+			
 			<div class="wrapper">
-				<div data-id="tableContainer" class="mx-0" data-focus-name="table"></div>
+				<div data-id="tableContainer" class="mx-0" style ="max-width:900px" data-focus-name="table"></div>
 			</div>
 			<div class="text-center m-2 row">
 				<div class="col-8">
@@ -57,6 +48,7 @@ if (!isset($include_all))
 <script>
 	var PromotionGroupItems = new DataForm("PromotionGroupItems");
 	const maxRows = 15;
+
 	PromotionGroupItems.onS = function() {
 		this.save.onclick();
 	}
@@ -101,36 +93,45 @@ if (!isset($include_all))
 		this.showShortcutBanner({
 			"Alt + S": "Update"
 		});
-		//	console.log(obj);
+
 		if (!(obj instanceof Object)) {
-			DataForm.prototype.queryServer("../functions.php?action=groupdetails&groupId=" + obj)
+
+			this.sendJSON("../functions.php?action=getgroupitems&id=" + obj, {})
 				.then(function(response) {
-					response = JSON.parse(response);
-					PromotionGroupItems.editGroup(response);
-					// console.log(response);
+					if (response.status) {
+						PromotionGroupItems.editGroup(response);
+					} else
+						PromotionGroupItems.showError(response.message);
+				}).catch(function(e) {
+					console.log(e);
 				});
 			return;
 		}
-		this.groupDetailsDeleted=[];
+		this.groupDetailsDeleted = [];
 		this.save._enable();
 		this._delete._show();
 		this.save.innerHTML = "Update";
 		this.title.innerHTML = "Update Group";
-		var master, articles;
-		master = obj.master[0];
-		articles = obj.articles;
-		this.groupName.selectedAutocompleteData = master;
-		//	this.groupId.selectedAutocompleteData = articles;
-		this.groupName.value = master.description;
-		articles.forEach(function(e) {
+		var group, groupItems;
+		group = obj.group[0];
+		groupItems = obj.groupItems;
+		this.groupName.selectedAutocompleteData = group;
+		//	this.groupId.selectedAutocompleteData = groupItems;
+		this.groupName.value = group.name;
+		groupItems.forEach(function(e) {
 			e.filled = true;
+			dt = moment(e.validFrom, "YYYY-MM-DD").format("DD-MMM-YYYY");
+			e.validFrom = dt;
+			dt = moment(e.validTo, "YYYY-MM-DD").format("DD-MMM-YYYY");
+			e.validTo = dt;
+
 			//e.type = parseInt(e.type);
 			//e.sign="%";
 		});
 		//var gid=
-		for (var i = articles.length; i < 15; i++)
-			articles.push({
-				groupId: master.id,
+		for (var i = groupItems.length; i < 15; i++)
+			groupItems.push({
+				groupId: group.id,
 				serialNumber: "",
 				itemName: "",
 				threshQuantity: "",
@@ -138,7 +139,7 @@ if (!isset($include_all))
 				validTo: "",
 				filled: false
 			});
-		this.table.setData(articles);
+		this.table.setData(groupItems);
 		this.prevData = this.table.getData();
 		this.save.onclick = function() {
 			PromotionGroupItems.updateGroup()
@@ -154,6 +155,164 @@ if (!isset($include_all))
 
 	}
 
+
+	PromotionGroupItems.getFilledPromotionGroupItemsTableData = function() {
+		var _data = [];
+		var row;
+		var currentData = PromotionGroupItems.table.getData();
+		var rowsCount = currentData.length;
+
+		//var serialNo = 1;
+		for (var i = 0; i < rowsCount; i++)
+			if (currentData[i].filled) {
+				row = {};
+				Object.assign(row, currentData[i]);
+				_data.push(row);
+			}
+		return _data;
+	}
+
+	PromotionGroupItems.saveGroup = function() {
+		var error = 0;
+		if (this.table.getInvalidCells().length > 0)
+			return;
+		if (!this.groupName.value) {
+			this.showError("Please specify Group Name");
+			this.groupName.focus();
+			return;
+		}
+
+		var groupData = {
+			id: PromotionGroupItems.id.value, /// id
+			name: PromotionGroupItems.groupName.value // accountId
+		};
+
+		var groupTableData = [];
+		var data = PromotionGroupItems.getFilledPromotionGroupItemsTableData();
+		data.forEach(function(row) {
+			//Re-Check if valid to is < valid from 
+			var from = new Date(row.validFrom).getTime(); // moment(row.validFrom, "DD-MMM-YYYY").format("YYYYMMDD");
+			var to = new Date(row.validTo).getTime() // moment(row.validTo, "DD-MMM-YYYY").format("YYYYMMDD");
+
+			if (to < from) {
+				error++;
+			}
+			var obj = {
+				groupId: 2,
+				serialNumber: "", // row.serialNumber,     ///name field is skipped
+				itemId: row.itemId,
+				threshQuantity: row.threshQuantity,
+				validFrom: moment(row.validFrom, "DD-MMM-YYYY").format("YYYY-MM-DD"), // row.receiptDate,
+				validTo: moment(row.validTo, "DD-MMM-YYYY").format("YYYY-MM-DD")
+
+			};
+			groupTableData.push(obj);
+		});
+		if (error) {
+			PromotionGroupItems.showError("Valid To can not be lesser than Valid From");
+			return;
+		}
+
+		var totalData = {
+			group: JSON.stringify(groupData),
+			groupItems: JSON.stringify(groupTableData)
+		};
+		if (groupTableData.length == 0) {
+			this.showError("Empty Table!");
+			return;
+		}
+		PromotionGroupItems.sendJSON("../functions.php?action=savegroupitemspromo", totalData)
+			.then(function(response) {
+				if (response.status) {
+					PromotionGroupItems.showSuccess(response.message);
+					PromotionGroupItems.newGroup();
+				} else
+					PromotionGroupItems.showError(response.message);
+			}).catch(function(e) {
+				PromotionGroupItems.showError("Error!");
+				console.log(e)
+			});
+	}
+
+
+
+
+	PromotionGroupItems.updateGroup = function() {
+		if (this.table.getInvalidCells().length > 0)
+			return;
+		var currentData = this.table.getData();
+		
+		var trows = Object.getChangedData(currentData, this.prevData);
+
+		var rows = [];
+		var gId = this.groupName.selectedAutocompleteData.id;
+		trows.forEach(function(r) {
+			if (r.filled)
+				rows.push({
+					groupId: gId,
+					serialNumber: r.serialNumber == undefined ? "" : r.serialNumber,
+					itemId: r.itemId,
+					threshQuantity: r.threshQuantity,
+					validFrom: moment(r.validFrom, "DD-MMM-YYYY").format("YYYY-MM-DD"),
+					validTo: moment(r.validFrom, "DD-MMM-YYYY").format("YYYY-MM-DD")
+
+				});
+		});
+
+
+		if (rows.length == 0 && PromotionGroupItems.groupDetailsDeleted.length == 0) {
+			PromotionGroupItems.showWarning("No Changes!");
+			return;
+		}
+
+
+		var totalData = {
+			groupId: JSON.stringify(gId),
+			groupItems: JSON.stringify(rows),
+			groupItemsDeleted: JSON.stringify(PromotionGroupItems.groupDetailsDeleted)
+		};
+		//console.log("totalData",totalData);
+		
+		PromotionGroupItems.sendJSON("../functions.php?action=updategroupitems", totalData)
+			.then(function(response) {
+				if (response.status) {
+					PromotionGroupItems.editGroup(gId);
+					PromotionGroupItems.showSuccess(response.message);
+				} else
+					PromotionGroupItems.showError(response.message);
+			}).
+		catch(function(e) {
+			console.log(e);
+		});
+	};
+
+	PromotionGroupItems.deleteGroup = function() {
+		if (confirm("Delete Group?"))
+			//console.log(obj);
+			this.queryServer("../functions.php?action=deletegroupitems&id=" + obj)
+			.then(function(response) {
+				var obj = JSON.parse(response);
+				console.log(response);
+				if (obj.success) {
+					PromotionGroupItems.clear();
+					PromotionGroupItems.newGroup();
+					//PromotionGroupItems.cancel.click();
+				} else {
+					alert("Failed to Delete....");
+				}
+			}).
+		catch(function(err) {
+			console.log(err)
+		});
+
+
+	};
+
+
+
+
+
+
 	PromotionGroupItems.init = function() {
 		this.tabRef = SideBar.PromotionGroupItems;
 		this.groupDetailsDeleted = [];
@@ -166,9 +325,7 @@ if (!isset($include_all))
 				return "";
 		};
 
-
-
-		var editAccountCheck = function(cell) {
+		var editItemCheck = function(cell) {
 			if (PromotionGroupItems.threshQuantity == 1) /// edit mode
 				return false;
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
@@ -208,7 +365,7 @@ if (!isset($include_all))
 					});
 				if (PromotionGroupItems.prevTerm != term) {
 					PromotionGroupItems.prevTerm = term;
-					PromotionGroupItems.queryServer("../functions.php?action=itemlistname&key=" + term)
+					PromotionGroupItems.queryServer("../functions.php?action=getitemlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
 							if (obj.values.length > 0) {
@@ -236,9 +393,7 @@ if (!isset($include_all))
 			editor.style.padding = "3px";
 			editor.style.width = "100%";
 			editor.style.boxSizing = "border-box";
-
-			// console.log( moment(cell.getValue(), "DD/MM/YYYY").format("DD/MM/YYYY"));
-			editor.value = moment(cell.getValue(), "DD/MM/YYYY").format("YYYY-MM-DD");
+			editor.value = moment(cell.getValue(), "DD-MMM-YYYY").format("YYYY-MM-DD");
 			onRendered(function() {
 				editor.focus();
 				editor.style.css = "100%";
@@ -247,13 +402,13 @@ if (!isset($include_all))
 			//when the value has been set, trigger the cell to update
 			function successFunc(e) {
 				// success(editor.value);
-				success(moment(editor.value, "YYYY-MM-DD").format("DD/MM/YYYY")); // DD/MM/YYYY
+				success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY")); // DD/MM/YYYY
 
 			}
 			editor.addEventListener("keydown", function(e) { //  change
 
 				// console.log("Key:"+e.keyCode);
-				if (e.keyCode == 13 || e.keyCode == 13) {
+				if (e.keyCode == 13 || e.keyCode == 9) {
 					validate(e);
 				} else
 					e.stopPropagation();
@@ -265,36 +420,57 @@ if (!isset($include_all))
 			});
 
 			function validate(e) {
-				// console.log(e.target.value);
-				validFrom = moment(e.target.value, "YYYY-MM-DD").format("YYYYMMDD");
-				validTo = moment(e.target.value, "YYYY-MM-DD").format("YYYYMMDD");
-
-
-				if (validFrom == "Invalid date") {
-					PromotionGroupItems.showError("Please correct date");
-					editor.focus();
-					//  successFunc(e);
-					//  cell.nav().next();
-				} else if (validFrom > validTo) {
-					PromotionGroupItems.showError("Future date not accepted");
-					editor.focus();
-				} else {
-					successFunc(e);
+				successFunc(e);
+				if (cell.isValid()) {
 					cell.nav().next();
 				}
-
-
+				return;
 			}
-			editor.addEventListener("blur", function(e) {
-				//validate(e);
 
+			editor.addEventListener("blur", function(e) {
+				validate(e);
 
 			}); //successFunc
 			// editor.addEventListener("change", function(e){console.log("ch")});
 
 			return editor;
 		};
-		//Validate Amount
+
+
+		validateFrom = function(cell, value) {
+
+			var validFrom = moment(value, "DD-MMM-YYYY").format("YYYYMMDD");
+
+			var today = moment(new Date()).format("YYYYMMDD");
+
+			if (validFrom == "Invalid date") {
+				PromotionGroupItems.showError("Please correct date");
+				return false;
+			} else if (validFrom < today) {
+				PromotionGroupItems.showError("Past dates not accepted");
+				return false;
+			}
+			return true;
+		}
+
+		validateTo = function(cell, value) {
+
+			var validTo = moment(value, "DD-MMM-YYYY").format("YYYYMMDD");
+			var validFrom = moment(cell.getRow().getData().validFrom, "DD-MMM-YYYY").format("YYYYMMDD");
+
+			var today = moment(new Date()).format("YYYYMMDD");
+
+			if (validTo == "Invalid date") {
+				PromotionGroupItems.showError("Please correct date");
+				return false;
+			} else if (validTo < validFrom) {
+				PromotionGroupItems.showError("Valid To can not be lesser than Valid From");
+				return false;
+			}
+			return true;
+		}
+
+
 		var validatethreshQuantity = function(cell, value) {
 
 			if (Number(value) < 1) {
@@ -311,8 +487,7 @@ if (!isset($include_all))
 			height: 430,
 			paginationSize: 10, //allow 7 rows per page of data
 			headerSort: false,
-			responsiveLayout: "hide",
-			movableColumns: true,
+		//	responsiveLayout: "hide",
 			tabEndNewRow: function(row) {
 				return {
 					serialNo: row.getData().serialNo + 1,
@@ -337,61 +512,32 @@ if (!isset($include_all))
 				{
 					title: "Item Name",
 					field: "itemName",
-					validator: "required",
-					width: 270,
-					editable: editAccountCheck,
+					editable: editItemCheck,
 					editor: "autocomplete",
 					cellEdited: function(cell) {
 						var val = cell.getValue();
 						var rowData = cell.getRow().getData();
 
 						var selectedItem = cell.getColumn().getDefinition().editorParams.selectedItem;
-					        	rowData.itemId = selectedItem.id;
-								rowData.filled = true;
-								rowData.threshQuantity = 1;
-								rowData.validFrom = moment(new Date()).format("DD/MM/YYYY");
-								rowData.validTo = moment(new Date()).format("DD/MM/YYYY");
-								//console.log(selectedItem);
-						/*
-						var items = PromotionGroupItems.table.getColumnDefinitions()[1].editorParams.values;
-						items.forEach(function(a) {
-							if (a.name == val) {
-								rowData.itemId = a.id;
-								rowData.filled = true;
-								rowData.threshQuantity = 1;
-								rowData.validFrom = moment(new Date()).format("DD/MM/YYYY");
-								rowData.validTo = moment(new Date()).format("DD/MM/YYYY");
-								//cell.getRow().getCells()[3].setValue(rowData.receiptDate);
-								//cell.getRow().getCells()[2].setValue(rowData.mode);
-								//cell.getRow().getCells()[6].setValue("---");
-								// cell.getRow().getCells()[3].getElement().innerHTML= rowData.receiptDate;
-								//PromotionGroupItems.table.updateRow(cell.getRow(),{receiptDate:rowData.receiptDate});
-								//PromotionGroupItems.table.redraw(true);
-								// cell.nav().next();
-								// Editors.paintRow(cell.getRow(),cell);
-							//	cell.getRow().getCells()[2].getElement().focus();
-							}
-
-						});
-						*/
+						rowData.itemId = selectedItem.id;
+						rowData.filled = true;
+						rowData.threshQuantity = 1;
+						rowData.validFrom = moment(new Date()).format("DD-MMM-YYYY");
+						rowData.validTo = moment(new Date()).format("DD-MMM-YYYY");
 						Editors.paintRow(cell.getRow(), cell);
 						cell.nav().next();
-
 					},
 					editorParams: nameEditorParams
-
 				},
-
-
-
 
 				{
 					title: "Threshhold Quantity",
 					field: "threshQuantity",
 					validator: "required",
-					width: 270,
+					width: 70,
 					headerSort: false,
 					editor: Editors.input,
+					editable: editCheck,
 					editorParams: {
 						properties: {
 							type: "number",
@@ -404,9 +550,12 @@ if (!isset($include_all))
 					title: "Valid From",
 					field: "validFrom",
 					validator: "required",
-					width: 200,
-					editable: editCheck,
+					width: 170,
+					//	editable: editCheck,
 					editor: dateEditor,
+					//	validator: [{
+					//		type: validateFrom
+					//	}],
 					formatter: clearNotFilledFormatter
 				},
 
@@ -414,16 +563,19 @@ if (!isset($include_all))
 					title: "Valid To",
 					field: "validTo",
 					validator: "required",
-					width: 200,
-					editable: editCheck,
+					width: 170,
+					//	editable: editCheck,
 					editor: dateEditor,
+					//		validator: [{
+					//			type: validateTo
+					//		}],
 					formatter: clearNotFilledFormatter,
 					//hozAlign: "right"
 				},
 				{
 					title: "",
 					field: "ac",
-					width: 50,
+					width: 10,
 					headerSort: false,
 					formatter: function(cell, formatterParams, onRendered) {
 						var rowData = cell.getRow().getData();
@@ -437,7 +589,8 @@ if (!isset($include_all))
 								return;
 							}
 							if (rowData.serialNumber) {
-								PromotionGroupItems.groupDetailsDeleted[rowData.serialNumber] = rowData.serialNumber;
+								PromotionGroupItems.groupDetailsDeleted.push(rowData.serialNumber);
+								//PromotionGroupItems.groupDetailsDeleted[rowData.serialNumber] = rowData.serialNumber;
 
 							} //else {
 							cell.getTable().deleteRow(cell.getRow());
@@ -467,140 +620,6 @@ if (!isset($include_all))
 	}; //End init function
 
 
-	PromotionGroupItems.getFilledPromotionGroupItemsTableData = function() {
-		var _data = [];
-		var row;
-		var currentData = PromotionGroupItems.table.getData();
-		var rowsCount = currentData.length;
 
-		//var serialNo = 1;
-		for (var i = 0; i < rowsCount; i++)
-			if (currentData[i].filled) {
-				row = {};
-				Object.assign(row, currentData[i]);
-				_data.push(row);
-			}
-		return _data;
-	}
-
-	PromotionGroupItems.saveGroup = function() {
-		var groupData = {
-			id: PromotionGroupItems.id.value, /// id
-			description: PromotionGroupItems.groupName.value // accountId
-		};
-
-		var groupTableData = [];
-		var data = PromotionGroupItems.getFilledPromotionGroupItemsTableData();
-		data.forEach(function(row) {
-			var obj = {
-				groupId: groupData.id,
-				serialNumber: "", // row.serialNumber,     ///name field is skipped
-				itemId: row.itemId,
-				threshQuantity: row.threshQuantity,
-				validFrom: moment(row.validFrom, "DD/MM/YYYY").format("YYYY-MM-DD"), // row.receiptDate,
-				validTo: moment(row.validTo, "DD/MM/YYYY").format("YYYY-MM-DD")
-
-			};
-			groupTableData.push(obj);
-		});
-
-		var totalData = {
-			master: JSON.stringify(groupData),
-			articles: JSON.stringify(groupTableData)
-		};
-		if (groupTableData.length == 0) {
-			this.showError("Empty Table!");
-			return;
-		}
-		//console.log(totalData);
-		PromotionGroupItems.sendJSON("../functions.php?action=savegroup", totalData)
-			.then(function(res) {
-				PromotionGroupItems.save._enable();
-				//	console.log(res);
-				//	console.log("I am Here");
-				// res=JSON.parse(res);
-				if (res.status) {
-					PromotionGroupItems.showSuccess(res.message);
-					PromotionGroupItems.newGroup();
-				} else
-					PromotionGroupItems.showError(res.message);
-				// PromotionGroupItems.showError(res.message); 
-
-
-
-			})
-			.catch(function(e) {
-				PromotionGroupItems.save._enable();
-				PromotionGroupItems.showError("Error!");
-				console.log(e)
-			});
-	}
-
-
-
-
-	PromotionGroupItems.updateGroup = function() {
-
-		var currentData = this.table.getData();
-		var trows = Object.getChangedData(currentData, this.prevData);
-		var rows = [];
-		var gId = this.groupName.selectedAutocompleteData.id;
-		trows.forEach(function(r) {
-			if (r.filled)
-				rows.push({
-					groupId: gId,
-					serialNumber: r.serialNumber == undefined ? "" : r.serialNumber,
-					itemId: r.itemId,
-					threshQuantity: r.threshQuantity,
-					validFrom: moment(r.validFrom, "DD/MM/YYYY").format("YYYY-MM-DD"),
-					validTo: moment(r.validFrom, "DD/MM/YYYY").format("YYYY-MM-DD")
-
-				});
-		});
-
-		
-		if (rows.length == 0 && PromotionGroupItems.groupDetailsDeleted.length==0) {
-			PromotionGroupItems.showWarning("No Changes!");
-			return;
-		}
-
-		var totalData = {
-			articles: JSON.stringify(rows),
-			groupDetailsDeleted: JSON.stringify(PromotionGroupItems.groupDetailsDeleted)
-		};
-		console.log(totalData);
-		PromotionGroupItems.sendJSON("../functions.php?action=updategroup", totalData)
-			.then(function(res) {
-				if (res.status) {
-					PromotionGroupItems.editGroup(gId);
-					PromotionGroupItems.showSuccess(res.message);
-				} else
-					PromotionGroupItems.showError(res.message);
-			}).
-		catch(function(e) {
-			console.log(e);
-		});
-	};
-
-	PromotionGroupItems.deleteGroup = function() {
-		if (confirm("Delete Group?"))
-			//console.log(obj);
-		this.queryServer("../functions.php?action=deletegroup&id=" + obj)
-			.then(function(response) {
-				var obj = JSON.parse(response);
-				console.log(response);
-				if (obj.success) {
-					PromotionGroupItems.clear();
-					PromotionGroupItems.newGroup();
-					//PromotionGroupItems.cancel.click();
-				} else {
-					alert("Failed to Delete....");
-				}
-			}).
-		catch(function(err) {
-			console.log(err)
-		});
-
-
-	};
+	
 </script>
