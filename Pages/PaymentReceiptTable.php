@@ -39,8 +39,8 @@
 		</div>
 		<div class="col-8">
 					<div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
-
-	</div>
+	       </div>
+	</div>   
 </div>
 
 <script>
