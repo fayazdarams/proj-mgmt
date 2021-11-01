@@ -238,16 +238,12 @@
 	%FormName%.isNew = function() {
 		return this.transferOption._isHidden();
 	}
-
+	
 	%FormName%.new = function() {
+		let _this=this;
 		this.clearForm();
 		this.focus();
-		var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return";
-		this.showShortcutBanner({
-			"Alt + S": "Save",
-			"Alt + L": "Account Legder",
-			"right Click": toggleText
-		}, "%ExcludeShortcut%");
+		this.showShortcutBanner(this.NEW_BANNER_OBJECT, "%ExcludeShortcut%");
 		this.transferOption._hide();
 		this.balanceBanner._hide();
 		this.nameEditorParams.values = [];
@@ -261,19 +257,20 @@
 
 		this._save.onclick = function(e, callback) {
 			var buttonText = this.innerHTML.toLowerCase();
-			var netAmount = Number(%FormName%.getNetAmount());
+			var netAmount = Number(_this.getNetAmount());
 			var isCash = buttonText == "cash";
 			if (isCash && OPTIONS.showCurrencyNotes == 1) {
 				if (netAmount > 0) {
 					CurrencyForm.setOnSubmit(function(netAmount, paidAmount) {
 						if (paidAmount >= netAmount)
-							%FormName%.saveSale(callback, buttonText);
+							_this.saveSale(callback, buttonText);
 					});
 					CurrencyForm.show(netAmount);
 				} else
-					%FormName%.saveSale(callback, buttonText); //This will show error Empty Table
+					_this.saveSale(callback, buttonText); //This will show error Empty Table
 			} else
-				%FormName%.saveSale(callback, buttonText);
+				_this.saveSale(callback, buttonText);
+			//_this=undefined;	
 		  };
 		this.refund.onclick = function() {
 			%FormName%.saveSale(null, this.innerHTML.toLowerCase());
@@ -398,24 +395,26 @@
 		this.infoTable.setData(infoRows);
 	}
 
+	%FormName%.NEW_BANNER_OBJECT= {
+			"Alt + S": "Save",
+			"Alt + L": "Account Legder",
+			"right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return")
+		}
+	%FormName%.EDIT_BANNER_OBJECT= {
+			"Alt + S": "Update",
+			"Alt + P": "Print",
+			"Alt + L": "Account Legder",
+			"Right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return")
+		};
+
 	%FormName%.edit = function(obj) {
 		//var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return";
-		var _this=this;
+		let _this=this;
 		this.table.setData([]);
 		this.sundryTable.setData([]);
 		this.infoTable.setData([]);
-		
-		this.showShortcutBanner(%IsSaleForm%?{
-			"Alt + S": "Update",
-			"Alt + P": "Print",
-			"Alt + L": "Account Legder",
-			"Right Click": "Toggle Sale/Return"
-		}:{
-			"Alt + S": "Update",
-			"Alt + P": "Print",
-			"Alt + L": "Account Legder",
-			"Right Click": "Toggle Purchase/Return"
-		});
+		this.showShortcutBanner(this.EDIT_BANNER_OBJECT);
+
 		if (!(obj instanceof Object)) {
 			this.sendJSON("../functions.php?action=%GetCase%&id=" + obj, {})
 				.then(function(response) {
@@ -430,6 +429,7 @@
 							eventStack.restoreState();
 						}, 500);
 					}
+					//_this=undefined;
 				}).catch(function(e) {
 					console.log(e);
 				});
@@ -459,6 +459,7 @@
 				_this.update(callback, buttonText); //This will show error No Changes
 			} else
 			_this.update(callback, buttonText);
+			//_this=undefined;
 		};
 
 		this.refund.onclick = function() {

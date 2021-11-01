@@ -3544,9 +3544,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	};
 
 	RowManager.prototype.scrollToRow = function (row, position, ifVisible) {
-		var _this11 = this;
+		let _this11 = this;				//Nad let
 
-		var rowIndex = this.getDisplayRows().indexOf(row),
+		let rowIndex = this.getDisplayRows().indexOf(row),
 		    rowEl = row.getElement(),
 		    rowTop,
 		    offset = 0;
@@ -3665,9 +3665,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 
 	RowManager.prototype.setData = function (data, renderInPosition, columnsChanged) {
-		var _this12 = this;
+		let _this12 = this;   	//Nad let
 
-		var self = this;
+		let self = this;
 
 		return new Promise(function (resolve, reject) {
 
@@ -3757,7 +3757,12 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 			this.table.modules.groupRows.wipe();
 		}
-
+     //SalesTable.table.rowManager.displayRows[1][1].wipe()
+	  if(this.displayRows[1])
+	 this.displayRows[1].forEach(function(row){
+		 row.wipe();
+	 });
+	 
 		this.rows = [];
 
 		this.activeRows = [];
@@ -3842,9 +3847,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	//add multiple rows
 
 	RowManager.prototype.addRows = function (data, pos, index) {
-		var _this13 = this;
+		let _this13 = this;			//Nad let
 
-		var self = this,
+		let self = this,
 		    length = 0,
 		    rows = [];
 
@@ -7014,9 +7019,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	//update the rows data
 
 	Row.prototype.updateData = function (updatedData) {
-		var _this22 = this;
+		let _this22 = this;   //Nad let
 
-		var visible = this.element && Tabulator.prototype.helpers.elVisible(this.element),
+		let visible = this.element && Tabulator.prototype.helpers.elVisible(this.element),
 		    tempData = {},
 		    newRowData;
 
@@ -10177,11 +10182,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	//update table data
 
 	Tabulator.prototype.updateData = function (data) {
-		var _this26 = this;
+		let _this26 = this;		//Nad let
 
-		var self = this;
+		let self = this;
 
-		var responses = 0;
+		let responses = 0;
 
 		return new Promise(function (resolve, reject) {
 
@@ -23363,9 +23368,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 	//set current page number
 	Page.prototype.setPage = function (page) {
-		var _this77 = this;
+		let _this77 = this;   //Nad let 
 
-		var self = this;
+		let self = this;
 
 		switch (page) {
 			case "first":

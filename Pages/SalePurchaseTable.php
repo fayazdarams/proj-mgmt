@@ -47,7 +47,7 @@
 
 	%FormName%.init = function() {
 				this.tabRef = %TabRef%; //SideBar.purchase;
-				%FormName%.table = new Tabulator(this.tableContainer, {
+				this.table = new Tabulator(this.tableContainer, {
 					placeholder: "No Data",
 					//ajaxURL:"../functions.php?action=getallitems",
 					// height:120, // set height of table to enable virtual DOM
@@ -179,15 +179,19 @@
 			*/
 
 			%FormName%.refresh = function(callback) {
-				%FormName%.showShortcutBanner();
-				var from = %FormName%.fromDate.value;
-				var to = %FormName%.toDate.value;
+				var _this=this;
+				this.showShortcutBanner();
+				var from = this.fromDate.value;
+				var to = this.toDate.value;
 				this.sendJSON("../functions.php?action=%ListCaseName%&from=" + from + "&to=" + to,{})  // purchaselist
 					.then(
 						function(response) {
+
 							if (response.status)
 							{
 							var data = response.data; //JSON.parse(response);
+							  //if(data.length>0)
+							   //document.write(JSON.stringify(response));
 							var rowsCount = data.length;
 							var vno = null;
 							var groups = [];
@@ -198,8 +202,8 @@
 								_data.id = _data["VchrNo"];
 								if (vno != _data["VchrNo"]) {
 									vno = _data["VchrNo"];
-									var p = {};
-									Object.assign(p, _data);
+									var p = Object.clone(_data);
+									//Object.assign(p, _data);
 									p.isParent = true;
 									p["Item Name"] = "";
 									p["quantity"] = "";
@@ -214,17 +218,23 @@
 								_data["Account Name"] = "";
 								groups[groups.length - 1]._children.push(_data);
 							}
-							%FormName%.table.setData(groups).then(function(e) {
+							//_this.table.clearData();
+							_this.table.setData(groups)
+							.then(function(e) {
 								if (callback)
 									callback();
 								else
-									%FormName%.focus();
-								}).catch(function(e) {
+									_this.focus();
+							  groups=undefined;
+							  _data=undefined;	
+							  callback=undefined;
+							  _this=undefined;	
+							 }).catch(function(e) {
 								console.log(e);
-							});
+							});  
 						} else
 							/*DAR this error should be dispalyed in a a global message box */
-							SalesPurchaseTable.showError(response.message);
+							_this.showError(response.message);
 					}).catch(function(e) {
 						console.log(e);
 					});
