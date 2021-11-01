@@ -38,24 +38,22 @@ if (!isset($include_all))
 				<li style="display:none;" data-id="transactions"><a href="#"><i class="fas fa-circle fa-fw"></i> Transactions</a></li>
 			</ul>
 		</li>
-		
-                <li>
-				<a data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
+
+		<li>
+			<a data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
 			<ul class="collapse list-unstyled" id="homeSubmenuPromotions">
 				<li data-id="itemPromotion"><a onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Promotion</a></li>
 				<li data-id="receiptPromotion"><a onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promotion</a>
+					<a data-id="grouppromotions" href="#homeSubmenugroupPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Group Promotions</a>
+					<ul class="collapse list-unstyled" id="homeSubmenugroupPromotions">
+						<li data-id="Group"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Group</a></li>
+						<li date-id="Promotion"><a onclick="showPromotionGroup()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Promotion</a></li>
+						<u1>
+					</ul>
 				</li>
-				<li data-id="groupPromotion">
-					<a  href="#" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promotion</a>
-				</li>
-				<ul class="collapse list-unstyled" id="homeSubmenuGroupPromotions">
-				
-				<li data-id="createGroup"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Create Group</a></li>
-					<li date-id="createPromotion"><a onclick="showPromotionGroup()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Create Promotion</a></li>
-				</ul>
 			</ul>
-                </li> 
-        
+
+
 		<li data-id="options" onmousedown="showSettings()">
 			<a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</a>
 

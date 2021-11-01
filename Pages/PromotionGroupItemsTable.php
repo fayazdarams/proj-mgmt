@@ -20,195 +20,127 @@ if (!isset($include_all))
 
 		<div tab-index="0" id="allPromotionGroupItemsTableContainer" class="" style="">
 		</div>
+	</div>
+</div>
 
 
-		<script>
-			var PromotionGroupItemsTable = new DataForm("PromotionGroupItemsTableTable");
+<script>
+	var PromotionGroupItemsTable = new DataForm("PromotionGroupItemsTableTable");
 
-			PromotionGroupItemsTable.onSaveInstanceState = function() {
-				this.table.saveScroll();
-			}
+	PromotionGroupItemsTable.onSaveInstanceState = function() {
+		this.table.saveScroll();
+	}
 
-			PromotionGroupItemsTable.onRestoreInstanceState = function() {
-				this.refresh(function() {
-					PromotionGroupItemsTable.table.restoreScroll();
-					PromotionGroupItemsTable.table.focus();
-				});
+	PromotionGroupItemsTable.onRestoreInstanceState = function() {
+		this.refresh(function() {
+			PromotionGroupItemsTable.table.restoreScroll();
+			PromotionGroupItemsTable.table.focus();
+		});
 
-			}
+	}
 
-			PromotionGroupItemsTable.init = function() {
-				this.tabRef = SideBar.createGroup;
-				this.table = new Tabulator("#allPromotionGroupItemsTableContainer", {
-					//ajaxURL:"../functions.php?action=getallitems",
-					//  layout:"fitData", //fit columns to width of table (optional)
-					layout: "fitColumns", //fit columns to width of table
-					//responsiveLayout:"hide",  //hide columns that dont fit on the table
-					// tooltips:true,            //show tool tips on cells
-					//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-					// history:true,             //allow undo and redo actions on the table
-					// pagination:"local",       //paginate the data
-					paginationSize: 10, //allow 7 rows per page of data
-					height: 490,
-					placeholder: "No Data!..",
-					maxHeight: "100%",
-					dataTree: true,
-					dataTreeStartExpanded: true,
-					selectable: 1,
+	PromotionGroupItemsTable.init = function() {
+		this.tabRef = SideBar.createGroup;
+		this.table = new Tabulator("#allPromotionGroupItemsTableContainer", {
+			//ajaxURL:"../functions.php?action=getallitems",
+			//  layout:"fitData", //fit columns to width of table (optional)
+			layout: "fitColumns", //fit columns to width of table
+			//responsiveLayout:"hide",  //hide columns that dont fit on the table
+			// tooltips:true,            //show tool tips on cells
+			//  addRowPos:"top",          //when adding a new row, add it to the top of the table
+			// history:true,             //allow undo and redo actions on the table
+			// pagination:"local",       //paginate the data
+			paginationSize: 10, //allow 7 rows per page of data
+			height: 490,
+			placeholder: "No Data!..",
+			maxHeight: "100%",
+			dataTree: true,
+			dataTreeStartExpanded: true,
+			selectable: 1,
 
-					columns: [ //Define Table Columns
+			columns: [ //Define Table Columns
 
-						{
-							title: "Group Name",
-							field: "groupName",
-							sorter: "string",
-							hozAlign: "left"
+				{
+					title: "Group Name",
+					field: "groupName",
+					sorter: "string",
+					hozAlign: "left"
 
-						},
-						{
-							title: "Item Name",
-							field: "itemName",
-							sorter: "string",
-							hozAlign: "left"
+				},
+				{
+					title: "Item Name",
+					field: "itemName",
+					sorter: "string",
+					hozAlign: "left"
 
-						},
-						{
-							title: "Threshhold Quantity",
-							field: "threshQuantity",
-							sorter: "string"
-						},
-						{
-							title: "Valid-From",
-							field: "validFrom",
-							sorter: "string"
-						},
-						{
-							title: "Valid-To",
-							field: "validTo",
-							sorter: "string"
-						},
-					/*	{
-							title: "Action",
-							field: "groupId",
-							width: 140,
-							formatter: function(cell, formatterParams, onRendered) {
-								//  console.log(cell);
-								var p = document.createElement("hr");
-								return PromotionGroupItemsTable.getActionField(cell, formatterParams, onRendered);
-								var str = '<div><span onclick="showPromotionGroupItems(' + cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-								str += '<span onclick="deleteGroup(' + cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-								str += "</div>";
-								return str;
-
-							}
-						}  */
-
-					]
-
-				});
-				this.search.onkeyup = function(e) {
-					if (e.which == 13)
-						PromotionGroupItemsTable.table.focus();
-					else
-						PromotionGroupItemsTable.table.setFilter("name", "like", PromotionGroupItemsTable.search.value);
-				}
-				this.table.setRowSelectListener(function(row) {
-					//console.log(row.getData());
-					showPromotionGroupItems(row.getData().groupId);
-				});
+				},
+				{
+					title: "Threshhold Quantity",
+					field: "threshQuantity",
+					sorter: "string"
+				},
+				{
+					title: "Valid-From",
+					field: "validFromDMY",
+					sorter: "string"
+				},
+				{
+					title: "Valid-To",
+					field: "validToDMY",
+					sorter: "string"
+				},
 
 
-			};
-		/*	PromotionGroupItemsTable.getActionField = function(cell, formatterParams, onRendered) {
-				var div = document.createElement("div");
-				var edit = document.createElement("span");
-				var del = document.createElement("span");
-				edit.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
-				//	var ledger = document.createElement("span");
-				////ledger.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
-				edit.setAttribute("title", "View/Edit");
-				//ledger.setAttribute("title", "Print Account Ledger");
-				del.setAttribute("title", "Delete");
-				edit.onclick = function() {
-					eventStack.saveState();
-					showPromotionGroupItems(cell._cell.row.data);
-				};
-				del.onclick = function() {
+			]
 
-					if (confirm("Delete group?")) {
+		});
+		this.search.onkeyup = function(e) {
+			if (e.which == 13)
+				PromotionGroupItemsTable.table.focus();
+			else
+				PromotionGroupItemsTable.table.setFilter("name", "like", PromotionGroupItemsTable.search.value);
+		}
+		this.table.setRowSelectListener(function(row) {
+			showPromotionGroupItems(row.getData().id);
+		});
 
-						PromotionGroupItemsTable.deleteGroup(cell);
-						this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-					}
-				};
-			
-				del.setAttribute("class", "text-danger pl-3");
-				edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
-				del.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
-				//ledger.innerHTML = '<i class="fa fa-print fa-fw"></i>';
-				div.appendChild(edit);
-				//div.appendChild(ledger);
-				div.appendChild(del);
-				return div;
-			};*/
-			PromotionGroupItemsTable.refresh = function(callback) {
-				PromotionGroupItemsTable.showShortcutBanner();
-				//console.log(this)
-				this.sendJSON("../functions.php?action=getpromogroupitems",{})
-				.then(function(response) {
+
+	};
+
+	PromotionGroupItemsTable.refresh = function(callback) {
+		PromotionGroupItemsTable.showShortcutBanner();
+		PromotionGroupItemsTable.sendJSON("../functions.php?action=getgroupitemslist", {})
+			.then(function(response) {
+				if (response.status) {
 					var groups = [];
 					var data;
-					var groupId=null;
-					//console.log(response);
-					for(var i=0;i<response.length;i++){
-						var data=response[i];
-						if(data.groupId!=groupId){
-							groupId=data.groupId;
-							var p=Object.clone(data);
-
+					var id = null;
+					for (var i = 0; i < response.data.length; i++) {
+						var data = response.data[i];
+						if (data.id != id) {
+							id = data.id;
+							var p = Object.clone(data);
 							p._children = [];
-							groups.push(p);	
+							p.itemName = "";
+							p.threshQuantity = "";
+							p.validFromDMY = "";
+							p.validToDMY = "";
+							groups.push(p);
 						}
-						else{
-							data.groupName="";
-							groups[groups.length - 1]._children.push(data);
-						}
-						 
+						data.groupName = "";
+						groups[groups.length - 1]._children.push(data);
+
 					}
 
 					PromotionGroupItemsTable.table.setData(groups);
-						if (callback)
-							callback();
-						else
-							PromotionGroupItemsTable.focus();
-					});
-
-				//this.table.setData("../functions.php?action=getallgroups")
-					
-			};
-
-		/*	PromotionGroupItemsTable.deleteGroup = function(cell) {
-
-
-				this.sendJSON("../functions.php?action=deletegroup&id=" + cell.getRow().getData().groupId, {})
-					.then(function(response) {
-						//console.log(response);
-						//var obj = response;//JSON.parse(response);
-						if (response.success) {
-							cell.getRow().delete();
-							//	PromotionGroupItemsTable.table.deleteRow(promoId);
-						} else {
-							alert("Failed to Delete....");
-						}
-					}).
-				catch(function(err) {
-					//	console.log("Exception Occured" + err);
-				});
-
-
-			};*/
-		</script>
-
-
-	</div>
-</div>
+					if (callback)
+						callback();
+					else
+						PromotionGroupItemsTable.focus();
+				} else
+					PromotionGroupItemsTable.showError(response.message);
+			}).catch(function(e) {
+				console.log(e)
+			});
+	}
+</script>

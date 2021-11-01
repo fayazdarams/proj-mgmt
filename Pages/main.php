@@ -1542,9 +1542,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			clearMainContainer();
 			mainContainer.appendChild(PromotionGroupItems.getRoot());
 			if (obj)
-				PromotionGroupItems.editPromo(obj);
+				PromotionGroupItems.editGroup(obj);
 			else
-				PromotionGroupItems.newPromo();
+				PromotionGroupItems.newGroup();
 		}
 
 		function showPromotionGroupItemsTable() {
