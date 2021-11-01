@@ -99,8 +99,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
   
   <script src="https://apis.google.com/js/platform.js" async defer></script>
 
+   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/5.0.0/js/tabulator.js" > </script>
+-->
 	<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
-
+     
 
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/semantic-ui/tabulator_semantic-ui.min.css" />
 
@@ -121,7 +123,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
 
-  <link rel="stylesheet" href="style.css?a=2">
+  <link rel="stylesheet" href="style.css?a=<?=time(); ?>">
 
 
 
@@ -366,7 +368,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 		.tabulator .tabulator-footer {
-			background: #d0d0f0;
+			background: #e0e0f0;
+		}
+		.tabulator .tabulator-footer .tabulator-calcs-holder .tabulator-row {
+			background: #e0e0f0!important;
+			margin:0px;
 		}
 
 		.tabulator-footer .tabulator-paginator .tabulator-page {
@@ -1125,8 +1131,9 @@ var idleTime=0;
 			include "ItemLedger.php";
 		if ($role & (1 << 14))
 			include "Transactions.php";
-			if ($role & (1 << 15))
-			include "ItemPromotionTable.php";
+
+		//	if ($role & (1 << 15))
+		//	include "ItemPromotionTable.php";
 		
 		//	if ($role & (1 << 16))
 			include "ItemPromotion.php";
@@ -1431,7 +1438,7 @@ var idleTime=0;
 
 		//var table;
 
-		Dashboard.init();
+		SideBar.init();
 		if (ItemForm)
 			ItemForm.init();
 		if (ItemsTable)
@@ -1440,12 +1447,6 @@ var idleTime=0;
 			AccountForm.init();
 		if (AccountsTable)
 			AccountsTable.init();
-
-		Dashboard.refresh();
-
-	
-
-
 		if (SalesForm)
 			SalesForm.init();
 		if (SalesTable)
@@ -1490,11 +1491,12 @@ var idleTime=0;
 
 		
 
-			
+		Dashboard.init();
+		//Dashboard.refresh();	
 		SettingsForm.init();
 		SalePurchasePrintPage.init();
-
-		SideBar.init();
+		showDashboard();
+		//SideBar.init();
 		///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
 		//eventStack.saveState();
 		////////////////////////////////////////////////////////////////////////////////////////
