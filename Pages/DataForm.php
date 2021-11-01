@@ -9,7 +9,8 @@
 			else if (!(root instanceof Node)) {
 				throw ("Illegal Argument Exception. Expected Node/Id, provided (" + typeof root + ")");
 			}
-			var ref = this;
+			let ref = this;
+			
 			Object.defineProperty(root, "_form", {
 				value: ref,
 				writable: false
@@ -19,7 +20,7 @@
 					return ref;
 				},
 				writable: false
-			});
+			});   
 
 			this.root = root;
 			this.children = root.querySelectorAll("[data-id]");
@@ -27,7 +28,7 @@
 			this.focusFields = root.querySelectorAll("[data-focus]");
 			this.clearableFields = root.querySelectorAll("[data-clear]");
 			this.firstFocus = root.querySelectorAll("[data-first-focus]");
-			var _this = this;
+			let _this = this;
 			this.children.forEach(function(el) {
 				Object.defineProperty(ref, el.getAttribute("data-id"), {
 					value: el,
@@ -36,37 +37,37 @@
 				/// Register element methods
 				Object.defineProperty(el, "_enable", {
 					value: function() {
-						el.removeAttribute("disabled");
+						this.removeAttribute("disabled");
 					},
 					writable: false
 				});
 				Object.defineProperty(el, "_disable", {
 					value: function() {
-						el.setAttribute("disabled", "true");
+						this.setAttribute("disabled", "true");
 					},
 					writable: false
 				});
 				Object.defineProperty(el, "_isEnabled", {
 					value: function() {
-						return !el.hasAttribute("disabled");
+						return !this.hasAttribute("disabled");
 					},
 					writable: false
 				});
 				Object.defineProperty(el, "_isDisabled", {
 					value: function() {
-						return el.hasAttribute("disabled");
+						return this.hasAttribute("disabled");
 					},
 					writable: false
 				});
 				Object.defineProperty(el, "_show", {
 					value: function() {
-						el.style.display = "";
+						this.style.display = "";
 					},
 					writable: false
 				});
 				Object.defineProperty(el, "_hide", {
 					value: function() {
-						el.style.display = "none";
+						this.style.display = "none";
 					},
 					writable: false
 				});
@@ -129,7 +130,7 @@
 			}
 
 			// registerAutocomplete
-			var _this = this;
+			//var _this = this;
 			root.querySelectorAll("[data-autocomplete-url]").forEach(function(el) {
 				_this.registerAutocomplete(el);
 
@@ -521,7 +522,6 @@
 			},
 			complete: function() {
 				_this.LOCKED = false;
-
 				_this.hideProgress();
 				// console.log("complete ");
 			}
