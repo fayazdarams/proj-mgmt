@@ -526,7 +526,7 @@ return true;
 							rowValues = cell.getRow().getData(); // Get the data of the row to be deleted
 							var cellValue = rowValues.serialNo; // Get Serail Number of that row
 
-							if (cellValue != numberOfRows)
+							if (cellValue != %FormName%.numberOfRows)
 								row = cell.getRow().getNextRow(); //Fetch next row only if the to be deleted row is not the last one.
 							else row = cell.getRow(); //Fetch the to be deleted row if the it is the last one.
 
