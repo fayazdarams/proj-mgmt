@@ -1626,6 +1626,7 @@
 		var totalDiscount = 0;
 		var totalTax = 0;
 		var errorOccured = 0;
+		var row="";
 		for (var i = 0; i < data.length; i++) //Process Discount records and add it up  
 		{
 			row = data[i];
