@@ -223,8 +223,8 @@
 							.then(function(e) {
 								if (callback)
 									callback();
-								else
-									_this.focus();
+							//	else
+							//		_this.focus();
 							  groups=undefined;
 							  _data=undefined;	
 							  callback=undefined;
