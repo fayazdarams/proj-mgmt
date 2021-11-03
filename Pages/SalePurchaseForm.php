@@ -671,6 +671,7 @@
 										r.label = r.name;
 									});
 									_this.refreshList(obj.values);
+									
 									// %FormName%.table.updateColumnDefinition("name",%FormName%.table.getColumnDefinitions()[1]);
 								}
 							//} else
@@ -1781,11 +1782,6 @@
 			this.refund._hide();
 			this.bank._hide();
 			this._save.innerHTML=this.isNew()?"Save":"Update";
-			/*if (this.isNew())
-				this._save.innerHTML = "Save";
-			else {
-				this._save.innerHTML = "Update";
-			} */
 
 		}
 	}

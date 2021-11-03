@@ -37,9 +37,7 @@
 
 		<div data-id="tableContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
-		<div class="col-8">
-					<div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
-	       </div>
+		
 	</div>   
 </div>
 
@@ -247,19 +245,21 @@
 			};
 
 	%FormName%.refresh = function(callback) {
-		%FormName%.showShortcutBanner();
-		 var from = %FormName%.fromDate.value;
-		 var to = %FormName%.toDate.value;
+		this.showShortcutBanner();
+		 var from = this.fromDate.value;
+		 var to = this.toDate.value;
 		this.sendJSON("../functions.php?action=%GetCase%&from=" + from + "&to=" + to,{})
 			.then(function(response) {
-				   console.log(response);
+				  // console.log(response);
 					if (response.status) {
 							%FormName%.table.setData(response.data)
 								.then(function(e) {
 									if (callback)
 										callback();
-									else
-									%FormName%.focus();
+								//	else
+								//	%FormName%.focus();
+								callback=undefined;
+								response=undefined;
 								}).catch(function(e) {
 									console.log(e);
 								});

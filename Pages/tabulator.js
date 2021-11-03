@@ -1943,7 +1943,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 		if (typeof def.headerClick == "function") {
 
-			self.element.addEventListener("click", function (e) {
+			self.element.addEventListener("click", function (e) { 
 				def.headerClick(e, self.getComponent());
 			});
 		}
@@ -6621,7 +6621,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 		if (self.table.options.rowClick) {
 
-			self.element.addEventListener("click", function (e) {
+			self.element.addEventListener("click", function (e) { 
 
 				self.table.options.rowClick(e, self.getComponent());
 			});
@@ -6637,7 +6637,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 		if (self.table.options.rowContext) {
 
-			self.element.addEventListener("contextmenu", function (e) {
+			self.element.addEventListener("contextmenu", function (e) { 
 
 				self.table.options.rowContext(e, self.getComponent());
 			});
@@ -7721,7 +7721,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 		if (self.column.modules.edit) {
 
-			self.table.modules.edit.bindEditor(self);
+			self.table.modules.edit.bindEditor(self); 
 		}
 
 		if (self.column.definition.rowHandle && self.table.options.movableRows !== false && self.table.modExists("moveRow")) {
@@ -7746,7 +7746,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 		if (cellEvents.cellClick || self.table.options.cellClick) {
 
-			element.addEventListener("click", function (e) {
+			element.addEventListener("click", function (e) { 
 
 				var component = self.getComponent();
 
@@ -15134,6 +15134,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		element.setAttribute("tabindex", 0);
 
 		element.addEventListener("click", function (e) {
+			console.log("cell clicked");
 			if (!element.classList.contains("tabulator-editing")) {
 				element.focus({ preventScroll: true });
 			}
@@ -15148,9 +15149,13 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		});
 
 		element.addEventListener("focus", function (e) {
+			console.log("focus event");    // nad
+			 // return;
 			if (!self.recursionBlock) {
 				self.edit(cell, e, false);
 			}
+			else
+			console.log("Recursion blocked");
 		});
 	};
 
@@ -21730,7 +21735,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	var Menu = function Menu(table) {
 		this.table = table; //hold Tabulator object
 		this.menuElements = [];
-		this.blurEvent = this.hideMenu.bind(this);
+		this.blurEvent = this.hideMenu.bind(this);   //Nad
 		this.escEvent = this.escMenu.bind(this);
 		this.nestedMenuBlock = false;
 		this.positionReversedX = false;
@@ -21819,7 +21824,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	};
 
 	Menu.prototype.initializeRow = function (row) {
-		if (this.table.options.rowContextMenu) {
+		if (this.table.options.rowContextMenu) { 
 			row.getElement().addEventListener("contextmenu", this.LoadMenuEvent.bind(this, row, this.table.options.rowContextMenu));
 			this.tapHold(row, this.table.options.rowContextMenu);
 		}
@@ -21979,7 +21984,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		element.style.top = y + "px";
 		element.style.left = x + "px";
 
-		setTimeout(function () {
+		setTimeout(function () { 
 			_this74.table.rowManager.element.addEventListener("scroll", _this74.blurEvent);
 			document.body.addEventListener("click", _this74.blurEvent);
 			document.body.addEventListener("contextmenu", _this74.blurEvent);
@@ -25372,7 +25377,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 			if (self.table.options.selectable && self.table.options.selectable != "highlight") {
 				if (self.table.options.selectableRangeMode === "click") {
-					element.addEventListener("click", function (e) {
+					element.addEventListener("click", function (e) { 
 						if (e.shiftKey) {
 							self.table._clearSelection();
 							self.lastClickedRow = self.lastClickedRow || row;
@@ -25422,7 +25427,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 						}
 					});
 				} else {
-					element.addEventListener("click", function (e) {
+					element.addEventListener("click", function (e) { 
 						if (!self.table.modExists("edit") || !self.table.modules.edit.getCurrentCell()) {
 							self.table._clearSelection();
 						}
@@ -25468,10 +25473,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 					});
 				}
 			}
-		} else {
+		} else { 
 			element.classList.add("tabulator-unselectable");
 			element.classList.remove("tabulator-selectable");
-		}
+		} 
 	};
 
 	//toggle row selection
