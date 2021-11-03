@@ -95,21 +95,7 @@ if (!isset($include_all))
 							field: "validTo",
 							sorter: "string"
 						},
-						{
-							title: "Action",
-							field: "promoId",
-							width: 140,
-							formatter: function(cell, formatterParams, onRendered) {
-								//  console.log(cell);
-								var p = document.createElement("hr");
-								return PromotionGroupTable.getActionField(cell, formatterParams, onRendered);
-								var str = '<div><span onclick="showCreatePromotion(' + cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-								str += '<span onclick="showCreatePromotion(' + cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-								str += "</div>";
-								return str;
-
-							}
-						}
+						
 					]
 
 				});
@@ -126,79 +112,26 @@ if (!isset($include_all))
 
 
 			};
-			PromotionGroupTable.getActionField = function(cell, formatterParams, onRendered) {
-				var div = document.createElement("div");
-				var edit = document.createElement("span");
-				var del = document.createElement("span");
-				edit.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
-				//	var ledger = document.createElement("span");
-				////ledger.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
-				edit.setAttribute("title", "View/Edit");
-				//ledger.setAttribute("title", "Print Account Ledger");
-				del.setAttribute("title", "Delete");
-				edit.onclick = function() {
-					eventStack.saveState();
-					showCreatePromotion(cell._cell.row.data);
-				};
-				del.onclick = function() {
-
-					if (confirm("Delete Promotion?")) {
-
-						PromotionGroupTable.deleteItemPromotion(cell);
-						this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-					}
-				};
-				//ledger.onclick = function() {
-				//	var rowData = cell.getRow().getData();
-				//	PromotionGroupTable.sendJSON("../functions.php?action=accountledger&accountId=" + rowData.id)
-				//		.then(function(response) {
-				//			// console.log(response);
-				//			response = JSON.parse(response);
-				//			showCreatePromotionLedgerPrintPage(response);
-				//		});
-
-
-
-				del.setAttribute("class", "text-danger pl-3");
-				edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
-				del.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
-				//ledger.innerHTML = '<i class="fa fa-print fa-fw"></i>';
-				div.appendChild(edit);
-				//div.appendChild(ledger);
-				div.appendChild(del);
-				return div;
-			};
+		
 			PromotionGroupTable.refresh = function(callback) {
 				PromotionGroupTable.showShortcutBanner();
-				this.table.setData("../functions.php?action=getgrouppromo")
-					.then(function(e) {
-						if (callback)
-							callback();
-						else
-							PromotionGroupTable.focus();
+				this.sendJSON("../functions.php?action=getgrouppromo", {})
+				.then(function(response) {
+						if (response.status) {
+							PromotionGroupTable.table.setData(response.data);
+							if (callback)
+								callback();
+							else
+								PromotionGroupTable.focus();
+						} else
+							/*DAR this error should be dispalyed in a a global message box */
+							PromotionGroupTable.showError(response.message);
+					}).catch(function(e) {
+						console.log(e)
 					});
 			};
 
-			PromotionGroupTable.deleteItemPromotion = function(cell) {
-
-
-				this.sendJSON("../functions.php?action=deletegrouppromo&id=" + cell.getRow().getData().promoId, {})
-					.then(function(response) {
-					//	console.log(response);
-						//var obj = response;//JSON.parse(response);
-						if (response.success) {
-							cell.getRow().delete();
-							//	PromotionGroupTable.table.deleteRow(promoId);
-						} else {
-							alert("Failed to Delete....");
-						}
-					}).
-				catch(function(err) {
-					//	console.log("Exception Occured" + err);
-				});
-
-
-			};
+		
 		</script>
 
 

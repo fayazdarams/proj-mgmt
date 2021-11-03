@@ -337,7 +337,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 		case "deletegroupitems":
-			delete($u, $_REQUEST['id'], "group", "group_Items");
+			delete($u, $_REQUEST['id'], "group", "groups");
 			break;
 
 		case "deletegrouppromo":
@@ -1032,9 +1032,10 @@ function delete($u, $id, $type, $masterTable)
 		$response["status"] = true;
 		$response["message"] = "$type deleted successfully!";
 	} else
-		$response["message"] = "Deletion of $type failed! Error: " . $u->errno();
+		$response["message"] = $delete . "Deletion of $type failed! Error: " . $u->errno();
 	echo json_encode($response);
 }
+
 
 function deleteReceiptOrPayment($u, $vchrNo, $transactionType)
 {

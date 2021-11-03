@@ -57,8 +57,8 @@ if (!isset($include_all))
 					<li data-id="groupPromotion"><a  href="#homeSubmenuGrouPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promotion</a>
 				
 						<ul  class="_____collapse list-unstyled" id="_____homeSubmenuGrouPromotions">
-						   <li data-id="createGroup"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Create Group</a></li>
-							<li date-id="createPromotion"><a onclick="showPromotionGroup()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Create Promotion</a></li>
+						   <li data-id="createGroup"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Group</a></li>
+							<li date-id="createPromotion"><a onclick="showPromotionGroupTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i>Promotion</a></li>
 						</ul>
 						
 				    </li>

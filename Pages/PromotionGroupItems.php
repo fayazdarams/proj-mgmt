@@ -13,9 +13,9 @@ if (!isset($include_all))
 					<input data-first-focus=" " data-id="groupName" data-field="groupName" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
 				</div>
 			</div>
-			
+
 			<div class="wrapper">
-				<div data-id="tableContainer" class="mx-0" style ="max-width:900px" data-focus-name="table"></div>
+				<div data-id="tableContainer" class="mx-0" style="max-width:900px" data-focus-name="table"></div>
 			</div>
 			<div class="text-center m-2 row">
 				<div class="col-8">
@@ -156,7 +156,19 @@ if (!isset($include_all))
 	}
 
 
-	PromotionGroupItems.getFilledPromotionGroupItemsTableData = function() {
+	PromotionGroupItems.getFilledGroupItemsTableCount = function() {
+		var currentData = PromotionGroupItems.table.getData();
+		var count = Number(0);
+		currentData.forEach(function(row) {
+			if (row.filled)
+				count++;
+		});
+		return count;
+	}
+
+
+
+	PromotionGroupItems.getFilledGroupItemsTableData = function() {
 		var _data = [];
 		var row;
 		var currentData = PromotionGroupItems.table.getData();
@@ -188,7 +200,7 @@ if (!isset($include_all))
 		};
 
 		var groupTableData = [];
-		var data = PromotionGroupItems.getFilledPromotionGroupItemsTableData();
+		var data = PromotionGroupItems.getFilledGroupItemsTableData();
 		data.forEach(function(row) {
 			//Re-Check if valid to is < valid from 
 			var from = new Date(row.validFrom).getTime(); // moment(row.validFrom, "DD-MMM-YYYY").format("YYYYMMDD");
@@ -221,7 +233,7 @@ if (!isset($include_all))
 			this.showError("Empty Table!");
 			return;
 		}
-		PromotionGroupItems.sendJSON("../functions.php?action=savegroupitemspromo", totalData)
+		PromotionGroupItems.sendJSON("../functions.php?action=savegroupitems", totalData)
 			.then(function(response) {
 				if (response.status) {
 					PromotionGroupItems.showSuccess(response.message);
@@ -241,7 +253,7 @@ if (!isset($include_all))
 		if (this.table.getInvalidCells().length > 0)
 			return;
 		var currentData = this.table.getData();
-		
+
 		var trows = Object.getChangedData(currentData, this.prevData);
 
 		var rows = [];
@@ -272,7 +284,7 @@ if (!isset($include_all))
 			groupItemsDeleted: JSON.stringify(PromotionGroupItems.groupDetailsDeleted)
 		};
 		//console.log("totalData",totalData);
-		
+
 		PromotionGroupItems.sendJSON("../functions.php?action=updategroupitems", totalData)
 			.then(function(response) {
 				if (response.status) {
@@ -289,27 +301,22 @@ if (!isset($include_all))
 	PromotionGroupItems.deleteGroup = function() {
 		if (confirm("Delete Group?"))
 			//console.log(obj);
-			this.queryServer("../functions.php?action=deletegroupitems&id=" + obj)
+
+
+			ReceiptSingleEntryForm.sendJSON("../functions.php?action=deletegroupitems", {
+				"id": this.groupName.selectedAutocompleteData.id
+			})
 			.then(function(response) {
-				var obj = JSON.parse(response);
-				console.log(response);
-				if (obj.success) {
+				if (response.status) {
 					PromotionGroupItems.clear();
-					PromotionGroupItems.newGroup();
-					//PromotionGroupItems.cancel.click();
-				} else {
-					alert("Failed to Delete....");
-				}
-			}).
-		catch(function(err) {
-			console.log(err)
-		});
-
-
+					PromotionGroupItems.cancel.click();
+				} else
+					PromotionGroupItems.showError(response.message);
+			})
+			.catch(function(e) {
+				console.log(e);
+			});
 	};
-
-
-
 
 
 
@@ -487,7 +494,7 @@ if (!isset($include_all))
 			height: 430,
 			paginationSize: 10, //allow 7 rows per page of data
 			headerSort: false,
-		//	responsiveLayout: "hide",
+			//	responsiveLayout: "hide",
 			tabEndNewRow: function(row) {
 				return {
 					serialNo: row.getData().serialNo + 1,
@@ -583,8 +590,12 @@ if (!isset($include_all))
 						var p = document.createElement("span");
 						p.setAttribute("class", "text-danger pl-1");
 						p.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
+						console.log(rowData);
 						p.onclick = function(e) {
-							if (PromotionGroupItems.getFilledPromotionGroupItemsTableData() <= 1 && rowData.serialNumber) {
+							//console.log(getFilledGroupItemsTableCount);
+							if (PromotionGroupItems.getFilledGroupItemsTableCount() <= 1 && rowData.serialNumber) {
+								
+
 								PromotionGroupItems._delete.click(); // Delete group
 								return;
 							}
@@ -618,8 +629,4 @@ if (!isset($include_all))
 		});
 
 	}; //End init function
-
-
-
-	
 </script>
