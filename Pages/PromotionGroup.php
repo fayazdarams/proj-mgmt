@@ -255,14 +255,6 @@ if (!isset($include_all))
 					rval = false;
 					PromotionGroup.showError("Empty group Name");
 					this.groupName.focus();
-				} else if (this.threshQuantity.value.length == 0) {
-					rval = false;
-					PromotionGroup.showError("Empty threshhold quantity");
-					this.threshQuantity.focus();
-				} else if (Number(this.threshQuantity.value < 1)) {
-					rval = false;
-					PromotionGroup.showError("Threshold quantity can not be less than 0");
-					this.threshQuantity.focus();
 				} else if (!((PromotionGroup.fixed.checked) || (PromotionGroup.percent.checked))) {
 					rval = false;
 					PromotionGroup.showError("Select either percent or fixed discout")

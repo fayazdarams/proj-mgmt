@@ -27,12 +27,12 @@ if (!isset($include_all))
 
 	</div>
 	<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-				Indicates a successful action
-			</div>
+		Indicates a successful action
+	</div>
 
 
 
-<!--
+	<!--
 	<script>
 		var ItemLedger = new DataForm("ItemLedger");
 
@@ -177,151 +177,161 @@ if (!isset($include_all))
 		};
 	</script>
 
-	--> 
+	-->
 </div>
 
 
 
 <script>
-		var ItemLedger = new DataForm("ItemLedger");
+	var ItemLedger = new DataForm("ItemLedger");
 
 
-		ItemLedger.onSaveInstanceState = function() {
-			this.table.saveScroll();
-		}
+	ItemLedger.onSaveInstanceState = function() {
+		this.table.saveScroll();
+	}
 
-		ItemLedger.onRestoreInstanceState = function() {
-			this.refresh(function() {
-				ItemLedger.table.restoreScroll();
+	ItemLedger.onRestoreInstanceState = function() {
+		this.refresh(function() {
+			ItemLedger.table.restoreScroll();
+			ItemLedger.table.focus();
+		});
+		// this.table.setVerticalScroll(Number(this.vs));
+	}
+
+	ItemLedger.onP = function() {
+		this.print.click();
+	}
+
+	ItemLedger.init = function() {
+		this.tabRef = SideBar.itemLedger;
+		this.print.onclick = function(e) {
+			if (ItemLedger.itemName.selectedAutocompleteData && this.printData)
+				showItemLedgerPrintPage(this.printData);
+		};
+
+		this.itemName._onselect = function(p) {
+			ItemLedger.refresh(function() {
 				ItemLedger.table.focus();
 			});
-			// this.table.setVerticalScroll(Number(this.vs));
-		}
-
-		ItemLedger.onP = function() {
-			this.print.click();
-		}
-
-		ItemLedger.init = function() {
-			this.tabRef = SideBar.itemLedger;
-			this.print.onclick = function(e) {
-				if (ItemLedger.itemName.selectedAutocompleteData && this.printData)
-					showItemLedgerPrintPage(this.printData);
-			};
-
-			this.itemName._onselect = function(p) {
-				ItemLedger.refresh(function() {
-					ItemLedger.table.focus();
-				});
-			};
-			ItemLedger.table = new Tabulator("#ItemLedgerContainer", {
-				layout: "fitColumns", //fit columns to width of table
-				paginationSize: 14, //allow 7 rows per page of data
-				height: 480,
-				placeholder: "No Data!..",
-				headerSort: false,
-				selectable: 1,
-				columns: [ //Define Table Columns
-					{
-						title: "Date",
-						field: "date",
-						sorter: "string",
-						headerSort: true
-					}, //width:890
-					{
-						title: "Type",
-						field: "type",
-						sorter: "string"
-					},
-					{
-						title: "Vch No.",
-						field: "vchrNo",
-						sorter: "string"
-					}, //width:890
-					{
-						title: "Party",
-						field: "party",
-						sorter: "string",
-						headerSort: true
-					}, //width:890
-					{
-						title: "Quantity In",
-						field: "quantityIn",
-						sorter: "string",
-						bottomCalc: "sum"
-					},
-					{
-						title: "Quantity Out",
-						field: "quantityOut",
-						sorter: "string",
-						bottomCalc: "sum"
-					},
-
-				]
-
-			});
-
-
-			this.table.setRowSelectListener(function(row) {
-				var rowData = row.getData();
-				var type = rowData.type.toLowerCase();
-				if (type == "sale")
-					showSalesForm(rowData.vchrNo);
-				else if (type == "purchase")
-					showPurchaseForm(rowData.vchrNo);
-				else if (type == "opening quantity") { // account
-					showItem(ItemLedger.itemName.selectedAutocompleteData.id);
-				}
-
-			});
-
 		};
-
-		ItemLedger.refresh = function(callback) {
-			this.table.clearData();
-			// ItemLedger.itemName.selectedAutocompleteData=null;
-			// ItemLedger.itemName.value="";
-			ItemLedger.total.innerHTML = "";
-			// this.table.s
-			var item = this.itemName.selectedAutocompleteData;
-			if (item)
-				this.sendJSON("../functions.php?action=getitemledger&id=" + item.id, {})
-				.then(function(response) {
-					if (response.status) {
-						console.log(response);
-						//response = JSON.parse(response);
-						var newObj = {};
-						Object.assign(newObj, response);
-						ItemLedger.print.printData = response;
-						response = newObj;
-						var item = response.itemDetails[0];
-						var qIn = 0,
-							qOut = 0;
-						var ledger = [];
-						ledger.insert(0, {
-							type: "Opening Quantity",
-							quantityIn: item.openingStockQuantity,
-							quantityOut: ""
-						});
-						response.itemLedger.forEach(function(row) {
-							ledger.push(Object.assign({}, row));
-						});
-						ledger.forEach(function(row) {
-							qIn += Number(row.quantityIn);
-							qOut += Number(row.quantityOut);
-						});
-						ItemLedger.total.innerHTML = "<b>Available Quantity:&nbsp;&nbsp; " + (qIn - qOut) + "</b>";
-						ItemLedger.table.setData(ledger);
-						if (callback)
-							callback();
-					} else {
-						/*DAR this error should be dispalyed in a a global message box */
-						ItemLedger.showError(response.message);
-
+		ItemLedger.table = new Tabulator("#ItemLedgerContainer", {
+			layout: "fitColumns", //fit columns to width of table
+			paginationSize: 14, //allow 7 rows per page of data
+			height: 480,
+			placeholder: "No Data!..",
+			headerSort: false,
+			selectable: 1,
+			columns: [ //Define Table Columns
+				{
+					title: "Date",
+					field: "date",
+					sorter: "string",
+					headerSort: true
+				}, //width:890
+				{
+					title: "Type",
+					field: "type",
+					sorter: "string"
+				},
+				{
+					title: "Vch No.",
+					field: "vchrNo",
+					sorter: "string"
+				}, //width:890
+				{
+					title: "Party",
+					field: "party",
+					sorter: "string",
+					headerSort: true
+				}, //width:890
+				{
+					title: "Quantity In",
+					field: "quantityIn",
+					sorter: "string",
+					bottomCalc: "sum",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (Number(cell.getValue()) == 0)
+							return "";
+						else
+							return cell.getValue();
 					}
-				}).catch(function(e) {
-					alert(e)
-				});
+				},
+				{
+					title: "Quantity Out",
+					field: "quantityOut",
+					sorter: "string",
+					bottomCalc: "sum",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (Number(cell.getValue()) == 0)
+							return "";
+						else
+							return cell.getValue();
+					}
+				},
 
-		};
-	</script>
+			]
+
+		});
+
+
+		this.table.setRowSelectListener(function(row) {
+			var rowData = row.getData();
+			var type = rowData.type.toLowerCase();
+			if (type == "sale")
+				showSalesForm(rowData.vchrNo);
+			else if (type == "purchase")
+				showPurchaseForm(rowData.vchrNo);
+			else if (type == "opening quantity") { // account
+				showItem(ItemLedger.itemName.selectedAutocompleteData.id);
+			}
+
+		});
+
+	};
+
+	ItemLedger.refresh = function(callback) {
+		this.table.clearData();
+		// ItemLedger.itemName.selectedAutocompleteData=null;
+		// ItemLedger.itemName.value="";
+		ItemLedger.total.innerHTML = "";
+		// this.table.s
+		var item = this.itemName.selectedAutocompleteData;
+		if (item)
+			this.sendJSON("../functions.php?action=getitemledger&id=" + item.id, {})
+			.then(function(response) {
+				if (response.status) {
+					var newObj = {};
+					Object.assign(newObj, response);
+					ItemLedger.print.printData = response;
+					response = newObj;
+					var item = response.itemDetails[0];
+					var qIn = 0,
+						qOut = 0;
+					var ledger = [];
+					ledger.insert(0, {
+						type: "Opening Quantity",
+						quantityIn: item.openingStockQuantity,
+						quantityOut: ""
+					});
+					response.itemLedger.forEach(function(row) {
+						ledger.push(Object.assign({}, row));
+					});
+					ledger.forEach(function(row) {
+						qIn += Number(row.quantityIn);
+						qOut += Number(row.quantityOut);
+					});
+					ItemLedger.total.innerHTML = "<b>Available Quantity:&nbsp;&nbsp; " + (qIn - qOut) + "</b>";
+					ItemLedger.table.setData(ledger);
+					if (callback)
+						callback();
+				} else {
+					/*DAR this error should be dispalyed in a a global message box */
+					ItemLedger.showError(response.message);
+
+				}
+			}).catch(function(e) {
+				alert(e)
+			});
+
+	};
+</script>

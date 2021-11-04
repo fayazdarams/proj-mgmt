@@ -714,7 +714,13 @@ if (isset($_REQUEST["action"])) {
 		case "getsaleslist":
 			$fromDate = $_REQUEST["from"];
 			$toDate = $_REQUEST["to"];
-			saleList($u, $fromDate, $toDate);
+			getSaleList($u, $fromDate, $toDate);
+			break;
+
+		case "getpurchaselist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			getPurchaseList($u, $fromDate, $toDate);
 			break;
 
 		case "getnewsaledetails":
@@ -722,12 +728,6 @@ if (isset($_REQUEST["action"])) {
 			$response = ($action == "getnewsaledetails" ? getNewSaleNumber($u) : getNewPurchaseNumber($u));
 			$response["date"] = date("d/m/Y", time());
 			echo json_encode($response);
-			break;
-
-		case "getpurchaselist":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
-			purchaseList($u, $fromDate, $toDate);
 			break;
 
 		case "getreceipt":
@@ -924,8 +924,6 @@ function save($u, $data, $type, $masterTable)
 	echo json_encode($response);
 }
 
-
-
 function saveGroupItems($u, $group, $groupItems)
 {
 	global $response;
@@ -974,124 +972,6 @@ function saveGroupItems($u, $group, $groupItems)
 	}
 }
 
-
-function update($u, $data, $type, $masterTable)
-{
-	global $response;
-	$id = $data["id"];
-	$update =  getUpdateQuery($masterTable, $data, array("action", "id"), "id=$id");
-	if ($u->rawQuery($update)) {
-		$response["status"] = true;
-		$response["message"] = "$type updated successfully!";
-	} else {
-		if ($u->errno() == 1062)   //Duplicate Entry 
-			$response["message"] = "$type with the same name already exists!";
-		else
-			$response["message"] = "Updation of $type failed! Error: " . $u->errno();
-	}
-	echo json_encode($response);
-}
-
-function updateMultipleRows($u, $data, $type, $masterTable)
-{
-	$str = "";
-	$index = 0;
-	foreach ($data as $row) {
-		if ($index > 0)
-			$str .= ",";
-		$str .= getParams($row);
-		$index++;
-	}
-	if ($masterTable == "key_configuration") {
-		$insertMaster = "INSERT INTO `key_configuration` 
-				VALUES $str 
-				ON DUPLICATE KEY UPDATE
-				functionalityCode= VALUES(functionalityCode),
-				functionality= VALUES( functionality);";
-	} else if ($masterTable == "options") {
-		$insertMaster =	"INSERT INTO `options` 
-				VALUES $str 
-				ON DUPLICATE KEY UPDATE
-				optionName= VALUES(optionName),
-				value = VALUES(value);";
-	}
-	if (isset($insertMaster)) {
-		if ($u->rawQuery($insertMaster)) {
-			$response["status"] = true;
-			$response["message"] = "keys reconfigured successfully!";
-		} else
-			$response["message"] = "Updation of key configuration failed! Error: " . $u->errno();
-	} else
-		$response["message"] = "Bad Parameter!";
-	echo json_encode($response);
-}
-
-function delete($u, $id, $type, $masterTable)
-{
-	global $response;
-	$delete = "DELETE FROM  $masterTable WHERE id = $id;";
-	if ($u->rawQuery($delete)) {
-		$response["status"] = true;
-		$response["message"] = "$type deleted successfully!";
-	} else
-		$response["message"] = $delete . "Deletion of $type failed! Error: " . $u->errno();
-	echo json_encode($response);
-}
-
-
-function deleteReceiptOrPayment($u, $vchrNo, $transactionType)
-{
-	global $response;
-	if ($transactionType == "receipt")
-		$masterTableName = "receipts";
-	else
-		$masterTableName = "payments";
-
-	$deleteMaster = "DELETE FROM $masterTableName WHERE vchrNo   = $vchrNo ;";
-
-	if ($u->rawQuery($deleteMaster)) {
-		$response["status"] = true;
-		$response["message"] = "$transactionType deleted successfully!";
-	} else
-		$response["message"] = "Deletion of " . $transactionType . " Failed! Error: " . $u->errno();
-
-
-	echo json_encode($response);
-}
-
-
-function getNewSaleOrPurchaseNumber($u, $tableName)
-{
-	$response =		["status" => false]; //local
-
-	$getvchrNo = "SELECT MAX(id) id from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
-	$vchrNo = $u->queryObject($getvchrNo);
-	if (is_array($vchrNo)) {
-		if (count($vchrNo) == 1) {
-			$vno = substr($vchrNo[0]->id, 8);
-			$vno++;
-		} else
-			$vno = "1";
-		$vno = date("Ymd", time()) . $vno;
-		$response["status"] = true;
-		$response["vchrNo"] = $vno;
-	} else
-		$response["message"] = "Could not get vchrNo! Error: " . $u->errno();
-
-	return $response;
-
-	//return $vno;
-}
-
-function getNewSaleNumber($u)
-{
-	return getNewSaleOrPurchaseNumber($u, "sales");
-}
-
-function getNewPurchaseNumber($u)
-{
-	return getNewSaleOrPurchaseNumber($u, "purchase");
-}
 
 function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 {
@@ -1173,6 +1053,183 @@ function savePurchase($u, $master, $details, $sundry)
 }
 
 
+function saveReceiptOrPayment($u, $data, $transactionType)
+{
+	global $response;
+	if ($transactionType == "receipt")
+		$masterTableName = "receipts";
+	else
+		$masterTableName = "payments";
+	$str = "";
+	$next = 0;
+
+	foreach ($data as $row) //Preparing In Clause Here
+	{
+		if (strtotime($row->transactionDate) != strtotime(date("Y-m-d", time()))) {
+			if ($next)
+				$str .= ",";
+			$str .= " concat($row->accountId,DATE_FORMAT('$row->transactionDate','%d/%m/%Y')) ";
+			$next = 1;
+		}
+	}
+	$err = false;
+	$index = 0;
+	$maxdata = [];
+
+	if (strlen($str)) {
+		$select = "SELECT a.accountid accountId,  a.date date
+  from 
+  (SELECT accountId, max(transactionDate) date from $masterTableName";
+		$where = " where concat(accountid,DATE_FORMAT(transactionDate, '%d/%m/%Y') )";
+		$in = " in( " . $str . ")";
+		$groupby = "  group by accountId,DATE_FORMAT(transactionDate, '%d/%m/%Y') ) a ";
+		$orderby = "order by a.accountId,a.date;";
+
+		$getData = $select . $where . $in . $groupby . $orderby;
+
+		$maxdata = $u->queryObject($getData);
+	}
+
+	if (is_array($maxdata)) {
+		$str = "";
+		$found = false;
+		$prevAccountId = -1;
+		$prevTransactionDate = -1;
+		$addsecondsintoday = 0;
+		$addsecondsinmaxdate = 0;
+		foreach ($data as $row) //Read All receipts 
+		{
+			$accountId = $row->accountId;
+			$transactionDate = strtotime($row->transactionDate);
+			if ($transactionDate == strtotime(date("Y-m-d", time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->transactionDate
+			{
+				$addsecondsinmaxdate = 0; // Reset $addsecondsinmaxdate
+				if ($accountId != $prevAccountId) {
+					$prevAccountId = $accountId;
+					$addsecondsintoday = 0;
+				}
+				$addsecondsintoday++;
+				$row->transactionDate = date("Y-m-d H:i:s", time() + $addsecondsintoday);
+			} else // //The receipt was received earlier but is recorded today -- There is no time in $row->transactionDate
+			{
+
+				$addsecondsintoday = 0;  // Reset $addsecondsintoday
+				foreach ($maxdata as $r) // Is there  an entry of this account with same date
+				{
+					$maxDate = strtotime(explode(" ", $r->date)[0]);
+
+					if ($r->accountId == $accountId && $maxDate == $transactionDate) {
+						if ($prevAccountId !=  $accountId) {
+							$addsecondsinmaxdate = 0;
+							$prevAccountId =  $accountId;
+							$prevTransactionDate =  $transactionDate;
+						} else if (($prevTransactionDate !=  $transactionDate)) {
+							$addsecondsinmaxdate = 0;
+							$prevTransactionDate =  $transactionDate;
+						}
+						$addsecondsinmaxdate++;
+						$row->transactionDate = date("Y-m-d H:i:s", strtotime($r->date) + $addsecondsinmaxdate);
+						$found = true;
+						// Break the loop here
+					}
+				}
+				if (!$found) // No entry is found in the receipts table for this customer on this date
+				{
+
+					if ($prevAccountId !=  $accountId) {
+						$addsecondsinmaxdate = 0;
+						$prevAccountId =  $accountId;
+						$prevTransactionDate =  $transactionDate;
+					} else if (($prevTransactionDate !=  $transactionDate)) {
+						$addsecondsinmaxdate = 0;
+						$prevTransactionDate =  $transactionDate;
+					}
+					$addsecondsinmaxdate++;
+					$row->transactionDate = date("Y-m-d H:i:s", strtotime($row->transactionDate) + (22 * 60 * 60) + $addsecondsinmaxdate);
+				}
+			}
+			$found = false;
+			if ($index > 0)
+				$str .= ",";
+			$str .= getParams($row);
+			$index++;
+		} // All receipts/payments are read and time added
+
+		$insertMaster = "INSERT INTO $masterTableName VALUES$str;";
+		if ($u->rawQuery($insertMaster)) {
+			$response["status"] = true;
+			$response["message"] = "$transactionType saved successfully!";
+		} else
+			$response["message"] =  "Insertion of " . $transactionType . " Failed: Error: " . $u->errno();
+	} else
+		$response["message"] =  "Query for " . $transactionType . " Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function saveReceipt($u, $data)
+{
+	saveReceiptOrPayment($u, $data, "receipt");
+}
+
+function savePayment($u, $data)
+{
+	saveReceiptOrPayment($u, $data, "payment");
+}
+
+
+
+function update($u, $data, $type, $masterTable)
+{
+	global $response;
+	$id = $data["id"];
+	$update =  getUpdateQuery($masterTable, $data, array("action", "id"), "id=$id");
+	if ($u->rawQuery($update)) {
+		$response["status"] = true;
+		$response["message"] = "$type updated successfully!";
+	} else {
+		if ($u->errno() == 1062)   //Duplicate Entry 
+			$response["message"] = "$type with the same name already exists!";
+		else
+			$response["message"] = "Updation of $type failed! Error: " . $u->errno();
+	}
+	echo json_encode($response);
+}
+
+function updateMultipleRows($u, $data, $type, $masterTable)
+{
+	$str = "";
+	$index = 0;
+	foreach ($data as $row) {
+		if ($index > 0)
+			$str .= ",";
+		$str .= getParams($row);
+		$index++;
+	}
+	if ($masterTable == "key_configuration") {
+		$insertMaster = "INSERT INTO `key_configuration` 
+				VALUES $str 
+				ON DUPLICATE KEY UPDATE
+				functionalityCode= VALUES(functionalityCode),
+				functionality= VALUES( functionality);";
+	} else if ($masterTable == "options") {
+		$insertMaster =	"INSERT INTO `options` 
+				VALUES $str 
+				ON DUPLICATE KEY UPDATE
+				optionName= VALUES(optionName),
+				value = VALUES(value);";
+	}
+	if (isset($insertMaster)) {
+		if ($u->rawQuery($insertMaster)) {
+			$response["status"] = true;
+			$response["message"] = "keys reconfigured successfully!";
+		} else
+			$response["message"] = "Updation of key configuration failed! Error: " . $u->errno();
+	} else
+		$response["message"] = "Bad Parameter!";
+	echo json_encode($response);
+}
+
+
 function updateGroupItems($u, $groupId, $groupItems, $itemsDeleted)
 {
 	global $response;
@@ -1242,10 +1299,6 @@ function updateGroupItems($u, $groupId, $groupItems, $itemsDeleted)
 		echo json_encode($response);
 	}
 }
-
-
-
-
 
 function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, $transactionType)
 {
@@ -1386,6 +1439,82 @@ function transferPurchase($u, $accountId, $transactionId)
 	transferSaleOrPurchase($u, $accountId, $transactionId, "purchase");
 }
 
+
+function updateReceiptOrPayment($u, $data, $transactionType)
+{
+	global $response;
+	if ($transactionType == "receipt")
+		$masterTableName = "receipts";
+
+	else
+		$masterTableName = "payments";
+
+	$id = $data->id;
+	$updateMaster =  getUpdateQuery($masterTableName, (array)$data, array("id", "accountId"), "id=$id");
+
+	if ($u->rawQuery($updateMaster)) {
+		$response["status"] = true;
+		$response["message"] = "$transactionType updated successfully!";
+	} else
+		$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function updateReceipt($u, $data)
+{
+	updateReceiptOrPayment($u, $data, "receipt");
+}
+
+function updatePayment($u, $data)
+{
+	updateReceiptOrPayment($u, $data, "payment");
+}
+
+function delete($u, $id, $type, $masterTable)
+{
+	global $response;
+	$delete = "DELETE FROM  $masterTable WHERE id = $id;";
+	if ($u->rawQuery($delete)) {
+		$response["status"] = true;
+		$response["message"] = "$type deleted successfully!";
+	} else
+		$response["message"] = $delete . "Deletion of $type failed! Error: " . $u->errno();
+	echo json_encode($response);
+}
+
+function getNewSaleOrPurchaseNumber($u, $tableName)
+{
+	$response =		["status" => false]; //local
+
+	$getvchrNo = "SELECT MAX(id) id from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+	$vchrNo = $u->queryObject($getvchrNo);
+	if (is_array($vchrNo)) {
+		if (count($vchrNo) == 1) {
+			$vno = substr($vchrNo[0]->id, 8);
+			$vno++;
+		} else
+			$vno = "1";
+		$vno = date("Ymd", time()) . $vno;
+		$response["status"] = true;
+		$response["vchrNo"] = $vno;
+	} else
+		$response["message"] = "Could not get vchrNo! Error: " . $u->errno();
+
+	return $response;
+
+	//return $vno;
+}
+
+function getNewSaleNumber($u)
+{
+	return getNewSaleOrPurchaseNumber($u, "sales");
+}
+
+function getNewPurchaseNumber($u)
+{
+	return getNewSaleOrPurchaseNumber($u, "purchase");
+}
+
 function getSaleOrPurchase($u, $transactionId, $transactionType)
 {
 	global $response;
@@ -1476,7 +1605,7 @@ function getPurchase($u, $transactionId)
 	getSaleOrPurchase($u, $transactionId, "purchase");
 }
 
-function SaleOrPurchaseList($u, $fromDate, $toDate, $transactionType)
+function getSaleOrPurchaseList($u, $fromDate, $toDate, $transactionType)
 {
 	global $response;
 	if ($transactionType == "sale") {
@@ -1514,181 +1643,16 @@ function SaleOrPurchaseList($u, $fromDate, $toDate, $transactionType)
 	echo json_encode($response);
 }
 
-function saleList($u, $fromDate, $toDate)
+function getSaleList($u, $fromDate, $toDate)
 {
-	SaleOrPurchaseList($u, $fromDate, $toDate, "sale");
+	getSaleOrPurchaseList($u, $fromDate, $toDate, "sale");
 }
 
-function PurchaseList($u, $fromDate, $toDate)
+function getPurchaseList($u, $fromDate, $toDate)
 {
-	SaleOrPurchaseList($u, $fromDate, $toDate, "purchase");
+	getSaleOrPurchaseList($u, $fromDate, $toDate, "purchase");
 }
 
-function saveReceiptOrPayment($u, $data, $transactionType)
-{
-	global $response;
-	if ($transactionType == "receipt")
-		$masterTableName = "receipts";
-	else
-		$masterTableName = "payments";
-	$str = "";
-	$next = 0;
-
-	foreach ($data as $row) //Preparing In Clause Here
-	{
-		if (strtotime($row->transactionDate) != strtotime(date("Y-m-d", time()))) {
-			if ($next)
-				$str .= ",";
-			$str .= " concat($row->accountId,DATE_FORMAT('$row->transactionDate','%d/%m/%Y')) ";
-			$next = 1;
-		}
-	}
-	$err = false;
-	$index = 0;
-	$maxdata = [];
-
-	if (strlen($str)) {
-		$select = "SELECT a.accountid accountId,  a.date date
-  from 
-  (SELECT accountId, max(transactionDate) date from $masterTableName";
-		$where = " where concat(accountid,DATE_FORMAT(transactionDate, '%d/%m/%Y') )";
-		$in = " in( " . $str . ")";
-		$groupby = "  group by accountId,DATE_FORMAT(transactionDate, '%d/%m/%Y') ) a ";
-		$orderby = "order by a.accountId,a.date;";
-
-		$getData = $select . $where . $in . $groupby . $orderby;
-
-		$maxdata = $u->queryObject($getData);
-	}
-
-	if (is_array($maxdata)) {
-		$str = "";
-		$found = false;
-		$prevAccountId = -1;
-		$prevTransactionDate = -1;
-		$addsecondsintoday = 0;
-		$addsecondsinmaxdate = 0;
-		foreach ($data as $row) //Read All receipts 
-		{
-			$accountId = $row->accountId;
-			$transactionDate = strtotime($row->transactionDate);
-			if ($transactionDate == strtotime(date("Y-m-d", time()))) //The payment is received and recorded on the same day (i.e today) -- There is no time in $row->transactionDate
-			{
-				$addsecondsinmaxdate = 0; // Reset $addsecondsinmaxdate
-				if ($accountId != $prevAccountId) {
-					$prevAccountId = $accountId;
-					$addsecondsintoday = 0;
-				}
-				$addsecondsintoday++;
-				$row->transactionDate = date("Y-m-d H:i:s", time() + $addsecondsintoday);
-			} else // //The receipt was received earlier but is recorded today -- There is no time in $row->transactionDate
-			{
-
-				$addsecondsintoday = 0;  // Reset $addsecondsintoday
-				foreach ($maxdata as $r) // Is there  an entry of this account with same date
-				{
-					$maxDate = strtotime(explode(" ", $r->date)[0]);
-
-					if ($r->accountId == $accountId && $maxDate == $transactionDate) {
-						if ($prevAccountId !=  $accountId) {
-							$addsecondsinmaxdate = 0;
-							$prevAccountId =  $accountId;
-							$prevTransactionDate =  $transactionDate;
-						} else if (($prevTransactionDate !=  $transactionDate)) {
-							$addsecondsinmaxdate = 0;
-							$prevTransactionDate =  $transactionDate;
-						}
-						$addsecondsinmaxdate++;
-						$row->transactionDate = date("Y-m-d H:i:s", strtotime($r->date) + $addsecondsinmaxdate);
-						$found = true;
-						// Break the loop here
-					}
-				}
-				if (!$found) // No entry is found in the receipts table for this customer on this date
-				{
-
-					if ($prevAccountId !=  $accountId) {
-						$addsecondsinmaxdate = 0;
-						$prevAccountId =  $accountId;
-						$prevTransactionDate =  $transactionDate;
-					} else if (($prevTransactionDate !=  $transactionDate)) {
-						$addsecondsinmaxdate = 0;
-						$prevTransactionDate =  $transactionDate;
-					}
-					$addsecondsinmaxdate++;
-					$row->transactionDate = date("Y-m-d H:i:s", strtotime($row->transactionDate) + (22 * 60 * 60) + $addsecondsinmaxdate);
-				}
-			}
-			$found = false;
-			if ($index > 0)
-				$str .= ",";
-			$str .= getParams($row);
-			$index++;
-		} // All receipts/payments are read and time added
-
-		$insertMaster = "INSERT INTO $masterTableName VALUES$str;";
-		if ($u->rawQuery($insertMaster)) {
-			$response["status"] = true;
-			$response["message"] = "$transactionType saved successfully!";
-		} else
-			$response["message"] =  "Insertion of " . $transactionType . " Failed: Error: " . $u->errno();
-	} else
-		$response["message"] =  "Query for " . $transactionType . " Failed! Error: " . $u->errno();
-	echo json_encode($response);
-}
-
-function saveReceipt($u, $data)
-{
-	saveReceiptOrPayment($u, $data, "receipt");
-}
-
-function savePayment($u, $data)
-{
-	saveReceiptOrPayment($u, $data, "payment");
-}
-
-
-function updateReceiptOrPayment($u, $data, $transactionType)
-{
-	global $response;
-	if ($transactionType == "receipt")
-		$masterTableName = "receipts";
-
-	else
-		$masterTableName = "payments";
-
-	$id = $data->id;
-	$updateMaster =  getUpdateQuery($masterTableName, (array)$data, array("id", "accountId"), "id=$id");
-
-	if ($u->rawQuery($updateMaster)) {
-		$response["status"] = true;
-		$response["message"] = "$transactionType updated successfully!";
-	} else
-		$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $u->errno();
-	echo json_encode($response);
-}
-
-function updateReceipt($u, $data)
-{
-	updateReceiptOrPayment($u, $data, "receipt");
-}
-
-function updatePayment($u, $data)
-{
-	updateReceiptOrPayment($u, $data, "payment");
-}
-
-
-
-function deleteReceipt($u, $id)
-{
-	deleteReceiptOrPayment($u, $id, "receipt");
-}
-
-function deletePayment($u, $id)
-{
-	deleteReceiptOrPayment($u, $id, "payment");
-}
 
 function getReceiptOrPayment($u, $condition, $transactionType)
 {
@@ -1735,8 +1699,6 @@ function getPayment($u, $condition)
 {
 	getReceiptOrPayment($u, $condition, "payment");
 }
-
-
 
 function setData($u, $type, $data)
 {
