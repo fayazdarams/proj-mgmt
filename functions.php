@@ -477,9 +477,10 @@ if (isset($_REQUEST["action"])) {
 
 		case "getgrouplistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
 			$response["values"] = [];
-			$getItem = "SELECT  a.id,a.name FROM groups a, group_items b
-						where a.id=b.groupId and a.name LIKE  '%$_REQUEST[key]%' ORDER BY a.name LIMIT 10;";
+			$getItem = "SELECT  a.id,a.name groupName FROM groups a
+						where  a.name LIKE  '%$_REQUEST[key]%' ORDER BY a.name LIMIT 10;";
 			$data = $u->queryObject($getItem);
+
 			if (is_array($data)) {
 				$response["status"] = true;
 				$response["values"] = $data;
@@ -487,6 +488,7 @@ if (isset($_REQUEST["action"])) {
 				$response["message"] = "Query for groups Failed! Error: " . $u->errno();
 			echo json_encode($response);
 			break;
+
 
 		case "getgroupitemslist":
 			$getgroupitemsList = "SELECT 
@@ -1177,7 +1179,7 @@ function updateGroupItems($u, $groupId, $groupItems, $itemsDeleted)
 	$str = "";
 	$index = 0;
 
-	
+
 	$itemsDeletedCount = count((array)$itemsDeleted);
 
 	if ($itemsDeletedCount > 0)

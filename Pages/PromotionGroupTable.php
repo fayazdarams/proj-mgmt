@@ -9,7 +9,7 @@ if (!isset($include_all))
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group input-group-sm  btn-group-sm mb-0">
-				<button onclick=" eventStack.saveState(),showCreatePromotion()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Create new Promotion </button>
+				<button onclick=" eventStack.saveState(),showPromotionGroup()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Create new Promotion </button>
 				<div class="input-group-prepend">
 					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 				</div>
@@ -107,7 +107,7 @@ if (!isset($include_all))
 				}
 				this.table.setRowSelectListener(function(row) {
 					//console.log(row.getData());
-					showCreatePromotion(row.getData().promoId);
+					showPromotionGroup(row.getData().promoId);
 				});
 
 

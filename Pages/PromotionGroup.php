@@ -26,7 +26,7 @@ if (!isset($include_all))
 				<div class="col">Group Name</div>
 				<div class="col-9">
 					<input data-id="groupId" data-field="groupId" type="hidden">
-					<input data-id="groupName" data-autocomplete-key="description" data-autocomplete-url="../functions.php?action=grouplistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
+					<input data-id="groupName" data-autocomplete-key="groupName" data-autocomplete-url="../functions.php?action=getgrouplistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
 				</div>
 			</div>
 
@@ -85,9 +85,6 @@ if (!isset($include_all))
 		</fieldset>
 
 	</div>
-
-
-
 </div>
 
 <script>
@@ -317,7 +314,7 @@ if (!isset($include_all))
 				if (!this.validate())
 					return;
 				this.adjustDiscount();
-				
+
 				PromotionGroup.groupId.value = PromotionGroup.groupName.selectedAutocompleteData.id;
 
 

@@ -7,7 +7,7 @@ if (!isset($include_all))
 		<fieldset class="cardb px-2 py-1 pb-2">
 			<div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark data-id="title">ADD Receipt Voucher</b> </div>
 			<div class="row m-1">
-				<div class="col">Group Name :</div>
+				<div class="col">Group Name</div>
 				<div class="col-10">
 					<input data-id="id" data-field="id" type="hidden">
 					<input data-first-focus=" " data-id="groupName" data-field="groupName" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
@@ -590,11 +590,10 @@ if (!isset($include_all))
 						var p = document.createElement("span");
 						p.setAttribute("class", "text-danger pl-1");
 						p.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
-						console.log(rowData);
 						p.onclick = function(e) {
 							//console.log(getFilledGroupItemsTableCount);
 							if (PromotionGroupItems.getFilledGroupItemsTableCount() <= 1 && rowData.serialNumber) {
-								
+
 
 								PromotionGroupItems._delete.click(); // Delete group
 								return;
