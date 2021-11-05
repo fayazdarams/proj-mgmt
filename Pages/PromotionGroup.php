@@ -114,10 +114,10 @@ if (!isset($include_all))
 		this.save.onclick = function() {
 			PromotionGroup.savePromo();
 		};
-		this.maxDiscount._disable();
+		$("*", "#PromotionGroup").prop('disabled', false);
 		PromotionGroup.delete._hide();
 		this.discount.value = "";
-		this.percent.checked = false;
+		this.percent.checked = true;
 		this.fixed.checked = false;
 		this.groupName.value = "";
 		this.groupName._enable();

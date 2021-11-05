@@ -136,16 +136,15 @@ if (!isset($include_all))
 
 	};
 	PromotionItem.newPromo = function() {
-		this.itemName._enable();
+		$("*", "#PromotionItem").prop('disabled', false);
 		this.save.onclick = function() {
 			PromotionItem.savePromo();
 		};
-		this.maxDiscount._disable();
 		PromotionItem.delete._hide();
 		this.itemName.value = "";
 		this.discount.value = "";
-		this.percent.checked = false;
 		this.fixed.checked = false;
+		this.percent.checked = true;
 		this.bonusCardRequired.checked = false;
 		this.clear();
 		this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");

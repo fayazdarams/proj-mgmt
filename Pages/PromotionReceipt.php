@@ -112,11 +112,11 @@ if (!isset($include_all))
 		this.save.onclick = function() {
 			PromotionReceipt.savePromo();
 		};
-		this.maxDiscount._disable();
+		$("*", "#PromotionReceipt").prop('disabled', false);
+		
 		PromotionReceipt.delete._hide();
-
 		this.discount.value = "";
-		this.percent.checked = false;
+		this.percent.checked = true;
 		this.fixed.checked = false;
 		this.bonusCardRequired.checked = false;
 		this.clear();
