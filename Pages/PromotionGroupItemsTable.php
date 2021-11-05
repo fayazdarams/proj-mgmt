@@ -2,30 +2,47 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="PromotionGroupItemsTableTable" class="py-1" style="height:100%;">
+<div id="PromotionGroupItemsTable" class="py-1" style="height:100%;">
 	<div class="container shadow card px-4 pb-4 pt-1" style="border-color:#766dff">
 		<div class="row mb-1">
-			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Group list </b> </div>
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>GROUP ITEMS </b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group input-group-sm  btn-group-sm mb-0">
-				<button onclick=" eventStack.saveState(),showPromotionGroupItems()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Create New Group </button>
-				<div class="input-group-prepend">
+				<button onclick=" eventStack.saveState(),showPromotionGroupItems()" data-id="vbvbvb" type="button" class="btn btn-success mr-3"> Add new group </button>
+				<div class="input-group-prepend ml-2">
 					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 				</div>
-				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search Here">
+				<div class="input-group-append" style="border-left: 1px solid #9f9ffb;">
+					<div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fa fa-angle-down fa-fw"></i>
+					</div>
+					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
+						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'groupName')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Group Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
+					</div>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
-
 		</div>
-
 		<div tab-index="0" id="allPromotionGroupItemsTableContainer" class="" style="">
+		</div>
+		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+			Indicates a successful action
 		</div>
 	</div>
 </div>
 
 
 <script>
-	var PromotionGroupItemsTable = new DataForm("PromotionGroupItemsTableTable");
+	var PromotionGroupItemsTable = new DataForm("PromotionGroupItemsTable");
+
+	PromotionGroupItemsTable.FILTER_MAP = {
+		"groupName": "Search By Group Name",
+		"validFromDMY": "Search By ValidFrom",
+		"validToDMY": "Search By validTo",
+	};
 
 	PromotionGroupItemsTable.onSaveInstanceState = function() {
 		this.table.saveScroll();
@@ -39,9 +56,17 @@ if (!isset($include_all))
 
 	}
 
+	PromotionGroupItemsTable.toggleSearchBy = function(t, filter) {
+		this.FILTER_NAME = filter;
+		this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
+		this.search.value = "";
+		PromotionGroupItemsTable.table.clearFilter();
+		this.search.oninput();
+	}
+
 	PromotionGroupItemsTable.init = function() {
-		this.tabRef = SideBar.createGroup;
-		this.table = new Tabulator("#allPromotionGroupItemsTableContainer", {
+		this.tabRef = SideBar.itemPromotion;
+		PromotionGroupItemsTable.table = new Tabulator("#allPromotionGroupItemsTableContainer", {
 			//ajaxURL:"../functions.php?action=getallitems",
 			//  layout:"fitData", //fit columns to width of table (optional)
 			layout: "fitColumns", //fit columns to width of table
@@ -52,10 +77,10 @@ if (!isset($include_all))
 			// pagination:"local",       //paginate the data
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
-			placeholder: "No Data!..",
-			maxHeight: "100%",
 			dataTree: true,
 			dataTreeStartExpanded: true,
+			placeholder: "No Data!..",
+			maxHeight: "100%",
 			selectable: 1,
 
 			columns: [ //Define Table Columns
@@ -93,20 +118,29 @@ if (!isset($include_all))
 
 			]
 
+
 		});
-		this.search.onkeyup = function(e) {
-			if (e.which == 13)
-				PromotionGroupItemsTable.table.focus();
-			else
-				PromotionGroupItemsTable.table.setFilter("name", "like", PromotionGroupItemsTable.search.value);
+
+
+		this.search._onselect = function(e) {
+			PromotionGroupItemsTable.table.focus();
 		}
+		this.search.oninput = function() {
+			var val = this.value.trim();
+			if (val.length > 0)
+				PromotionGroupItemsTable.table.setFilter(PromotionGroupItemsTable.FILTER_NAME, "like", val);
+			else
+				PromotionGroupItemsTable.table.clearFilter();
+		}
+
+		this.toggleSearchBy(null, "groupName"); /// Default Search filter 
+
 		this.table.setRowSelectListener(function(row) {
 			showPromotionGroupItems(row.getData().id);
 		});
 
 
 	};
-
 	PromotionGroupItemsTable.refresh = function(callback) {
 		PromotionGroupItemsTable.showShortcutBanner();
 		PromotionGroupItemsTable.sendJSON("../functions.php?action=getgroupitemslist", {})

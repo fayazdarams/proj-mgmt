@@ -1151,20 +1151,21 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		//	include "ItemPromotionTable.php";
 		
 		//	if ($role & (1 << 16))
+		include "PromotionItemTable.php";
+		//if ($role & (1 << 17))
 		include "PromotionItem.php";
-		//if ($role & (1 << 17))
+		//if ($role & (1 << 18))
 		include "PromotionGroupItemsTable.php";
-		//if ($role & (1 << 18))
-		include "PromotionGroupItems.php";
-		//if ($role & (1 << 17))
-		include "PromotionGroupTable.php";
-		//if ($role & (1 << 18))
-		include "PromotionGroup.php";
 		//if ($role & (1 << 19))
+		include "PromotionGroupItems.php";
+		//if ($role & (1 << 20))
+		include "PromotionGroupTable.php";
+		//if ($role & (1 << 21))
+		include "PromotionGroup.php";
+		//if ($role & (1 << 22))
 		include "PromotionReceiptTable.php";
-		//	if ($role & (1 << 20))
+		//	if ($role & (1 << 23))
 		include "PromotionReceipt.php";
-
 
 		include "SettingsForm.php";
 		include "SalePurchasePrintPage.php";

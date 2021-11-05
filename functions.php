@@ -178,12 +178,9 @@ if (isset($_REQUEST["action"])) {
 		case "saveitempromo":
 			$data = $_REQUEST['data'];
 			save($u, $data, "item promotion", "item_promotion");
-
 			break;
 
-
 		case "savegroupitems":
-
 			if (isset($_POST['group']) && isset($_POST['groupItems'])) {
 				$group = json_decode($_POST['group']);
 				$groupItems = json_decode($_POST['groupItems']);
@@ -565,7 +562,7 @@ if (isset($_REQUEST["action"])) {
 			$getGroupPromotion = "SELECT a.*
 				,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
 				,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
-				,b.name
+				,b.name  groupName
 				FROM group_promotion a
 				left join groups b
 				on a.groupid=b.id ";
@@ -919,7 +916,7 @@ function save($u, $data, $type, $masterTable)
 		if ($u->errno() == 1062)   //Duplicate Entry 
 			$response["message"] = "$type with same name already exists!!";
 		else
-			$response["message"] = "Insertion of $type failed! Error: " . $u->errno();
+			$response["message"] = $save . "Insertion of $type failed! Error: " . $u->errno();
 	}
 	echo json_encode($response);
 }
