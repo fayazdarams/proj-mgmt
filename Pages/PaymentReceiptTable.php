@@ -63,6 +63,7 @@
 			%FormName%.toggleSearchBy=function(t,filter){
 				this.FILTER_NAME=filter;
 				this.search.setAttribute("placeholder",this.FILTER_MAP[filter]);
+				this.search.value = "";
 				this.table.clearFilter();
 				this.search.oninput();
 
