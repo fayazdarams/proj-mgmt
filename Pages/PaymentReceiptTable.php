@@ -25,8 +25,8 @@
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
 						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Name</a>
-						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'vchrNo')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
-						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'transactionDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'id')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'transactionDateDMY')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
