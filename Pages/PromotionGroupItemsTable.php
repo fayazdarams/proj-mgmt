@@ -18,9 +18,8 @@ if (!isset($include_all))
 						<i class="fa fa-angle-down fa-fw"></i>
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
-						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'groupName')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Group Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'searchGroupName')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Group Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupItemsTable.toggleSearchBy(this,'searchItemName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Item Name </a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
@@ -39,9 +38,8 @@ if (!isset($include_all))
 	var PromotionGroupItemsTable = new DataForm("PromotionGroupItemsTable");
 
 	PromotionGroupItemsTable.FILTER_MAP = {
-		"groupName": "Search By Group Name",
-		"validFromDMY": "Search By ValidFrom",
-		"validToDMY": "Search By validTo",
+		"searchGroupName": "Search by Group Name",
+		"searchItemName": "Search by Item Name",
 	};
 
 	PromotionGroupItemsTable.onSaveInstanceState = function() {
@@ -79,6 +77,7 @@ if (!isset($include_all))
 			height: 490,
 			dataTree: true,
 			dataTreeStartExpanded: true,
+			headerSort: false,
 			placeholder: "No Data!..",
 			maxHeight: "100%",
 			selectable: 1,
@@ -88,6 +87,7 @@ if (!isset($include_all))
 				{
 					title: "Group Name",
 					field: "groupName",
+					headerSort: true,
 					sorter: "string",
 					hozAlign: "left"
 
@@ -106,15 +106,24 @@ if (!isset($include_all))
 				},
 				{
 					title: "Valid-From",
-					field: "validFromDMY",
-					sorter: "string"
+					field: "validFrom",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
 				},
 				{
 					title: "Valid-To",
-					field: "validToDMY",
-					sorter: "string"
+					field: "validTo",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
 				},
-
 
 			]
 
@@ -133,7 +142,7 @@ if (!isset($include_all))
 				PromotionGroupItemsTable.table.clearFilter();
 		}
 
-		this.toggleSearchBy(null, "groupName"); /// Default Search filter 
+		this.toggleSearchBy(null, "searchGroupName"); /// Default Search filter 
 
 		this.table.setRowSelectListener(function(row) {
 			showPromotionGroupItems(row.getData().id);
@@ -155,12 +164,16 @@ if (!isset($include_all))
 							id = data.id;
 							var p = Object.clone(data);
 							p._children = [];
+							p.searchGroupName = p.groupName;
+							p.searchItemName = p.itemName;
 							p.itemName = "";
 							p.threshQuantity = "";
 							p.validFromDMY = "";
 							p.validToDMY = "";
 							groups.push(p);
 						}
+						data.searchGroupName = data.groupName;
+						data.searchItemName = data.itemName;
 						data.groupName = "";
 						groups[groups.length - 1]._children.push(data);
 

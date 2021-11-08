@@ -119,8 +119,8 @@ if (!isset($include_all))
 			if (index > actualLength - 1) {
 				row = {};
 				row.name = " "
-				row.entryDateDMY = " ";
-				row.transactionDateDMY = " ";
+				row.entryDate = "";
+				row.transactionDate = "";
 				row.mode = " ";
 				row.amount = " ";
 				row.remarks = " "
@@ -135,8 +135,16 @@ if (!isset($include_all))
 			var tr = document.createElement("TR");
 			tr.setAttribute("class", "receipt_temp");
 			str = '<td align="center" class="receipt">' + sno + '</td>';
-			str += '<td align="center" class="receipt">' + row.entryDateDMY + "</td>";
-			str += '<td align="center" class="receipt">' + row.transactionDateDMY + "</td>";
+			if (row.entryDate)
+				str += '<td align="left" class="receipt">' + moment(row.entryDate, "YYYY-MM-DD").format("DD-MMM-YYYY") + "</td>";
+			else
+				str += '<td align="left" class="receipt">' + row.entryDate + "</td>";
+
+				if (row.transactionDate)
+				str += '<td align="left" class="receipt">' + moment(row.transactionDate, "YYYY-MM-DD").format("DD-MMM-YYYY") + "</td>";
+			else
+				str += '<td align="left" class="receipt">' + row.transactionDate + "</td>";
+
 			str += '<td align="center" class="receipt">' + row.mode + "</td>";
 			str += '<td align="right" class="receipt">' + row.amount + "</td>";
 			str += '<td cell-padding="10" class="receipt"> &nbsp;&nbsp;' + row.remarks + "</td>";

@@ -61,8 +61,8 @@ if (!isset($include_all))
 			<td style="padding:0px;">
 				<table width="100%" border="0" cellspacing="1" cellpadding="0">
 					<tr data-id="header">
-						<td width="10%" height="28" class="AccountLedgerPrintPage-heading"><strong>Date</strong></td>
-						<td width="10%" class="AccountLedgerPrintPage-heading"><strong>Type</strong></td>
+						<td width="12%" height="28" class="AccountLedgerPrintPage-heading"><strong>Date</strong></td>
+						<td width="8%" class="AccountLedgerPrintPage-heading"><strong>Type</strong></td>
 						<td width="10%" class="AccountLedgerPrintPage-heading"><strong>Vch No.</strong></td>
 						<td width="13%" class="AccountLedgerPrintPage-heading"><strong>Particulars</strong></td>
 						<td width="22%" class="AccountLedgerPrintPage-heading"><strong>Narration</strong></td>
@@ -135,7 +135,10 @@ if (!isset($include_all))
 
 			var tr = document.createElement("TR");
 			tr.setAttribute("class", "AccountLedgerPrintPage_temp");
-			str += '<td align="left" class="AccountLedgerPrintPage">' + row.date + "</td>";
+			if (row.date)
+				str += '<td align="left" class="AccountLedgerPrintPage">' + moment(row.date, "YYYY-MM-DD").format("DD-MMM-YYYY") + "</td>";
+			else
+				str += '<td align="left" class="AccountLedgerPrintPage">' + row.date + "</td>";
 			str += '<td align="center" class="AccountLedgerPrintPage">' + row.type + "</td>";
 			str += '<td align="left" class="AccountLedgerPrintPage">' + row.vchrNo + "</td>";
 			str += '<td align="left" class="AccountLedgerPrintPage">' + row.particulars + "</td>";
@@ -170,7 +173,7 @@ if (!isset($include_all))
 		});
 		modifiedData.data.insert(0, {
 			date: "",
-			type: "OP",
+			type: "Op.Bal",
 			vchrNo: "",
 			particulars: "Op. Balance",
 			narration: "",
