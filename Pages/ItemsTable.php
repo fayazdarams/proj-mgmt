@@ -35,6 +35,7 @@ if (!isset($include_all))
 	}
 
 	ItemsTable.onRestoreInstanceState = function() {
+		//console.log("in",this.table.initialized);
 		this.refresh(function() {
 			ItemsTable.table.restoreScroll();
 			ItemsTable.table.focus();

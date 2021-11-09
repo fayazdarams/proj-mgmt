@@ -61,7 +61,7 @@ if (!isset($include_all))
 			this.sendJSON("../functions.php?action=getaccountledger&id=" + party.id, {})
 				.then(function(response) {
 					if (response.status) {
-						console.log(response);
+						//console.log(response);
 						AccountLedger.print.printData = response;
 						response = AccountLedgerPrintPage.modify(response);
 						AccountLedger.table.setData(response.data);

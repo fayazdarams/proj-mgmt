@@ -8151,6 +8151,7 @@
             return this.dataLoader.load(data, params, config, false);
           } else {
             console.warn("setData failed - table not yet initialized. To set initial data please use the 'data' property in the table constructor.");
+           
           }
         } //clear data
   
