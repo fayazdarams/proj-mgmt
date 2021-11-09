@@ -95,7 +95,7 @@ if (!isset($include_all))
 					
 				},
 				{
-					title: "Promotion Name",
+					title: "Promo Name",
 					field: "description",
 					headerSort: true,
 					sorter: "string"

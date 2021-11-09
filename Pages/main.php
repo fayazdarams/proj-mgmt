@@ -1015,7 +1015,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		$purchaseTableMap = [
 			"%FormName%" => "PurchaseTable",
 			"%Title%" => "Purchase",
-			"%NewButtonText%" => "New Parchase",
+			"%NewButtonText%" => "New Purchase",
 			"%NewButtonClick%" => "showPurchaseForm()",
 			"%NewButtonDisabled%" => $expiryDays < -10 ? 'disabled="true"' : "",
 			"%TabRef%" => "SideBar.purchase",
