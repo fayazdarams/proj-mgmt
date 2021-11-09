@@ -199,7 +199,10 @@
 
 	%FormName%.onT = function() {
 		if (this.transferOption._isVisible())
-			$("#tranferBill").modal('show');
+			$("#tranferBill").modal({
+ 		   backdrop: 'static',
+ 		   keyboard: false
+		});
 	};
 
 	%FormName%.onL = function() {
@@ -212,14 +215,24 @@
 	};
 
 	%FormName%.onCancel = function() {
-		if (this.hasChanges() && confirm("Save Changes?")) {
-			%FormName%._save.onclick(null, function() {
-				eventStack.restoreState()
+	
+		if (this.hasChanges()) {
+			//&& confirm("Save Changes?")
+			ConfirmForm.show("Save Changes","Do you want to save Changes?",(BUTTON)=>{
+				if(BUTTON==ConfirmForm.BUTTON_YES){
+					%FormName%._save.onclick(null, function() {
+					//eventStack.restoreState(false);
+					});
+				}
+				else if(BUTTON==ConfirmForm.BUTTON_NO)
+				eventStack.restoreState(false);  
 			});
 			return false;
 
-		} else
+		} else{
 			return true;
+		}
+			
 	};
 
 	%FormName%.hasChanges = function() {
@@ -409,6 +422,7 @@
 
 	%FormName%.edit = function(obj) {
 		//var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return";
+		this.showProgress();
 		let _this=this;
 		this.table.setData([]);
 		this.sundryTable.setData([]);
@@ -520,7 +534,9 @@
 				id: "",
 				filled: false
 			});
-		this.table.setData(salesDetail);
+		this.table.setData(salesDetail).then(()=>{
+			_this.hideProgress();
+		});
 		this.sundryTable.setData(salesSundry);
 		var data = this.infoTable.getData();
 		data[0].oldAmount = data[0].newAmount = sale.amount; //Sale amt
@@ -690,7 +706,10 @@
 		var bl = function() {};
 		this.table = new Tabulator(this.tableContainer, {
 			layout: "fitColumns",
-			headerSort: false,
+			//headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			rowContextMenu: function(row, e) {
 				var menu = [];
 				var rowData = row.getData();
@@ -733,8 +752,12 @@
 				return menu;
 			},
 			rowFormatter: function(row) {
+				   if(! (row._row.data))
+				      return;
+				
 				var rowData = row.getData();
 				var element=row.getElement();
+
 				if (rowData.type == 1){
 					element.style.color = "black";
 					element.classList.remove("strike");
@@ -743,12 +766,11 @@
 					element.style.color = "#A6A6EF";
 					element.classList.add("strike");
 				   // element.style.textDecoration="line-through";
-					}
+					}  
 			},
 			columns: [{
 					title: "#",
 					field: "serialNumber",
-					headerSort: false,
 					width: 10,
 					formatter: "rownum"
 				},
@@ -756,15 +778,22 @@
 					title: "Product Name",
 					field: "name",
 					editor: "autocomplete",
+					
 					cellEdited: function(cell) {
-						%FormName%.autoFillSalesRow(cell)
-						Editors.paintRow(cell.getRow(), cell);
-						cell.nav().next();
-
+						
+						%FormName%.autoFillSalesRow(cell);
+						//Editors.paintRow(cell.getRow(), cell);
+					   // cell.navigate(cell,1);  // right
+						%FormName%.updateAll();
 					},
 					cellEditCancelled: function(cell) {
+						//console.log("name cancelled");
+						//if (cell.getRow().getData().filled && cell.getValue() && cell.getValue().length > 0)
+						//	 cell.navigate(cell,1); 
+					},
+					cellEnterKeyFired:function(cell){
 						if (cell.getRow().getData().filled && cell.getValue() && cell.getValue().length > 0)
-							cell.nav().next();
+							 cell.navigate(cell,1); 
 					},
 				
 					editorParams: nameEditorParams,
@@ -774,14 +803,14 @@
 					field: "quantity",
 					width: 60,
 					bottomCalc: "sum",
-					headerSort: false,
 					hozAlign: "right",
-					editor: Editors.input,
+					editor: "number",   //Editors.input,
 					formatter: clearNotFilledFormatter,
-					validator: [{
-						type: validate
-					}],
+				//	validator: [{
+				//		type: validate
+				//	}],
 					cellEdited: function(cell) {
+						
 						var rowData = cell.getRow().getData();
 						rowData.amount = rowData.overridenPrice * rowData.quantity;
 						if (rowData.type == 2)
@@ -795,38 +824,27 @@
 							cell.getRow().update({
 								amount: rowData.amount
 							});
-						Editors.paintRow(cell.getRow(), cell);
+						//Editors.paintRow(cell.getRow(), cell);						
 						%FormName%.updateAll();
 
 					},
+					cellEnterKeyFired:function(cell){
+						cell.navigate(cell,1);
+					},
 					editorParams: {
-						properties: {
-							type: "number",
-							min: 1
-						}
+						min:1
 					}
 				},
 				{
 					title: "Price(Rs)",
 					field: "overridenPrice",
 					width: 90,
-					headerSort: false,
 					hozAlign: "right",
-					editor: Editors.input,
+					editor: "number", //Editors.input,
 					editorParams: {
-						min: 1,
-						properties: {
-							min: 1,
-							type: "number"
-						}
+						min: 1
 					},
-					formatter: function(cell, formatterParams, onRendered) {
-
-						if (cell.getRow().getData().filled)
-							return cell.getValue();
-						else
-							return "";
-					},
+					formatter: clearNotFilledFormatter,
 					validator: [{
 						type: validate
 					}],
@@ -844,23 +862,22 @@
 							overridenPrice: rowData.overridenPrice,
 							amount: rowData.amount
 						});
-						Editors.paintRow(cell.getRow(), cell);
+					//	Editors.paintRow(cell.getRow(), cell);
+						
+						//cell.navigate(cell,1);
 						%FormName%.updateAll();
-					}
+					},
+					cellEnterKeyFired:function(cell){
+						cell.navigate(cell,1);
+					},
+					
 				},
 				{
 					title: "Amount(Rs)",
 					field: "amount",
 					width: 120,
-					headerSort: false,
 					hozAlign: "right",
-					formatter: function(cell, formatterParams, onRendered) {
-
-						if (cell.getRow().getData().filled)
-							return cell.getValue();
-						else
-							return "";
-					},
+					formatter: clearNotFilledFormatter,
 					bottomCalc: "sum",
 					bottomCalcParams: {
 						precision: 2
@@ -870,12 +887,11 @@
 					title: "",
 					field: "ac",
 					width: 40,
-					headerSort: false,
 					formatter: function(cell, formatterParams, onRendered) {
 						var rowData = cell.getRow().getData();
 						var p = document.createElement("span");
-						p.setAttribute("class", "text-danger pl-1");
-						p.setAttribute("style", "font-size:1.2em;");
+						p.setAttribute("class", "text-danger");
+						p.setAttribute("style", "width:100%;height:100%;");
 						p.innerHTML = '<i class="fas fa-times-circle fa-fw"></i>';
 						p.onclick = function(e) {
 							if (%FormName%.getFilledSalesTableDataCount() <= 1 && rowData.serialNumber) {
@@ -930,6 +946,7 @@
 				},
 			]
 		});
+		/*
 		this.table.redrawRow = function(cell) {
 			var rowData = cell.getRow().getData();
 			var table = cell.getTable();
@@ -948,7 +965,7 @@
 			cell.getRow().reformat();
 			table.getRowFromPosition(rowNo).getCells()[colNo].nav().next();
 		};
-
+		*/
 		var editCheckType = function(cell) {
 
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
@@ -991,7 +1008,10 @@
 			layout: "fitColumns",
 			height: 180,
 			paginationSize: 10,
-			headerSort: false,
+			//headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			keybindings: {
 				"navRight": 40,
 			},
@@ -1000,14 +1020,15 @@
 					field: "serialNumber",
 					formatter: "rownum",
 					width: 10,
-					headerSort: false
+				//	headerSort: false
 				},
 				{
 					title: "Bill Sundry",
 					field: "type",
-					width: 80,
+					width: 100,
 					editor: "autocomplete",
 					editable: editCheckType,
+					
 					cellEdited: function(cell) {
 						var rowData = cell.getRow().getData();
 						rowData.filled = true;
@@ -1017,13 +1038,17 @@
 							amount: ""
 						});
 
-						if (cell.getValue())
-							cell.nav().next();
+					//	if (cell.getValue())
+					//		cell.nav().next();
 					},
 					cellEditCancelled: function(cell) {
 
-						if (cell.getRow().getData().filled)
-							cell.nav().next();
+						//if (cell.getRow().getData().filled)
+						//	cell.nav().next();
+					},
+					cellEnterKeyFired:function(cell){
+						if (cell.getValue())
+						cell.navigate(cell,1);
 					},
 					editorParams: sundryEditorParams,
 					formatter: function(cell, r, p) {
@@ -1044,7 +1069,6 @@
 				{
 					title: "@",
 					field: "percent",
-					headerSort: false,
 					editor: Editors.input,
 					width: 45,
 					editable: editCheck,
@@ -1092,7 +1116,6 @@
 				{
 					title: "Amount",
 					field: "amount",
-					headerSort: false,
 					editor: Editors.input,
 					editable: editCheck,
 					validator: [{
@@ -1146,7 +1169,6 @@
 					title: "",
 					field: "ac",
 					width: 40,
-					headerSort: false,
 					formatter: function(cell, formatterParams, onRendered) {
 						var rowData = cell.getRow().getData();
 						var p = document.createElement("span");
@@ -1196,7 +1218,10 @@
 			layout: "fitColumns",
            // layout: "fitData",
 			//paginationSize: 10,
-			headerSort: false,
+		//	headerSort: false,   // Deprecated in 4.9
+			columnDefaults:{//// 5.0
+				headerSort: false,
+   			 },
             height:"auto",
 			rowFormatter: function(row) {
 				var rowData = row.getData();
@@ -1206,15 +1231,13 @@
 			},
 			columns: [{
 					title: "Desc",
-					field: "description",
-					headerSort: false
+					field: "description"
 				},
 
 				{
 					title: "New",
 					field: "newAmount",
 					//width: 95,
-					headerSort: false,
 					hozAlign: "right",
 					formatter: function(cell, formatterParams, onRendered) {
 						cell.getElement().style.fontWeight = "bold";
@@ -1226,7 +1249,6 @@
 					title: "Old",
 					field: "oldAmount",
 				//	width: 95,
-					headerSort: false,
 					hozAlign: "right",
 					formatter: function(cell, formatterParams, onRendered) {
 						cell.getElement().style.fontWeight = "bold";
@@ -1242,7 +1264,6 @@
 					title: "Variation",
 					field: "variation",
 					//width: 95,
-					headerSort: false,
 					hozAlign: "right",
 					formatter: function(cell, formatterParams, onRendered) {
 
@@ -1258,6 +1279,10 @@
 
 		});
 		%FormName%.fillDummyData();
+
+
+	
+	
 	}; // End of init function 
 
 	%FormName%.getFilledSalesTableData = function() {
@@ -1363,11 +1388,21 @@
 				if (response.status) {
 					%FormName%.showSuccess(response.message);
 					//%FormName%.invoice.value = response.vno;
+			ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
+				if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
+					%FormName%.onP(buttonText);
+					%FormName%.new();
+					if (callback)
+						callback();  
+				});
+
+					/*
 					if (%IsSaleForm% && confirm("Print voucher?")) 
 						%FormName%.onP(buttonText);
 					%FormName%.new();
 					if (callback)
 						callback();
+					*/	
 
 				} else
 					%FormName%.showError(response.message);
@@ -1480,11 +1515,11 @@
 					%FormName%.sendJSON("../functions.php?action=%GetCase%&id=" + vno, {})
 						.then(function(response) {
 							if (response.status) {
-								if (%IsSaleForm% && confirm("Print voucher?")) {
+								/*if (%IsSaleForm% && confirm("Print voucher?")) {
 									%FormName%.onP(buttonText);
 									if (callback)
 										callback();
-								}
+								}  */
 								%FormName%.edit(response);
 							} else
 								%FormName%.showError(res.message);
@@ -1540,14 +1575,12 @@
 				itemId: selectedItem.id,
 				type: rowData.type,
 				filled: true,
-				ac: ""
-
-
+				ac: Math.random()
 			}
 
 		);
 
-		%FormName%.updateAll();
+	//	%FormName%.updateAll();
 		return rval;
 	}
 
@@ -1792,6 +1825,21 @@
 	}
 
 	%FormName%.delete = function(vno) {
+		ConfirmForm.show("Delete","Delete "+(%IsSaleForm%?"Sale?":"Purchase?"),(BUTTON)=>{
+				if(BUTTON==ConfirmForm.BUTTON_YES){
+				%FormName%.sendJSON("../functions.php?action=%DeleteCase%&id=" + vno, {})
+					.then(function(response) {
+						if (response.status) {
+							%FormName%.clearForm();
+							%FormName%.cancel.click();
+						} else
+							%FormName%.showError(response.message);
+					}).catch(function(err) {
+						console.log(err)
+					});
+				}
+			});
+/*
 		if (confirm("Delete?"))
 			%FormName%.sendJSON("../functions.php?action=%DeleteCase%&id=" + vno, {})
 			.then(function(response) {
@@ -1804,7 +1852,7 @@
 			}).catch(function(err) {
 				console.log(err)
 			});
-
+*/
 
 	};
 

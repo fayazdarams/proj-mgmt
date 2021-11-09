@@ -20,7 +20,7 @@ if (!isset($include_all))
 
 		</div>
 
-		<div id="allItemsTableContainer" tab-index="0" class="" style="">
+		<div data-id="tableContainer" tab-index="0" class="" style="">
 		</div>
 	</div>
 </div>
@@ -43,11 +43,14 @@ if (!isset($include_all))
 
 			ItemsTable.init = function() {
 				this.tabRef = SideBar.items;
-				ItemsTable.table = new Tabulator("#allItemsTableContainer", {
-					layout: "fitColumns", //fit columns to width of table
-					paginationSize: 10, //allow 7 rows per page of data
-					height: 490,
+				ItemsTable.table = new Tabulator(this.tableContainer, {
 					placeholder: "No Data!..",
+					layout: "fitColumns", //fit columns to width of table
+					paginationSize: 15, //allow 15 rows per page of data
+					height: 490,
+					//virtualDom:true,
+					//virtualDomBuffer:300,
+					
 					selectable: 1,
 
 					columns: [ //Define Table Columns

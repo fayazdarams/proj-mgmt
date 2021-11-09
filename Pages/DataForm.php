@@ -510,6 +510,7 @@
 			url: _url,
 			type: 'POST',
 			dataType: 'JSON', //no need for setting this to JSON if you don't receive a json response.
+			async: true,
 			data: _data,
 			beforeSend: function() {
 				if (_this.LOCKED) {

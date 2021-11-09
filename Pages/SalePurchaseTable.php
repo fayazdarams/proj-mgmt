@@ -41,6 +41,7 @@
 			%FormName%.onRestoreInstanceState = function() {
 				this.refresh(function() {
 					%FormName%.table.restoreScroll();
+					//%FormName%.table.redraw();
 					%FormName%.table.focus();
 				});
 			}
@@ -48,6 +49,9 @@
 	%FormName%.init = function() {
 				this.tabRef = %TabRef%; //SideBar.purchase;
 				this.table = new Tabulator(this.tableContainer, {
+					//renderHorizontal:"virtual",
+					renderVertical:"virtual",    // basic
+  					//renderVerticalBuffer:50,
 					placeholder: "No Data",
 					//ajaxURL:"../functions.php?action=getallitems",
 					// height:120, // set height of table to enable virtual DOM
@@ -218,13 +222,13 @@
 								_data["Account Name"] = "";
 								groups[groups.length - 1]._children.push(_data);
 							}
-							//_this.table.clearData();
+						
 							_this.table.setData(groups)
 							.then(function(e) {
 								if (callback)
 									callback();
-							//	else
-							//		_this.focus();
+								else
+									_this.focus();
 							  groups=undefined;
 							  _data=undefined;	
 							  callback=undefined;

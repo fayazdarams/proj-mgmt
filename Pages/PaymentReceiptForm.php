@@ -1,54 +1,50 @@
-<?php
-  // if (!isset($include_all))
-  //	exit();
-?>
 <div id="%FormName%" style="min-height:100%;  min-width:100%; " class="container shadow card  p-0 m-0 pt-1 ">
-	
+    
 
-	<div class="container">
-		
+    <div class="container">
+        
 
 <div class="row-12 p-0 m-0" style="">
 <fieldset class=" px-2 pb-2" style="display:inline-block; ">
-	<legend class="ml-1 mb-0 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> <b class=" text-center  text-primary" data-id="title">NEW SALES VOUCHER</b> </legend>
+    <legend class="ml-1 mb-0 p-0  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> <b class=" text-center  text-primary" data-id="title">NEW SALES VOUCHER</b> </legend>
 
-	<div class="input-group input-group-sm mb-0">
-	<div class="input-group-prepend ml-2">
-			<span class="input-group-text"><i class="fa fa-calendar-alt fa-fw"></i></span>
-		</div>
-		<div class="">
-		<input type="hidden" data-field="_1" value="<?php echo time(); ?>">
-			<input value="<?php echo date("Y-m-d",time()); ?>" disabled="true" type="text" class="form-control form-control-sm">
-		</div>
+    <div class="input-group input-group-sm mb-0">
+    <div class="input-group-prepend ml-2">
+            <span class="input-group-text"><i class="fa fa-calendar-alt fa-fw"></i></span>
+        </div>
+        <div class="">
+        <input type="hidden" data-field="_1" value="<?php echo time(); ?>">
+            <input value="<?php echo date("Y-m-d",time()); ?>" disabled="true" type="text" class="form-control form-control-sm">
+        </div>
 
-		<div class="input-group-prepend ml-2">
-			<span class="input-group-text"><i class="fa fa-clock fa-fw"></i></span>
-		</div>
-		<div class="">
-			<input value="<?php echo date("H:i",time()); ?>" disabled="true"   type="text" class="form-control form-control-sm">
-		</div>
-	</div>
+        <div class="input-group-prepend ml-2">
+            <span class="input-group-text"><i class="fa fa-clock fa-fw"></i></span>
+        </div>
+        <div class="">
+            <input value="<?php echo date("H:i",time()); ?>" disabled="true"   type="text" class="form-control form-control-sm">
+        </div>
+    </div>
 </fieldset>
 </div>
 
 
-		<fieldset class="cardb px-2 py-1 pb-2">
-			<div class="wrapper">
-				<div data-id="tableContainer" class="mx-0"></div>
-			</div>
-			<div class="text-center m-2 row">
-				<div class="col-8">
-					<div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
+        <fieldset class="cardb px-2 py-1 pb-2">
+            <div class="wrapper">
+                <div data-id="tableContainer" class="mx-0"></div>
+            </div>
+            <div class="text-center m-2 row">
+                <div class="col-8">
+                    <div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
 
-				</div>
-				<div class="col-4">
-					<button data-id="_save" type="button" class="btn btn-success">Save</button>
-					<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-					<button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
-				</div>
-			</div>
-		</fieldset>
-	</div>
+                </div>
+                <div class="col-4">
+                    <button data-id="_save" type="button" class="btn btn-success">Save</button>
+                    <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
+                    <button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+        </fieldset>
+    </div>
 </div>
 
 
@@ -60,21 +56,24 @@
 	}
 
 
+	
 	%FormName%.onCancel = function() {
 				if (this.hasChanges()) {
 					if (confirm("Save Changes?")) {
 						this._save.click();
-						return false;
-					} else
-						return true;
+					} 
+					return false;
 				}
-				return true;
-			}
+				else{
+					return true;
+				}
+				
+	}
 
 
 
-		%FormName%.hasChanges = function() {
-		var res = false;
+	%FormName%.hasChanges = function() {
+		//var res = false;
 		this.newTableData = this.table.getData();
 		if( ! (Object.arrayEquals(this.newTableData, this.prevTableData)))
 			return true;
@@ -92,15 +91,13 @@
 			"Alt + S": "Save"
 		}, "%ExcludeShortcut%");
 		this.title.innerHTML = "%NewFormTitle%";
-		%FormName%.mode = 0 /// new payment mode 
+		this.mode = 0 /// new payment mode 
 
-		%FormName%._save.onclick = function(){ %FormName%.save();};
-		%FormName%.cancel.onclick = function() {
-			eventStack.restoreState();
-		};
-		var colDef = %FormName%.table.getColumnDefinitions();
-		colDef[1].editor = "autocomplete";
-		%FormName%.table.setColumns(colDef);
+		this._save.onclick = function(){ %FormName%.save();};
+		
+	//	var colDef = %FormName%.table.getColumnDefinitions();
+	//	colDef[1].editor = "autocomplete";
+	//	%FormName%.table.setColumns(colDef);
 		var rows = [];
 		for (var i = 1; i <= %FormName%.numberOfRows; i++)
 
@@ -116,10 +113,11 @@
 			});
 
 		this.table.setData(rows);
-		this.prevTableData=this.table.getData();
+		this.prevTableData=rows;
 	}
 
 	%FormName%.edit = function(data) {
+		//return;
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
 		this.showShortcutBanner({
 			"Alt + S": "Update"
@@ -140,17 +138,46 @@
 				})
 				.catch(function(err){
 					console.log(err);
-				});
-			// console.log("returning");      
+				});      
 			return;
 		}
 		
-
+		console.log("data",data);
 		this._save.innerHTML = "Update";
 		this.title.innerHTML = "%EditFormTitle%";
 		this._delete._show();
+		this.vchrNo= data[0].id;
+
+		
+		this.mode = 1; /// edit mode 
+		// %FormName%.save.onclick=%FormName%.save;
+		this.clear();
+		this._save.onclick = function() {
+			%FormName%.update();
+		};
+		
+		var rows = [];
+		var el = data[0];
+		el.mode = parseInt(el.codeOfmode);
+		el.filled = true;
+		var dt = el.transactionDate.split(" ")[0];
+		dt = moment(dt, "YYYY-MM-DD").format("DD-MMM-YYYY");
+		el.transactionDate = dt;
+	//	var colDef = %FormName%.table.getColumnDefinitions();
+	  // delete colDef[1].editor;;
+	//	this.table.setColumns(colDef);
+		this.table.setData(data);
+		this.prevTableData=data; //this.table.getData();
+	}
+
+
+	%FormName%.init = function() {
+		this.tabRef = %TabRef%;
+		this.cancel.onclick = function() {
+			eventStack.restoreState();
+		};
 		this._delete.onclick = function() {
-			var id = data[0].id;
+			var id = %FormName%.vchrNo;
 			if (confirm("Delete Payment?"))
 				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {
 					"id": id
@@ -166,32 +193,6 @@
 				});
 
 		};
-		%FormName%.mode = 1; /// edit mode 
-		// %FormName%.save.onclick=%FormName%.save;
-		this.clear();
-		this._save.onclick = function() {
-			%FormName%.update();
-		};
-		%FormName%.cancel.onclick = function() {
-			eventStack.restoreState();
-		};
-		var rows = [];
-		var el = data[0];
-		el.mode = parseInt(el.codeOfmode);
-		el.filled = true;
-		var dt = el.transactionDate.split(" ")[0];
-		dt = moment(dt, "YYYY-MM-DD").format("DD-MMM-YYYY");
-		el.transactionDate = dt;
-		var colDef = %FormName%.table.getColumnDefinitions();
-		delete colDef[1].editor;
-		%FormName%.table.setColumns(colDef);
-		%FormName%.table.setData(data);
-		this.prevTableData=this.table.getData();
-	}
-
-
-	%FormName%.init = function() {
-		this.tabRef = %TabRef%;
 		var clearNotFilledFormatter = function(cell, formatterParams, onRendered) {
 			var rowData = cell.getRow().getData();
 			if (rowData.filled)
@@ -205,9 +206,8 @@
 			if (%FormName%.mode == 1) /// edit mode
 				return false;
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
-			{
 				return true;
-			} else //If the Previous Record is filled then only is the row editable
+			else //If the Previous Record is filled then only is the row editable
 			{
 				var data = cell.getRow().getPrevRow().getData();
 				if (data.amount > 0)
@@ -260,9 +260,8 @@
 			values: []
 		};
 
-		var dateEditor = function(cell, onRendered, success, cancel, editorParams) {
 
-
+var dateEditor = function(cell, onRendered, success, cancel, editorParams) {
 var editor = document.createElement("input");
 editor.setAttribute("type", "date");
 //create and style input
@@ -276,16 +275,16 @@ onRendered(function() {
 });
 
 //when the value has been set, trigger the cell to update
-function successFunc(e) {
+function successFunc(e,enterKeyFired) {
 	// success(editor.value);
-	success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY")); // DD/MM/YYYY
+	success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY"),enterKeyFired); // DD/MM/YYYY
 
 }
 editor.addEventListener("keydown", function(e) { //  change
 
 	// console.log("Key:"+e.keyCode);
-	if (e.keyCode == 13 || e.keyCode == 9) {
-		validate(e);
+	if (e.keyCode == 13 ) {
+		successFunc(e,true);
 	} 
 	  else
 		e.stopPropagation();
@@ -296,15 +295,15 @@ editor.addEventListener("keyup", function(e) { //  change
 
 });
 
-function validate(e) {
-	successFunc(e);
-	if(cell.isValid())
-		cell.nav().next();
-	   return;
-}
+//function validate(e,enterKeyFired) {
+//	successFunc(e,enterKeyFired);
+	//if(cell.isValid())
+	//	cell.nav().next();
+//	   return;
+//}
 
 editor.addEventListener("blur", function(e) {
-	validate(e);
+	successFunc(e);
 
 }); //successFunc
 // editor.addEventListener("change", function(e){console.log("ch")});
@@ -333,7 +332,8 @@ return true;
 
 			if (Number(value) < 1) {
 				%FormName%.showError("Amount can not be empty or zero");
-				// cell.getElement().focus();
+				document.body.focus();
+				//cell.getElement().focus();
 				return false;
 			}
 
@@ -344,9 +344,12 @@ return true;
 			layout: "fitColumns", //fit columns to width of table
 			height: 430,
 			paginationSize: 10, //allow 7 rows per page of data
-			headerSort: false,
-			responsiveLayout: "hide",
-			movableColumns: true,
+			//headerSort: false,
+			//responsiveLayout: "hide",    /// This caused error
+			columnDefaults:{
+				headerSort: false,
+   			 },
+			//movableColumns: true,
 			tabEndNewRow: function(row) {
 				return {
 					serialNo: row.getData().serialNo + 1,
@@ -375,9 +378,20 @@ return true;
 					editable: editAccountCheck,
 					editor: "autocomplete",
 					cellEdited: function(cell) {
-						var val = cell.getValue();
-						var rowData = cell.getRow().getData();
-						var accounts = %FormName%.table.getColumnDefinitions()[1].editorParams.values;
+						//var val = cell.getValue();
+					//	var rowData = cell.getRow().getData();
+						//var accounts = %FormName%.table.getColumnDefinitions()[1].editorParams.values;
+						var account=cell.getColumn().getDefinition().editorParams.selectedItem;
+						cell.getRow().update({
+							accountId:account.id,
+							filled:true,
+							mode:0,
+							amount:1,
+							transactionDate : moment(new Date()).format("DD-MMM-YYYY")
+						});
+						cell.getRow().reformat();
+						cell.getRow().getCells()[4].getElement().focus();
+						/*	
 						accounts.forEach(function(a) {
 							if (a.name == val) {
 								rowData.accountId = a.id;
@@ -396,6 +410,7 @@ return true;
 							}
 
 						});
+						*/
 
 					},
 					editorParams: nameEditorParams
@@ -430,11 +445,9 @@ return true;
 
 					},
 					formatter: function(cell, formatterParams, onRendered) {
-						//  console.log("Invoked before");
+						//  console.log("Invoked",formatterParams);
 						if (!cell.getRow().getData().filled)
 							return "";
-
-						//   console.log("Invoked");
 						var p = cell.getColumn().getDefinition().editorParams.values;
 
 						var rval = "";
@@ -443,7 +456,7 @@ return true;
 								rval = p[i].label;
 								break;
 							}
-						cell.nav().next();
+						//cell.nav().next();
 						return rval;
 
 
@@ -458,9 +471,19 @@ return true;
 					width: 160,
 					editable: editCheck,
 					editor: dateEditor,
+					/*editorParams:{
+						elementAttributes:{
+							type:"date"
+   							 }
+					}, */
 					validator: [{
 						type: validateDate
 					}],
+					cellEnterKeyFired:function(cell){
+						//if (cell.getValue() > 0)
+							cell.navigate(cell,1);
+					
+					},
 					formatter: clearNotFilledFormatter
 				},
 
@@ -484,14 +507,21 @@ return true;
 					validator: [{
 						type: validateAmount
 					}],
-					cellEdited: function(cell) {
-						if (cell.getValue() > 0)
-							cell.nav().next();
-						else
-							cell.getElement().focus();
+					editorParams: {
+						min:1
 					},
-					cellEditCancelled: function(cell) {
-
+					cellEdited: function(cell) {
+					//	if (cell.getValue() > 0)
+					//		cell.navigate(cell,1);
+					//	else
+					//		cell.getElement().focus();
+					},
+					
+					cellEnterKeyFired:function(cell){
+						if (cell.getValue() > 0)
+							cell.navigate(cell,1);
+						//else
+						//	cell.getElement().focus();
 					}
 
 				},
@@ -499,18 +529,21 @@ return true;
 				{
 					title: "Remarks",
 					field: "remarks",
-					editor: Editors.input,
-					editorParams: {
-						properties: {
-							type: "text"
-						}
-					},
+					editor: "input",
+					//editorParams: {
+					//	properties: {
+					//		type: "text"
+					//	}
+					//},
 					editable: editCheck,
-					cellEdited: function(cell) {
-						cell.nav().next();
-					},
-					cellEditCancelled: function(cell) {
-						cell.nav().next();
+					//cellEdited: function(cell) {
+					//	cell.nav().next();
+				//	},
+				//	cellEditCancelled: function(cell) {
+					//	cell.nav().next();
+				//	},
+					cellEnterKeyFired:function(cell){
+						cell.navigate(cell,1);
 					}
 				},
 

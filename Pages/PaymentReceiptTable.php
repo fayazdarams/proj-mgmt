@@ -86,6 +86,7 @@
 					dataTree: true,
 					dataTreeStartExpanded: true,
 					selectable: 1,
+					data:[],
 					//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 					dataTreeChildIndent: 75, //indent child rows by 15 px
 					//  rowClick:function(e,row){ row.treeToggle();}, 
@@ -245,6 +246,7 @@
 			};
 
 	%FormName%.refresh = function(callback) {
+		// return;
 		this.showShortcutBanner();
 		 var from = this.fromDate.value;
 		 var to = this.toDate.value;
@@ -256,10 +258,8 @@
 								.then(function(e) {
 									if (callback)
 										callback();
-								//	else
-								//	%FormName%.focus();
-								callback=undefined;
-								response=undefined;
+									else
+									%FormName%.focus();
 								}).catch(function(e) {
 									console.log(e);
 								});
