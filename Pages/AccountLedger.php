@@ -101,14 +101,7 @@ if (!isset($include_all))
    			 },
 			selectable: 1,
 			//  keybindings:false, //disable all key bindings
-			rowClick: function(e, row) {
-				//e - the click event object
-				//row - row component
-				row.getTable().deselectRow();
-				row.select();
-				// row.toggleSelect(); //toggle row selected state on row click
-
-			},
+			
 			columns: [ //Define Table Columns
 				{
 					title: "Date",
