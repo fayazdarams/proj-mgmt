@@ -1,7 +1,7 @@
-<div id="Transactions" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4">
+<div id="Transactions" class="py-1" style="height:100%;">
+	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
 		<div class="row mb-1" style="">
-			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>TRANSACTIONS</b> </div>
+			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group btn-group-sm input-group-sm mb-0">
@@ -17,152 +17,200 @@
 				<div class="input-group-prepend ml-2">
 					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 				</div>
-				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by name">
-
+				<div class="input-group-append" style="border-left: 1px solid #9f9ffb;">
+					<div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fa fa-angle-down fa-fw"></i>
+					</div>
+					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
+						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Account Name</a>
+						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'date')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date </a>
+						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'type')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Type </a>
+						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'vchrNo')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
+					</div>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
-
 		</div>
-
 		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
+		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+			Indicates a successful action
+		</div>
 
-</div>
+	</div>
+
 </div>
 
 <script>
-		var Transactions = new DataForm("Transactions");
+	var Transactions = new DataForm("Transactions");
 
+	Transactions.FILTER_MAP = {
+		"name": "Search by Account Name",
+		"date": "Search by Date",
+		"type": "Search by Type",
+		"vchrNo": "Search by VchrNo"
+	};
 
-		Transactions.onSaveInstanceState = function() {
-			this.table.saveScroll();
-		}
+	Transactions.onSaveInstanceState = function() {
+		this.table.saveScroll();
+	}
 
-		Transactions.onRestoreInstanceState = function() {
-			this.refresh(function() {
-				Transactions.table.restoreScroll();
-				Transactions.table.focus();
-			});
-			// this.table.setVerticalScroll(Number(this.vs));
-		}
+	Transactions.onRestoreInstanceState = function() {
+		this.refresh(function() {
+			Transactions.table.restoreScroll();
+			Transactions.table.focus();
+		});
+		// this.table.setVerticalScroll(Number(this.vs));
+	}
 
-		Transactions.init = function() {
-			this.tabRef = SideBar.transactions;
-			Transactions.table = new Tabulator("#allTransactionsContainer", {
-				layout: "fitColumns", //fit columns to width of table
-				placeholder: "No Data....",
-				//  pagination:"local",       //paginate the data
-				paginationSize: 14, //allow 7 rows per page of data
-				height: 490,
-				dataTree: true,
-				dataTreeStartExpanded: true,
-				selectable: 1,
-				//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
-				dataTreeChildIndent: 75, //indent child rows by 15 px
-				//  rowClick:function(e,row){ row.treeToggle();}, 
-				columns: [ //Define Table Columns
-					{
-						title: "Acc </br> Id",
-						field: "id",
-						headerSort: false,
-						width: 80,
-						sorter: "string",
-						visible: false
-					},
-					{
-						title: "Name",
-						field: "name",
-						width: 250,
-						sorter: "string"
-					},
-					{
-						title: "Date",
-						field: "date",
-						width: 150,
-						sorter: "date",
-						hozAlign: "left"
-					},
-					{
-						title: "Type",
-						field: "type",
-						width: 100
-					},
-					{
-						title: "vchrNo",
-						field: "vchrNo",
-						headerSort: false,
-						hozAlign: "left",
-						width: 80,
-						sorter: "string"
-					},
-					{
-						title: "Amount",
-						field: "amount",
-						headerSort: false,
-						width: 100,
-						formatter: "money",
-						hozAlign: "right",
-						formatterParams: {
-							decimal: ".",
-							thousand: ","
-						},
-					},
-					{
-						title: "Narration",
-						field: "narration",
-						headerSort: false
-					}
+	Transactions.toggleSearchBy = function(t, filter) {
+		this.FILTER_NAME = filter;
+		this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
+		this.search.value = "";
+		Transactions.table.clearFilter();
+		this.search.oninput();
+	}
 
-				]
-
-			});
-			this.search._onselect = function(e) {
-				Transactions.table.focus();
-			}
-			this.search.oninput = function() {
-				Transactions.table.setFilter("name", "like", this.value);
-			}
-			this.toDate._onselect = function() {
-				Transactions.refresh(function() {})
-			};
-			this.fromDate._onselect = function() {
-				Transactions.refresh(function() {})
-			};
-			this.table.setRowSelectListener(function(row) {
-				var rowData = row.getData();
-				var type = rowData.type.toLowerCase();
-				if (type == "sale")
-					showSalesForm(rowData.vchrNo);
-				else if (type == "purc")
-					showPurchaseForm(rowData.vchrNo);
-				else if (type == "rcpt")
-					showReceiptSingleEntryForm(rowData.vchrNo);
-				else if (type == "pymt")
-					showPaymentSingleEntryForm(rowData.vchrNo);
-				else if (type == "op") { // account
-					showAccount(AccountLedger.partyName.selectedAutocompleteData.id);
+	Transactions.init = function() {
+		this.tabRef = SideBar.transactions;
+		Transactions.table = new Tabulator("#allTransactionsContainer", {
+			layout: "fitColumns", //fit columns to width of table
+			placeholder: "No Data....",
+			//  pagination:"local",       //paginate the data
+			paginationSize: 14, //allow 7 rows per page of data
+			height: 480,
+			dataTree: true,
+			dataTreeStartExpanded: true,
+			selectable: 1,
+			headerSort: true,
+			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
+			dataTreeChildIndent: 75, //indent child rows by 15 px
+			//  rowClick:function(e,row){ row.treeToggle();}, 
+			columns: [ //Define Table Columns
+				{
+					title: "Acc </br> Id",
+					field: "id",
+					width: 80,
+					sorter: "string",
+					visible: false
+				},
+				{
+					title: "Account Name",
+					field: "name",
+					width: 250,
+					sorter: "string"
+				},
+				{
+					title: "Date",
+					field: "date",
+					sorter: "string",
+					headerSort: true,
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
+				},
+				{
+					title: "Type",
+					field: "type",
+					sorter: "string",
+					width: 100
+				},
+				{
+					title: "vchrNo",
+					field: "vchrNo",
+					sorter: "string",
+					hozAlign: "left",
+					width: 90,
+					sorter: "string"
+				},
+				{
+					title: "Amount",
+					field: "amount",
+					sorter: "string",
+					width: 100,
+					formatter: "money",
+					hozAlign: "right",
+					formatterParams: {
+						decimal: ".",
+						thousand: ","
+					},
+				},
+				{
+					title: "Narration",
+					field: "narration",
+					headerSort: false
 				}
-			});
+
+			]
+
+		});
+		this.search._onselect = function(e) {
+			Transactions.table.focus();
+		}
+		this.search.oninput = function() {
+			Transactions.table.setFilter("name", "like", this.value);
+		}
+		this.fromDate._onselect = function() {
+			Transactions.refresh(function() {})
 		};
 
-		Transactions.refresh = function(callback) {
-			var from = Transactions.fromDate.value;
-			var to = Transactions.toDate.value;
-
-			this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
-				.then(function(response) {
-					if (response.status) {
-						Transactions.table.setData(response.data)
-							.then(function(e) {
-								if (callback)
-									callback();
-								else
-									Transactions.focus();
-							});
-
-					}
-				}).catch(function(e) {
-					console.log(e)
-				});
-
+		this.toDate._onselect = function() {
+			Transactions.refresh(function() {})
 		};
-	</script>
+
+
+		this.search.oninput = function() {
+			var val = this.value.trim();
+			if (val.length > 0)
+				Transactions.table.setFilter(Transactions.FILTER_NAME, "like", val);
+			else
+				Transactions.table.clearFilter();
+		}
+
+		this.toggleSearchBy(null, "name"); /// Default Search filter 
+
+
+		this.table.setRowSelectListener(function(row) {
+			var rowData = row.getData();
+			var type = rowData.type.toLowerCase();
+			if (type == "sale")
+				showSalesForm(rowData.vchrNo);
+			else if (type == "purc")
+				showPurchaseForm(rowData.vchrNo);
+			else if (type == "rcpt")
+				showReceiptSingleEntryForm(rowData.vchrNo);
+			else if (type == "pymt")
+				showPaymentSingleEntryForm(rowData.vchrNo);
+		});
+	};
+
+	Transactions.refresh = function(callback) {
+		var from = Transactions.fromDate.value;
+		var to = Transactions.toDate.value;
+
+		this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
+			.then(function(response) {
+				console.log(response);
+				if (response.status) {
+					Transactions.table.setData(response.data)
+						.then(function(e) {
+							if (callback)
+								callback();
+							else
+								Transactions.focus();
+						}).catch(function(e) {
+							console.log(e);
+						});
+				} else
+					/*DAR this error should be dispalyed in a a global message box */
+					Transactions.showError(response.message);
+			}).catch(function(e) {
+				console.log(e)
+			})
+
+
+	};
+</script>

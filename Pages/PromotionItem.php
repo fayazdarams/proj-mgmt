@@ -97,296 +97,324 @@ if (!isset($include_all))
 <script>
 	var PromotionItem = new DataForm("PromotionItem");
 
-	(
-		function() {
-			//PromotionItem.onS = function() {
-			//	this.save.onclick();
-			//	}
-			PromotionItem.onCancel = function() {
-				if (this.hasChanges()) {
-					if (confirm("Save Changes?")) {
-						this.save.click();
-						return false;
-					} else
-						return true;
-				}
+	PromotionItem.onCancel = function() {
+		if (this.hasChanges()) {
+			if (confirm("Save Changes?")) {
+				this.save.click();
+				return false;
+			} else
 				return true;
+		}
+		return true;
+	}
+
+	PromotionItem.init = function() {
+		this.tabRef = SideBar.promotionItem;
+
+		this.save.onclick = function() {
+			PromotionItem.savePromo();
+		};
+		this.itemName._onselect = function() {
+			//  console.log("sel")
+			PromotionItem.threshQuantity.focus();
+
+		}
+		var _this = this;
+		this.discount.addEventListener("blur", function() {
+			if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
+				var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
+				if (Number(this.value) >= Number(itemPrice)) {
+					//console.log("err");
+					_this.showWarning("Discount cannot be greater than item price");
+					this.focus();
+				}
+
 			}
 
-			PromotionItem.init = function() {
-				this.tabRef = SideBar.PromotionItem;
-
-				this.save.onclick = function() {
-					PromotionItem.savePromo();
-				};
-				this.itemName._onselect = function() {
-					//  console.log("sel")
-					PromotionItem.threshQuantity.focus();
-
-				}
-				var _this = this;
-				this.discount.addEventListener("blur", function() {
-					if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
-						var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
-						if (Number(this.value) >= Number(itemPrice)) {
-							//console.log("err");
-							_this.showWarning("Discount cannot be greater than item price");
-							this.focus();
-						}
-
-					}
-
-				});
+		});
 
 
-			};
-			PromotionItem.newPromo = function() {
-				PromotionItem.itemName._enable();
-				this.save.onclick = function() {
-					PromotionItem.savePromo();
-				};
-				this.maxDiscount._disable();
-				PromotionItem.delete._hide();
-				this.itemName.value = "";
-				this.discount.value = "";
-				this.percent.checked = false;
-				this.fixed.checked = false;
-				this.bonusCardRequired.checked = false;
-				this.clear();
-				this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");
-				this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
-				this.setTitle("Add New Item Promotion");
-				this.save.innerHTML = "Save";
-				// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
-				this.showShortcutBanner({
-					"Alt + S": "Save" // Include
+	};
+	PromotionItem.newPromo = function() {
+		$("*", "#PromotionItem").prop('disabled', false);
+		this.save.onclick = function() {
+			PromotionItem.savePromo();
+		};
+		PromotionItem.delete._hide();
+		this.itemName.value = "";
+		this.discount.value = "";
+		this.fixed.checked = false;
+		this.percent.checked = true;
+		this.bonusCardRequired.checked = false;
+		this.clear();
+		this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");
+		this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
+		this.setTitle("Add New Item Promotion");
+		this.save.innerHTML = "Save";
+		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
+		this.showShortcutBanner({
+			"Alt + S": "Save" // Include
 
-				}, "new item"); // Exclude
-				this.cancel.onclick = function() {
-					eventStack.restoreState();
-				};
+		}, "new item"); // Exclude
+		this.cancel.onclick = function() {
+			eventStack.restoreState();
+		};
 
-				this.focus();
-				this.previousFields = this.getDataFieldsAsObject();
+		this.focus();
+		this.previousFields = this.getDataFieldsAsObject();
 
-			}
-			PromotionItem.editPromo = function(obj) {
-				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
-				if (!(obj instanceof Object)) {
-					this.sendJSON("../functions.php?action=getitempromo&id=" + obj, {})
-						.then(function(response) {
-							if (response.status) {
-								PromotionItem.editPromo(response.data[0]);
-							} else {
-								/*DAR this error should be dispalyed in a a global message box */
-								PromotionItem.newPromo();
-								PromotionItem.showError(response.message);
-								setTimeout(function() {
-									eventStack.restoreState();
-								}, 500);
-							}
-						}).catch(function(e) {
-							console.log(e)
-						});
-					return;
-				}
-
-				this.itemName._disable();
-
-				this.itemName.value = obj.itemName;
-
-
-				if (obj.percentDiscount == 0) {
-					PromotionItem.discount.value = obj.fixedDiscount;
-					PromotionItem.fixed.checked = true;
-					PromotionItem.showMaxDiscount();
-
-				} else {
-					PromotionItem.discount.value = obj.percentDiscount;
-					PromotionItem.percent.checked = true;
-					PromotionItem.showMaxDiscount();
-				}
-				if (obj.bonusCardRequired == 1)
-					PromotionItem.bonusCardRequired.checked = true;
-				else
-					PromotionItem.bonusCardRequired.checked = false;
-
-				this.populateWith(obj);
-				this.save.onclick = function() {
-					PromotionItem.updatePromo();
-				};
-
-				PromotionItem.delete.onclick = function() {
-					PromotionItem.deletePromotion(PromotionItem.id.value);
-				}
-
-				this.cancel.onclick = function() {
-					eventStack.restoreState();
-				}
-				this.save.innerHTML = "Update";
-				this.setTitle("Update Item Promotion");
-				this.focus();
-				PromotionItem.delete.style.display = "inline-block";
-
-
-				//eventStack.addKeyConfigurationMethod(this, "new account");
-				this.showShortcutBanner({
-					"Alt + S": "Update"
-				});
-				this.previousFields = this.getDataFieldsAsObject();
-				return;
-			}
-			PromotionItem.hasChanges = function() {
-				return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
-			}
-			PromotionItem.setTitle = function(t) {
-				this.title.innerHTML = t;
-			};
-
-			PromotionItem.showMaxDiscount = function() {
-
-				if (PromotionItem.percent.checked == true) {
-					this.maxDiscount._enable();
-					this.discountText.innerHTML = "% Discount";
-				} else {
-					this.maxDiscount._disable();
-					this.maxDiscount.value = "";
-					this.discountText.innerHTML = "Discount Amount";
-				}
-			}
-
-			PromotionItem.validate = function() {
-				var rval = true;
-				var $today = moment(new Date()).format("YYYY-MM-DD");
-				//var percentFixed = document.getElementsByName("percentFixed");
-				if (this.description.value.length == 0) {
-					rval = false;
-					// alert("Empty Item Name");
-					PromotionItem.showError("Empty promotion Name");
-					this.description.focus();
-				} else if (this.itemName.value.length == 0) {
-					rval = false;
-					PromotionItem.showError("Empty Item Name");
-					this.itemName.focus();
-				} else if (this.threshQuantity.value.length == 0) {
-					rval = false;
-					PromotionItem.showError("Empty threshhold quantity");
-					this.threshQuantity.focus();
-				} else if (Number(this.threshQuantity.value < 1)) {
-					rval = false;
-					PromotionItem.showError("Threshold quantity can not be less than 0");
-					this.threshQuantity.focus();
-				} else if (!((PromotionItem.fixed.checked) || (PromotionItem.percent.checked))) {
-					rval = false;
-					PromotionItem.showError("Select either percent or fixed discout")
-					this.percent.focus();
-				} else if (PromotionItem.discount.value.length == 0) {
-					rval = false;
-					PromotionItem.showError("Please fill discount amount");
-					this.discount.focus();
-				} else if (Number(PromotionItem.discount.value < 1)) {
-					rval = false;
-					PromotionItem.showError("Discount can not be less than 0");
-					this.discount.focus();
-				} else if (PromotionItem.validFrom.value.length == 0) {
-					rval = false;
-					PromotionItem.showError("Please fill Valid from");
-					this.validFrom.focus();
-				} else if (PromotionItem.validFrom.value < $today) {
-					rval = false;
-					PromotionItem.showError("valid From can not be in past!");
-					this.validFrom.focus();
-				} else if (PromotionItem.validTo.value.length > 0) {
-					if (PromotionItem.validTo.value < $today) {
-						rval = false;
-						PromotionItem.showError("valid to can not be in past!");
-						this.validTo.focus();
-					} else if (PromotionItem.validFrom.value > PromotionItem.validTo.value) {
-						rval = false;
-						PromotionItem.showError("Valid from can not be greater than valid to");
-						this.validFrom.focus();
-					}
-				}
-
-				return rval;
-			}
-
-
-			PromotionItem.adjustDiscount = function() {
-
-				if (PromotionItem.percent.checked == true) {
-					PromotionItem.percentDiscount.value = PromotionItem.discount.value;
-					PromotionItem.fixedDiscount.value = 0;
-				} else {
-					PromotionItem.fixedDiscount.value = PromotionItem.discount.value;
-					PromotionItem.percentDiscount.value = 0;
-				}
-
-			};
-			PromotionItem.savePromo = function() { //ToDo Fix
-				if (!this.validate())
-					return;
-				this.adjustDiscount();
-				PromotionItem.itemId.value = PromotionItem.itemName.selectedAutocompleteData.id;
-
-
-				var obj = {
-					data: PromotionItem.getDataFieldsAsObject()
-				};
-
-				this.sendJSON("../functions.php?action=saveitempromo", obj)
-					.then(function(response) {
-							if (response.status) {
-								PromotionItem.showSuccess(response.message);
-								PromotionItem.newPromo();
-							} else
-								PromotionItem.showError(response.message);
-						}
-
-					).catch(function(e) {
-						console.log(e);
-					});
-				//	PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
-			}
-
-			PromotionItem.updatePromo = function() {
-				if (!this.validate())
-					return;
-				this.adjustDiscount();
-				var obj = {
-					data: PromotionItem.getDataFieldsAsObject()
-				};
-				obj.data.itemId = this.itemId.value; // PromotionItem.itemName.selectedAutocompleteData.id;
-				delete obj.data.itemName;
-				PromotionItem.sendJSON("../functions.php?action=updateitempromo", obj)
-					.then(function(response) {
-						if (response.status)
-							PromotionItem.showSuccess(response.message);
-						else
-							PromotionItem.showError(response.message);
-						PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
-
-					}).catch(function(e) {
-						console.log(e)
-					});
-
-			};
-			PromotionItem.deletePromotion = function(id) {
-
-				PromotionItem.sendJSON("../functions.php?action=deleteitempromo&id=" + id, {})
-					.then(function(response) {
-						if (response.status) {
-							PromotionItem.showSuccess(response.message);
+	}
+	PromotionItem.editPromo = function(obj) {
+		//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
+		if (!(obj instanceof Object)) {
+			this.sendJSON("../functions.php?action=getitempromo&id=" + obj, {})
+				.then(function(response) {
+					if (response.status) {
+						PromotionItem.editPromo(response.data[0]);
+					} else {
+						/*DAR this error should be dispalyed in a a global message box */
+						PromotionItem.newPromo();
+						PromotionItem.showError(response.message);
+						setTimeout(function() {
 							eventStack.restoreState();
-						} else
-							PromotionItem.showError(response.message);
-						PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
+						}, 500);
+					}
+				}).catch(function(e) {
+					console.log(e)
+				});
+			return;
+		}
 
-					}).catch(function(e) {
-						console.log(e)
-					});
+		var $today = moment(new Date()).format("YYYYMMDD");
+		$("*", "#PromotionItem").prop('disabled', false);
+		this.itemName._disable();
+		this.itemName.value = obj.itemName;
+
+		if (obj.percentDiscount == 0) {
+			PromotionItem.discount.value = obj.fixedDiscount;
+			PromotionItem.fixed.checked = true;
+			PromotionItem.showMaxDiscount();
+
+		} else {
+			PromotionItem.discount.value = obj.percentDiscount;
+			PromotionItem.percent.checked = true;
+			PromotionItem.showMaxDiscount();
+		}
+		if (obj.bonusCardRequired == 1)
+			PromotionItem.bonusCardRequired.checked = true;
+		else
+			PromotionItem.bonusCardRequired.checked = false;
+
+		this.populateWith(obj);
+
+		if (Number(moment(PromotionItem.validFrom.value, "YYYY-MM-DD").format("YYYYMMDD")) < Number($today)) {
+			$("#PromotionItem input").prop('disabled', true);
+			if (PromotionItem.validTo.value.length > 0) {
+				if (Number(moment(PromotionItem.validTo.value, "YYYY-MM-DD").format("YYYYMMDD")) < Number($today)) {
+					PromotionItem.showError("You can not change a closed promotion");
+					$("#PromotionItem button").prop('disabled', true);
+					PromotionItem.cancel._enable()
+				} else {
+					PromotionItem.delete._disable();
+					PromotionItem.validTo._enable();
+				}
+			} else {
+				PromotionItem.delete._disable();
+				PromotionItem.validTo._enable();
 			}
 
 		}
-	)();
+
+		this.save.onclick = function() {
+			PromotionItem.updatePromo();
+		};
+
+		PromotionItem.delete.onclick = function() {
+			PromotionItem.deletePromotion(PromotionItem.id.value);
+		}
+
+		this.cancel.onclick = function() {
+			eventStack.restoreState();
+		}
+		this.save.innerHTML = "Update";
+		this.setTitle("Update Item Promotion");
+		this.focus();
+		PromotionItem.delete.style.display = "inline-block";
+
+
+		//eventStack.addKeyConfigurationMethod(this, "new account");
+		this.showShortcutBanner({
+			"Alt + S": "Update"
+		});
+		this.previousFields = this.getDataFieldsAsObject();
+		return;
+	}
+
+	PromotionItem.hasChanges = function() {
+		return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
+	}
+	PromotionItem.setTitle = function(t) {
+		this.title.innerHTML = t;
+	};
+
+	PromotionItem.showMaxDiscount = function() {
+
+		if (PromotionItem.percent.checked == true) {
+			this.maxDiscount._enable();
+			this.discountText.innerHTML = "% Discount";
+		} else {
+			this.maxDiscount._disable();
+			this.maxDiscount.value = "";
+			this.discountText.innerHTML = "Discount Amount";
+		}
+	}
+
+	PromotionItem.validate = function() {
+		var rval = true;
+		var $today = moment(new Date()).format("YYYYMMDD");
+		$validFrom = "";
+		$validTo = "";
+		if (PromotionItem.validFrom.value.length > 0)
+			var $validFrom = moment(PromotionItem.validFrom.value).format("YYYYMMDD");
+		else {
+			PromotionItem.showError("Please fill Valid from");
+			this.validFrom.focus();
+			return false;
+		}
+		if ($validFrom < $today) {
+			if (this.validFrom._isEnabled()) {
+				rval = false;
+				PromotionItem.showError("valid From can not be in past!");
+				this.validFrom.focus();
+				return false;
+			}
+		}
+		if (PromotionItem.validTo.value.length > 0) {
+			var $validTo = moment(PromotionItem.validTo.value).format("YYYYMMDD");
+			if ($validTo < $today) {
+				rval = false;
+				PromotionItem.showError("Valid to can not be in past!");
+				this.validTo.focus();
+			} else if ($validFrom > $validTo) {
+				rval = false;
+				PromotionItem.showError("Valid from can not be greater than valid to");
+				if (this.validFrom._isEnabled())
+					this.validFrom.focus();
+				else
+					this.validTo.focus();
+			}
+		}
+		if (this.description.value.length == 0) {
+			rval = false;
+			// alert("Empty Item Name");
+			PromotionItem.showError("Empty promotion Name");
+			this.description.focus();
+		} else if (this.itemName.value.length == 0) {
+			rval = false;
+			PromotionItem.showError("Empty Item Name");
+			this.itemName.focus();
+		} else if (this.threshQuantity.value.length == 0) {
+			rval = false;
+			PromotionItem.showError("Empty threshhold quantity");
+			this.threshQuantity.focus();
+		} else if (Number(this.threshQuantity.value) < 1) {
+			rval = false;
+			PromotionItem.showError("Threshold quantity can not be less than 0");
+			this.threshQuantity.focus();
+		} else if (!((PromotionItem.fixed.checked) || (PromotionItem.percent.checked))) {
+			rval = false;
+			PromotionItem.showError("Select either percent or fixed discout")
+			this.percent.focus();
+		} else if (PromotionItem.discount.value.length == 0) {
+			rval = false;
+			PromotionItem.showError("Please fill discount amount");
+			this.discount.focus();
+		} else if (Number(PromotionItem.discount.value) < 1) {
+			rval = false;
+			PromotionItem.showError("Discount can not be less than 0");
+			this.discount.focus();
+		} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
+			rval = false;
+			PromotionReceipt.showError("Max discount can not be less than 0");
+			this.maxDiscount.focus();
+		}
+
+		return rval;
+	}
+
+
+	PromotionItem.adjustDiscount = function() {
+
+		if (PromotionItem.percent.checked == true) {
+			PromotionItem.percentDiscount.value = PromotionItem.discount.value;
+			PromotionItem.fixedDiscount.value = 0;
+		} else {
+			PromotionItem.fixedDiscount.value = PromotionItem.discount.value;
+			PromotionItem.percentDiscount.value = 0;
+		}
+
+	};
+	PromotionItem.savePromo = function() { //ToDo Fix
+		if (!this.validate())
+			return;
+		this.adjustDiscount();
+		PromotionItem.itemId.value = PromotionItem.itemName.selectedAutocompleteData.id;
+
+
+		var obj = {
+			data: PromotionItem.getDataFieldsAsObject()
+		};
+
+		this.sendJSON("../functions.php?action=saveitempromo", obj)
+			.then(function(response) {
+					if (response.status) {
+						PromotionItem.showSuccess(response.message);
+						PromotionItem.newPromo();
+					} else
+						PromotionItem.showError(response.message);
+				}
+
+			).catch(function(e) {
+				console.log(e);
+			});
+		//	PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
+	}
+
+	PromotionItem.updatePromo = function() {
+		if (!this.validate())
+			return;
+		this.adjustDiscount();
+		var obj = {
+			data: PromotionItem.getDataFieldsAsObject()
+		};
+		obj.data.itemId = this.itemId.value; // PromotionItem.itemName.selectedAutocompleteData.id;
+		delete obj.data.itemName;
+		PromotionItem.sendJSON("../functions.php?action=updateitempromo", obj)
+			.then(function(response) {
+				if (response.status)
+					PromotionItem.showSuccess(response.message);
+				else
+					PromotionItem.showError(response.message);
+				PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
+
+			}).catch(function(e) {
+				console.log(e)
+			});
+
+	};
+	PromotionItem.deletePromotion = function(id) {
+
+		PromotionItem.sendJSON("../functions.php?action=deleteitempromo&id=" + id, {})
+			.then(function(response) {
+				if (response.status) {
+					PromotionItem.showSuccess(response.message);
+					eventStack.restoreState();
+				} else
+					PromotionItem.showError(response.message);
+				PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
+
+			}).catch(function(e) {
+				console.log(e)
+			});
+	}
 </script>

@@ -53,29 +53,29 @@ if (!isset($include_all))
                 <li>
 				<a data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
 			     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
-					<li data-id="itemPromotion"><a onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Promotion</a></li>
+					<li data-id="promotionItem"><a onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Promotion</a></li>
 					<li data-id="groupPromotion"><a  href="#homeSubmenuGrouPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promotion</a>
 				
 						<ul  class="_____collapse list-unstyled" id="_____homeSubmenuGrouPromotions">
-						   <li data-id="createGroup"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Create Group</a></li>
-							<li date-id="createPromotion"><a onclick="showPromotionGroup()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Create Promotion</a></li>
+						   <li data-id="promotionGroupItems"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Group</a></li>
+							<li data-id="promotionGroup"><a onclick="showPromotionGroupTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i>Promotion</a></li>
 						</ul>
 						
 				    </li>
-					<li data-id="receiptPromotion"><a onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promotion</a></li>
+					<li data-id="promotionReceipt"><a onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promotion</a></li>
 				</ul>
 
 			
                 </li> 
         
-		<li data-id="options" onmousedown="showSettings()">
+		<li data-id="settings" onmousedown="showSettings()">
 			<a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</a>
 
 		</li>
 
 
 	</ul>
-	<a onclick="logout()" class="btn btn-info m-2" style="diplay:block; width:80%;">
+	<a onclick="logout()" class="btn btn-info m-2" style="display:block; width:80%;">
 		<span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</a>
 
 	<script>

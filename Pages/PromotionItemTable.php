@@ -18,10 +18,10 @@ if (!isset($include_all))
 						<i class="fa fa-angle-down fa-fw"></i>
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
-						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Promotion Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'itemName')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Item Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
-						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
+						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-percent fa-fw"></i>Promotion Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'itemName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Item Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'validFrom')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="PromotionItemTable.toggleSearchBy(this,'validTo')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid To</a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
@@ -32,156 +32,165 @@ if (!isset($include_all))
 		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
 			Indicates a successful action
 		</div>
-
-
-		<script>
-			var PromotionItemTable = new DataForm("PromotionItemTable");
-
-
-
-			PromotionItemTable.FILTER_MAP = {
-				"description": "Search By Promotion Name",
-				"itemName": "Search By Item Name",
-				"validFromDMY": "Search By ValidFrom",
-				"validToDMY": "Search By validTo",
-			};
-
-			PromotionItemTable.onSaveInstanceState = function() {
-				this.table.saveScroll();
-			}
-
-			PromotionItemTable.onRestoreInstanceState = function() {
-				this.refresh(function() {
-					PromotionItemTable.table.restoreScroll();
-					PromotionItemTable.table.focus();
-				});
-
-			}
-
-			PromotionItemTable.toggleSearchBy = function(t, filter) {
-				this.FILTER_NAME = filter;
-				this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
-				this.search.value = "";
-				PromotionItemTable.table.clearFilter();
-				this.search.oninput();
-			}
-
-			PromotionItemTable.init = function() {
-				this.tabRef = SideBar.itemPromotion;
-				PromotionItemTable.table = new Tabulator("#allPromotionItemTableContainer", {
-					//ajaxURL:"../functions.php?action=getallitems",
-					//  layout:"fitData", //fit columns to width of table (optional)
-					layout: "fitColumns", //fit columns to width of table
-					//responsiveLayout:"hide",  //hide columns that dont fit on the table
-					// tooltips:true,            //show tool tips on cells
-					//  addRowPos:"top",          //when adding a new row, add it to the top of the table
-					// history:true,             //allow undo and redo actions on the table
-					// pagination:"local",       //paginate the data
-					paginationSize: 10, //allow 7 rows per page of data
-					height: 490,
-					placeholder: "No Data!..",
-					maxHeight: "100%",
-					selectable: 1,
-
-					columns: [ //Define Table Columns
-
-						{
-							title: "promoId",
-							field: "id",
-							hozAlign: "left",
-							visible: false,
-							headerSort: false
-						},
-						{
-							title: "Promotion Name",
-							field: "description",
-							sorter: "string"
-						},
-						{
-							title: "Item Name",
-							field: "itemName",
-							sorter: "string",
-							hozAlign: "left"
-
-						},
-						{
-							title: "Threshold",
-							field: "threshQuantity",
-							headerSort: false
-						},
-						{
-							title: "Fixed Discount",
-							field: "fixedDiscount",
-							headerSort: false
-						},
-						{
-							title: "Percent Discount",
-							field: "percentDiscount",
-							headerSort: false
-						},
-						{
-							title: "Max Discount",
-							field: "maxDiscount",
-							headerSort: false
-						},
-						{
-							title: "Valid-From",
-							field: "validFromDMY",
-							sorter: "date"
-						},
-						{
-							title: "Valid-To",
-							field: "validToDMY",
-							sorter: "date"
-						},
-
-					]
-
-				});
-
-
-				this.search._onselect = function(e) {
-					PromotionItemTable.table.focus();
-				}
-				this.search.oninput = function() {
-					var val = this.value.trim();
-					if (val.length > 0)
-						PromotionItemTable.table.setFilter(PromotionItemTable.FILTER_NAME, "like", val);
-					else
-						PromotionItemTable.table.clearFilter();
-				}
-
-				this.toggleSearchBy(null, "description"); /// Default Search filter 
-
-				this.table.setRowSelectListener(function(row) {
-					showPromotionItem(row.getData().id);
-				});
-
-
-			};
-			PromotionItemTable.refresh = function(callback) {
-				PromotionItemTable.showShortcutBanner();
-				this.sendJSON("../functions.php?action=getitempromo", {})
-					.then(function(response) {
-						if (response.status) {
-							PromotionItemTable.table.setData(response.data);
-							if (callback)
-								callback();
-							else
-								PromotionItemTable.focus();
-						} else
-							/*DAR this error should be dispalyed in a a global message box */
-							PromotionItemTable.showError(response.message);
-					}).catch(function(e) {
-						console.log(e)
-					});
-
-
-			};
-
-			
-		</script>
-
-
 	</div>
 </div>
+
+
+<script>
+	var PromotionItemTable = new DataForm("PromotionItemTable");
+
+
+
+	PromotionItemTable.FILTER_MAP = {
+		"description": "Search by Promotion Name",
+		"itemName": "Search by Item Name",
+		"validFrom": "Search by ValidFrom",
+		"validTo": "Search by validTo",
+	};
+
+	PromotionItemTable.onSaveInstanceState = function() {
+		this.table.saveScroll();
+	}
+
+	PromotionItemTable.onRestoreInstanceState = function() {
+		this.refresh(function() {
+			PromotionItemTable.table.restoreScroll();
+			PromotionItemTable.table.focus();
+		});
+
+	}
+
+	PromotionItemTable.toggleSearchBy = function(t, filter) {
+		this.FILTER_NAME = filter;
+		this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
+		this.search.value = "";
+		PromotionItemTable.table.clearFilter();
+		this.search.oninput();
+	}
+
+	PromotionItemTable.init = function() {
+		this.tabRef = SideBar.promotionItem;
+		PromotionItemTable.table = new Tabulator("#allPromotionItemTableContainer", {
+			//ajaxURL:"../functions.php?action=getallitems",
+			//  layout:"fitData", //fit columns to width of table (optional)
+			layout: "fitColumns", //fit columns to width of table
+			//responsiveLayout:"hide",  //hide columns that dont fit on the table
+			// tooltips:true,            //show tool tips on cells
+			//  addRowPos:"top",          //when adding a new row, add it to the top of the table
+			// history:true,             //allow undo and redo actions on the table
+			// pagination:"local",       //paginate the data
+			paginationSize: 10, //allow 7 rows per page of data
+			height: 490,
+			headerSort:false,
+			placeholder: "No Data!..",
+			maxHeight: "100%",
+			selectable: 1,
+
+			columns: [ //Define Table Columns
+
+				{
+					title: "promoId",
+					field: "id",
+					hozAlign: "left",
+					visible: false,
+				},
+				{
+					title: "Promotion Name",
+					field: "description",
+					headerSort: true,
+					sorter: "string"
+				},
+				{
+					title: "Item Name",
+					field: "itemName",
+					headerSort: true,
+					sorter: "string",
+					hozAlign: "left"
+
+				},
+				{
+					title: "Thresh Quantity",
+					field: "threshQuantity"
+				},
+				{
+					title: "Percent Discount",
+					field: "percentDiscount"
+				},
+				{
+					title: "Fixed Discount",
+					field: "fixedDiscount"
+				},
+
+				{
+					title: "Max Discount",
+					field: "maxDiscount"
+				},
+				{
+					title: "Valid-From",
+					field: "validFrom",
+					headerSort: true,
+					sorter: "string",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
+				},
+				{
+					title: "Valid-To",
+					field: "validTo",
+					headerSort: true,
+					sorter: "string",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
+				},
+
+			]
+
+		});
+
+
+		this.search._onselect = function(e) {
+			PromotionItemTable.table.focus();
+		}
+		this.search.oninput = function() {
+			var val = this.value.trim();
+			if (val.length > 0)
+				PromotionItemTable.table.setFilter(PromotionItemTable.FILTER_NAME, "like", val);
+			else
+				PromotionItemTable.table.clearFilter();
+		}
+
+		this.toggleSearchBy(null, "description"); /// Default Search filter 
+
+		this.table.setRowSelectListener(function(row) {
+			showPromotionItem(row.getData().id);
+		});
+
+
+	};
+	PromotionItemTable.refresh = function(callback) {
+		PromotionItemTable.showShortcutBanner();
+		this.sendJSON("../functions.php?action=getitempromo", {})
+			.then(function(response) {
+				if (response.status) {
+					PromotionItemTable.table.setData(response.data);
+					if (callback)
+						callback();
+					else
+						PromotionItemTable.focus();
+				} else
+					/*DAR this error should be dispalyed in a a global message box */
+					PromotionItemTable.showError(response.message);
+			}).catch(function(e) {
+				console.log(e)
+			});
+
+
+	};
+</script>

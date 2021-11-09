@@ -26,7 +26,7 @@ if (!isset($include_all))
 				<div class="col">Group Name</div>
 				<div class="col-9">
 					<input data-id="groupId" data-field="groupId" type="hidden">
-					<input data-id="groupName" data-autocomplete-key="description" data-autocomplete-url="../functions.php?action=grouplistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
+					<input data-id="groupName" data-autocomplete-key="groupName" data-autocomplete-url="../functions.php?action=getgrouplistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="">
 				</div>
 			</div>
 
@@ -85,301 +85,310 @@ if (!isset($include_all))
 		</fieldset>
 
 	</div>
-
-
-
 </div>
 
 <script>
 	var PromotionGroup = new DataForm("PromotionGroup");
 
-	(
-		function() {
-			//PromotionGroup.onS = function() {
-			//	this.save.onclick();
-			//	}
-			PromotionGroup.onCancel = function() {
-				if (this.hasChanges()) {
-					if (confirm("Save Changes?")) {
-						this.save.click();
-						return false;
-					} else
-						return true;
-				}
+
+	PromotionGroup.onCancel = function() {
+		if (this.hasChanges()) {
+			if (confirm("Save Changes?")) {
+				this.save.click();
+				return false;
+			} else
 				return true;
-			}
+		}
+		return true;
+	}
 
-			PromotionGroup.init = function() {
-				this.tabRef = SideBar.PromotionGroup;
+	PromotionGroup.init = function() {
+		this.tabRef = SideBar.promotionGroup;
 
-				this.save.onclick = function() {
-					PromotionGroup.savePromo();
-				};
+		this.save.onclick = function() {
+			PromotionGroup.savePromo();
+		};
 
-				var _this = this;
-				this.discount.addEventListener("blur", function() {
-					if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
-						var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
-						if (Number(this.value) >= Number(itemPrice)) {
-							//console.log("err");
-							_this.showWarning("Discount cannot be greater than item price");
-							this.focus();
-						}
+	};
+	PromotionGroup.newPromo = function() {
+		this.save.onclick = function() {
+			PromotionGroup.savePromo();
+		};
+		$("*", "#PromotionGroup").prop('disabled', false);
+		PromotionGroup.delete._hide();
+		this.discount.value = "";
+		this.percent.checked = true;
+		this.fixed.checked = false;
+		this.groupName.value = "";
+		this.groupName._enable();
+		this.bonusCardRequired.checked = false;
+		this.clear();
+		this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");
+		this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
+		this.setTitle("Add New Group Promotion");
+		this.save.innerHTML = "Save";
+		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
+		this.showShortcutBanner({
+			"Alt + S": "Save" // Include
 
-					}
+		}, "new item"); // Exclude
+		this.cancel.onclick = function() {
+			eventStack.restoreState();
+		};
 
-				});
+		this.focus();
+		this.previousFields = this.getDataFieldsAsObject();
 
+	}
+	PromotionGroup.editPromo = function(obj) {
 
-			};
-			PromotionGroup.newPromo = function() {
-				this.save.onclick = function() {
-					PromotionGroup.savePromo();
-				};
-				this.maxDiscount._disable();
-				PromotionGroup.delete._hide();
-				this.discount.value = "";
-				this.percent.checked = false;
-				this.fixed.checked = false;
-				this.groupName.value = "";
-				this.groupName._enable();
-				this.bonusCardRequired.checked = false;
-				this.clear();
-				this.validFrom.value = moment(new Date()).format("YYYY-MM-DD");
-				this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
-				this.setTitle("Add New Group Promotion");
-				this.save.innerHTML = "Save";
-				// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
-				this.showShortcutBanner({
-					"Alt + S": "Save" // Include
-
-				}, "new item"); // Exclude
-				this.cancel.onclick = function() {
-					eventStack.restoreState();
-				};
-
-				this.focus();
-				this.previousFields = this.getDataFieldsAsObject();
-
-			}
-			PromotionGroup.editPromo = function(obj) {
-				//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
-				if (!(obj instanceof Object)) {
-					this.sendJSON("../functions.php?action=getgrouppromo&id=" + obj, {})
-						.then(function(response) {
-							if (response.status) {
-								PromotionGroup.editPromo(response.data[0]);
-							} else {
-								/*DAR this error should be dispalyed in a a global message box */
-								PromotionGroup.newPromo();
-								PromotionGroup.showError(response.message);
-								setTimeout(function() {
-									eventStack.restoreState();
-								}, 500);
-							}
-						}).catch(function(e) {
-							console.log(e)
-						});
-					return;
-				}
-				this.groupName._disable();
-				this.groupName.value = obj.groupName;
-
-
-				if (obj.percentDiscount == 0) {
-					PromotionGroup.discount.value = obj.fixedDiscount;
-					PromotionGroup.fixed.checked = true;
-					PromotionGroup.showMaxDiscount();
-
-				} else {
-					PromotionGroup.discount.value = obj.percentDiscount;
-					PromotionGroup.percent.checked = true;
-					PromotionGroup.showMaxDiscount();
-				}
-				if (obj.bonusCardRequired == 1)
-					PromotionGroup.bonusCardRequired.checked = true;
-				else
-					PromotionGroup.bonusCardRequired.checked = false;
-
-				this.populateWith(obj);
-				this.save.onclick = function() {
-					PromotionGroup.updatePromo();
-				};
-
-				PromotionGroup.delete.onclick = function() {
-					PromotionGroup.deletePromotion(PromotionGroup.id.value);
-				}
-
-				this.cancel.onclick = function() {
-					eventStack.restoreState();
-				}
-				this.save.innerHTML = "Update";
-				this.setTitle("Update Item Promotion");
-				this.focus();
-				PromotionGroup.delete.style.display = "inline-block";
-
-
-				//eventStack.addKeyConfigurationMethod(this, "new account");
-				this.showShortcutBanner({
-					"Alt + S": "Update"
-				});
-				this.previousFields = this.getDataFieldsAsObject();
-				return;
-			}
-			PromotionGroup.hasChanges = function() {
-				return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
-			}
-			PromotionGroup.setTitle = function(t) {
-				this.title.innerHTML = t;
-			};
-
-			PromotionGroup.showMaxDiscount = function() {
-
-				if (PromotionGroup.percent.checked == true) {
-					this.maxDiscount._enable();
-					this.discountText.innerHTML = "% Discount";
-				} else {
-					this.maxDiscount._disable();
-					this.maxDiscount.value = "";
-					this.discountText.innerHTML = "Discount Amount";
-				}
-			}
-
-			PromotionGroup.validate = function() {
-				var rval = true;
-				var $today = moment(new Date()).format("YYYY-MM-DD");
-				//var percentFixed = document.getElementsByName("percentFixed");
-				if (this.description.value.length == 0) {
-					rval = false;
-					// alert("Empty Item Name");
-					PromotionGroup.showError("Empty promotion Name");
-					this.description.focus();
-				} else if (this.groupName.value.length == 0) {
-					rval = false;
-					PromotionGroup.showError("Empty group Name");
-					this.groupName.focus();
-				} else if (this.threshQuantity.value.length == 0) {
-					rval = false;
-					PromotionGroup.showError("Empty threshhold quantity");
-					this.threshQuantity.focus();
-				} else if (Number(this.threshQuantity.value < 1)) {
-					rval = false;
-					PromotionGroup.showError("Threshold quantity can not be less than 0");
-					this.threshQuantity.focus();
-				} else if (!((PromotionGroup.fixed.checked) || (PromotionGroup.percent.checked))) {
-					rval = false;
-					PromotionGroup.showError("Select either percent or fixed discout")
-					this.percent.focus();
-				} else if (PromotionGroup.discount.value.length == 0) {
-					rval = false;
-					PromotionGroup.showError("Please fill discount amount");
-					this.discount.focus();
-				} else if (Number(PromotionGroup.discount.value < 1)) {
-					rval = false;
-					PromotionGroup.showError("Discount can not be less than 0");
-					this.discount.focus();
-				} else if (PromotionGroup.validFrom.value.length == 0) {
-					rval = false;
-					PromotionGroup.showError("Please fill Valid from");
-					this.validFrom.focus();
-				} else if (PromotionGroup.validFrom.value < $today) {
-					rval = false;
-					PromotionGroup.showError("valid From can not be in past!");
-					this.validFrom.focus();
-				} else if (PromotionGroup.validTo.value.length > 0) {
-					if (PromotionGroup.validTo.value < $today) {
-						rval = false;
-						PromotionGroup.showError("valid to can not be in past!");
-						this.validTo.focus();
-					} else if (PromotionGroup.validFrom.value > PromotionGroup.validTo.value) {
-						rval = false;
-						PromotionGroup.showError("Valid from can not be greater than valid to");
-						this.validFrom.focus();
-					}
-				}
-
-				return rval;
-			}
-
-
-			PromotionGroup.adjustDiscount = function() {
-
-				if (PromotionGroup.percent.checked == true) {
-					PromotionGroup.percentDiscount.value = PromotionGroup.discount.value;
-					PromotionGroup.fixedDiscount.value = 0;
-				} else {
-					PromotionGroup.fixedDiscount.value = PromotionGroup.discount.value;
-					PromotionGroup.percentDiscount.value = 0;
-				}
-
-			};
-			PromotionGroup.savePromo = function() { //ToDo Fix
-				if (!this.validate())
-					return;
-				this.adjustDiscount();
-				
-				PromotionGroup.groupId.value = PromotionGroup.groupName.selectedAutocompleteData.id;
-
-
-				var obj = {
-					data: PromotionGroup.getDataFieldsAsObject()
-				};
-
-				obj.data.groupId = this.groupId.value; //DAR What is this
-
-				this.sendJSON("../functions.php?action=savegrouppromo", obj)
-					.then(function(response) {
-							if (response.status) {
-								PromotionGroup.showSuccess(response.message);
-								PromotionGroup.newPromo();
-							} else
-								PromotionGroup.showError(response.message);
-						}
-
-					).catch(function(e) {
-						console.log(e);
-					});
-				//	PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
-			}
-
-			PromotionGroup.updatePromo = function() {
-				if (!this.validate())
-					return;
-				this.adjustDiscount();
-				var obj = {
-					data: PromotionGroup.getDataFieldsAsObject()
-				};
-				obj.data.groupId = this.groupId.value; // PromotionGroup.itemName.selectedAutocompleteData.id;
-				delete obj.data.itemName;
-				PromotionGroup.sendJSON("../functions.php?action=updategrouppromo", obj)
-					.then(function(response) {
-						if (response.status)
-							PromotionGroup.showSuccess(response.message);
-						else
-							PromotionGroup.showError(response.message);
-						PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
-
-					}).catch(function(e) {
-						console.log(e)
-					});
-
-			};
-			PromotionGroup.deletePromotion = function(id) {
-
-				PromotionGroup.sendJSON("../functions.php?action=deletegrouppromo&id=" + id, {})
-					.then(function(response) {
-						if (response.status) {
-							PromotionGroup.showSuccess(response.message);
+		//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
+		if (!(obj instanceof Object)) {
+			this.sendJSON("../functions.php?action=getgrouppromo&id=" + obj, {})
+				.then(function(response) {
+					if (response.status) {
+						PromotionGroup.editPromo(response.data[0]);
+					} else {
+						/*DAR this error should be dispalyed in a a global message box */
+						PromotionGroup.newPromo();
+						PromotionGroup.showError(response.message);
+						setTimeout(function() {
 							eventStack.restoreState();
-						} else
-							PromotionGroup.showError(response.message);
-						PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
+						}, 500);
+					}
+				}).catch(function(e) {
+					console.log(e)
+				});
+			return;
+		}
 
-					}).catch(function(e) {
-						console.log(e)
-					});
+		var $today = moment(new Date()).format("YYYYMMDD");
+		$("*", "#PromotionGroup").prop('disabled', false);
+		this.groupName._disable();
+		this.groupName.value = obj.groupName;
+
+		if (obj.percentDiscount == 0) {
+			PromotionGroup.discount.value = obj.fixedDiscount;
+			PromotionGroup.fixed.checked = true;
+			PromotionGroup.showMaxDiscount();
+
+		} else {
+			PromotionGroup.discount.value = obj.percentDiscount;
+			PromotionGroup.percent.checked = true;
+			PromotionGroup.showMaxDiscount();
+		}
+		if (obj.bonusCardRequired == 1)
+			PromotionGroup.bonusCardRequired.checked = true;
+		else
+			PromotionGroup.bonusCardRequired.checked = false;
+
+		this.populateWith(obj);
+
+		if (Number(moment(PromotionGroup.validFrom.value, "YYYY-MM-DD").format("YYYYMMDD")) < Number($today)) {
+			$("#PromotionGroup input").prop('disabled', true);
+			console.log("I am Here");
+			if (PromotionGroup.validTo.value.length > 0) {
+				if (Number(moment(PromotionGroup.validTo.value, "YYYY-MM-DD").format("YYYYMMDD")) < Number($today)) {
+					PromotionGroup.showError("You can not change a closed promotion");
+					$("#PromotionGroup button").prop('disabled', true);
+					PromotionGroup.cancel._enable()
+				} else {
+					PromotionGroup.delete._disable();
+					PromotionGroup.validTo._enable();
+				}
+			} else {
+				PromotionGroup.delete._disable();
+				PromotionGroup.validTo._enable();
 			}
 
 		}
-	)();
+
+
+		this.save.onclick = function() {
+			PromotionGroup.updatePromo();
+		};
+
+		PromotionGroup.delete.onclick = function() {
+			PromotionGroup.deletePromotion(PromotionGroup.id.value);
+		}
+
+		this.cancel.onclick = function() {
+			eventStack.restoreState();
+		}
+		this.save.innerHTML = "Update";
+		this.setTitle("Update Item Promotion");
+		this.focus();
+		PromotionGroup.delete.style.display = "inline-block";
+
+
+		//eventStack.addKeyConfigurationMethod(this, "new account");
+		this.showShortcutBanner({
+			"Alt + S": "Update"
+		});
+		this.previousFields = this.getDataFieldsAsObject();
+		return;
+	}
+	PromotionGroup.hasChanges = function() {
+		return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
+	}
+	PromotionGroup.setTitle = function(t) {
+		this.title.innerHTML = t;
+	};
+
+	PromotionGroup.showMaxDiscount = function() {
+
+		if (PromotionGroup.percent.checked == true) {
+			this.maxDiscount._enable();
+			this.discountText.innerHTML = "% Discount";
+		} else {
+			this.maxDiscount._disable();
+			this.maxDiscount.value = "";
+			this.discountText.innerHTML = "Discount Amount";
+		}
+	}
+
+	PromotionGroup.validate = function() {
+		var rval = true;
+		var $today = moment(new Date()).format("YYYYMMDD");
+		$validFrom = "";
+		$validTo = "";
+		if (PromotionGroup.validFrom.value.length > 0)
+			var $validFrom = moment(PromotionGroup.validFrom.value).format("YYYYMMDD");
+		else {
+			PromotionGroup.showError("Please fill Valid from");
+			this.validFrom.focus();
+			return false;
+		}
+		if ($validFrom < $today) {
+			if (this.validFrom._isEnabled()) {
+				rval = false;
+				PromotionGroup.showError("valid From can not be in past!");
+				this.validFrom.focus();
+				return false;
+			}
+		}
+		if (PromotionGroup.validTo.value.length > 0) {
+			var $validTo = moment(PromotionGroup.validTo.value).format("YYYYMMDD");
+			if ($validTo < $today) {
+				rval = false;
+				PromotionGroup.showError("Valid to can not be in past!");
+				this.validTo.focus();
+			} else if ($validFrom > $validTo) {
+				rval = false;
+				PromotionGroup.showError("Valid from can not be greater than valid to");
+				if (this.validFrom._isEnabled())
+					this.validFrom.focus();
+				else
+					this.validTo.focus();
+			}
+		}
+		if (this.description.value.length == 0) {
+			rval = false;
+			// alert("Empty Item Name");
+			PromotionGroup.showError("Empty promotion Name");
+			this.description.focus();
+		} else if (this.groupName.value.length == 0) {
+			rval = false;
+			PromotionGroup.showError("Empty Item Name");
+			this.groupName.focus();
+		} else if (!((PromotionGroup.fixed.checked) || (PromotionGroup.percent.checked))) {
+			rval = false;
+			PromotionGroup.showError("Select either percent or fixed discout")
+			this.percent.focus();
+		} else if (PromotionGroup.discount.value.length == 0) {
+			rval = false;
+			PromotionGroup.showError("Please fill discount amount");
+			this.discount.focus();
+		} else if (Number(PromotionGroup.discount.value) < 1) {
+			rval = false;
+			PromotionGroup.showError("Discount can not be less than 0");
+			this.discount.focus();
+		} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
+			rval = false;
+			PromotionReceipt.showError("Max discount can not be less than 0");
+			this.maxDiscount.focus();
+		}
+
+		return rval;
+	}
+
+
+
+	PromotionGroup.adjustDiscount = function() {
+
+		if (PromotionGroup.percent.checked == true) {
+			PromotionGroup.percentDiscount.value = PromotionGroup.discount.value;
+			PromotionGroup.fixedDiscount.value = 0;
+		} else {
+			PromotionGroup.fixedDiscount.value = PromotionGroup.discount.value;
+			PromotionGroup.percentDiscount.value = 0;
+		}
+
+	};
+	PromotionGroup.savePromo = function() { //ToDo Fix
+		if (!this.validate())
+			return;
+		this.adjustDiscount();
+
+		PromotionGroup.groupId.value = PromotionGroup.groupName.selectedAutocompleteData.id;
+
+
+		var obj = {
+			data: PromotionGroup.getDataFieldsAsObject()
+		};
+
+		obj.data.groupId = this.groupId.value; //DAR What is this
+
+		this.sendJSON("../functions.php?action=savegrouppromo", obj)
+			.then(function(response) {
+					if (response.status) {
+						PromotionGroup.showSuccess(response.message);
+						PromotionGroup.newPromo();
+					} else
+						PromotionGroup.showError(response.message);
+				}
+
+			).catch(function(e) {
+				console.log(e);
+			});
+		//	PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
+	}
+
+	PromotionGroup.updatePromo = function() {
+		if (!this.validate())
+			return;
+		this.adjustDiscount();
+		var obj = {
+			data: PromotionGroup.getDataFieldsAsObject()
+		};
+		obj.data.groupId = this.groupId.value;
+		delete obj.data.groupName;
+		PromotionGroup.sendJSON("../functions.php?action=updategrouppromo", obj)
+			.then(function(response) {
+				if (response.status)
+					PromotionGroup.showSuccess(response.message);
+				else
+					PromotionGroup.showError(response.message);
+				PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
+
+			}).catch(function(e) {
+				console.log(e)
+			});
+
+	};
+	PromotionGroup.deletePromotion = function(id) {
+
+		PromotionGroup.sendJSON("../functions.php?action=deletegrouppromo&id=" + id, {})
+			.then(function(response) {
+				if (response.status) {
+					PromotionGroup.showSuccess(response.message);
+					eventStack.restoreState();
+				} else
+					PromotionGroup.showError(response.message);
+				PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
+
+			}).catch(function(e) {
+				console.log(e)
+			});
+	}
 </script>
