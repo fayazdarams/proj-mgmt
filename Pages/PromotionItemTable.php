@@ -95,8 +95,9 @@ if (!isset($include_all))
 					visible: false,
 				},
 				{
-					title: "Promotion Name",
+					title: "Promo Name",
 					field: "description",
+					width: 150,
 					headerSort: true,
 					sorter: "string"
 				},

@@ -104,7 +104,7 @@
 							title: "vchrNo",
 							field: "id",
 							hozAlign: "left",
-							width: 80,
+							width: 100,
 							headerSort: true,
 							sorter: "string"
 						},
@@ -132,7 +132,9 @@
 						{
 							title: "Mode",
 							field: "mode",
-							width: 80
+							width: 80,
+							headerSort: true,
+							sorter: "string"
 						},
 
 						{
@@ -154,7 +156,7 @@
 						{
 							title: "Action",
 							field: "id",
-							width: 10,
+							//width: 10,
 							formatter: function(cell, formatterParams, onRendered) {
 									return %FormName%.getActionFieldPrint(cell, formatterParams, onRendered);
 							}
