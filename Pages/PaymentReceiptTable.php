@@ -84,7 +84,9 @@
 					//  pagination:"local",       //paginate the data
 					paginationSize: 14, //allow 7 rows per page of data
 					height: 490,
+					columnDefaults:{
 					headerSort: false,
+   			 		},
 					dataTree: true,
 					dataTreeStartExpanded: true,
 					selectable: 1,

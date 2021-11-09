@@ -491,7 +491,9 @@ if (!isset($include_all))
 			layout: "fitColumns", //fit columns to width of table
 			height: 430,
 			paginationSize: 10, //allow 7 rows per page of data
-			headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			//	responsiveLayout: "hide",
 			tabEndNewRow: function(row) {
 				return {

@@ -77,7 +77,9 @@ if (!isset($include_all))
 			height: 490,
 			dataTree: true,
 			dataTreeStartExpanded: true,
-			headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			placeholder: "No Data!..",
 			maxHeight: "100%",
 			selectable: 1,

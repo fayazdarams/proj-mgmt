@@ -83,6 +83,9 @@ if (!isset($include_all))
 			placeholder: "No Data!..",
 			maxHeight: "100%",
 			selectable: 1,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 
 			columns: [ //Define Table Columns
 
@@ -90,33 +93,30 @@ if (!isset($include_all))
 					title: "promoId",
 					field: "id",
 					hozAlign: "left",
-					visible: false,
-					headerSort: false
+					visible: false
+				
 				},
 				{
 					title: "Promo Name",
 					field: "description",
-					sorter: "string"
+					sorter: "string",
+					headerSort:true
 				},
 				{
 					title: "threshAmount",
-					field: "threshAmount",
-					headerSort: false
+					field: "threshAmount"
 				},
 				{
 					title: "Percent Discount",
-					field: "percentDiscount",
-					headerSort: false
+					field: "percentDiscount"
 				},
 				{
 					title: "Fixed Discount",
-					field: "fixedDiscount",
-					headerSort: false
+					field: "fixedDiscount"
 				},
 				{
 					title: "Max Discount",
-					field: "maxDiscount",
-					headerSort: false
+					field: "maxDiscount"
 				},
 				{
 					title: "Valid-From",

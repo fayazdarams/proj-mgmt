@@ -564,7 +564,9 @@ if (!isset($include_all))
 
 		this.table = new Tabulator(this.promoTableContainer, {
 			layout: "fitColumns",
-			headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			height: "70%",
 
 			columns: [{

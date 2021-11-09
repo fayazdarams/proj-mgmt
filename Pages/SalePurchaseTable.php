@@ -86,6 +86,9 @@
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
 			//headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			placeholder: "No Data!..",

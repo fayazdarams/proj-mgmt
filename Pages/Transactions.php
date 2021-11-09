@@ -82,7 +82,9 @@
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			selectable: 1,
-			headerSort: true,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 			dataTreeChildIndent: 75, //indent child rows by 15 px
 			//  rowClick:function(e,row){ row.treeToggle();}, 
@@ -98,7 +100,8 @@
 					title: "Account Name",
 					field: "name",
 					width: 250,
-					sorter: "string"
+					sorter: "string",
+					headerSort:true
 				},
 				{
 					title: "Date",
@@ -116,7 +119,8 @@
 					title: "Type",
 					field: "type",
 					sorter: "string",
-					width: 100
+					width: 100,
+					headerSort:true
 				},
 				{
 					title: "vchrNo",
@@ -124,7 +128,7 @@
 					sorter: "string",
 					hozAlign: "left",
 					width: 90,
-					sorter: "string"
+					headerSort:true
 				},
 				{
 					title: "Amount",
@@ -140,8 +144,7 @@
 				},
 				{
 					title: "Narration",
-					field: "narration",
-					headerSort: false
+					field: "narration"
 				}
 
 			]

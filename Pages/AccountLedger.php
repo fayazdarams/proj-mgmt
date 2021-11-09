@@ -96,7 +96,9 @@ if (!isset($include_all))
 			paginationSize: 14, //allow 7 rows per page of data
 			height: 480,
 			placeholder: "No Data!..",
-			headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			selectable: 1,
 			//  keybindings:false, //disable all key bindings
 			rowClick: function(e, row) {
