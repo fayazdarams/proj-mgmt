@@ -120,7 +120,7 @@ if (!isset($include_all))
 		var tr = document.createElement("TR");
 		tr.setAttribute("class", "ItemLedgerPrintPage_temp");
 		str += '<td align="left" class="ItemLedgerPrintPage">' + "</td>";
-		str += '<td align="center" class="ItemLedgerPrintPage">' + "Op.Qty" + "</td>";
+		str += '<td align="center" class="ItemLedgerPrintPage">' + "Op.Bal" + "</td>";
 		str += '<td align="left" class="ItemLedgerPrintPage">'  + "</td>";
 		str+='<td align="left" class="ItemLedgerPrintPage">'+  "</td>"; 
 		str += '<td align="right" class="ItemLedgerPrintPage">' + item.openingStockQuantity + "</td>";
@@ -138,7 +138,11 @@ if (!isset($include_all))
 
 			var tr = document.createElement("TR");
 			tr.setAttribute("class", "ItemLedgerPrintPage_temp");
-			str += '<td align="left" class="ItemLedgerPrintPage">' + row.date + "</td>";
+			if (row.date)
+				str += '<td align="left" class="ItemLedgerPrintPage">' + moment(row.date, "YYYY-MM-DD").format("DD-MMM-YYYY") + "</td>";
+			else
+				str += '<td align="left" class="ItemLedgerPrintPage">' + row.date + "</td>";
+
 			str += '<td align="center" class="ItemLedgerPrintPage">' + row.type + "</td>";
 			str += '<td align="left" class="ItemLedgerPrintPage">' + row.vchrNo + "</td>";
 			str += '<td align="left" class="ItemLedgerPrintPage">' + row.party + "</td>";

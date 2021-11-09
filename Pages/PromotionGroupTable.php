@@ -18,10 +18,10 @@ if (!isset($include_all))
 						<i class="fa fa-angle-down fa-fw"></i>
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
-						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Promotion Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'groupName')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Item Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'validFromDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid From</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'validToDMY')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Valid To</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-percent fa-fw"></i>Promotion Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'groupName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Group Name</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'validFrom')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'validTo')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid To</a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
@@ -42,10 +42,10 @@ if (!isset($include_all))
 
 
 	PromotionGroupTable.FILTER_MAP = {
-		"description": "Search By Promotion Name",
-		"GroupName": "Search By Group Name",
-		"validFromDMY": "Search By ValidFrom",
-		"validToDMY": "Search By validTo",
+		"description": "Search by Promotion Name",
+		"groupName": "Search by Group Name",
+		"validFrom": "Search by ValidFrom",
+		"validTo": "Search by validTo",
 	};
 
 	PromotionGroupTable.onSaveInstanceState = function() {
@@ -81,27 +81,29 @@ if (!isset($include_all))
 			// pagination:"local",       //paginate the data
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
+			headerSort: false,
 			placeholder: "No Data!..",
 			maxHeight: "100%",
 			selectable: 1,
 
 			columns: [ //Define Table Columns
-
 				{
 					title: "promoId",
 					field: "id",
 					hozAlign: "left",
 					visible: false,
-					headerSort: false
+					
 				},
 				{
 					title: "Promotion Name",
 					field: "description",
+					headerSort: true,
 					sorter: "string"
 				},
 				{
 					title: "Group Name",
 					field: "groupName",
+					headerSort: true,
 					sorter: "string",
 					hozAlign: "left"
 
@@ -109,30 +111,40 @@ if (!isset($include_all))
 				{
 					title: "Percent Discount",
 					field: "percentDiscount",
-					headerSort: false
 				},
 				{
 					title: "Fixed Discount",
 					field: "fixedDiscount",
-					headerSort: false
 				},
 
 				{
 					title: "Max Discount",
 					field: "maxDiscount",
-					headerSort: false
 				},
 				{
 					title: "Valid-From",
-					field: "validFromDMY",
-					sorter: "date"
+					field: "validFrom",
+					headerSort: true,
+					sorter: "string",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
 				},
 				{
 					title: "Valid-To",
-					field: "validToDMY",
-					sorter: "date"
+					field: "validTo",
+					headerSort: true,
+					sorter: "string",
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
+					},
 				},
-
 			]
 
 		});

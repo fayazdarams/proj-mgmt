@@ -441,8 +441,6 @@ if (isset($_REQUEST["action"])) {
 
 		case "getitempromo":
 			$getItemPromotion = "SELECT a.*
-			,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
-			,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
 			,b.name 'itemName'
 			FROM item_promotion a
 			left join items b
@@ -494,8 +492,8 @@ if (isset($_REQUEST["action"])) {
 			,group_items.itemid
 			,items.name as itemName
 			,group_items.serialNumber,group_items.threshQuantity
-			,case when group_items.validFrom is NULL then '' else DATE_FORMAT(group_items.validFrom, '%d-%b-%Y') end as 'validFromDMY'
-			,case when group_items.validTo is NULL then '' else DATE_FORMAT(group_items.validTo, '%d-%b-%Y') end as 'validToDMY'
+			,group_items.validFrom
+			,group_items.validTo
 			FROM items,groups,group_items
 			WHERE group_items.itemId=items.id
 			AND group_items.groupId=groups.id ORDER BY groups.name, group_items.serialNumber;";
@@ -560,8 +558,6 @@ if (isset($_REQUEST["action"])) {
 
 		case "getgrouppromo":
 			$getGroupPromotion = "SELECT a.*
-				,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
-				,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
 				,b.name  groupName
 				FROM group_promotion a
 				left join groups b
@@ -594,10 +590,7 @@ if (isset($_REQUEST["action"])) {
 
 
 		case "getreceiptpromo":
-			$getReceiptPromotion = "SELECT a.*
-					,case when validFrom is NULL then '' else DATE_FORMAT(validFrom, '%d-%b-%Y') end as 'validFromDMY'
-					,case when validTo is NULL then '' else DATE_FORMAT(validTo, '%d-%b-%Y') end as 'validToDMY'
-					FROM receipt_promotion a";
+			$getReceiptPromotion = "SELECT a.* FROM receipt_promotion a";
 
 			if (isset($_REQUEST["id"]))
 				$getReceiptPromotion .=  " WHERE a.id=$_REQUEST[id];";
@@ -675,7 +668,7 @@ if (isset($_REQUEST["action"])) {
 		case "getaccountledger":
 			if (isset($_REQUEST["id"])) {
 				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
-				$getAccountLedger = "SELECT * FROM account_ledger WHERE accountId=$_REQUEST[id] ORDER BY date ASC;";
+				$getAccountLedger = "SELECT * FROM account_ledger WHERE accountId=$_REQUEST[id] ORDER BY date; ";
 				$accountDetails = $u->queryObject($getAccountDetails);
 				if (is_array($accountDetails)) {
 					if (count($accountDetails) > 1)  // We are expecting only one record
@@ -756,13 +749,13 @@ if (isset($_REQUEST["action"])) {
 		case "gettransactionslist":
 			$fromDate = $_REQUEST["from"];
 			$toDate = $_REQUEST["to"];
-			$getTransactionList = "SELECT accounts.name AS name, transactions.* 
-					from transactions 
-					left join accounts 
-					ON transactions .accountid = accounts.id
-					where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
-					and   '$toDate' 
-					order by transactions.Date ASC,transactions.accountid;";
+			$getTransactionList = "SELECT accounts.name AS name, transactions.*
+			from transactions 
+			left join accounts 
+			ON transactions .accountid = accounts.id
+			where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
+			and   '$toDate' 
+			order by transactions.date ASC,transactions.accountid;";
 
 			$transactionlist = $u->queryObject($getTransactionList);
 			if (is_array($transactionlist)) {
@@ -1613,11 +1606,11 @@ function getSaleOrPurchaseList($u, $fromDate, $toDate, $transactionType)
 		$detailsTableName = "purchase_detail";
 	}
 	$getMasterDetail = "SELECT  
-    	c.name 'Account Name',
-        DATE_FORMAT(a.dateTimestamp, '%d-%m-%Y') Date,
-        a.Id 'VchrNo', 
+    	c.name 'accountName',
+        dateTimestamp 'date',
+		a.id , 
         b.quantity, b.overridenPrice,
-        ifnull(d.name,'?')'Item Name'
+        ifnull(d.name,'?')'itemName'
     	from 
         $masterTableName a 
         LEFT JOIN  $detailsTableName b
@@ -1663,9 +1656,7 @@ function getReceiptOrPayment($u, $condition, $transactionType)
 	a.id 
 	,a.accountId 
 	,a.entryDate
-	,DATE_FORMAT(a.entryDate, '%d-%b-%Y') 'entryDateDMY'
 	,a.transactionDate
-	,DATE_FORMAT(a.transactionDate, '%d-%b-%Y') 'transactionDateDMY'
 	,mode 'codeOfmode'
 	,case  when mode = 0 then 'Cash'  when mode = 1 then 'Bank' when mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode'
 	,a.amount 

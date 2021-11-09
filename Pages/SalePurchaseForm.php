@@ -348,51 +348,7 @@
 			variation: ""
 		   });
         });
-        /*
-		infoRows.push({
-			description: "Sale amt",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-		infoRows.push({
-			description: "Discount",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-		infoRows.push({
-			description: "Tot. amt",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-		infoRows.push({
-			description: "Tax. amt",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-		infoRows.push({
-			description: "Grd. tot",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-		infoRows.push({
-			description: "Ret. amt",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-		infoRows.push({
-			description: "Net. amt",
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		});
-        */
-		this.infoTable.setData(infoRows);
+       	this.infoTable.setData(infoRows);
 	}
 
 	%FormName%.NEW_BANNER_OBJECT= {
@@ -530,15 +486,6 @@
 		data[4].oldAmount = data[4].newAmount = Math.round((data[2].newAmount + Number(data[3].newAmount)) * 100) / 100; //Grd.tot
 		data[5].oldAmount = data[5].newAmount = -sale.retAmount; //Ret.amt
 		data[6].oldAmount = data[6].newAmount = Math.round(data[4].newAmount + data[5].newAmount)
-
-		/*	data[0].oldAmount = data[0].newAmount = NumberFormat(data[0].newAmount);
-			data[1].oldAmount = data[1].newAmount = NumberFormat(data[1].newAmount);
-			data[2].oldAmount = data[2].newAmount = NumberFormat(data[2].newAmount);
-			data[3].oldAmount = data[3].newAmount = NumberFormat(data[3].newAmount);
-			data[4].oldAmount = data[4].newAmount = NumberFormat(data[4].newAmount);
-			data[5].oldAmount = data[5].newAmount = NumberFormat(data[5].newAmount);
-			data[6].oldAmount = data[6].newAmount = NumberFormat(data[6].newAmount);
-		*/
 
 		this.infoTable.setData(data);
 		this.newTableData = Object.clone(this.table.getData()); //JSON.parse(JSON.stringify(%FormName%.table.getData()));

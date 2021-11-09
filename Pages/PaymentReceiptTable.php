@@ -24,9 +24,9 @@
 						<i class="fa fa-angle-down fa-fw"></i>
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
-						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Name</a>
 						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'id')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
-						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'transactionDateDMY')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'transactionDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Account Name</a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
@@ -45,9 +45,9 @@
 			var %FormName% = new DataForm("%FormName%");
 
 			%FormName%.FILTER_MAP={
-				"name" : "Search By Name",
-				"id" :"Search By VchrNo",
-				"transactionDateDMY" :"Search By Date"
+				"name" : "Search by Account Name",
+				"id" :"Search by VchrNo",
+				"transactionDate" :"Search by Date"
 			};
 			%FormName%.onSaveInstanceState = function() {
 				this.table.saveScroll();
@@ -63,6 +63,7 @@
 			%FormName%.toggleSearchBy=function(t,filter){
 				this.FILTER_NAME=filter;
 				this.search.setAttribute("placeholder",this.FILTER_MAP[filter]);
+				this.search.value = "";
 				this.table.clearFilter();
 				this.search.oninput();
 
@@ -83,6 +84,7 @@
 					//  pagination:"local",       //paginate the data
 					paginationSize: 14, //allow 7 rows per page of data
 					height: 490,
+					headerSort: false,
 					dataTree: true,
 					dataTreeStartExpanded: true,
 					selectable: 1,
@@ -90,42 +92,52 @@
 					dataTreeChildIndent: 75, //indent child rows by 15 px
 					//  rowClick:function(e,row){ row.treeToggle();}, 
 					columns: [ //Define Table Columns
+														
 						{
-							title: "Acc </br> Id",
+							title: "AccountId",
 							field: "accountId",
-							headerSort: false,
 							width: 80,
 							sorter: "string",
 							visible: false
 						},
 						{
-							title: "Date",
-							field: "transactionDateDMY",
-							width: 150,
-							sorter: "date", sorterParams:{format:"%DD-MMM-YYYY"},
-							hozAlign: "left"
-						},
-
-						{
 							title: "vchrNo",
 							field: "id",
-							headerSort: false,
 							hozAlign: "left",
 							width: 80,
+							headerSort: true,
 							sorter: "string"
 						},
 
+						{
+							title: "Date",
+							field: "transactionDate",
+							headerSort: true,
+							sorter: "string",
+							formatter: function(cell, formatterParams, onRendered) {
+								if (cell.getValue())
+									return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+								else
+									return "";
+							},
+						},
+						{
+							title: "Name",
+							field: "name",
+							width: 250,
+							headerSort: true,
+							sorter: "string"
+						},
 
 						{
 							title: "Mode",
 							field: "mode",
-							width: 100
+							width: 80
 						},
 
 						{
 							title: "Amount",
 							field: "amount",
-							headerSort: false,
 							width: 100,
 							formatter: "money",
 							hozAlign: "right",
@@ -134,35 +146,17 @@
 								thousand: ","
 							},
 						},
-						{
-							title: "Name",
-							field: "name",
-							width: 250,
-							sorter: "string"
-						},
+						
 						{
 							title: "Remarks",
 							field: "remarks",
-							headerSort: false
 						},
 						{
 							title: "Action",
 							field: "id",
-							width: 120,
-							headerSort: false,
+							width: 10,
 							formatter: function(cell, formatterParams, onRendered) {
-								//  console.log(cell);
-								//if (!cell.getRow().getData().isParent) {
-								//	var p = document.createElement("hr");
 									return %FormName%.getActionFieldPrint(cell, formatterParams, onRendered);
-									//return "";
-								//} else {
-								//	var p = document.createElement("hr");
-							//		return %FormName%.getActionFieldPrint(cell, formatterParams, onRendered);
-							//	}
-
-
-
 							}
 						}
 
@@ -189,7 +183,7 @@
 					%RowEnter%(row.getData().id);
 					// console.log(row);
 				});
-				this.toggleSearchBy(null,"name");   /// Default Search filter 
+				this.toggleSearchBy(null,"id");   /// Default Search filter 
 			};
 			%FormName%.getFieldEditDelete = function(cell, formatterParams, onRendered) {
 				var div = document.createElement("div");

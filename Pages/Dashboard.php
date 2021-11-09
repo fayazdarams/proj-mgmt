@@ -159,13 +159,7 @@ if (!isset($include_all))
 				</div>
 
 			</div>
-
-
-
-
 		</div>
-
-
 		<style type="text/css">
 			.dashboard-items {
 				background-color: #ddddff;
@@ -178,96 +172,94 @@ if (!isset($include_all))
 
 			}
 		</style>
-
-		<script>
-			var Dashboard = new DataForm("dashboard");
-			Dashboard.init = function() {
-				this.tabRef = SideBar.dashBoard;
-				this.showShortcutBanner();
-			};
-			Dashboard.onRestoreInstanceState = function() {
-				this.refresh();
-				// this.showShortcutBanner();
-			}
-			Dashboard.refresh = function() {
-				this.showShortcutBanner();
-				this.productsCount.innerHTML = '<i class="fa fa-spinner fa-pulse"></i>';
-				this.sendJSON("../functions.php?action=dashboardinfo", {})
-					.then(function(response) {
-						if (response.accounts.status)
-							Dashboard.accountsCount.innerHTML = response.accounts.data[0].accountCount;
-						else
-							Dashboard.accountsCount.innerHTML = response.accounts.message;
-						if (response.products.status)
-							Dashboard.productsCount.innerHTML = response.products.data[0].productCount;
-						else
-							Dashboard.productsCount.innerHTML = response.products.message;
-
-						if (response.sales.status) {
-							Dashboard.salesCount.innerHTML = response.sales.data[0].salesCount;
-							Dashboard.salesAmount.innerHTML = "(₹)" + response.sales.data[0].salesAmount;
-						} else
-							Dashboard.salesCount.innerHTML = response.sales.message;
-
-						if (response.purchase.status) {
-							Dashboard.purchaseCount.innerHTML = response.purchase.data[0].purchaseCount;
-							Dashboard.purchaseAmount.innerHTML = "(₹)" + response.purchase.data[0].purchaseAmount;
-						} else
-							Dashboard.purchaseCount.innerHTML = response.purchase.message;
-
-						if (response.receipts.status) {
-							var count = 0;
-							var $str = "";
-							data = response.receipts.data;
-							data.forEach(function(row) {
-								if (row.mode == "Cash") {
-									Dashboard.receiptCashCount.innerHTML = "(" + row.count + ")";
-									Dashboard.receiptCash.innerHTML = row.amount;
-								} else if (row.mode == "Bank") {
-									Dashboard.receiptBankCount.innerHTML = "(" + row.count + ")";
-									Dashboard.receiptBank.innerHTML = row.amount;
-								} else if (row.mode == "Cheque") {
-									Dashboard.receiptChequeCount.innerHTML = "(" + row.count + ")";
-									Dashboard.receiptCheque.innerHTML = row.amount;
-								} else if (row.mode == "Waived Off") {
-									Dashboard.receiptWaivedCount.innerHTML = "(" + row.count + ")";
-									Dashboard.receiptWaived.innerHTML = row.amount;
-								}
-								count = count + Number(row.count);
-							});
-							Dashboard.receiptCount.innerHTML = count;
-						} else
-							Dashboard.receiptErrorMessage.innerHTML = response.receipts.message;
-
-						if (response.payments.status) {
-							var count = 0;
-							var $str = "";
-							data = response.payments.data;
-							data.forEach(function(row) {
-								if (row.mode == "Cash") {
-									Dashboard.paymentCashCount.innerHTML = "(" + row.count + ")";
-									Dashboard.paymentCash.innerHTML = row.amount;
-								} else if (row.mode == "Bank") {
-									Dashboard.paymentBankCount.innerHTML = "(" + row.count + ")";
-									Dashboard.paymentBank.innerHTML = row.amount;
-								} else if (row.mode == "Cheque") {
-									Dashboard.paymentChequeCount.innerHTML = "(" + row.count + ")";
-									Dashboard.paymentCheque.innerHTML = row.amount;
-								} else if (row.mode == "Waived Off") {
-									Dashboard.paymentWaivedCount.innerHTML = "(" + row.count + ")";
-									Dashboard.paymentWaived.innerHTML = row.amount;
-								}
-								count = count + Number(row.count);
-							});
-							Dashboard.paymentCount.innerHTML = count;
-						} else
-							Dashboard.paymentErrorMessage.innerHTML = response.payments.message;
-					}).catch(function(e) {
-						console.log(e)
-					});
-			}
-		</script>
-
 	</div>
-
 </div>
+
+<script>
+	var Dashboard = new DataForm("dashboard");
+	Dashboard.init = function() {
+		this.tabRef = SideBar.dashBoard;
+		this.showShortcutBanner();
+	};
+	Dashboard.onRestoreInstanceState = function() {
+		this.refresh();
+		// this.showShortcutBanner();
+	}
+	Dashboard.refresh = function() {
+		this.showShortcutBanner();
+		this.productsCount.innerHTML = '<i class="fa fa-spinner fa-pulse"></i>';
+		this.sendJSON("../functions.php?action=dashboardinfo", {})
+			.then(function(response) {
+				if (response.accounts.status)
+					Dashboard.accountsCount.innerHTML = response.accounts.data[0].accountCount;
+				else
+					Dashboard.accountsCount.innerHTML = response.accounts.message;
+				if (response.products.status)
+					Dashboard.productsCount.innerHTML = response.products.data[0].productCount;
+				else
+					Dashboard.productsCount.innerHTML = response.products.message;
+
+				if (response.sales.status) {
+					Dashboard.salesCount.innerHTML = response.sales.data[0].salesCount;
+					Dashboard.salesAmount.innerHTML = "(₹)" + response.sales.data[0].salesAmount;
+				} else
+					Dashboard.salesCount.innerHTML = response.sales.message;
+
+				if (response.purchase.status) {
+					Dashboard.purchaseCount.innerHTML = response.purchase.data[0].purchaseCount;
+					Dashboard.purchaseAmount.innerHTML = "(₹)" + response.purchase.data[0].purchaseAmount;
+				} else
+					Dashboard.purchaseCount.innerHTML = response.purchase.message;
+
+				if (response.receipts.status) {
+					var count = 0;
+					var $str = "";
+					data = response.receipts.data;
+					data.forEach(function(row) {
+						if (row.mode == "Cash") {
+							Dashboard.receiptCashCount.innerHTML = "(" + row.count + ")";
+							Dashboard.receiptCash.innerHTML = row.amount;
+						} else if (row.mode == "Bank") {
+							Dashboard.receiptBankCount.innerHTML = "(" + row.count + ")";
+							Dashboard.receiptBank.innerHTML = row.amount;
+						} else if (row.mode == "Cheque") {
+							Dashboard.receiptChequeCount.innerHTML = "(" + row.count + ")";
+							Dashboard.receiptCheque.innerHTML = row.amount;
+						} else if (row.mode == "Waived Off") {
+							Dashboard.receiptWaivedCount.innerHTML = "(" + row.count + ")";
+							Dashboard.receiptWaived.innerHTML = row.amount;
+						}
+						count = count + Number(row.count);
+					});
+					Dashboard.receiptCount.innerHTML = count;
+				} else
+					Dashboard.receiptErrorMessage.innerHTML = response.receipts.message;
+
+				if (response.payments.status) {
+					var count = 0;
+					var $str = "";
+					data = response.payments.data;
+					data.forEach(function(row) {
+						if (row.mode == "Cash") {
+							Dashboard.paymentCashCount.innerHTML = "(" + row.count + ")";
+							Dashboard.paymentCash.innerHTML = row.amount;
+						} else if (row.mode == "Bank") {
+							Dashboard.paymentBankCount.innerHTML = "(" + row.count + ")";
+							Dashboard.paymentBank.innerHTML = row.amount;
+						} else if (row.mode == "Cheque") {
+							Dashboard.paymentChequeCount.innerHTML = "(" + row.count + ")";
+							Dashboard.paymentCheque.innerHTML = row.amount;
+						} else if (row.mode == "Waived Off") {
+							Dashboard.paymentWaivedCount.innerHTML = "(" + row.count + ")";
+							Dashboard.paymentWaived.innerHTML = row.amount;
+						}
+						count = count + Number(row.count);
+					});
+					Dashboard.paymentCount.innerHTML = count;
+				} else
+					Dashboard.paymentErrorMessage.innerHTML = response.payments.message;
+			}).catch(function(e) {
+				console.log(e)
+			});
+	}
+</script>
