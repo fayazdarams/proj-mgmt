@@ -103,7 +103,7 @@ if (!isset($include_all))
 	}
 
 	PromotionGroup.init = function() {
-		this.tabRef = SideBar.PromotionGroup;
+		this.tabRef = SideBar.promotionGroup;
 
 		this.save.onclick = function() {
 			PromotionGroup.savePromo();

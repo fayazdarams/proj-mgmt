@@ -302,10 +302,8 @@ if (!isset($include_all))
 		if (confirm("Delete Group?"))
 			//console.log(obj);
 
-
-			ReceiptSingleEntryForm.sendJSON("../functions.php?action=deletegroupitems", {
-				"id": this.groupName.selectedAutocompleteData.id
-			})
+			id = PromotionGroupItems.groupName.selectedAutocompleteData;
+		ReceiptSingleEntryForm.sendJSON("../functions.php?action=deletegroupitems", id)
 			.then(function(response) {
 				if (response.status) {
 					PromotionGroupItems.clear();
@@ -321,7 +319,7 @@ if (!isset($include_all))
 
 
 	PromotionGroupItems.init = function() {
-		this.tabRef = SideBar.PromotionGroupItems;
+		this.tabRef = SideBar.promotionGroupItems;
 		this.groupDetailsDeleted = [];
 
 		var clearNotFilledFormatter = function(cell, formatterParams, onRendered) {

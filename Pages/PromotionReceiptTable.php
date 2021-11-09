@@ -67,7 +67,7 @@ if (!isset($include_all))
 	}
 
 	PromotionReceiptTable.init = function() {
-		this.tabRef = SideBar.itemPromotion;
+		this.tabRef = SideBar.promotionReceipt;
 		PromotionReceiptTable.table = new Tabulator("#allPromotionReceiptTableContainer", {
 			//ajaxURL:"../functions.php?action=getallitems",
 			//  layout:"fitData", //fit columns to width of table (optional)

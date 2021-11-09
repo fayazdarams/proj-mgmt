@@ -101,7 +101,7 @@ if (!isset($include_all))
 	}
 
 	PromotionReceipt.init = function() {
-		this.tabRef = SideBar.PromotionReceipt;
+		this.tabRef = SideBar.promotionReceipt;
 
 		this.save.onclick = function() {
 			PromotionReceipt.savePromo();

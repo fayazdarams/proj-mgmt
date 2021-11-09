@@ -109,7 +109,7 @@ if (!isset($include_all))
 	}
 
 	PromotionItem.init = function() {
-		this.tabRef = SideBar.PromotionItem;
+		this.tabRef = SideBar.promotionItem;
 
 		this.save.onclick = function() {
 			PromotionItem.savePromo();

@@ -65,7 +65,7 @@ if (!isset($include_all))
 	}
 
 	PromotionGroupItemsTable.init = function() {
-		this.tabRef = SideBar.itemPromotion;
+		this.tabRef = SideBar.promotionGroupItems;
 		PromotionGroupItemsTable.table = new Tabulator("#allPromotionGroupItemsTableContainer", {
 			//ajaxURL:"../functions.php?action=getallitems",
 			//  layout:"fitData", //fit columns to width of table (optional)
