@@ -205,8 +205,14 @@ a.article, a.article:hover {
 		display: block;
 	}
 	#sidebar {
-		margin-left: -250px;
+		margin-left: -250px; 
+		position:absolute;
+		z-index:1000;
 	}
+	.shortcut-banner {
+		display: none!important;
+	}
+
 	#sidebar.active {
 		margin-left: 0;
 	}

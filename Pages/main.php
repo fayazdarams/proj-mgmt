@@ -99,12 +99,17 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 	<script src="https://apis.google.com/js/platform.js" async defer></script>
 
-   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/5.0.0/js/tabulator.js" > </script>
--->
-	<script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
-     
+ 
 
+<!--
+  <script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
+     
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/semantic-ui/tabulator_semantic-ui.min.css" />
+
+-->
+	<script type="text/javascript" src="tabulator5.0.js?a=<?= time() ?>"></script>
+     
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/5.0.7/css/tabulator_semanticui.min.css" />
 
 
 	<!-- Bootstrap CSS -->
@@ -134,6 +139,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			#mainWrapper,
 			#hiddenContainer {
 				display: none;
+			}
+			.modal, .modal *, .modal-backdrop {
+				display:none;
 			}
 
 			#section-to-print,
@@ -181,7 +189,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			flex-flow: column;
 			display: flex;
 		}
-
+			.form-border {
+				border-color:#766dff;
+			}
 		.strip .tag {
 			cursor: default;
 			position: relative;
@@ -315,7 +325,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			font-size: 0.9em;
 		}
 
-		.tabulator .tabulator-tableHolder {
+		.tabulator .tabulator-tableHolder,.tabulator .tabulator-tableholder {
 			overflow-x: hidden;
 			overflow-y: auto;
 		}
@@ -327,6 +337,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		.tabulator-row {
 			border-bottom: 1px solid rgba(34, 36, 38, .3);
+		
 		}
 
 		.tabulator-row .tabulator-cell {
@@ -403,6 +414,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			cursor: pointer;
 		}
 
+		.tabulator .tabulator-cell.tabulator-editing  input{    /* Tabulator editor cell */
+			background: #DEDEFF;
+			border: 0px solid black!important;
+		}
 		.tabulator-row .tabulator-cell .tabulator-data-tree-branch {
 			display: inline-block;
 			vertical-align: middle;
@@ -725,6 +740,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				var row = this.getRows()[this._rowPosition];
 				row.select();
 				row.scrollTo();
+				this.makeSelectedVisible();    // Nad new for tabulator 5 
 				// console.log(row.getElement().getBoundingClientRect());  
 			}
 			//  this.setVerticalScroll(Number(this._vs)); 
@@ -758,10 +774,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				console.log("invalid rowNo");
 			if (cell != null) {
 				var rowManager = this.rowManager;
-				setTimeout(function() {
+			//	setTimeout(function() {
 					rowManager.getElement().focus();
 					cell.getElement().focus();
-				}, 200);
+			//	}, 10);
 
 			}
 
@@ -801,6 +817,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 						// row.select();
 						//  row.scrollTo();
 						row.select();
+						
 					}
 
 				}
@@ -814,6 +831,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 						// row.select();
 						//  row.scrollTo();
 						row.select();
+					
 					}
 
 				}
@@ -905,6 +923,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 		function toggleSidebar() {
+		//	$("#sidebar").toggle();
 			if (sidebar.style.marginLeft)
 				sidebar.style.marginLeft = "";
 			else
@@ -1190,11 +1209,13 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					e.preventDefault();
 				};
 
-				document.body.addEventListener("keydown",
+				window.addEventListener("keydown",
 					function(e) {
 						//console.log(e);
+						if(_this.isLocked())
+						    return;
+
 						function mapKeyCode(keyCode) {
-							// console.log("Before mapping: "+keyCode);
 							if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration) {
 								var keyConfiguration = SettingsForm.DATA.keyConfiguration;
 								var row = null;
@@ -1269,9 +1290,12 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 							return;
 						}
 						if (e.which == 27) { // ESC
-							// restore the previous state only if the event is not fired from a Modal  
-							if (!(e.target.classList.contains("modal")))
+							 // restore the previous state only if theere is no visible Modal  
+							 var _modal= $(".modal.show");   // get reference of visible modals
+								if( _modal.length==0)  
 								_this.restoreState();
+								else 
+								_modal.modal("hide");
 
 						} else
 							performShortcutKey(e);
@@ -1314,16 +1338,16 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				null;
 		}
 
-		EventStack.prototype.restoreState = function() {
+		EventStack.prototype.restoreState = function(fireCancel) {
 			this.removeCycle();
-
+			
 			function restoreInstanceState(df) {
 				if (df instanceof DataForm && df.onRestoreInstanceState)
 					df.onRestoreInstanceState();
 			}
 
 			var df = this.getMainContainerDataForm()._getForm();
-			if (df.onCancel && !df.onCancel()) {
+			if (fireCancel!==false && df.onCancel && !df.onCancel()) {
 				return false;
 			}
 			var obj = this.pop(); //remove the last saved state
@@ -1333,8 +1357,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				this.enableTabOf(obj);
 				obj = this.pop();
 			}
-			if (obj) {
-				clearMainContainer();
+			if (obj) { 
+				clearMainContainer(); 
 				mainContainer.appendChild(obj.dataForm);
 				restoreInstanceState(obj.dataForm._getForm());
 				SideBar.selectTab(obj.dataForm._getForm().tabRef);
@@ -1446,6 +1470,20 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		EventStack.prototype.keyCodeToMethod = function(keyCode) {
 			return "on" + String.fromCharCode(keyCode).toUpperCase();
 		}
+		EventStack.prototype.unlock=function(){
+			this.LOCKED=false;
+		}
+		EventStack.prototype.lock=function(){
+			this.LOCKED=new Date().getTime();
+		}
+		EventStack.prototype.isLocked=function(){
+			if(this.LOCKED && (this.LOCKED+500)>(new Date().getTime()))
+			     return true;
+			else 
+			  return this.LOCKED=false;	 
+		}
+
+
 
 		var eventStack = new EventStack();
 
@@ -1889,6 +1927,7 @@ return;
 	</script>
 	<?php
 	include "CurrencyForm.php";
+	include "ConfirmForm.php";
 	?>
 </body>
 

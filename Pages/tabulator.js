@@ -15134,13 +15134,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		element.setAttribute("tabindex", 0);
 
 		element.addEventListener("click", function (e) {
-			console.log("cell clicked");
+			console.log("cell clicked");   // Nad Doing
 			if (!element.classList.contains("tabulator-editing")) {
 				element.focus({ preventScroll: true });
 			}
+			
 		});
 
 		element.addEventListener("mousedown", function (e) {
+			//console.log("mouse down",e.button);
 			if (e.button === 2) {
 				e.preventDefault();
 			} else {
@@ -15149,13 +15151,17 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 		});
 
 		element.addEventListener("focus", function (e) {
-			console.log("focus event");    // nad
+			console.log("focus event");    // Nad  Doing
 			 // return;
 			if (!self.recursionBlock) {
 				self.edit(cell, e, false);
 			}
-			else
-			console.log("Recursion blocked");
+			//else 
+			//self.edit(cell, e, false);
+			//else 
+			// document.body.focus();
+			
+			
 		});
 	};
 
@@ -15227,6 +15233,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			if (!this.invalidEdit) {
 				this.cancelEdit();
 			}
+			   console.log("Another cell refusing to leave");  // Nad Doing 
 			return;
 		}
 
@@ -16677,17 +16684,18 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 						el.tabIndex = 0;
 						el.innerHTML = item.title;
 
-						el.addEventListener("click", function (e) {
+						//el.addEventListener("click", function (e) {
+						//	setCurrentItem(item);
+						//	chooseItem();
+						//});
+
+						el.addEventListener("mousedown", function (e) {  // Nad Doing
+						//	blurable = false;
+						//	setTimeout(function () {
+						//		blurable = true;
+						//	}, 10);
 							setCurrentItem(item);
 							chooseItem();
-						});
-
-						el.addEventListener("mousedown", function (e) {
-							blurable = false;
-
-							setTimeout(function () {
-								blurable = true;
-							}, 10);
 						});
 
 						item.element = el;
@@ -16720,10 +16728,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 					if (initialValue !== currentItem.value) {
 						initialValue = currentItem.value;
 						input.value = currentItem.title;
-						//_selectItem(input.value);
-						//console.log("Setting");
-					//	console.log(currentItem);
-						editorParams.selectedItem=currentItem.ref;
+						editorParams.selectedItem=currentItem.ref; // Nad
 						success(currentItem.value);
 						
 					} else {
@@ -16749,7 +16754,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 					while (listEl.firstChild) {
 						listEl.removeChild(listEl.firstChild);
-					}var offset = Tabulator.prototype.helpers.elOffset(cellEl);
+					}
+					//  var offset = Helpers.elOffset(cellEl);
+					var offset = Tabulator.prototype.helpers.elOffset(cellEl);
 
 					listEl.style.minWidth = cellEl.offsetWidth + "px";
 
@@ -16886,22 +16893,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				  }else{
 					var index = displayItems.indexOf(currentItem);
 					setCurrentItem(displayItems[index]);
-					console.log("inddd"+index);
+				//	console.log("inddd"+index);
 				  }
 				  return;
-				var index = displayItems.indexOf(currentItem);
-				  console.log(displayItems);
-				  console.log(currentItem);
-					
-				if (vertNav == "editor" || vertNav == "hybrid" && index < displayItems.length - 1) {
-					//if (index < displayItems.length - 1) {
-						if (index == -1 && Number(input.value.length)>0) {
-							setCurrentItem(displayItems[0]);
-						} else {
-							setCurrentItem(displayItems[index + 1]);
-						}
-					//}
-				}
+				
 			};
 
 			input.addEventListener("keyup", function (e) {

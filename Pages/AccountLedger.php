@@ -2,7 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="AccountLedger" class="container shadow card  pb-1 pt-1 my-2">
+<div id="AccountLedger"  class="py-1" style="height:100%;">
+<div class="container shadow card px-4 pb-4 pt-1 form-border" >
 	<div class="row mb-0 mt-0" style="">
 		<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ACCOUNT LEDGER </b> </div>
 	</div>
@@ -23,13 +24,12 @@ if (!isset($include_all))
 
 	<div tab-index="0" data-id="tableContainer" id="AccountLedgerContainer" class="" style="">
 	</div>
-	<div class="row">
+	<div class="row p-0">
 		<div class="col-8"></div>
 		<div data-id="total" class="col-4"></div>
-
 	</div>
 </div>
-
+</div>
 
 <script>
 	var AccountLedger = new DataForm("AccountLedger");
@@ -61,7 +61,7 @@ if (!isset($include_all))
 			this.sendJSON("../functions.php?action=getaccountledger&id=" + party.id, {})
 				.then(function(response) {
 					if (response.status) {
-						console.log(response);
+						//console.log(response);
 						AccountLedger.print.printData = response;
 						response = AccountLedgerPrintPage.modify(response);
 						AccountLedger.table.setData(response.data);
@@ -96,17 +96,12 @@ if (!isset($include_all))
 			paginationSize: 14, //allow 7 rows per page of data
 			height: 480,
 			placeholder: "No Data!..",
-			headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			selectable: 1,
 			//  keybindings:false, //disable all key bindings
-			rowClick: function(e, row) {
-				//e - the click event object
-				//row - row component
-				row.getTable().deselectRow();
-				row.select();
-				// row.toggleSelect(); //toggle row selected state on row click
-
-			},
+			
 			columns: [ //Define Table Columns
 				{
 					title: "Date",

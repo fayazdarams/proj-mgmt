@@ -20,7 +20,7 @@ if (!isset($include_all))
 
 		</div>
 
-		<div id="allItemsTableContainer" tab-index="0" class="" style="">
+		<div data-id="tableContainer" tab-index="0" class="" style="">
 		</div>
 	</div>
 </div>
@@ -35,6 +35,7 @@ if (!isset($include_all))
 	}
 
 	ItemsTable.onRestoreInstanceState = function() {
+		//console.log("in",this.table.initialized);
 		this.refresh(function() {
 			ItemsTable.table.restoreScroll();
 			ItemsTable.table.focus();
@@ -43,8 +44,11 @@ if (!isset($include_all))
 
 	ItemsTable.init = function() {
 		this.tabRef = SideBar.items;
-		ItemsTable.table = new Tabulator("#allItemsTableContainer", {
+		ItemsTable.table = new Tabulator(this.tableContainer, {
 			layout: "fitColumns", //fit columns to width of table
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
 			placeholder: "No Data!..",
@@ -54,11 +58,13 @@ if (!isset($include_all))
 				{
 					title: "Product Name",
 					field: "name",
+					headerSort: true,
 					sorter: "string"
 				}, //width:890
 				{
 					title: "Alias",
 					field: "alias",
+					headerSort: true,
 					sorter: "string",
 					hozAlign: "left"
 				},
@@ -90,14 +96,9 @@ if (!isset($include_all))
 				{
 					title: "Action",
 					field: "id",
+					width: 60,
 					formatter: function(cell, formatterParams, onRendered) {
-
-						var p = document.createElement("hr");
 						return ItemsTable.getActionField(cell, formatterParams, onRendered);
-						// var str='<div><span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-primary pl-3"><i class="fa fa-edit fa-fw"></i></span>';
-						//  str+='<span onclick="showItem('+ cell._cell.row.data.id + ')" class="text-danger pl-3"><i class="fa fa-trash fa-fw"></i></span>';
-						//  str+="</div>";
-						//  return str;
 					}
 				}
 
@@ -117,28 +118,26 @@ if (!isset($include_all))
 	};
 	ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 		var div = document.createElement("div");
-		var edit = document.createElement("span");
-		var del = document.createElement("span");
-		edit.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
-		edit.setAttribute("title", "View/Edit");
-		del.setAttribute("title", "Delete");
-		edit.onclick = function() {
+		var ledger = document.createElement("span");
+		ledger.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
+		
+		ledger.setAttribute("title", "Print Item Ledger");
+		ledger.onclick = function() {
+			var rowData = cell.getRow().getData();
+			ItemsTable.sendJSON("../functions.php?action=getitemledger&id=" + rowData.id, {})
+				.then(function(response) {
+					if (response.status)
+						showItemLedgerPrintPage(response);
+					else
+						/*DAR this error should be dispalyed in a a global message box */
+						ItemsTable.showError(response.message);
 
-			eventStack.saveState();
-			showItem(cell._cell.row.data);
+				}).catch(function(e) {
+					console.log(e);
+				});
 		};
-		del.onclick = function() {
-
-			if (confirm("Delete item?")) {
-				ItemsTable.deleteItem(cell.getRow().getData().id);
-				this.innerHTML = '<i class="fa fa-spinner fa-pulse fa-fw"></i>';
-			}
-		};
-		del.setAttribute("class", "text-danger pl-3");
-		edit.innerHTML = '<i class="fa fa-edit fa-fw"></i>';
-		del.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
-		div.appendChild(edit);
-		div.appendChild(del);
+		ledger.innerHTML = '<i class="fa fa-print fa-fw"></i>';
+		div.appendChild(ledger);
 		return div;
 	};
 	ItemsTable.refresh = function(callback) {

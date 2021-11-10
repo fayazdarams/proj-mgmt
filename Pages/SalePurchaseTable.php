@@ -33,11 +33,9 @@
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
 		</div>
-		<div tab-index="0" id="all%FormName%Container" class="" style="">
+		<div tab-index="0" data-focus="" id="all%FormName%Container" class="" style="">
 		</div>
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-			Indicates a successful action
-		</div>
+		
 	</div>
 </div>
 
@@ -85,7 +83,10 @@
 			// pagination:"local",       //paginate the data
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
-			headerSort: false,
+			//headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			placeholder: "No Data!..",

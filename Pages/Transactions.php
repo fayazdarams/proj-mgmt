@@ -1,5 +1,5 @@
 <div id="Transactions" class="py-1" style="height:100%;">
-	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
+<div class="container shadow card px-4 pb-4 pt-1 form-border" >
 		<div class="row mb-1" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
@@ -33,13 +33,11 @@
 		</div>
 		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-			Indicates a successful action
-		</div>
+		
 
 	</div>
-
 </div>
+
 
 <script>
 	var Transactions = new DataForm("Transactions");
@@ -82,7 +80,9 @@
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			selectable: 1,
-			headerSort: true,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 			dataTreeChildIndent: 75, //indent child rows by 15 px
 			//  rowClick:function(e,row){ row.treeToggle();}, 
@@ -98,7 +98,8 @@
 					title: "Account Name",
 					field: "name",
 					width: 250,
-					sorter: "string"
+					sorter: "string",
+					headerSort:true
 				},
 				{
 					title: "Date",
@@ -116,7 +117,8 @@
 					title: "Type",
 					field: "type",
 					sorter: "string",
-					width: 100
+					width: 100,
+					headerSort:true
 				},
 				{
 					title: "vchrNo",
@@ -124,7 +126,7 @@
 					sorter: "string",
 					hozAlign: "left",
 					width: 90,
-					sorter: "string"
+					headerSort:true
 				},
 				{
 					title: "Amount",
@@ -140,8 +142,7 @@
 				},
 				{
 					title: "Narration",
-					field: "narration",
-					headerSort: false
+					field: "narration"
 				}
 
 			]

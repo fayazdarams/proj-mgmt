@@ -81,7 +81,9 @@ if (!isset($include_all))
 			// pagination:"local",       //paginate the data
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
-			headerSort:false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			placeholder: "No Data!..",
 			maxHeight: "100%",
 			selectable: 1,

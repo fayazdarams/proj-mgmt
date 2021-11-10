@@ -2,7 +2,8 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ItemLedger" class="container shadow card  py-1 my-2">
+<div id="ItemLedger" class="py-1" style="height:100%;">
+<div class="container shadow card px-4 pb-4 pt-1 form-border" >
 	<div class="row my-0" style="">
 		<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ITEM LEDGER </b> </div>
 	</div>
@@ -21,16 +22,14 @@ if (!isset($include_all))
 	</div>
 	<div id="ItemLedgerContainer" class="" style="">
 	</div>
-	<div class="row">
+	<div class="row p-0">
 		<div class="col-8"></div>
 		<div data-id="total" class="col-4"></div>
 
 	</div>
-	<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-		Indicates a successful action
-	</div>
+	
 </div>
-
+</div>
 
 
 <script>
@@ -69,7 +68,9 @@ if (!isset($include_all))
 			paginationSize: 14, //allow 7 rows per page of data
 			height: 480,
 			placeholder: "No Data!..",
-			headerSort: false,
+			columnDefaults:{
+				headerSort: false,
+   			 },
 			selectable: 1,
 			columns: [ //Define Table Columns
 				{
