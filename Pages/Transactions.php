@@ -1,5 +1,5 @@
 <div id="Transactions" class="py-1" style="height:100%;">
-<div class="container shadow card px-4 pb-4 pt-1 form-border" >
+<div class="container shadow card px-4 pb-2 pt-1 form-border" >
 		<div class="row mb-1" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
@@ -76,7 +76,7 @@
 			placeholder: "No Data....",
 			//  pagination:"local",       //paginate the data
 			paginationSize: 14, //allow 7 rows per page of data
-			height: 480,
+			height: 490,
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			selectable: 1,

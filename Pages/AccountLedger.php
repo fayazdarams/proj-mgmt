@@ -3,7 +3,7 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="AccountLedger"  class="py-1" style="height:100%;">
-<div class="container shadow card px-4 pb-4 pt-1 form-border" >
+<div class="container shadow card px-4 pb-2 pt-1 form-border" >
 	<div class="row mb-0 mt-0" style="">
 		<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ACCOUNT LEDGER </b> </div>
 	</div>

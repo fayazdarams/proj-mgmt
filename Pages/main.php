@@ -345,7 +345,14 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			padding: 3px 4px;
 			/* padding: 8px 4px; */
 		}
-
+		.tabulator-edit-select-list-item.active {   /* Tabulator active Item list*/
+			background-image: linear-gradient(#6d93fa, #5858e7)!important;
+		}
+		.tabulator-edit-select-list-item:hover {
+			background-color: white!important;
+			color:black!important;
+			font-weight:500;
+		}
 		.tabulator-edit-select-list {
 			border: 1px solid rgba(34, 36, 38, .5);
 			box-shadow: 0px 0px 2px black;
@@ -408,10 +415,16 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		.tabulator-row .tabulator-cell.tabulator-editing input[type='search'] {}
 
-
+		.tabulator-row.tabulator-selected {
+			background-image:linear-gradient(#CdC3ff, #A8A8FF)!important;
+		}
+		.tabulator-row.tabulator-selectable:not(.tabulator-selected):hover {
+			background-color:#FFFFFF!important; 
+			color:black;
+			font-weight:500;
+		}
 		.tabulator-row.tabulator-selected:hover {
-			background-color: #769bcc !important;
-			cursor: pointer;
+			background-image:linear-gradient(#CdC3ff, #A8A8FF)!important;
 		}
 
 		.tabulator .tabulator-cell.tabulator-editing  input{    /* Tabulator editor cell */
@@ -478,6 +491,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			/*position the autocomplete items to be the same width as the container:*/
 			left: 0;
 			right: 0;
+			box-shadow:0px 1px 4px black;
 		}
 
 		.autocomplete-items div {
@@ -493,8 +507,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 		/*when navigating through the items using the arrow keys:*/
-		.autocomplete-active {
-			background-color: DodgerBlue !important;
+		.autocomplete-items .active {
+			/*background-color: DodgerBlue !important; */
+			background-image: linear-gradient(#6d93fa, #5858e7)!important;
 			color: #ffffff;
 		}
 
@@ -1216,8 +1231,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 						    return;
 
 						function mapKeyCode(keyCode) {
-							if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration) {
-								var keyConfiguration = SettingsForm.DATA.keyConfiguration;
+							if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration.status) {
+								var keyConfiguration = SettingsForm.DATA.keyConfiguration.data;
 								var row = null;
 								for (var i = 0; i < keyConfiguration.length; i++) {
 									row = keyConfiguration[i];

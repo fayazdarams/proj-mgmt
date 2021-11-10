@@ -614,7 +614,8 @@
 			// currentFocus = -1;
 			a = document.createElement("DIV");
 			a.setAttribute("id", inp.id + "autocomplete-list");
-			a.setAttribute("class", "autocomplete-items");
+			a.setAttribute("class", "autocomplete-items");  //tabulator-edit-select-list-item active
+			//a.setAttribute("class", "tabulator-edit-select-list-item");
 			inp.parentNode.appendChild(a);
 			inp.autocompleteList = a;
 			var index;
@@ -654,9 +655,7 @@
 				inp.value = "";
 		}
 		inp.onblur = function(e) {
-			//  e.preventDefault();
 			closeAllLists();
-			//setFinalData();
 		};
 		/*execute a function presses a key on the keyboard:*/
 		inp.onkeydown = function(e) {
@@ -687,12 +686,14 @@
 			if (currentFocus < 0) currentFocus = (x.length - 1);
 			/*add class "autocomplete-active":*/
 			if (x[currentFocus])
-				x[currentFocus].classList.add("autocomplete-active");
+				x[currentFocus].classList.add("active");	
+				
 		}
 
 		function removeActive(x) {
 			for (var i = 0; i < x.length; i++) {
-				x[i].classList.remove("autocomplete-active");
+				//x[i].classList.remove("autocomplete-active");
+				x[i].classList.remove("active");
 			}
 		}
 
