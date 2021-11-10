@@ -370,15 +370,18 @@ if (isset($_REQUEST["action"])) {
 		case "getitemdetails":
 
 			if (isset($_REQUEST["id"]))
-				$getItemDetails = "SELECT * FROM items WHERE id=$_REQUEST[id] ORDER BY Name; ";
+				$getItemDetails="SELECT  * from items WHERE id=$_REQUEST[id]; ";
 			else
-				$getItemDetails = "SELECT * FROM items ORDER BY Name; ";
-
+				$getItemDetails="SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
+				items.* FROM items LEFT JOIN   item_ledger 
+				ON items.id = item_ledger.itemId GROUP BY items.id ORDER BY Name; ";
+			
 			$data = $u->queryObject($getItemDetails);
 
 			if (is_array($data)) {
 				$response["status"] = true;
 				$response["itemDetails"] = $data;
+			
 				if (isset($_REQUEST["id"])) // We are expecting only one record
 				{
 					if (count($data) > 1) {
@@ -622,7 +625,10 @@ if (isset($_REQUEST["action"])) {
 			if (isset($_REQUEST["id"]))
 				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
 			else
-				$getAccountDetails = "SELECT * FROM accounts;";
+				//$getAccountDetails = "SELECT * FROM accounts;";
+				$getAccountDetails="SELECT   IFNULL(accounts.openingBalanceDr,0) - IFNULL(CEIL(SUM(account_ledger.debit)),0)  accountBalance , accounts.*
+				from 	accounts LEFT JOIN   account_ledger	ON accounts.id = account_ledger.accountId GROUP BY accounts.id ORDER BY accounts.name;";
+
 			$data = $u->queryObject($getAccountDetails);
 			if (is_array($data)) {
 				$response["status"] = true;
