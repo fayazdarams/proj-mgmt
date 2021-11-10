@@ -206,7 +206,7 @@
 	};
 
 	%FormName%.onL = function() {
-		var partyData = %FormName%.account.selectedAutocompleteData;
+		var partyData = this.account.selectedAutocompleteData;
 		showAccountLedger(partyData);
 	}
 

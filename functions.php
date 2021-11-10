@@ -1612,6 +1612,7 @@ function getSaleOrPurchaseList($u, $fromDate, $toDate, $transactionType)
 		$detailsTableName = "purchase_detail";
 	}
 	$getMasterDetail = "SELECT  
+		c.id 'accountId',
     	c.name 'accountName',
         dateTimestamp 'date',
 		a.id , 

@@ -259,6 +259,10 @@ AccountForm.onCancel = function() {
 AccountForm.onS = function() {
 	this.save.onclick();
 }
+
+AccountForm.onL = function() {
+		showAccountLedger( this.selectedAutocompleteData);
+	}
 AccountForm.init = function() {
 	this.tabRef = SideBar.account;
 
@@ -296,23 +300,24 @@ AccountForm.init = function() {
 
 
 AccountForm.newAccount = function() {
-
-	AccountForm.group.value = 6;
-	AccountForm.openingBalanceCrDr.setAttribute("disabled", "true");
-	AccountForm.openingBalanceCrDr.value = 2;
-	if (AccountForm.group.hasAttribute("disabled"))
-		AccountForm.group.removeAttribute("disabled");
+	this.selectedAutocompleteData=null;
+	this.group.value = 6;
+	this.openingBalanceCrDr.setAttribute("disabled", "true");
+	this.openingBalanceCrDr.value = 2;
+    this.group._enable();
+	//if (AccountForm.group.hasAttribute("disabled"))
+	//	AccountForm.group.removeAttribute("disabled");
 
 	this.save.onclick = function() {
 		AccountForm.saveAccount();
 	};
-	AccountForm.delete._hide();
+	this.delete._hide();
 	this.clear();
-	AccountForm.openingBalance.value = 0;
+	this.openingBalance.value = 0;
 	this.setTitle("Add New Account");
 	this.save.innerHTML = "Save";
 	this.focus();
-	eventStack.addKeyConfigurationMethod(this, "new account");
+	//eventStack.addKeyConfigurationMethod(this, "new account");
 	//"Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+S : New Sale # Alt+R: New Receipt"
 	this.showShortcutBanner({
 		"Alt + S": "Save"
@@ -344,9 +349,11 @@ AccountForm.editAccount = function(obj) {
 			});
 		return;
 	}
+	this.selectedAutocompleteData=obj;   // Chk
 	AccountForm.openingBalanceCrDr._disable();
 	AccountForm.group._disable();
 	AccountForm.openingBalance.value = "";
+	
 	this.populateWith(obj);
 	this.adjustCrDr(obj);
 	this.previousFields = this.getDataFieldsAsObject();

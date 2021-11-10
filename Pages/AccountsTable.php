@@ -30,6 +30,13 @@ if (!isset($include_all))
 <script>
 var AccountsTable = new DataForm("AccountsTable");
 
+AccountsTable.onL = function() {
+	var pdata=null;
+	   if(this.table.getSelectedRows().length>0)
+	      pdata=this.table.getSelectedRows()[0].getData();
+		showAccountLedger(pdata);
+}
+
 AccountsTable.onSaveInstanceState = function() {
 	this.table.saveScroll();
 }
@@ -86,11 +93,12 @@ AccountsTable.init = function() {
 				field: "accountBalance",
 				headerSort: true,
 				sorter: "Number",
+				hozAlign:"right",
 				formatter: function(cell, formatterParams, onRendered) {
-					if (cell.getValue() < 0)
-						return Math.abs(cell.getValue()) + " (db)";
-					else if (cell.getValue() > 0)
-						return Math.abs(cell.getValue()) + " (cr)";
+					if (cell.getValue() > 0)
+						return Math.abs(cell.getValue()) + " (Dr)";
+					else if (cell.getValue() < 0)
+						return Math.abs(cell.getValue()) + " (Cr)";
 					else
 						return "";
 				}

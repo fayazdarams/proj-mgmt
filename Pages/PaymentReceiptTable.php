@@ -49,6 +49,17 @@
 				"id" :"Search by VchrNo",
 				"transactionDate" :"Search by Date"
 			};
+
+	%FormName%.onL = function() {
+	var pdata=null;
+	   if(this.table.getSelectedRows().length>0){
+	      pdata=this.table.getSelectedRows()[0].getData();
+		  pdata=Object.clone(pdata);
+		  pdata.id=pdata.accountId;
+		  }
+		showAccountLedger(pdata);
+	}
+
 			%FormName%.onSaveInstanceState = function() {
 				this.table.saveScroll();
 			}

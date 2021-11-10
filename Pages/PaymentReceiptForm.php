@@ -56,7 +56,20 @@
 	}
 
 
-	
+	// table.getData()[0]
+	%FormName%.onL = function() {
+	var pdata=null;
+	  // if(this.table.getSelectedRows().length>0){
+	      pdata=this.table.getData()[0];
+		if(pdata.accountId && pdata.accountId.length>0){
+		  pdata=Object.clone(pdata);
+		  pdata.id=pdata.accountId;
+		  }
+		  else 
+		  pdata=null;
+		showAccountLedger(pdata);
+	}
+
 	%FormName%.onCancel = function() {
 				if (this.hasChanges()) {
 
