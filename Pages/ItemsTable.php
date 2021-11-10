@@ -121,7 +121,7 @@ if (!isset($include_all))
 		var ledger = document.createElement("span");
 		ledger.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
 		
-		ledger.setAttribute("title", "Print Account Ledger");
+		ledger.setAttribute("title", "Print Item Ledger");
 		ledger.onclick = function() {
 			var rowData = cell.getRow().getData();
 			ItemsTable.sendJSON("../functions.php?action=getitemledger&id=" + rowData.id, {})
