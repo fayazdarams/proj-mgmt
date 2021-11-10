@@ -626,7 +626,7 @@ if (isset($_REQUEST["action"])) {
 				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
 			else
 				//$getAccountDetails = "SELECT * FROM accounts;";
-				$getAccountDetails="SELECT   IFNULL(accounts.openingBalanceDr,0) - IFNULL(CEIL(SUM(account_ledger.debit)),0)  accountBalance , accounts.*
+				$getAccountDetails="SELECT   IFNULL(accounts.openingBalanceDr,0) + IFNULL(CEIL(SUM(account_ledger.debit)),0)  - IFNULL(accounts.openingBalanceCr,0) - IFNULL(CEIL(SUM(account_ledger.credit)),0) accountBalance , accounts.*
 				from 	accounts LEFT JOIN   account_ledger	ON accounts.id = account_ledger.accountId GROUP BY accounts.id ORDER BY accounts.name;";
 
 			$data = $u->queryObject($getAccountDetails);
