@@ -266,7 +266,7 @@ if (!isset($include_all))
 					itemId: r.itemId,
 					threshQuantity: r.threshQuantity,
 					validFrom: moment(r.validFrom, "DD-MMM-YYYY").format("YYYY-MM-DD"),
-					validTo: moment(r.validFrom, "DD-MMM-YYYY").format("YYYY-MM-DD")
+					validTo: moment(r.validTo, "DD-MMM-YYYY").format("YYYY-MM-DD")
 
 				});
 		});
@@ -415,6 +415,8 @@ if (!isset($include_all))
 				// console.log("Key:"+e.keyCode);
 				if (e.keyCode == 13 || e.keyCode == 9) {
 					validate(e);
+					if(validate(e))
+					 cell.nav().next();
 				} else
 					e.stopPropagation();
 
