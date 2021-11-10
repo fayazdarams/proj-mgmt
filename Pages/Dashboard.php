@@ -11,7 +11,7 @@ if (!isset($include_all))
 ?>
 <div id="dashboard" class="card" style="height:100%;background-color:initial">
 
-	<div class="container shadow card pb-4 my-4 px-0" style="border-color:#766dff;height:80%">
+	<div class="container shadow card pb-4 my-4 px-0" style="border-color:#766dff;">
 		<div class=" mb-1 global-title">
 			<div class=" text-center  text-primary" style="flex-grow:1;font-size:1.2em; "> <b>DASHBOARD</b> </div>
 		</div>

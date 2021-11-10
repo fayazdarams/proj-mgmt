@@ -923,6 +923,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 		function toggleSidebar() {
+		//	$("#sidebar").toggle();
 			if (sidebar.style.marginLeft)
 				sidebar.style.marginLeft = "";
 			else
