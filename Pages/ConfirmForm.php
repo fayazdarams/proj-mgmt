@@ -28,10 +28,13 @@ ConfirmForm.init=function(){
 		if(eventStack)
 			eventStack.unlock();
 		if(ConfirmForm.callback)
-		setTimeout(()=>{ConfirmForm.callback(ConfirmForm.BUTTON);},500);
+		ConfirmForm.callback(ConfirmForm.BUTTON);
+		//setTimeout(()=>{ConfirmForm.callback(ConfirmForm.BUTTON);},500);
+
+		//$(".modal-backdrop.show").length
 
 	};
-	$(this.getRoot()).on('hide.bs.modal',this.escCallback);
+	$(this.getRoot()).on('hidden.bs.modal',this.escCallback);
 	$(this.getRoot()).on('shown.bs.modal',function(){
 		ConfirmForm.cancel.focus();	
 		//	setTimeout(()=>{ConfirmForm.cancel.focus();	},400);
@@ -78,6 +81,15 @@ ConfirmForm.init=function(){
 	this.cancel.addEventListener("keydown",keydownListener);
 }
 ConfirmForm.show = function(title,body,callback) {
+	if(eventStack.isLocked())
+	   return;
+	   else {
+		   if($(".modal-backdrop").length>0 && $(".modal.show").length==0)
+		   $(".modal-backdrop").remove();
+	   }
+
+	//if($(".modal-backdrop.show").length>0)
+	 //   return;
 	this.callback=callback;
 	this.title.innerHTML=title;
 	this.body.innerHTML=body;

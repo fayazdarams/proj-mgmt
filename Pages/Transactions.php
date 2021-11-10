@@ -1,5 +1,5 @@
 <div id="Transactions" class="py-1" style="height:100%;">
-	<div class="container shadow card px-4 pb-4 pt-1 " style="border-color:#766dff">
+<div class="container shadow card px-4 pb-4 pt-1 form-border" >
 		<div class="row mb-1" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
@@ -33,13 +33,11 @@
 		</div>
 		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-			Indicates a successful action
-		</div>
+		
 
 	</div>
-
 </div>
+
 
 <script>
 	var Transactions = new DataForm("Transactions");
