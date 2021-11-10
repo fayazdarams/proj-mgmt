@@ -66,13 +66,7 @@
 						}
 						else if(BUTTON==ConfirmForm.BUTTON_NO)
 						eventStack.restoreState(false);  
-					});
-					//if (confirm("Save Changes?")) {
-					//	this._save.click();
-				//	} 
-
-
-
+					});				
 					return false;
 				}
 				else{
@@ -121,7 +115,7 @@
 			});
 
 		this.table.setData(rows);
-		this.prevTableData=Object.clone(rows);
+		this.prevTableData=Object.clone(this.table.getData());
 	}
 
 	%FormName%.edit = function(data) {
@@ -154,8 +148,6 @@
 		this._save.innerHTML = "Update";
 		this.title.innerHTML = "%EditFormTitle%";
 		this._delete._show();
-		this.vchrNo= data[0].id;
-
 		
 		this.mode = 1; /// edit mode 
 		// %FormName%.save.onclick=%FormName%.save;
@@ -164,18 +156,19 @@
 			%FormName%.update();
 		};
 		
-		var rows = [];
-		var el = data[0];
-		el.mode = parseInt(el.codeOfmode);
-		el.filled = true;
-		var dt = el.transactionDate.split(" ")[0];
+		//var rows = [];
+		var row = data[0];
+		this.vchrNo=row.id;
+		row.mode = parseInt(row.codeOfmode);
+		row.filled = true;
+		row.ac="";
+		row.serialNo="";
+		var dt = row.transactionDate.split(" ")[0];
 		dt = moment(dt, "YYYY-MM-DD").format("DD-MMM-YYYY");
-		el.transactionDate = dt;
-	//	var colDef = %FormName%.table.getColumnDefinitions();
-	  // delete colDef[1].editor;;
-	//	this.table.setColumns(colDef);
+		row.transactionDate = dt;
 		this.table.setData(data);
-		this.prevTableData=Object.clone(data); //this.table.getData();
+		this.prevTableData=Object.clone(this.table.getData()); //this.table.getData();
+		
 	}
 
    %FormName%.delete=function(){
@@ -705,6 +698,7 @@ return true;
 
 
 	%FormName%.update = function() {
+		var _this=this;
 		if (this.table.getInvalidCells().length  > 0 )
 			return;
 		var editedCells = this.table.getEditedCells();
@@ -718,7 +712,7 @@ return true;
 		var paymentTableData = [];
 		var obj;
 		//   rows.forEach(function(r){
-		var d = %FormName%.table.getData()[0];
+		var d = this.table.getData()[0];
 		var obj = {
 			id: d.id,
 			accountId: d.accountId, //Todo Account Id to be collected Here
@@ -731,14 +725,14 @@ return true;
 		var totalData = {
 			data: JSON.stringify(obj)
 		};
-		%FormName%.sendJSON("../functions.php?action=%UpdateCase%", totalData)
+		this.sendJSON("../functions.php?action=%UpdateCase%", totalData)
 			.then(function(response) {
 				// console.log(res);
 				if (response.status) {
-					%FormName%.showSuccess(response.message);
-					%FormName%.prevTableData=%FormName%.table.getData();
+					_this.showSuccess(response.message);
+					_this.prevTableData=Object.clone(_this.table.getData());
 				} else
-					%FormName%.showError(response.message);
+					_this.showError(response.message);
 			}).catch(function(e) {
 			console.log(e);
 		});

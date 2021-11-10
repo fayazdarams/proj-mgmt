@@ -33,7 +33,7 @@
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
 		</div>
-		<div tab-index="0" id="all%FormName%Container" class="" style="">
+		<div tab-index="0" data-focus="" id="all%FormName%Container" class="" style="">
 		</div>
 		
 	</div>
