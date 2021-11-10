@@ -296,7 +296,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		.input-group-prepend,
 		.input-group-text {
+			background-image: linear-gradient(#d2d5fc, #97a0fd)!important;
 			background-color: #D0D0FF;
+			cursor:default;
 		}
 
 		.input-group-text {
