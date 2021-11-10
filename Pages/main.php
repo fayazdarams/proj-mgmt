@@ -189,7 +189,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			flex-flow: column;
 			display: flex;
 		}
-
+			.form-border {
+				border-color:#766dff;
+			}
 		.strip .tag {
 			cursor: default;
 			position: relative;

@@ -35,9 +35,7 @@
 		</div>
 		<div tab-index="0" id="all%FormName%Container" class="" style="">
 		</div>
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-			Indicates a successful action
-		</div>
+		
 	</div>
 </div>
 

@@ -32,9 +32,9 @@
             <div class="wrapper">
                 <div data-id="tableContainer" class="mx-0"></div>
             </div>
-            <div class="text-center m-2 row">
+            <div class="text-center m-0 row">
                 <div class="col-8">
-                    <div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful action</div>
+                    <div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-1 p-0">Indicates a successful action</div>
 
                 </div>
                 <div class="col-4">
@@ -59,9 +59,20 @@
 	
 	%FormName%.onCancel = function() {
 				if (this.hasChanges()) {
-					if (confirm("Save Changes?")) {
-						this._save.click();
-					} 
+
+				ConfirmForm.show("Save Changes","Do you want to save Changes?",(BUTTON)=>{
+						if(BUTTON==ConfirmForm.BUTTON_YES){
+							%FormName%._save.onclick();
+						}
+						else if(BUTTON==ConfirmForm.BUTTON_NO)
+						eventStack.restoreState(false);  
+					});
+					//if (confirm("Save Changes?")) {
+					//	this._save.click();
+				//	} 
+
+
+
 					return false;
 				}
 				else{
@@ -74,11 +85,9 @@
 
 	%FormName%.hasChanges = function() {
 		//var res = false;
-		this.newTableData = this.table.getData();
-		if( ! (Object.arrayEquals(this.newTableData, this.prevTableData)))
-			return true;
-		else
-			return false;
+		var newTableData = this.table.getData();
+		return  !(Object.arrayEquals(newTableData, this.prevTableData));
+		
 	
 	}
 
@@ -100,7 +109,6 @@
 	//	%FormName%.table.setColumns(colDef);
 		var rows = [];
 		for (var i = 1; i <= %FormName%.numberOfRows; i++)
-
 			rows.push({
 				serialNo: i,
 				name: "",
@@ -113,7 +121,7 @@
 			});
 
 		this.table.setData(rows);
-		this.prevTableData=rows;
+		this.prevTableData=Object.clone(rows);
 	}
 
 	%FormName%.edit = function(data) {
@@ -142,7 +150,7 @@
 			return;
 		}
 		
-		console.log("data",data);
+		//console.log("data",data);
 		this._save.innerHTML = "Update";
 		this.title.innerHTML = "%EditFormTitle%";
 		this._delete._show();
@@ -167,32 +175,32 @@
 	  // delete colDef[1].editor;;
 	//	this.table.setColumns(colDef);
 		this.table.setData(data);
-		this.prevTableData=data; //this.table.getData();
+		this.prevTableData=Object.clone(data); //this.table.getData();
 	}
 
+   %FormName%.delete=function(){
+   var id=%FormName%.vchrNo;
+	ConfirmForm.show("Delete","Delete?",(BUTTON)=>{
+			   if(BUTTON==ConfirmForm.BUTTON_YES){
+				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {"id": id})
+				.then(function(response) {
+					if (response.status)    //// Global msg 
+						 eventStack.restoreState(false);
+					else
+					%FormName%.showError(response.message);
+				})
+				.catch((e) =>{ console.log(e);});
+             }
+			
+			});
+   }
 
 	%FormName%.init = function() {
 		this.tabRef = %TabRef%;
 		this.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
-		this._delete.onclick = function() {
-			var id = %FormName%.vchrNo;
-			if (confirm("Delete Payment?"))
-				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {
-					"id": id
-				})
-				.then(function(response) {
-					if (response.status) 
-						%FormName%.cancel.click();
-					else
-					%FormName%.showError(response.message);
-				})
-				.catch(function(e) {
-					console.log(e);
-				});
-
-		};
+		this._delete.onclick =this.delete;
 		var clearNotFilledFormatter = function(cell, formatterParams, onRendered) {
 			var rowData = cell.getRow().getData();
 			if (rowData.filled)
