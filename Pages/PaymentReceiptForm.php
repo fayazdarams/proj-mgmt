@@ -275,55 +275,6 @@
 		};
 
 
-var dateEditor = function(cell, onRendered, success, cancel, editorParams) {
-var editor = document.createElement("input");
-editor.setAttribute("type", "date");
-//create and style input
-editor.style.padding = "3px";
-editor.style.width = "100%";
-editor.style.boxSizing = "border-box";
-editor.value = moment(cell.getValue(), "DD-MMM-YYYY").format("YYYY-MM-DD");
-onRendered(function() {
-	editor.focus();
-	editor.style.css = "100%";
-});
-
-//when the value has been set, trigger the cell to update
-function successFunc(e,enterKeyFired) {
-	// success(editor.value);
-	success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY"),enterKeyFired); // DD/MM/YYYY
-
-}
-editor.addEventListener("keydown", function(e) { //  change
-
-	// console.log("Key:"+e.keyCode);
-	if (e.keyCode == 13 ) {
-		successFunc(e,true);
-	} 
-	  else
-		e.stopPropagation();
-
-});
-
-editor.addEventListener("keyup", function(e) { //  change
-
-});
-
-//function validate(e,enterKeyFired) {
-//	successFunc(e,enterKeyFired);
-	//if(cell.isValid())
-	//	cell.nav().next();
-//	   return;
-//}
-
-editor.addEventListener("blur", function(e) {
-	successFunc(e);
-
-}); //successFunc
-// editor.addEventListener("change", function(e){console.log("ch")});
-
-return editor;
-};
 
 
 var validateDate = function(cell, value) {
@@ -484,7 +435,7 @@ return true;
 					validator: "required",
 					width: 160,
 					editable: editCheck,
-					editor: dateEditor,
+					editor: Editors.dateEditor,
 					/*editorParams:{
 						elementAttributes:{
 							type:"date"

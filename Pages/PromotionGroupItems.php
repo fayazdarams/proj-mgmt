@@ -2,28 +2,28 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="PromotionGroupItems" style="min-height:100%;  min-width:100%; " class="container shadow card  p-0 m-0 pt-1 ">
-	<div class="row-1 container">
-		<fieldset class="cardb px-2 py-1 pb-2">
-			<div class="ml-1 text-center text-primary" style=" display:block; font-size:1em; width:inherit;"> <b mark
-					data-id="title">ADD Receipt Voucher</b> </div>
+<div id="PromotionGroupItems" style="min-height:100%; " class="py-1 ">
+	<div class="row-1 container shadow card px-4 pb-4 pt-1 form-border">
+		<fieldset class="cardb px-2 py-1 pb-2" style="max-width:600px;">
+			<legend class="ml-1 mb-0 p-0  text-left" style="display:inline-block; font-size:1em; width:inherit;">
+			<div class="ml-1 text-center text-primary" data-id="title" style=""> ADD Receipt Voucher </div>
+			</legend>
 			<div class="row m-1">
-				<div class="col">Group Name</div>
-				<div class="col-10">
+				<div class="col-3">Group Name</div>
+				<div class="col">
 					<input data-id="id" data-field="id" type="hidden">
-					<input data-first-focus=" " data-id="groupName" data-field="groupName" style="max-width:300px;"
+					<input data-focus="" data-id="groupName" data-field="groupName" style="max-width:300px;"
 						type="text" class="form-control form-control-sm" placeholder="">
 				</div>
 			</div>
-
-			<div class="wrapper">
-				<div data-id="tableContainer" class="mx-0" style="max-width:900px" data-focus-name="table"></div>
+		</fieldset>
+		<div class="wrapper">
+				<div data-focus="" data-id="tableContainer" class="mx-0" style="max-width:900px" data-focus-name="table"></div>
 			</div>
 			<div class="text-center m-2 row">
 				<div class="col-8">
 					<div style="visibility:hidden;max-width:700px;text-align:left;" data-id="messageBox"
 						class="alert alert-success mt-2 p-2">Indicates a successful action</div>
-
 				</div>
 				<div class="col-4">
 					<button data-id="save" type="button" class="btn btn-success">Save</button>
@@ -31,22 +31,10 @@ if (!isset($include_all))
 					<button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
 				</div>
 			</div>
-		</fieldset>
 	</div>
 </div>
 
-<style>
-/* Chrome, Safari, Edge, Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-	-webkit-appearance: none;
-	margin: 0;
-}
 
-input[type=number] {
-	-moz-appearance: textfield;
-}
-</style>
 
 <script>
 var PromotionGroupItems = new DataForm("PromotionGroupItems");
@@ -81,15 +69,10 @@ PromotionGroupItems.newGroup = function() {
 	this.save.innerHTML = "Save";
 	this.title.innerHTML = "New Group";
 	//PromotionGroupItems.mode = 0 /// new receipt mode           
-	PromotionGroupItems.save.onclick = function() {
-		PromotionGroupItems.saveGroup();
-	};
-	PromotionGroupItems.cancel.onclick = function() {
-		eventStack.restoreState();
-	};
-	var colDef = PromotionGroupItems.table.getColumnDefinitions();
-	colDef[1].editor = "autocomplete";
-	PromotionGroupItems.table.setColumns(colDef);
+	
+//	var colDef = PromotionGroupItems.table.getColumnDefinitions();
+//	colDef[1].editor = "autocomplete";
+//	PromotionGroupItems.table.setColumns(colDef);
 	var rows = [];
 	for (var i = 1; i <= maxRows; i++)
 		rows.push({
@@ -103,6 +86,7 @@ PromotionGroupItems.newGroup = function() {
 		});
 	PromotionGroupItems.table.setData(rows);
 	this.previousFields = Object.clone(rows); // JSON.parse(JSON.stringify(rows)); 
+	this.focus();
 }
 
 PromotionGroupItems.editGroup = function(obj) {
@@ -277,16 +261,14 @@ PromotionGroupItems.saveGroup = function() {
 
 
 PromotionGroupItems.updateGroup = function() {
+	  if(!this.hasChanges()){
+		  this.showInfo("No Changes");
+		  return;
+	  }
 	if (this.table.getInvalidCells().length > 0)
 		return;
 	var currentData = this.table.getData();
-
 	var trows = Object.getChangedData(currentData, this.previousFields);
-
-	console.log("currentData",currentData);
-	console.log("previousFields",this.previousFields);
-	console.log("trows",trows);
-
 	if (!trows) {
 		this.showError("Something went wrong!");
 		return false;
@@ -360,7 +342,10 @@ PromotionGroupItems.hasChanges = function() {
 PromotionGroupItems.init = function() {
 	this.tabRef = SideBar.promotionGroupItems;
 	this.groupDetailsDeleted = [];
-
+	this.save.onclick = function(){PromotionGroupItems.saveGroup();}
+	this.cancel.onclick = function() {
+		eventStack.restoreState();
+	 };
 	var clearNotFilledFormatter = function(cell, formatterParams, onRendered) {
 		var rowData = cell.getRow().getData();
 		if (rowData.filled)
@@ -370,12 +355,10 @@ PromotionGroupItems.init = function() {
 	};
 
 	var editItemCheck = function(cell) {
-		if (PromotionGroupItems.threshQuantity == 1) /// edit mode
-			return false;
+		
 		if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
-		{
-			return true;
-		} else //If the Previous Record is filled then only is the row editable
+		return true;
+		 else //If the Previous Record is filled then only is the row editable
 		{
 			var data = cell.getRow().getPrevRow().getData();
 			if (data.threshQuantity > 0)
@@ -428,57 +411,7 @@ PromotionGroupItems.init = function() {
 		values: []
 	};
 
-	var dateEditor = function(cell, onRendered, success, cancel, editorParams) {
 
-
-		var editor = document.createElement("input");
-		editor.setAttribute("type", "date");
-		//create and style input
-		editor.style.padding = "3px";
-		editor.style.width = "100%";
-		editor.style.boxSizing = "border-box";
-		editor.value = moment(cell.getValue(), "DD-MMM-YYYY").format("YYYY-MM-DD");
-		onRendered(function() {
-			editor.focus();
-			editor.style.css = "100%";
-		});
-
-		//when the value has been set, trigger the cell to update
-		function successFunc(e) {
-			// success(editor.value);
-			success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY")); // DD/MM/YYYY
-
-		}
-		editor.addEventListener("keydown", function(e) { //  change
-
-			// console.log("Key:"+e.keyCode);
-			if (e.keyCode == 13 || e.keyCode == 9) {
-				validate(e);
-			} else
-				e.stopPropagation();
-
-		});
-
-		editor.addEventListener("keyup", function(e) { //  change
-
-		});
-
-		function validate(e) {
-			successFunc(e);
-			if (cell.isValid()) {
-				cell.nav().next();
-			}
-			return;
-		}
-
-		editor.addEventListener("blur", function(e) {
-			validate(e);
-
-		}); //successFunc
-		// editor.addEventListener("change", function(e){console.log("ch")});
-
-		return editor;
-	};
 
 
 	validateFrom = function(cell, value) {
@@ -561,18 +494,19 @@ PromotionGroupItems.init = function() {
 				editable: editItemCheck,
 				editor: "autocomplete",
 				cellEdited: function(cell) {
-					var val = cell.getValue();
-					var rowData = cell.getRow().getData();
-
-					var selectedItem = cell.getColumn().getDefinition().editorParams.selectedItem;
-					rowData.itemId = selectedItem.id;
-					rowData.filled = true;
-					rowData.threshQuantity = 1;
-					rowData.validFrom = moment(new Date()).format("DD-MMM-YYYY");
-					rowData.validTo = moment(new Date()).format("DD-MMM-YYYY");
-					Editors.paintRow(cell.getRow(), cell);
-					cell.nav().next();
+				var selectedItem = cell.getColumn().getDefinition().editorParams.selectedItem;
+					cell.getRow().update({
+							itemId:selectedItem.id,
+							filled:true,
+							threshQuantity : 1,
+							validFrom : moment(new Date()).format("DD-MMM-YYYY"),
+							validTo : moment(new Date()).format("DD-MMM-YYYY"),
+							ac: Math.random()
+					});
 				},
+				cellEnterKeyFired:function(cell){
+							cell.navigate(cell,1);
+					},
 				editorParams: nameEditorParams
 			},
 
@@ -582,13 +516,13 @@ PromotionGroupItems.init = function() {
 				validator: "required",
 				width: 70,
 				headerSort: false,
-				editor: Editors.input,
+				editor: "number",
 				editable: editCheck,
+				cellEnterKeyFired:function(cell){
+							cell.navigate(cell,1);
+					},
 				editorParams: {
-					properties: {
-						type: "number",
-						min: 1
-					}
+					min:1
 				}
 			},
 
@@ -598,10 +532,14 @@ PromotionGroupItems.init = function() {
 				validator: "required",
 				width: 170,
 				//	editable: editCheck,
-				editor: dateEditor,
+				editor:  Editors.dateEditor,
 				//	validator: [{
 				//		type: validateFrom
 				//	}],
+				cellEnterKeyFired:function(cell){
+							cell.navigate(cell,1);
+					
+					},
 				formatter: clearNotFilledFormatter
 			},
 
@@ -611,10 +549,14 @@ PromotionGroupItems.init = function() {
 				validator: "required",
 				width: 170,
 				//	editable: editCheck,
-				editor: dateEditor,
+				editor:  Editors.dateEditor,
 				//		validator: [{
 				//			type: validateTo
 				//		}],
+				cellEnterKeyFired:function(cell){
+							cell.navigate(cell,1);
+					
+					},
 				formatter: clearNotFilledFormatter,
 				//hozAlign: "right"
 			},

@@ -112,6 +112,41 @@
 		return editor;
 	};
 
+
+Editors.dateEditor = function(cell, onRendered, success, cancel, editorParams) {
+var editor = document.createElement("input");
+editor.setAttribute("type", "date");
+editor.style.padding = "3px";
+editor.style.width = "100%";
+editor.style.boxSizing = "border-box";
+editor.value = moment(cell.getValue(), "DD-MMM-YYYY").format("YYYY-MM-DD");
+onRendered(function() {
+	editor.focus();
+	editor.style.css = "100%";
+});
+
+function successFunc(e,enterKeyFired) {
+	success(moment(editor.value, "YYYY-MM-DD").format("DD-MMM-YYYY"),enterKeyFired); // DD/MM/YYYY
+
+}
+editor.addEventListener("keydown", function(e) { //  change
+	if (e.keyCode == 13 ) {
+		successFunc(e,true);
+	} 
+	  else
+		e.stopPropagation();
+});
+editor.addEventListener("keyup", function(e) { //  change
+
+});
+editor.addEventListener("blur", function(e) {
+	successFunc(e);
+
+}); 
+return editor;
+};
+
+
 	Editors.paintRow = function paint(row, cellNo) { /// Excluding
 		var cells = row.getCells();
 		var data = row.getData();

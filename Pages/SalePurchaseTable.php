@@ -78,6 +78,8 @@
 		this.search.value = "";
 		%FormName%.table.clearFilter();
 		this.search.oninput();
+		this.search.focus();
+		this.search.select();
 	}
 
 	%FormName%.init = function() {
