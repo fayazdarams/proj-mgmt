@@ -109,6 +109,7 @@
 						var _callback = e.target._onselect;
 						if (_callback && typeof _callback == "function") {
 							_callback(null);
+							
 						}
 
 						var nxt = e.target.nextFocusField;
@@ -118,9 +119,13 @@
 							if (nxt.hasAttribute("data-focus-name") && nxt.getAttribute("data-focus-name") == "table")
 								ref.focusOnTable(nxt);
 							else {
-								nxt.focus();
+								setTimeout(()=>{
+									nxt.focus();
 								if (nxt.nodeName.toLowerCase() == "input")
 									nxt.select();
+
+								},50);
+								
 							}
 						}
 

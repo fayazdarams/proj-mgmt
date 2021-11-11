@@ -3,7 +3,7 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="PromotionItem" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+	<div class="container shadow card px-4 pb-2 pt-1 my-1" style="border-color:#766dff">
 		<div class="row p-0">
 			<div class="col-12 text-center  text-primary" style="">
 				<b data-id="title">ADD NEW ITEM Promotion</b>
@@ -14,7 +14,7 @@ if (!isset($include_all))
 			<legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> Promotions
 				Details </legend>
 			<div class="row m-1">
-				<div class="col">Promotion Name</div>
+				<div class="col-3">Promotion Name</div>
 				<div class="col-9">
 					<input data-id="id" data-field="id" type="hidden">
 
@@ -26,10 +26,10 @@ if (!isset($include_all))
 			</div>
 
 			<div class="row m-1">
-				<div class="col">Item Name</div>
-				<div class="col-9">
+				<div class="col-3">Item Name</div>
+				<div class="col-3">
 					<input data-id="itemId" data-field="itemId" type="hidden">
-					<input data-id="itemName" data-autocomplete-key="name"
+					<input data-focus="" data-id="itemName" data-autocomplete-key="name"
 						data-autocomplete-url="../functions.php?action=getitemlistname&key="
 						autocomplete="google-stop-doing-this" style="max-width:300px;" type="text"
 						class="form-control form-control-sm" placeholder="">
@@ -37,61 +37,62 @@ if (!isset($include_all))
 			</div>
 
 			<div class="row m-1">
-				<div class="col"> ThreshHold Quantity</div>
-				<div class="col-9"><input data-focus=" " data-field="threshQuantity" data-id="threshQuantity"
+				<div class="col-3"> ThreshHold Quantity</div>
+				<div class="col"><input data-focus=" " data-field="threshQuantity" data-id="threshQuantity"
 						style="max-width:50px;" type="number" value="1" class="form-control form-control-sm"
 						placeholder="" min=1></div>
 			</div>
 
 			<div class="row m-1">
-				<div class="form-check form-check-inline">
-					<div class="col">Discount Type</div>
-					<input class="form-check-input ml-2" type="radio" onchange="PromotionItem.showMaxDiscount()"
-						data-focus=" " id="_percent" name="percentFixed" data-id="percent" required="required" value="">
-					<label class="ml-1 mb-0" for="_percent">Percent</label>
-					<input class="form-check-input ml-3" onchange="PromotionItem.showMaxDiscount()" data-focus=" "
-						type="radio" id="_fixed" name="percentFixed" data-id="fixed">
-					<label class="ml-1 mb-0" for="_fixed">Fixed</label>
+			<div class="col-3">Discount Type</div>
+				<div class="col form-check form-check-inline">
+						<input class="form-check-input ml-2" type="radio" onchange="PromotionItem.showMaxDiscount()"
+							data-focus=" " id="_percent" name="percentFixed" data-id="percent" required="required" value="">
+						<label class="ml-1 mb-0" for="_percent">Percent</label>
+						<input class="form-check-input ml-3" onchange="PromotionItem.showMaxDiscount()" data-focus=" "
+							type="radio" id="_fixed" name="percentFixed" data-id="fixed">
+						<label class="ml-1 mb-0" for="_fixed">Fixed</label>
+						
 				</div>
 			</div>
 
 			<div class="row m-1">
-				<div class="col" data-id="discountText">Discount</div>
-				<div class="col-9"><input data-focus=" " data-id="discount" style="max-width:80px;" type="number"
+				<div class="col-3" data-id="discountText">Discount</div>
+				<div class="col"><input data-focus=" " data-id="discount" style="max-width:80px;" type="number"
 						value="" class="form-control form-control-sm " placeholder="" min=1></div>
 				<input type="hidden" data-id="percentDiscount" data-field="percentDiscount" value="">
 				<input type="hidden" data-id="fixedDiscount" data-field="fixedDiscount" value="0">
 			</div>
 
 			<div class="row m-1">
-				<div class="col">Max.Discount</div>
-				<div class="col-9"><input data-focus=" " data-field="maxDiscount" data-id="maxDiscount"
+				<div class="col-3">Max.Discount</div>
+				<div class="col"><input data-focus=" " data-field="maxDiscount" data-id="maxDiscount"
 						style="max-width:80px;" type="number" value="" class="form-control form-control-sm"></div>
 			</div>
 
 
 			<div class="row m-1">
-				<div class="col">Bonuscard Required.</div>
-				<div class="col-9"><input data-focus=" " data-id="bonusCardRequired" data-field="bonusCardRequired"
+				<div class="col-3">Bonuscard Required.</div>
+				<div class="col"><input data-focus=" " data-id="bonusCardRequired" data-field="bonusCardRequired"
 						style="" type="checkbox"></div>
 			</div>
 
 			<div class="row m-1">
-				<div class="col">Coupon Code</div>
-				<div class="col-9"><input data-focus=" " data-id="couponCode" data-field="couponCode"
+				<div class="col-3">Coupon Code</div>
+				<div class="col"><input data-focus=" " data-id="couponCode" data-field="couponCode"
 						style="max-width:120px;" type="number" value="" class="form-control form-control-sm"
 						placeholder=""></div>
 			</div>
 
 			<div class="row m-1">
-				<div class="col">Valid from</div>
-				<div class="col-9"><input data-focus="" class="form-control form-control-sm" style="max-width:170px"
+				<div class="col-3">Valid from</div>
+				<div class="col"><input data-focus="" class="form-control form-control-sm" style="max-width:170px"
 						type="date" data-id="validFrom" data-field="validFrom" value=""></div>
 			</div>
 
 			<div class="row m-1">
-				<div class="col">Valid to</div>
-				<div class="col-9"><input data-focus="" class="form-control form-control-sm" style="max-width:170px"
+				<div class="col-3">Valid to</div>
+				<div class="col"><input data-focus="" class="form-control form-control-sm" style="max-width:170px"
 						type="date" data-id="validTo" data-field="validTo" value=""></div>
 			</div>
 
@@ -136,11 +137,7 @@ PromotionItem.init = function() {
 	this.save.onclick = function() {
 		PromotionItem.savePromo();
 	};
-	this.itemName._onselect = function() {
-		//  console.log("sel")
-		PromotionItem.threshQuantity.focus();
-
-	}
+	
 	var _this = this;
 	this.discount.addEventListener("blur", function() {
 		if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
@@ -154,6 +151,7 @@ PromotionItem.init = function() {
 		}
 
 	});
+	
 
 
 };

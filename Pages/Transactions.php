@@ -1,11 +1,11 @@
 <div id="Transactions" class="py-1" style="height:100%;">
 <div class="container shadow card px-4 pb-2 pt-1 form-border" >
-		<div class="row mb-1" style="">
+		<div class="row mb-0" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
 		<div id="tabulator-controls" class="table-controls  hidden-xs">
 			<div class="input-group btn-group-sm input-group-sm mb-0">
-				<div class="input-group-prepend ml-1">
+				<div class="input-group-prepend ml-0">
 					<span class="input-group-text">From</span>
 				</div>
 				<input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
