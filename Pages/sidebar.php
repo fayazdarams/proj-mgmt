@@ -51,18 +51,18 @@ if (!isset($include_all))
 		</li>
 		
                 <li>
-				<a data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promotions</a>
+				<a data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promos</a>
 			     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
-					<li data-id="promotionItem"><a onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Promotion</a></li>
-					<li data-id="groupPromotion"><a  href="#homeSubmenuGrouPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promotion</a>
+					<li data-id="promotionItem"><a onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Prom</a></li>
+					<li data-id="groupPromotion"><a  href="#homeSubmenuGrouPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promo</a>
 				
 						<ul  class="_____collapse list-unstyled" id="_____homeSubmenuGrouPromotions">
 						   <li data-id="promotionGroupItems"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Group</a></li>
-							<li data-id="promotionGroup"><a onclick="showPromotionGroupTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i>Promotion</a></li>
+							<li data-id="promotionGroup"><a onclick="showPromotionGroupTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i>Promo</a></li>
 						</ul>
 						
 				    </li>
-					<li data-id="promotionReceipt"><a onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promotion</a></li>
+					<li data-id="promotionReceipt"><a onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promo</a></li>
 				</ul>
 
 			
