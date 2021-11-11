@@ -3,7 +3,7 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="PromotionGroup" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+<div class="container shadow card px-4 pb-2 pt-1 my-1" style="border-color:#766dff">
 		<div class="row p-0">
 			<div class="col-12 text-center  text-primary" style="">
 				<b data-id="title">ADD GROUP Promotion</b>
@@ -30,7 +30,7 @@ if (!isset($include_all))
 				<div class="col">Group Name</div>
 				<div class="col-9">
 					<input data-id="groupId" data-field="groupId" type="hidden">
-					<input data-id="groupName" data-autocomplete-key="groupName"
+					<input data-focus="" data-id="groupName" data-autocomplete-key="groupName"
 						data-autocomplete-url="../functions.php?action=getgrouplistname&key="
 						autocomplete="google-stop-doing-this" style="max-width:300px;" type="text"
 						class="form-control form-control-sm" placeholder="">

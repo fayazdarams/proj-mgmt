@@ -106,6 +106,7 @@ if (!isset($include_all))
 				{
 					title: "Item Name",
 					field: "itemName",
+					width: 150,
 					headerSort: true,
 					sorter: "string",
 					hozAlign: "left"
@@ -129,7 +130,7 @@ if (!isset($include_all))
 					field: "maxDiscount"
 				},
 				{
-					title: "Valid-From",
+					title: "From",
 					field: "validFrom",
 					headerSort: true,
 					sorter: "string",
@@ -141,7 +142,7 @@ if (!isset($include_all))
 					},
 				},
 				{
-					title: "Valid-To",
+					title: "To",
 					field: "validTo",
 					headerSort: true,
 					sorter: "string",

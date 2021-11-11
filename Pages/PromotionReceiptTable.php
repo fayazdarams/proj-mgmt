@@ -99,6 +99,7 @@ if (!isset($include_all))
 				{
 					title: "Promo Name",
 					field: "description",
+					width: 150,
 					sorter: "string",
 					headerSort:true
 				},
@@ -119,7 +120,7 @@ if (!isset($include_all))
 					field: "maxDiscount"
 				},
 				{
-					title: "Valid-From",
+					title: "From",
 					field: "validFrom",
 					headerSort: true,
 					sorter: "string",
@@ -131,7 +132,7 @@ if (!isset($include_all))
 					},
 				},
 				{
-					title: "Valid-To",
+					title: "To",
 					field: "validTo",
 					headerSort: true,
 					sorter: "string",

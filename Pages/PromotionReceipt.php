@@ -3,7 +3,7 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="PromotionReceipt" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+	<div class="container shadow card px-4 pb-2 pt-1 my-1" style="border-color:#766dff">
 		<div class="row p-0">
 			<div class="col-12 text-center  text-primary" style="">
 				<b data-id="title">ADD NEW RECEIPT Promotion</b>
@@ -109,7 +109,7 @@ PromotionReceipt.onCancel = function() {
 	if (this.hasChanges()) {
 		ConfirmForm.show("Save Changes", "Do you want to save Changes?", (BUTTON) => {
 			if (BUTTON == ConfirmForm.BUTTON_YES)
-			PromotionReceipt.save.click();
+				PromotionReceipt.save.click();
 			else if (BUTTON == ConfirmForm.BUTTON_NO)
 				eventStack.restoreState(false);
 		});

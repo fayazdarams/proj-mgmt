@@ -92,7 +92,6 @@ AccountsTable.init = function() {
 				title: "Account Balance",
 				field: "accountBalance",
 				headerSort: true,
-				sorter: "Number",
 				hozAlign:"right",
 				formatter: function(cell, formatterParams, onRendered) {
 					if (cell.getValue() > 0)
