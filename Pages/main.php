@@ -277,6 +277,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			font-size: 0.9em;
 			cursor: default;
 		}
+		.global-message-box {
+			
+		}
 
 		.expiration-banner {
 			/*top:1px;
