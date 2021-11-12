@@ -1888,13 +1888,15 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 	}
 
-	function showItemLedger() {
+	function showItemLedger(item) {
 		if (!ItemLedger)
 			return;
 		eventStack.saveState();
 		clearMainContainer();
 		mainContainer.appendChild(ItemLedger.getRoot());
 		ItemLedger.refresh();
+		if (item)
+			ItemLedger.showLedgerOf(item);
 		SideBar.selectTab(ItemLedger.tabRef);
 	}
 
