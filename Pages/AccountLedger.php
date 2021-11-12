@@ -53,6 +53,18 @@ if (!isset($include_all))
 		this.print.click();
 	};
 
+	AccountLedger.refresh = function() {
+		AccountLedger.table.clearData();
+		AccountLedger.partyName.selectedAutocompleteData = null;
+		AccountLedger.partyName.value = "";
+		AccountLedger.total.innerHTML = "";
+		this.focus();
+		// this.table.s
+
+		return;
+
+	};
+
 	AccountLedger.showLedgerOf = function(party, callback) {
 		if (party && party.id != undefined && party.id >= 0) {
 			AccountLedger.partyName.selectedAutocompleteData = party;
@@ -178,18 +190,6 @@ if (!isset($include_all))
 
 		});
 
-
-	};
-
-	AccountLedger.refresh = function() {
-		AccountLedger.table.clearData();
-		AccountLedger.partyName.selectedAutocompleteData = null;
-		AccountLedger.partyName.value = "";
-		AccountLedger.total.innerHTML = "";
-		this.focus();
-		// this.table.s
-
-		return;
 
 	};
 </script>
