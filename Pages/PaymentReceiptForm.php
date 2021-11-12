@@ -104,7 +104,8 @@
 		this.clear();
 		this._delete._hide();       
 		this.showShortcutBanner({
-			"Alt + S": "Save"
+			"Alt + S": "Save",
+			"Alt + L": "Account Legder",
 		}, "%ExcludeShortcut%");
 		this.title.innerHTML = "%NewFormTitle%";
 		this.mode = 0 /// new payment mode 
@@ -135,8 +136,9 @@
 		//return;
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
 		this.showShortcutBanner({
-			"Alt + S": "Update"
-		});
+			"Alt + S": "Update",
+			"Alt + L": "Account Legder",
+		}, "%ExcludeShortcut%");
 		if (!(data instanceof Object)) {
 			this.sendJSON("../functions.php?action=%GetCase%&id=" + data,{})   // %GetCase% = getpayment 
  				.then(function(response) {

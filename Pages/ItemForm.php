@@ -286,9 +286,8 @@ ItemForm.newItem = function() {
 ItemForm.editItem = function(obj) {
 	this.clear();
 	this.showShortcutBanner({
-		"Alt + S": "Update"
-
-	});
+		"Alt + S": "Update" // Include
+	}, "new item"); // Exclude
 	if (!(obj instanceof Object)) {
 		this.sendJSON("../functions.php?action=getitemdetails&id=" + obj, {})
 			.then(function(response) {

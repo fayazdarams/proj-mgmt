@@ -31,10 +31,10 @@ if (!isset($include_all))
 var AccountsTable = new DataForm("AccountsTable");
 
 AccountsTable.onL = function() {
-	var pdata=null;
-	   if(this.table.getSelectedRows().length>0)
-	      pdata=this.table.getSelectedRows()[0].getData();
-		showAccountLedger(pdata);
+	var pdata = null;
+	if (this.table.getSelectedRows().length > 0)
+		pdata = this.table.getSelectedRows()[0].getData();
+	showAccountLedger(pdata);
 }
 
 AccountsTable.onSaveInstanceState = function() {
@@ -92,7 +92,7 @@ AccountsTable.init = function() {
 				title: "Account Balance",
 				field: "accountBalance",
 				headerSort: true,
-				hozAlign:"right",
+				hozAlign: "right",
 				formatter: function(cell, formatterParams, onRendered) {
 					if (cell.getValue() > 0)
 						return Math.abs(cell.getValue()) + " (Dr)";
@@ -165,6 +165,9 @@ AccountsTable.getActionField = function(cell, formatterParams, onRendered) {
 };
 AccountsTable.refresh = function(callback) {
 	AccountsTable.showShortcutBanner();
+	this.showShortcutBanner({
+		"Alt + L": "Account Legder"
+	});
 	this.sendJSON("../functions.php?action=getaccountdetails", {})
 		.then(function(response) {
 			if (response.status) {

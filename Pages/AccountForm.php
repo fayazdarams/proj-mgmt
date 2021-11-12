@@ -261,8 +261,8 @@ AccountForm.onS = function() {
 }
 
 AccountForm.onL = function() {
-		showAccountLedger( this.selectedAutocompleteData);
-	}
+	showAccountLedger(this.selectedAutocompleteData);
+}
 AccountForm.init = function() {
 	this.tabRef = SideBar.account;
 
@@ -300,11 +300,11 @@ AccountForm.init = function() {
 
 
 AccountForm.newAccount = function() {
-	this.selectedAutocompleteData=null;
+	this.selectedAutocompleteData = null;
 	this.group.value = 6;
 	this.openingBalanceCrDr.setAttribute("disabled", "true");
 	this.openingBalanceCrDr.value = 2;
-    this.group._enable();
+	this.group._enable();
 	//if (AccountForm.group.hasAttribute("disabled"))
 	//	AccountForm.group.removeAttribute("disabled");
 
@@ -317,20 +317,19 @@ AccountForm.newAccount = function() {
 	this.setTitle("Add New Account");
 	this.save.innerHTML = "Save";
 	this.focus();
-	//eventStack.addKeyConfigurationMethod(this, "new account");
-	//"Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+S : New Sale # Alt+R: New Receipt"
 	this.showShortcutBanner({
-		"Alt + S": "Save"
-	});
+		"Alt + S": "Save",
+		"Alt + L": "Account Legder",
+	}, "New Account");
 	this.previousFields = this.getDataFieldsAsObject();
 }
 
 AccountForm.editAccount = function(obj) {
 	this.clear();
 	this.showShortcutBanner({
-		"Alt + S": "Update"
-	});
-
+		"Alt + S": "Update",
+		"Alt + L": "Account Legder",
+	}, "New Account");
 	if (!(obj instanceof Object)) {
 		this.sendJSON("../functions.php?action=getaccountdetails&id=" + obj, {})
 			.then(function(response) {
@@ -349,11 +348,11 @@ AccountForm.editAccount = function(obj) {
 			});
 		return;
 	}
-	this.selectedAutocompleteData=obj;   // Chk
+	this.selectedAutocompleteData = obj; // Chk
 	AccountForm.openingBalanceCrDr._disable();
 	AccountForm.group._disable();
 	AccountForm.openingBalance.value = "";
-	
+
 	this.populateWith(obj);
 	this.adjustCrDr(obj);
 	this.previousFields = this.getDataFieldsAsObject();
