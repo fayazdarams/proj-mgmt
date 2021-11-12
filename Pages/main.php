@@ -261,7 +261,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			cursor: default;
 		}
 		.global-message-box {
+			right: 1px;
+			top:2px;
+			cursor: default;
+			position: fixed;
+			box-shadow: -1px 1px 5px #404040;
+			border-left: 4px solid #4992ff;
+			border-top: 1px solid #ddf4fb;
+			border-right: 1px solid #ddf4fb;
+			border-bottom: 1px solid #9696fe;
 			
+			margin-top:0px!important;
+			max-width:400px;
+			border-radius:4px;
 		}
 
 	.global-title {

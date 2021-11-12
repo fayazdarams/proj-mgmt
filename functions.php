@@ -7,7 +7,7 @@ $response = [
 ];
 if (isset($_REQUEST["action"])) {
 	$action = $_REQUEST["action"];
-	//sleep(2);
+	//sleep(1);
 	$action = $_REQUEST["action"];
 
 
@@ -226,11 +226,11 @@ if (isset($_REQUEST["action"])) {
 			$sundry = json_decode($_POST['sundry']);
 			$master->dateTimestamp = date("Y-m-d H:i:s");
 			$isSale = ($action == "savesale");
-			$response = $isSale ? getNewSaleNumber($u) : getNewPurchaseNumber($u);
-			if (!$response["status"])
-				echo  json_encode($response);
+			$res = $isSale ? getNewSaleNumber($u) : getNewPurchaseNumber($u);
+			if (!$res["status"])
+				echo  json_encode($res);
 			else {
-				$master->id = $response["vchrNo"];
+				$master->id = $res["vchrNo"];
 				($isSale ? saveSale($u, $master, $details, $sundry) : savePurchase($u, $master, $details, $sundry));
 			}
 

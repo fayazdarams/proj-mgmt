@@ -753,9 +753,9 @@
 					hozAlign: "right",
 					editor: "number",   //Editors.input,
 					formatter: clearNotFilledFormatter,
-				//	validator: [{
-				//		type: validate
-				//	}],
+					validator: [{
+						type: validate
+					}],
 					cellEdited: function(cell) {
 						
 						var rowData = cell.getRow().getData();
@@ -1170,12 +1170,7 @@
 				headerSort: false,
    			 },
             height:"auto",
-			rowFormatter: function(row) {
-				var rowData = row.getData();
-				//row.getElement().style.backgroundColor = "#e6e6e6";
-
-
-			},
+			
 			columns: [{
 					title: "Desc",
 					field: "description"
@@ -1186,10 +1181,10 @@
 					field: "newAmount",
 					//width: 95,
 					hozAlign: "right",
-					formatter: function(cell, formatterParams, onRendered) {
+				 /*	formatter: function(cell, formatterParams, onRendered) {
 						cell.getElement().style.fontWeight = "bold";
 						return NumberFormat(cell.getValue());
-					}
+					} */
 				},
 
 				{
@@ -1197,14 +1192,14 @@
 					field: "oldAmount",
 				//	width: 95,
 					hozAlign: "right",
-					formatter: function(cell, formatterParams, onRendered) {
-						cell.getElement().style.fontWeight = "bold";
+				 /*	formatter: function(cell, formatterParams, onRendered) {
+						//cell.getElement().style.fontWeight = "bold";
 						if (cell.getValue() === "")
 							return "";
 						else
 							return NumberFormat(cell.getValue());
 
-					}
+					} */
 				},
 
 				{
@@ -1212,14 +1207,14 @@
 					field: "variation",
 					//width: 95,
 					hozAlign: "right",
-					formatter: function(cell, formatterParams, onRendered) {
+				/*	formatter: function(cell, formatterParams, onRendered) {
 
-						cell.getElement().style.fontStyle = "italic";
+					//	cell.getElement().style.fontStyle = "italic";
 						if (cell.getValue() === "")
 							return "";
 						else
 							return NumberFormat(cell.getValue());
-					}
+					} */
 
 				}
 			]
@@ -1264,6 +1259,8 @@
 	%FormName%.saveSale = function(callback, buttonText) {
 		if (this.LOCKED)
 			return;
+			if(this.table.getInvalidCells().length>0)
+				return;				  
 		var partyData = this.account.selectedAutocompleteData;
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
@@ -1276,6 +1273,7 @@
 			this.showError("Weired Discount!! Please correct discounts and then save!");
 			return;
 		}
+
 		var data = this.infoTable.getData();
 		var master = {
 			id: %FormName%.invoice.value,
@@ -1337,13 +1335,14 @@
 				if (response.status) {
 					%FormName%.showSuccess(response.message);
 					//%FormName%.invoice.value = response.vno;
-			ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
-				if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
-					%FormName%.onP(buttonText);
-					%FormName%.new();
-					if (callback)
-						callback();  
-				});
+					
+					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
+						if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
+							%FormName%.onP(buttonText);
+							%FormName%.new();
+							if (callback)
+								callback();  
+						});
 
 					/*
 					if (%IsSaleForm% && confirm("Print voucher?")) 
