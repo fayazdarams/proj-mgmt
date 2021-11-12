@@ -240,6 +240,26 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		width: 100%;
 	}
 
+		.shortcut-banner,
+		.expiration-banner {
+			box-shadow: -1px 0px 3px #5050A0;
+			display: inline-block;
+			color: #1d0404;
+			border-left: 4px solid #4992ff;
+			border-right: 4px solid #4992ff;
+			/* 4px solid #ff7349; */
+			border-top: 1px solid #ddf4fb;
+			border-bottom: 1px solid #9696fe;
+			background-color: #c7ddf0;
+			/*#fffca7; */
+			padding: 3px 10px 3px 3px;
+			position: absolute;
+			bottom: 1px;
+			left: 2px;
+			right:0px;
+			font-size: 0.9em;
+			cursor: default;
+		}
 
 	.global-title {
 		background-image: linear-gradient(#ffffff, #f0f1ff);
@@ -981,11 +1001,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	?>
 
 
-
-	<span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})"
-		class=" fa expand-arrows-alt fa-awtext-center  text-primary"
-		style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
-
+   <!--    Full Screen
+	<span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class=" fa expand-arrows-alt fa-awtext-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
+    -->
 
 	<div class="mobileHeader">
 		<div class="menu" onclick="toggleSidebar()" style=""><i class="fas fa-bars fa-fw"></i></div>

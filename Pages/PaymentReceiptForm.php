@@ -411,6 +411,9 @@ return true;
 						]
 
 					},
+					cellEnterKeyFired:function(cell){
+						cell.navigate(cell,1);
+					},
 					formatter: function(cell, formatterParams, onRendered) {
 						//  console.log("Invoked",formatterParams);
 						if (!cell.getRow().getData().filled)

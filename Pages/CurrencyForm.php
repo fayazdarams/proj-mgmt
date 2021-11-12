@@ -165,10 +165,18 @@
 <script>
 	var CurrencyForm = new DataForm("cashForm");
 	CurrencyForm.show = function(amount) {
+		if(eventStack.isLocked())
+	   return;
+		if($(".modal-backdrop").length>0 && $(".modal.show").length==0)
+		    $(".modal-backdrop").remove();
+	
 		this.clear();
 		if (amount)
 			this.setAmountToPay(amount);
-		$(this.getRoot()).modal("show");
+			$(this.getRoot()).modal({
+ 		   backdrop: 'static',
+ 		   keyboard: false
+		});
 	}
 	CurrencyForm.hide = function() {
 		$(this.getRoot()).modal("hide");
@@ -189,7 +197,17 @@
 		this.balanceContainer.innerHTML = "Balance :";
 		this.changeAmountContainer.innerHTML = "Change Amount :";
 	}
+
 	CurrencyForm.init = function() {
+		this.escCallback=function(){
+		if(eventStack)
+			eventStack.unlock();
+		};
+		$(this.getRoot()).on('hidden.bs.modal',this.escCallback);
+		$(this.getRoot()).on('shown.bs.modal',function(){
+		//ConfirmForm.cancel.focus();	
+		});
+
 		var _this = this;
 		this.submit.onclick = function() {
 			if (typeof _this.submitCallback === "function")
