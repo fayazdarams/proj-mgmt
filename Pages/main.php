@@ -263,6 +263,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			display: inline-block;
 			color: #1d0404;
 			border-left: 4px solid #4992ff;
+			border-right: 4px solid #4992ff;
 			/* 4px solid #ff7349; */
 			border-top: 1px solid #ddf4fb;
 			border-bottom: 1px solid #9696fe;
@@ -1465,8 +1466,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		EventStack.prototype.getKeyConfiguarationOf = function(name) {
 			name = name.toLowerCase().trim();
 			var res = null;
-			if (SettingsForm.DATA && Array.isArray(SettingsForm.DATA.keyConfiguration)) {
-				var keys = SettingsForm.DATA.keyConfiguration;
+			if (SettingsForm.DATA && Array.isArray(SettingsForm.DATA.keyConfiguration.data)) {
+				var keys = SettingsForm.DATA.keyConfiguration.data;
 				for (var i = 0; i < keys.length; i++) {
 					if (keys[i].functionality.toLowerCase().indexOf(name) >= 0) {
 						res = keys[i];
