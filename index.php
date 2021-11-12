@@ -299,10 +299,10 @@ $u->clearCookies();
 						<input type="hidden" data-id="pn" data-field="pn" value="">
 						<input type="hidden" data-id="usernameEnc" data-field="usernameEnc" value="">
 						<div class="row mb-4">
-							<div class="col-8">
+							<div class="col">
 								<div data-id="messageBox"></div>
 							</div>
-							<div class="col-4">
+							<div class="col-2">
 								<button data-focus=" " style="float:right;" data-id="next" class="btn btn-primary mr-2">Next</button>
 							</div>
 						</div>

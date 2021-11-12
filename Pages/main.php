@@ -99,17 +99,18 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 	<script src="https://apis.google.com/js/platform.js" async defer></script>
 
- 
 
-<!--
+
+	<!--
   <script type="text/javascript" src="tabulator.js?a=<?= time() ?>"></script>
      
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/4.9.3/css/semantic-ui/tabulator_semantic-ui.min.css" />
 
 -->
 	<script type="text/javascript" src="tabulator5.0.js?a=<?= time() ?>"></script>
-     
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/5.0.7/css/tabulator_semanticui.min.css" />
+
+	<link rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/5.0.7/css/tabulator_semanticui.min.css" />
 
 
 	<!-- Bootstrap CSS -->
@@ -123,465 +124,482 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+		integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+		crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<!--
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
 
-  <link rel="stylesheet" href="style.css?a=<?=time(); ?>">
+	<link rel="stylesheet" href="style.css?a=<?=time(); ?>">
 
 
 
 	<style type="text/css">
-		@media print {
-			body * {}
+	@media print {
+		body * {}
 
-			#mainWrapper,
-			#hiddenContainer {
-				display: none;
-			}
-			.modal, .modal *, .modal-backdrop {
-				display:none;
-			}
-
-			#section-to-print,
-			#section-to-print * {}
-
-			#section-to-print {
-				position: absolute;
-				left: 0;
-				top: 0;
-			}
-
-			.tabulator-edit-select-list {
-				/* hide tabulator item list */
-				display: none;
-			}
+		#mainWrapper,
+		#hiddenContainer {
+			display: none;
 		}
 
-		::-webkit-scrollbar {
-			width: 16px;
-			height: 16px;
+		.modal,
+		.modal *,
+		.modal-backdrop {
+			display: none;
 		}
 
-		::-webkit-scrollbar-track {
-			width: 6px;
-			background: rgba(200, 200, 200, 0.5);
-			border-left: 1px solid rgba(0, 0, 100, 0.1);
-		}
+		#section-to-print,
+		#section-to-print * {}
 
-		::-webkit-scrollbar-thumb {
-			/*	background-color: rgba(80, 80, 150, 0.4);*/
-			background: #d0d0f0;
-			background-image: linear-gradient(to right, #e0e0ff, #c0c0ff);
-			border: 1px solid rgba(0, 0, 100, 0.1);
-			border-width: 1px 0px 1px 1px;
-			border-radius: 3px 0px 0px 3px;
-		}
-
-		html {
-			height: 100%;
-		}
-
-		body {
-			min-height: 100%;
-			height: 100%;
-			flex-flow: column;
-			display: flex;
-		}
-			.form-border {
-				border-color:#766dff;
-			}
-		.strip .tag {
-			cursor: default;
-			position: relative;
-			z-index: 2;
-			margin-bottom: -2px;
-			display: inline-block;
-			border-bottom: 3px solid #007bff;
-			/*font-weight: bold; */
-
-			font-size: 1.2em;
-		}
-
-		.strip>.tag:hover {
-			border-bottom: 3px solid #5bBf00;
-			transition: all 0.8s;
-		}
-
-		.strip .content {
-			border-top: 1px solid #1da8bf;
-			color: #606060;
-		}
-
-		[id='mainContainer']>div {
-			/* MAIN CONTAINER */
-			position: relative;
-		}
-
-		[draggable='true'] {
-			cursor: move !important;
-		}
-
-		.progress {
-			height: 5px;
-			border-radius: 0px;
+		#section-to-print {
 			position: absolute;
-			left: 0px;
-			top: 0px;
-			width: 100%;
+			left: 0;
+			top: 0;
 		}
 
-
-		.global-title {
-			background-image: linear-gradient(#ffffff, #f0f1ff);
-			padding: 5px 2px;
-			border-radius: 5px 5px 0px 0px;
-			display: flex;
-			flex-direction: row;
-			align-items: flex-start;
-			cursor: default;
-			box-shadow: 0px 1px 5px rgba(0, 0, 255, 0.2);
+		.tabulator-edit-select-list {
+			/* hide tabulator item list */
+			display: none;
 		}
+	}
 
-		.balance-banner {
-			box-shadow: -1px 1px 2px #A0A0A0;
-			display: flex;
-			max-width: 320px;
-			color: #101d7a;
-			border-left: 4px solid #8080FF;
-			background-color: #d0d0ff;
-			padding: 3px;
-			font-size: 0.9em;
-			align-items: center;
+	::-webkit-scrollbar {
+		width: 16px;
+		height: 16px;
+	}
 
-		}
+	::-webkit-scrollbar-track {
+		width: 6px;
+		background: rgba(200, 200, 200, 0.5);
+		border-left: 1px solid rgba(0, 0, 100, 0.1);
+	}
 
-		.shortcut-banner,
-		.expiration-banner {
-			box-shadow: -1px 0px 3px #5050A0;
-			display: inline-block;
-			color: #1d0404;
-			border-left: 4px solid #4992ff;
-			border-right: 4px solid #4992ff;
-			/* 4px solid #ff7349; */
-			border-top: 1px solid #ddf4fb;
-			border-bottom: 1px solid #9696fe;
-			background-color: #c7ddf0;
-			/*#fffca7; */
-			padding: 3px 10px 3px 3px;
-			position: absolute;
-			bottom: 2px;
-			left: 5px;
-			font-size: 0.9em;
-			cursor: default;
-		}
+	::-webkit-scrollbar-thumb {
+		/*	background-color: rgba(80, 80, 150, 0.4);*/
+		background: #d0d0f0;
+		background-image: linear-gradient(to right, #e0e0ff, #c0c0ff);
+		border: 1px solid rgba(0, 0, 100, 0.1);
+		border-width: 1px 0px 1px 1px;
+		border-radius: 3px 0px 0px 3px;
+	}
 
-		.expiration-banner {
-			/*top:1px;
+	html {
+		height: 100%;
+	}
+
+	body {
+		min-height: 100%;
+		height: 100%;
+		flex-flow: column;
+		display: flex;
+	}
+
+	.form-border {
+		border-color: #766dff;
+	}
+
+	.strip .tag {
+		cursor: default;
+		position: relative;
+		z-index: 2;
+		margin-bottom: -2px;
+		display: inline-block;
+		border-bottom: 3px solid #007bff;
+		/*font-weight: bold; */
+
+		font-size: 1.2em;
+	}
+
+	.strip>.tag:hover {
+		border-bottom: 3px solid #5bBf00;
+		transition: all 0.8s;
+	}
+
+	.strip .content {
+		border-top: 1px solid #1da8bf;
+		color: #606060;
+	}
+
+	[id='mainContainer']>div {
+		/* MAIN CONTAINER */
+		position: relative;
+	}
+
+	[draggable='true'] {
+		cursor: move !important;
+	}
+
+	.progress {
+		height: 5px;
+		border-radius: 0px;
+		position: absolute;
+		left: 0px;
+		top: 0px;
+		width: 100%;
+	}
+
+
+	.global-title {
+		background-image: linear-gradient(#ffffff, #f0f1ff);
+		padding: 5px 2px;
+		border-radius: 5px 5px 0px 0px;
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		cursor: default;
+		box-shadow: 0px 1px 5px rgba(0, 0, 255, 0.2);
+	}
+
+	.balance-banner {
+		box-shadow: -1px 1px 2px #A0A0A0;
+		display: flex;
+		max-width: 320px;
+		color: #101d7a;
+		border-left: 4px solid #8080FF;
+		background-color: #d0d0ff;
+		padding: 3px;
+		font-size: 0.9em;
+		align-items: center;
+
+	}
+
+	.shortcut-banner,
+	.expiration-banner {
+		box-shadow: -1px 0px 3px #5050A0;
+		display: inline-block;
+		color: #1d0404;
+		border-left: 4px solid #4992ff;
+		border-right: 4px solid #4992ff;
+		/* 4px solid #ff7349; */
+		border-top: 1px solid #ddf4fb;
+		border-bottom: 1px solid #9696fe;
+		background-color: #c7ddf0;
+		/*#fffca7; */
+		padding: 3px 10px 3px 3px;
+		position: absolute;
+		bottom: 2px;
+		left: 5px;
+		font-size: 0.9em;
+		cursor: default;
+	}
+
+	.expiration-banner {
+		/*top:1px;
   bottom:auto; 
   position:relative;  */
-			position: fixed;
-			width: 100%;
-			z-index: 9999;
-			left: 0px;
-			top: 0px;
-			bottom: auto;
-			background-color: rgba(219, 65, 65, 0.9);
-			color: #FFFFFF;
+		position: fixed;
+		width: 100%;
+		z-index: 9999;
+		left: 0px;
+		top: 0px;
+		bottom: auto;
+		background-color: rgba(219, 65, 65, 0.9);
+		color: #FFFFFF;
+	}
+
+	.pipe {
+		color: #fb3a00;
+	}
+
+	.input-group-prepend,
+	.input-group-text {
+		background-image: linear-gradient(#d2d5fc, #97a0fd) !important;
+		background-color: #D0D0FF;
+		cursor: default;
+	}
+
+	.input-group-text {
+		color: #1010A0;
+	}
+
+	.dropdown-item {
+		color: #346aa1;
+	}
+
+	#sidebar {
+		max-width: 160px;
+		min-width: 160px;
+		background: #3d40a9;
+	}
+
+	#sidebar ul li a {
+		font-size: 1em;
+	}
+
+
+	.tabulator {
+		border: 1px solid rgba(34, 36, 78, 0.6);
+		box-shadow: 0px 0px 1px black;
+		overflow: hidden;
+		font-size: 0.9em;
+	}
+
+	.tabulator .tabulator-tableHolder,
+	.tabulator .tabulator-tableholder {
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+
+	.tabulator .tabulator-tableHolder .tabulator-placeholder span {
+		color: #A0A0FF;
+	}
+
+
+	.tabulator-row {
+		border-bottom: 1px solid rgba(34, 36, 38, .3);
+
+	}
+
+	.tabulator-row .tabulator-cell {
+		border-right: 1px solid rgba(34, 36, 38, .3);
+		padding: 3px 4px;
+		/* padding: 8px 4px; */
+	}
+
+	.tabulator-edit-select-list-item.active {
+		/* Tabulator active Item list*/
+		background-image: linear-gradient(#6d93fa, #5858e7) !important;
+	}
+
+	.tabulator-edit-select-list-item:hover {
+		background-color: white !important;
+		color: black !important;
+		font-weight: 500;
+	}
+
+	.tabulator-edit-select-list {
+		border: 1px solid rgba(34, 36, 38, .5);
+		box-shadow: 0px 0px 2px black;
+		position: fixed;
+		/* this property prevents the autocomplete list from disappearing */
+	}
+
+
+	.tabulator .tabulator-header {
+		background: #d0d0f0;
+		background-image: linear-gradient(#e2e2fc, #c8c8ff);
+		font-weight: 500;
+		/* Tabulator header   */
+	}
+
+
+	.tabulator .tabulator-header .tabulator-col {
+		background: #d0d0f0;
+		background-image: linear-gradient(#e2e2fc, #c8c8ff);
+		/* Tabulator header col  */
+	}
+
+	.tabulator .tabulator-header .tabulator-col .tabulator-col-content {
+		padding: .72857em .77571em;
+	}
+
+	.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
+		color: #0404a0;
+	}
+
+	.tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title {
+		padding-right: 5px;
+		color: #0404a0;
+	}
+
+	.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
+		border-bottom-color: #218832;
+
+	}
+
+	.tabulator .tabulator-footer {
+		background: #e0e0f0;
+	}
+
+	.tabulator .tabulator-footer .tabulator-calcs-holder .tabulator-row {
+		background: #e0e0f0 !important;
+		margin: 0px;
+	}
+
+	.tabulator-footer .tabulator-paginator .tabulator-page {
+		background-color: #a0a0f0 !;
+	}
+
+	.tabulator .tabulator-loader {
+		background-color: rgba(255, 255, 2555, .7);
+	}
+
+	.tabulator .tabulator-loader .tabulator-loader-msg.tabulator-loading {
+		border: 1px solid #D0D0FF;
+	}
+
+	.tabulator-row .tabulator-cell.tabulator-editing input[type='search'] {}
+
+	.tabulator-row.tabulator-selected {
+		background-image: linear-gradient(#CdC3ff, #A8A8FF) !important;
+	}
+
+	.tabulator-row.tabulator-selectable:not(.tabulator-selected):hover {
+		background-color: #FFFFFF !important;
+		color: black;
+		font-weight: 500;
+	}
+
+	.tabulator-row.tabulator-selected:hover {
+		background-image: linear-gradient(#CdC3ff, #A8A8FF) !important;
+	}
+
+	.tabulator .tabulator-cell.tabulator-editing input {
+		/* Tabulator editor cell */
+		background: #DEDEFF;
+		border: 0px solid black !important;
+	}
+
+	.tabulator-row .tabulator-cell .tabulator-data-tree-branch {
+		display: inline-block;
+		vertical-align: middle;
+		height: 9px;
+		width: 12px;
+		margin-top: -9px;
+		margin-right: 5px;
+		border-bottom-left-radius: 1px;
+		border-left: 2px solid #8397a7;
+		border-bottom: 2px solid #8397a7;
+	}
+
+	[data-id='infoTableContainer'] .tabulator-row .tabulator-cell {
+		/*height: 20px;*/
+		padding: 1px 3px;
+		font-size: 0.95em;
+	}
+
+	[data-id='infoTableContainer'] .tabulator-col {
+		margin: 0px 0;
+		padding-top: 0px;
+		height: 35px;
+		font-size: 0.95em;
+	}
+
+	fieldset {
+		border: 1px solid #a0a0F0;
+		border-radius: 5px;
+		/*background-color: #f9f9FF;  */
+	}
+
+	fieldset input {
+		border: 1px solid #a0a0F0;
+		border-radius: 5px;
+		background-color: #f0f0FF;
+	}
+
+
+
+	.strike div {
+		text-decoration: line-through;
+	}
+
+	/*  AUTOCOMPLETE START */
+	.autocomplete {
+		position: relative;
+		display: inline-block;
+	}
+
+	.autocomplete-items {
+		/*  Set Parent node's position to relative */
+		position: absolute;
+		border: 1px solid #d4d4d4;
+		border-bottom: none;
+		border-top: none;
+		z-index: 99;
+		width: inherit;
+		/*position the autocomplete items to be the same width as the container:*/
+		left: 0;
+		right: 0;
+		box-shadow: 0px 1px 4px black;
+	}
+
+	.autocomplete-items div {
+		padding: 5px;
+		cursor: pointer;
+		background-color: #fff;
+		border-bottom: 1px solid #d4d4d4;
+	}
+
+	/*when hovering an item:*/
+	.autocomplete-items div:hover {
+		background-color: #e9e9e9;
+	}
+
+	/*when navigating through the items using the arrow keys:*/
+	.autocomplete-items .active {
+		/*background-color: DodgerBlue !important; */
+		background-image: linear-gradient(#6d93fa, #5858e7) !important;
+		color: #ffffff;
+	}
+
+	/*  AUTOCOMPLETE END */
+
+	.bounce {
+		height: 50px;
+		overflow: hidden;
+		position: relative;
+		background: #c4def1fc;
+		color: #333;
+	}
+
+	.bounce p {
+		font-size: 2.2em;
+		color: #36acff;
+		font-weight: 800;
+		-moz-transform: translateX(50%);
+		-webkit-transform: translateX(50%);
+		transform: translateX(50%);
+		-moz-animation: bouncing-text 5s linear infinite alternate;
+		-webkit-animation: bouncing-text 5s linear infinite alternate;
+		animation: bouncing-text 10s linear infinite alternate;
+	}
+
+	@-moz-keyframes bouncing-text {
+		0% {
+			-moz-transform: translateX(50%);
 		}
 
-		.pipe {
-			color: #fb3a00;
+		100% {
+			-moz-transform: translateX(-50%);
+		}
+	}
+
+	@-webkit-keyframes bouncing-text {
+		0% {
+			-webkit-transform: translateX(50%);
 		}
 
-		.input-group-prepend,
-		.input-group-text {
-			background-image: linear-gradient(#d2d5fc, #97a0fd)!important;
-			background-color: #D0D0FF;
-			cursor:default;
+		100% {
+			-webkit-transform: translateX(-50%);
 		}
+	}
 
-		.input-group-text {
-			color: #1010A0;
-		}
-
-		.dropdown-item {
-			color: #346aa1;
-		}
-
-		#sidebar {
-			max-width: 160px;
-			min-width: 160px;
-			background: #3d40a9;
-		}
-
-		#sidebar ul li a {
-			font-size: 1em;
-		}
-
-
-		.tabulator {
-			border: 1px solid rgba(34, 36, 78, 0.6);
-			box-shadow: 0px 0px 1px black;
-			overflow: hidden;
-			font-size: 0.9em;
-		}
-
-		.tabulator .tabulator-tableHolder,.tabulator .tabulator-tableholder {
-			overflow-x: hidden;
-			overflow-y: auto;
-		}
-
-		.tabulator .tabulator-tableHolder .tabulator-placeholder span {
-			color: #A0A0FF;
-		}
-
-
-		.tabulator-row {
-			border-bottom: 1px solid rgba(34, 36, 38, .3);
-		
-		}
-
-		.tabulator-row .tabulator-cell {
-			border-right: 1px solid rgba(34, 36, 38, .3);
-			padding: 3px 4px;
-			/* padding: 8px 4px; */
-		}
-		.tabulator-edit-select-list-item.active {   /* Tabulator active Item list*/
-			background-image: linear-gradient(#6d93fa, #5858e7)!important;
-		}
-		.tabulator-edit-select-list-item:hover {
-			background-color: white!important;
-			color:black!important;
-			font-weight:500;
-		}
-		.tabulator-edit-select-list {
-			border: 1px solid rgba(34, 36, 38, .5);
-			box-shadow: 0px 0px 2px black;
-			position: fixed;
-			/* this property prevents the autocomplete list from disappearing */
-		}
-
-
-		.tabulator .tabulator-header {
-			background: #d0d0f0;
-			background-image: linear-gradient(#e2e2fc, #c8c8ff);
-			font-weight: 500;
-			/* Tabulator header   */
-		}
-
-
-		.tabulator .tabulator-header .tabulator-col {
-			background: #d0d0f0;
-			background-image: linear-gradient(#e2e2fc, #c8c8ff);
-			/* Tabulator header col  */
-		}
-
-		.tabulator .tabulator-header .tabulator-col .tabulator-col-content {
-			padding: .72857em .77571em;
-		}
-
-		.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
-			color: #0404a0;
-		}
-
-		.tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title {
-			padding-right: 5px;
-			color: #0404a0;
-		}
-
-		.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
-			border-bottom-color: #218832;
-
-		}
-
-		.tabulator .tabulator-footer {
-			background: #e0e0f0;
-		}
-		.tabulator .tabulator-footer .tabulator-calcs-holder .tabulator-row {
-			background: #e0e0f0!important;
-			margin:0px;
-		}
-
-		.tabulator-footer .tabulator-paginator .tabulator-page {
-			background-color: #a0a0f0 !;
-		}
-
-		.tabulator .tabulator-loader {
-			background-color: rgba(255, 255, 2555, .7);
-		}
-
-		.tabulator .tabulator-loader .tabulator-loader-msg.tabulator-loading {
-			border: 1px solid #D0D0FF;
-		}
-
-		.tabulator-row .tabulator-cell.tabulator-editing input[type='search'] {}
-
-		.tabulator-row.tabulator-selected {
-			background-image:linear-gradient(#CdC3ff, #A8A8FF)!important;
-		}
-		.tabulator-row.tabulator-selectable:not(.tabulator-selected):hover {
-			background-color:#FFFFFF!important; 
-			color:black;
-			font-weight:500;
-		}
-		.tabulator-row.tabulator-selected:hover {
-			background-image:linear-gradient(#CdC3ff, #A8A8FF)!important;
-		}
-
-		.tabulator .tabulator-cell.tabulator-editing  input{    /* Tabulator editor cell */
-			background: #DEDEFF;
-			border: 0px solid black!important;
-		}
-		.tabulator-row .tabulator-cell .tabulator-data-tree-branch {
-			display: inline-block;
-			vertical-align: middle;
-			height: 9px;
-			width: 12px;
-			margin-top: -9px;
-			margin-right: 5px;
-			border-bottom-left-radius: 1px;
-			border-left: 2px solid #8397a7;
-			border-bottom: 2px solid #8397a7;
-		}
-
-		[data-id='infoTableContainer'] .tabulator-row .tabulator-cell {
-			/*height: 20px;*/
-			padding: 1px 3px;
-			font-size: 0.95em;
-		}
-
-		[data-id='infoTableContainer'] .tabulator-col {
-			margin: 0px 0;
-			padding-top: 0px;
-			height: 35px;
-			font-size: 0.95em;
-		}
-
-		fieldset {
-			border: 1px solid #a0a0F0;
-			border-radius: 5px;
-			/*background-color: #f9f9FF;  */
-		}
-
-		fieldset input {
-			border: 1px solid #a0a0F0;
-			border-radius: 5px;
-			background-color: #f0f0FF;
-		}
-
-
-
-		.strike div {
-			text-decoration: line-through;
-		}
-
-		/*  AUTOCOMPLETE START */
-		.autocomplete {
-			position: relative;
-			display: inline-block;
-		}
-
-		.autocomplete-items {
-			/*  Set Parent node's position to relative */
-			position: absolute;
-			border: 1px solid #d4d4d4;
-			border-bottom: none;
-			border-top: none;
-			z-index: 99;
-			width: inherit;
-			/*position the autocomplete items to be the same width as the container:*/
-			left: 0;
-			right: 0;
-			box-shadow:0px 1px 4px black;
-		}
-
-		.autocomplete-items div {
-			padding: 5px;
-			cursor: pointer;
-			background-color: #fff;
-			border-bottom: 1px solid #d4d4d4;
-		}
-
-		/*when hovering an item:*/
-		.autocomplete-items div:hover {
-			background-color: #e9e9e9;
-		}
-
-		/*when navigating through the items using the arrow keys:*/
-		.autocomplete-items .active {
-			/*background-color: DodgerBlue !important; */
-			background-image: linear-gradient(#6d93fa, #5858e7)!important;
-			color: #ffffff;
-		}
-
-		/*  AUTOCOMPLETE END */
-
-		.bounce {
-			height: 50px;
-			overflow: hidden;
-			position: relative;
-			background: #c4def1fc;
-			color: #333;
-		}
-
-		.bounce p {
-			font-size: 2.2em;
-			color: #36acff;
-			font-weight: 800;
+	@keyframes bouncing-text {
+		0% {
 			-moz-transform: translateX(50%);
 			-webkit-transform: translateX(50%);
-			transform: translateX(50%);
-			-moz-animation: bouncing-text 5s linear infinite alternate;
-			-webkit-animation: bouncing-text 5s linear infinite alternate;
-			animation: bouncing-text 10s linear infinite alternate;
+			transform: translateX(100%);
+			text-shadow: 0px 0px 1px white, -7px 3px 5px black;
+
 		}
 
-		@-moz-keyframes bouncing-text {
-			0% {
-				-moz-transform: translateX(50%);
-			}
+		50% {}
 
-			100% {
-				-moz-transform: translateX(-50%);
-			}
+		100% {
+			-moz-transform: translateX(-50%);
+			-webkit-transform: translateX(-50%);
+			transform: translateX(-100%);
+			text-shadow: 0px 0px 1px white, 7px 3px 5px black;
+
 		}
-
-		@-webkit-keyframes bouncing-text {
-			0% {
-				-webkit-transform: translateX(50%);
-			}
-
-			100% {
-				-webkit-transform: translateX(-50%);
-			}
-		}
-
-		@keyframes bouncing-text {
-			0% {
-				-moz-transform: translateX(50%);
-				-webkit-transform: translateX(50%);
-				transform: translateX(100%);
-				text-shadow: 0px 0px 1px white, -7px 3px 5px black;
-
-			}
-
-			50% {}
-
-			100% {
-				-moz-transform: translateX(-50%);
-				-webkit-transform: translateX(-50%);
-				transform: translateX(-100%);
-				text-shadow: 0px 0px 1px white, 7px 3px 5px black;
-
-			}
-		}
+	}
 
 
-		li[disabled] {
-			color: yellow;
-		}
+	li[disabled] {
+		color: yellow;
+	}
 	</style>
 
 	<title></title>
@@ -593,7 +611,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<div class="expiration-banner mr-3" style="display:<?= $expiryDays > 0 ? "none;" : "block;"; ?>">
 		<i class="fa fw fa-exclamation-triangle"></i> Licence expired
 		<div class="close ml-4">
-			<span id='close' onclick="$(this.parentNode.parentNode).animate({marginTop:-40},500,function(){this.remove()})"><i class="fas fa-times-circle fa-fw"></i></span>
+			<span id='close'
+				onclick="$(this.parentNode.parentNode).animate({marginTop:-40},500,function(){this.remove()})"><i
+					class="fas fa-times-circle fa-fw"></i></span>
 		</div>
 	</div>
 
@@ -604,353 +624,355 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	?>
 
 	<script>
-		var OPTIONS = {};
-		Array.prototype.insert = function(index, item) {
-			this.splice(index, 0, item);
-		};
+	var OPTIONS = {};
+	Array.prototype.insert = function(index, item) {
+		this.splice(index, 0, item);
+	};
 
-		Object.getChangedData = function(arr1, arr2) {
-			var res = [];
-			if (Array.isArray(arr1) && Array.isArray(arr2)) {
-				var length = arr1.length;
-				if (arr1.length != arr2.length)
-					return false;
-				for (var i = 0; i < length; i++) {
-					if (!Object.equals(arr1[i], arr2[i])) {
-						res.push(arr1[i]);
-					}
-				}
-			} else
+	Object.getChangedData = function(arr1, arr2) {
+		var res = [];
+		if (Array.isArray(arr1) && Array.isArray(arr2)) {
+			var length = arr1.length;
+			if (arr1.length != arr2.length)
 				return false;
-
-			return res;
-		}
-		Object.arrayEquals = function(arr1, arr2) {
-			var eq = true;
-			if (Array.isArray(arr1) && Array.isArray(arr2)) {
-				var length = arr1.length;
-				if (arr1.length != arr2.length)
-					return false;
-
-				for (var i = 0; i < length; i++) {
-					if (!Object.equals(arr1[i], arr2[i])) {
-						eq = false;
-						break;
-					}
+			for (var i = 0; i < length; i++) {
+				if (!Object.equals(arr1[i], arr2[i])) {
+					res.push(arr1[i]);
 				}
-
-			} else
-				return false;
-			return eq;
-		}
-
-		Object.equals = function(obj1, obj2) {
-			if (typeof obj1 != "object" && typeof obj2 != "object") {
-				if (obj1 == obj2)
-					return true;
-				else
-					return false;
 			}
-			var keys1 = Object.keys(obj1);
-			var keys2 = Object.keys(obj2);
-			if (keys1.length !== keys2.length)
+		} else
+			return false;
+
+		return res;
+	}
+	Object.arrayEquals = function(arr1, arr2) {
+		var eq = true;
+		if (Array.isArray(arr1) && Array.isArray(arr2)) {
+			var length = arr1.length;
+			if (arr1.length != arr2.length)
 				return false;
-			var key;
-			var rval = true;
-			for (var i = 0; i < keys1.length; i++) {
-				key = keys1[i];
-				if (obj1[key] != obj2[key]) {
-					rval = false;
+
+			for (var i = 0; i < length; i++) {
+				if (!Object.equals(arr1[i], arr2[i])) {
+					eq = false;
 					break;
 				}
 			}
-			return rval;
 
+		} else
+			return false;
+		return eq;
+	}
+
+	Object.equals = function(obj1, obj2) {
+		if (typeof obj1 != "object" && typeof obj2 != "object") {
+			if (obj1 == obj2)
+				return true;
+			else
+				return false;
 		}
-
-		Object.clone = function(obj) {
-			return JSON.parse(JSON.stringify(obj));
-		}
-
-
-		document.addEventListener("visibilitychange", event => {
-			if (document.visibilityState == "visible") {
-				console.log("tab is active")
-			} else {
-				console.log("tab is inactive")
+		var keys1 = Object.keys(obj1);
+		var keys2 = Object.keys(obj2);
+		if (keys1.length !== keys2.length)
+			return false;
+		var key;
+		var rval = true;
+		for (var i = 0; i < keys1.length; i++) {
+			key = keys1[i];
+			if (obj1[key] != obj2[key]) {
+				rval = false;
+				break;
 			}
-		})
-		var idleTime = 0;
-		$(document).ready(function() {
-			showDashboard();
-			$("#mainProgress")
-				.fadeOut(700, function() {
-					this.remove();
-				});
-			$("#mainWrapper").animate({
-				marginTop: 0,
-				opacity: 1
-			}, 800);
+		}
+		return rval;
 
-			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
-			$(this).mousemove(function(e) {
-				if (idleTime > 0)
-					showMainScreen();
-				idleTime = 0;
-			});
-			$(this).keydown(function(e) {
-				if (idleTime > 0)
-					showMainScreen();
-				idleTime = 0;
-				//console.log("Keydown");
+	}
 
+	Object.clone = function(obj) {
+		return JSON.parse(JSON.stringify(obj));
+	}
+
+
+	document.addEventListener("visibilitychange", event => {
+		if (document.visibilityState == "visible") {
+			console.log("tab is active")
+		} else {
+			console.log("tab is inactive")
+		}
+	})
+	var idleTime = 0;
+	$(document).ready(function() {
+		showDashboard();
+		$("#mainProgress")
+			.fadeOut(700, function() {
+				this.remove();
 			});
+		$("#mainWrapper").animate({
+			marginTop: 0,
+			opacity: 1
+		}, 800);
+
+		var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
+		$(this).mousemove(function(e) {
+			if (idleTime > 0)
+				showMainScreen();
+			idleTime = 0;
+		});
+		$(this).keydown(function(e) {
+			if (idleTime > 0)
+				showMainScreen();
+			idleTime = 0;
+			//console.log("Keydown");
 
 		});
 
-		function showMainScreen() {
+	});
+
+	function showMainScreen() {
+		$("#mainWrapper").animate({
+			marginTop: 0,
+			opacity: 1
+		}, 800);
+		$("#idle")[0].style.display = "none";
+	}
+
+	function timerIncrement() {
+		idleTime++;
+		if (idleTime > 1) { //  get time blah blah
 			$("#mainWrapper").animate({
-				marginTop: 0,
-				opacity: 1
+				marginTop: "-100%",
+				opacity: 0
 			}, 800);
-			$("#idle")[0].style.display = "none";
+			// console.log("gooodddd  mmooo");
+			$("#idle")[0].style.display = "flex";
+			var greetingsContainer = document.querySelector("#idle p");
+
+			var today = new Date()
+			var curHr = today.getHours()
+			if (curHr < 12)
+				greetingsContainer.innerHTML = 'GOOD MORNING..';
+			else if (curHr < 18)
+				greetingsContainer.innerHTML = 'GOOD AFTERNOON..';
+			else
+				greetingsContainer.innerHTML = 'GOOD EVENING..';
 		}
+	}
 
-		function timerIncrement() {
-			idleTime++;
-			if (idleTime > 1) { //  get time blah blah
-				$("#mainWrapper").animate({
-					marginTop: "-100%",
-					opacity: 0
-				}, 800);
-				// console.log("gooodddd  mmooo");
-				$("#idle")[0].style.display = "flex";
-				var greetingsContainer = document.querySelector("#idle p");
-
-				var today = new Date()
-				var curHr = today.getHours()
-				if (curHr < 12)
-					greetingsContainer.innerHTML = 'GOOD MORNING..';
-				else if (curHr < 18)
-					greetingsContainer.innerHTML = 'GOOD AFTERNOON..';
-				else
-					greetingsContainer.innerHTML = 'GOOD EVENING..';
-			}
-		}
-
-		Tabulator.prototype.saveScroll = function() {
-			this._vs = this.getVerticalScroll();
-			this._rowPosition = 0;
-			if (this.getSelectedRows().length > 0) {
-				var row = this.getSelectedRows()[0];
+	Tabulator.prototype.saveScroll = function() {
+		this._vs = this.getVerticalScroll();
+		this._rowPosition = 0;
+		if (this.getSelectedRows().length > 0) {
+			var row = this.getSelectedRows()[0];
+			this._rowPosition = row.getPosition();
+			if (this._rowPosition < 0 && (row = row.getTreeParent()))
 				this._rowPosition = row.getPosition();
-				if (this._rowPosition < 0 && (row = row.getTreeParent()))
-					this._rowPosition = row.getPosition();
-				// console.log(row.getPosition(true));
-				// this._rowPosition=row.getPosition();
-			}
-
-
-		};
-		Tabulator.prototype.restoreScroll = function() {
-			if (this.getRows().length > this._rowPosition) {
-				this.deselectRow();
-				var row = this.getRows()[this._rowPosition];
-				row.select();
-				row.scrollTo();
-				this.makeSelectedVisible();    // Nad new for tabulator 5 
-				// console.log(row.getElement().getBoundingClientRect());  
-			}
-			//  this.setVerticalScroll(Number(this._vs)); 
-			// this.scrollToSelectedRow();    // ToDo  
-
-		};
-
-		Tabulator.prototype.getVerticalScroll = function() {
-			var rowHolder = this.rowManager.getElement();
-			var scrollTop = rowHolder.scrollTop;
-			return scrollTop;
+			// console.log(row.getPosition(true));
+			// this._rowPosition=row.getPosition();
 		}
-		Tabulator.prototype.setVerticalScroll = function(top) {
-			var rowHolder = this.rowManager.getElement();
-			rowHolder.scrollTop = top;
-		}
-		Tabulator.prototype.focus = function() {
-			this.rowManager.getElement().focus();
-		}
-		Tabulator.prototype.focusOnCell = function(rowNo, colNo) {
 
-			var cell = null;
-			var rows = this.rowManager.getRows("display");
-			if (rowNo < rows.length) {
-				var cols = rows[rowNo].getCells();
-				if (colNo < cols.length)
-					cell = cols[colNo];
-				else
-					console.log("invalid colNo");
-			} else
-				console.log("invalid rowNo");
-			if (cell != null) {
-				var rowManager = this.rowManager;
+
+	};
+	Tabulator.prototype.restoreScroll = function() {
+		if (this.getRows().length > this._rowPosition) {
+			this.deselectRow();
+			var row = this.getRows()[this._rowPosition];
+			row.select();
+			row.scrollTo();
+			this.makeSelectedVisible(); // Nad new for tabulator 5 
+			// console.log(row.getElement().getBoundingClientRect());  
+		}
+		//  this.setVerticalScroll(Number(this._vs)); 
+		// this.scrollToSelectedRow();    // ToDo  
+
+	};
+
+	Tabulator.prototype.getVerticalScroll = function() {
+		var rowHolder = this.rowManager.getElement();
+		var scrollTop = rowHolder.scrollTop;
+		return scrollTop;
+	}
+	Tabulator.prototype.setVerticalScroll = function(top) {
+		var rowHolder = this.rowManager.getElement();
+		rowHolder.scrollTop = top;
+	}
+	Tabulator.prototype.focus = function() {
+		this.rowManager.getElement().focus();
+	}
+	Tabulator.prototype.focusOnCell = function(rowNo, colNo) {
+
+		var cell = null;
+		var rows = this.rowManager.getRows("display");
+		if (rowNo < rows.length) {
+			var cols = rows[rowNo].getCells();
+			if (colNo < cols.length)
+				cell = cols[colNo];
+			else
+				console.log("invalid colNo");
+		} else
+			console.log("invalid rowNo");
+		if (cell != null) {
+			var rowManager = this.rowManager;
 			//	setTimeout(function() {
-					rowManager.getElement().focus();
-					cell.getElement().focus();
+			rowManager.getElement().focus();
+			cell.getElement().focus();
 			//	}, 10);
 
-			}
-
-			// console.log(this.rowManager.getRows("display")[0].getCells()[0].getElement());      // display,active
 		}
 
-		Tabulator.prototype.makeSelectedVisible = function() {
-			var selectedRow = this.getSelectedRows()[0];
-			var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
-			var pos = selectedRow.getPosition();
-			selectedRow.getElement().scrollIntoView({
-				block: "center"
-			});
+		// console.log(this.rowManager.getRows("display")[0].getCells()[0].getElement());      // display,active
+	}
+
+	Tabulator.prototype.makeSelectedVisible = function() {
+		var selectedRow = this.getSelectedRows()[0];
+		var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
+		var pos = selectedRow.getPosition();
+		selectedRow.getElement().scrollIntoView({
+			block: "center"
+		});
+	}
+
+	Tabulator.prototype.setRowSelectListener = function(callback) {
+		var table = this;
+		var el = table.element;
+
+		function selectFirstRow() {
+			table.deselectRow();
+			if (table.getRows("active").length > 0)
+				table.getRows("active")[0].select();
 		}
 
-		Tabulator.prototype.setRowSelectListener = function(callback) {
-			var table = this;
-			var el = table.element;
-
-			function selectFirstRow() {
-				table.deselectRow();
-				if (table.getRows("active").length > 0)
-					table.getRows("active")[0].select();
-			}
-
-			function initialSelect() {
-				if (table.getSelectedRows().length > 0)
-					return;
-				selectFirstRow();
-			}
-
-			function selectNextRow() {
-				if (table.getSelectedRows().length > 0) {
-					var row = table.getSelectedRows()[0];
-					if (row = row.getNextRow()) {
-						table.deselectRow();
-						// row.select();
-						//  row.scrollTo();
-						row.select();
-						
-					}
-
-				}
-			}
-
-			function selectPrevRow() {
-				if (table.getSelectedRows().length > 0) {
-					var row = table.getSelectedRows()[0];
-					if (row = row.getPrevRow()) {
-						table.deselectRow();
-						// row.select();
-						//  row.scrollTo();
-						row.select();
-					
-					}
-
-				}
-			}
-
-
-
-			el.addEventListener("keydown", function(e) {
-				e.preventDefault();
-				initialSelect();
-				switch (e.which) {
-					case 37:
-						break;
-					case 38: //NAV UP
-						selectPrevRow();
-						// table.scrollToSelectedRow();
-						table.makeSelectedVisible();
-						break;
-					case 39:
-						break;
-					case 40: // NAV DOWN
-						selectNextRow();
-						//  table.scrollToSelectedRow();
-						table.makeSelectedVisible();
-						break;
-					case 13: // Enter
-						if (callback && table.getSelectedRows().length > 0) {
-							callback(table.getSelectedRows()[0]);
-						}
-						break;
-				}
-			});
-			el.addEventListener("focusout", function(e) {
-				table.deselectRow();
-			});
-			el.addEventListener("focusin", function(e) {
-				initialSelect();
-			});
-
-		};
-
-
-
-
-		var source = new EventSource("EventStream.php");
-		source.onmessage = function(event) {
-			//console.log(event);
-			// return;
-			if (!event.data)
+		function initialSelect() {
+			if (table.getSelectedRows().length > 0)
 				return;
-			var res = JSON.parse(event.data);
-			if (!res.loggedIn) {
-				document.body.innerHTML = "";
-				this.close();
-				window.location = res.redirect;
+			selectFirstRow();
+		}
+
+		function selectNextRow() {
+			if (table.getSelectedRows().length > 0) {
+				var row = table.getSelectedRows()[0];
+				if (row = row.getNextRow()) {
+					table.deselectRow();
+					// row.select();
+					//  row.scrollTo();
+					row.select();
+
+				}
+
 			}
-			// document.getElementById("myDIV").innerHTML = event.origin;
-		};
+		}
 
-		source.onopen = function(e) {
-			console.log("E stream opened")
-		};
-		//source.onerror=function(e){console.log("E stream Err")};
+		function selectPrevRow() {
+			if (table.getSelectedRows().length > 0) {
+				var row = table.getSelectedRows()[0];
+				if (row = row.getPrevRow()) {
+					table.deselectRow();
+					// row.select();
+					//  row.scrollTo();
+					row.select();
+
+				}
+
+			}
+		}
 
 
-		window.addEventListener('online', function() {
-			online();
+
+		el.addEventListener("keydown", function(e) {
+			e.preventDefault();
+			initialSelect();
+			switch (e.which) {
+				case 37:
+					break;
+				case 38: //NAV UP
+					selectPrevRow();
+					// table.scrollToSelectedRow();
+					table.makeSelectedVisible();
+					break;
+				case 39:
+					break;
+				case 40: // NAV DOWN
+					selectNextRow();
+					//  table.scrollToSelectedRow();
+					table.makeSelectedVisible();
+					break;
+				case 13: // Enter
+					if (callback && table.getSelectedRows().length > 0) {
+						callback(table.getSelectedRows()[0]);
+					}
+					break;
+			}
 		});
-		window.addEventListener('offline', function() {
-			offline();
+		el.addEventListener("focusout", function(e) {
+			table.deselectRow();
+		});
+		el.addEventListener("focusin", function(e) {
+			initialSelect();
 		});
 
-		function online() {
-			$(".offline").remove();
+	};
+
+
+
+
+	var source = new EventSource("EventStream.php");
+	source.onmessage = function(event) {
+		//console.log(event);
+		// return;
+		if (!event.data)
+			return;
+		var res = JSON.parse(event.data);
+		if (!res.loggedIn) {
+			document.body.innerHTML = "";
+			this.close();
+			window.location = res.redirect;
 		}
+		// document.getElementById("myDIV").innerHTML = event.origin;
+	};
 
-		function offline() {
-			var offlineTag = document.createElement("DIV");
-			offlineTag.setAttribute("style", "width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; top:0px; z-index:9999;");
-			offlineTag.setAttribute("class", "offline d-flex justify-content-center");
-			offlineTag.innerHTML = '<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
+	source.onopen = function(e) {
+		console.log("E stream opened")
+	};
+	//source.onerror=function(e){console.log("E stream Err")};
 
-			document.body.appendChild(offlineTag);
-			offlineTag.focus();
-		}
 
-		function NumberFormat(n) {
-			return Number(n).toFixed(2);
-		}
+	window.addEventListener('online', function() {
+		online();
+	});
+	window.addEventListener('offline', function() {
+		offline();
+	});
 
-		function toggleSidebar() {
+	function online() {
+		$(".offline").remove();
+	}
+
+	function offline() {
+		var offlineTag = document.createElement("DIV");
+		offlineTag.setAttribute("style",
+			"width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; top:0px; z-index:9999;");
+		offlineTag.setAttribute("class", "offline d-flex justify-content-center");
+		offlineTag.innerHTML =
+			'<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
+
+		document.body.appendChild(offlineTag);
+		offlineTag.focus();
+	}
+
+	function NumberFormat(n) {
+		return Number(n).toFixed(2);
+	}
+
+	function toggleSidebar() {
 		//	$("#sidebar").toggle();
-			if (sidebar.style.marginLeft)
-				sidebar.style.marginLeft = "";
-			else
-				sidebar.style.marginLeft = "0px";
-		}
+		if (sidebar.style.marginLeft)
+			sidebar.style.marginLeft = "";
+		else
+			sidebar.style.marginLeft = "0px";
+	}
 
-		function adjustHeight() {
+	function adjustHeight() {
 
-		}
+	}
 	</script>
 
 
@@ -960,7 +982,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 
-	<span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})" class=" fa expand-arrows-alt fa-awtext-center  text-primary" style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
+	<span onclick="document.body.requestFullscreen().then(function(){adjustHeight();})"
+		class=" fa expand-arrows-alt fa-awtext-center  text-primary"
+		style="position:fixed; right:4px; bottom:4px; z-index:999;"><i class="fa fa-expand-arrows-alt"></i></span>
 
 
 	<div class="mobileHeader">
@@ -971,13 +995,16 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
               abcd 
             </div>
 -->
-	<div id="mainProgress" style=" z-index:100; display:flex; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
+	<div id="mainProgress"
+		style=" z-index:100; display:flex; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
 		<div class="progress" style="position:relative; height:20px;width:250px; border-radius:5px;">
-			<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+			<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75"
+				aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
 		</div>
 	</div>
 
-	<div class="bounce" id="idle" style="z-index:100; display:none; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
+	<div class="bounce" id="idle"
+		style="z-index:100; display:none; justify-content: center;  align-items: center;  position:fixed; width:100%; height:100%; margin:auto;">
 		<p> ------- IDLE ------- </p>
 	</div>
 
@@ -1003,31 +1030,31 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 	<script>
-		var AccountForm = null,
-			AccountsTable = null,
-			ItemForm = null,
-			ItemsTable = null,
-			SalesForm = null,
-			SalesTable = null,
-			PurchaseForm = null,
-			PurchaseTable = null,
-			ReceiptSingleEntryForm = null,
-			ReceiptSingleEntryTable = null,
-			PaymentSingleEntryForm = null,
-			PaymentSingleEntryTable = null,
-			AccountLedger = null,
-			ItemLedger = null,
-			Transactions = null,
-			PromotionItem = null,
-			PromotionItemTable = null,
-			PromotionGroupItems = null,
-			PromotionGroupItemsTable = null,
-			PromotionGroup = null,
-			PromotionGroupTable = null,
-			PromotionReceipt = null,
-			PromotionReceiptTable = null
+	var AccountForm = null,
+		AccountsTable = null,
+		ItemForm = null,
+		ItemsTable = null,
+		SalesForm = null,
+		SalesTable = null,
+		PurchaseForm = null,
+		PurchaseTable = null,
+		ReceiptSingleEntryForm = null,
+		ReceiptSingleEntryTable = null,
+		PaymentSingleEntryForm = null,
+		PaymentSingleEntryTable = null,
+		AccountLedger = null,
+		ItemLedger = null,
+		Transactions = null,
+		PromotionItem = null,
+		PromotionItemTable = null,
+		PromotionGroupItems = null,
+		PromotionGroupItemsTable = null,
+		PromotionGroup = null,
+		PromotionGroupTable = null,
+		PromotionReceipt = null,
+		PromotionReceiptTable = null
 
-		;
+	;
 	</script>
 
 	<div id="hiddenContainer" style="display:none;">
@@ -1217,684 +1244,694 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 	<script>
-		class EventStack {
-			constructor() {
-				this.stack = [];
-				var _this = this;
-				var captureEvent = function(e) {
-					e.stopImmediatePropagation()
-					e.stopPropagation();
-					e.preventDefault();
-				};
+	class EventStack {
+		constructor() {
+			this.stack = [];
+			var _this = this;
+			var captureEvent = function(e) {
+				e.stopImmediatePropagation()
+				e.stopPropagation();
+				e.preventDefault();
+			};
 
-				window.addEventListener("keydown",
-					function(e) {
-						//console.log(e);
-						if(_this.isLocked())
-						    return;
+			window.addEventListener("keydown",
+				function(e) {
+					//console.log(e);
+					if (_this.isLocked())
+						return;
 
-						function mapKeyCode(keyCode) {
-							if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration.status) {
-								var keyConfiguration = SettingsForm.DATA.keyConfiguration.data;
-								var row = null;
-								for (var i = 0; i < keyConfiguration.length; i++) {
-									row = keyConfiguration[i];
-									if (Number(row.keyCode) == Number(keyCode)) {
-										keyCode = Number(row.functionalityCode);
-										break;
-									}
+					function mapKeyCode(keyCode) {
+						if (SettingsForm.DATA && SettingsForm.DATA.keyConfiguration.status) {
+							var keyConfiguration = SettingsForm.DATA.keyConfiguration.data;
+							var row = null;
+							for (var i = 0; i < keyConfiguration.length; i++) {
+								row = keyConfiguration[i];
+								if (Number(row.keyCode) == Number(keyCode)) {
+									keyCode = Number(row.functionalityCode);
+									break;
 								}
 							}
-							// console.log("After mapping: "+keyCode); 
-							return keyCode;
 						}
-
-						function performShortcutKey(e) {
-							var element = _this.getMainContainerDataForm();
-							var dataForm = null;
-							if ((e.altKey) && element._getForm) {
-								dataForm = element._getForm();
-								var methodName = "on" + String.fromCharCode(e.which).toUpperCase();
-								if (dataForm[methodName] && (typeof dataForm[methodName] == "function")) {
-									dataForm[methodName]();
-									captureEvent(e);
-									return;
-								}
-							}
-							//else if (!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
-							//	dataForm = element._getForm();
-							else
-								return;
-
-							var keyCode = mapKeyCode(e.which);
-							switch (keyCode) {
-								case 65: // A
-									captureEvent(e);
-									showAccount();
-									break;
-								case 73: // I
-									captureEvent(e);
-									showItem();
-									break;
-								case 76: // L
-									captureEvent(e);
-									showAccountLedger();
-									break;
-
-								case 80:
-									captureEvent(e);
-									showPurchaseForm();
-									break;
-								case 82: //R
-									captureEvent(e);
-									showReceiptSingleEntryForm();
-									break;
-
-								case 83: // S
-									captureEvent(e);
-									showSalesForm();
-									break;
-
-								case 84:
-									captureEvent(e);
-									showTransactions();
-									break;
-							}
-
-						}
-
-						// Cancel all shortcut keys if the client is offline 
-						if ($(".offline").length > 0) {
-							return;
-						}
-						if (e.which == 27) { // ESC
-							 // restore the previous state only if theere is no visible Modal  
-							 var _modal= $(".modal.show");   // get reference of visible modals
-								if( _modal.length==0)  
-								_this.restoreState();
-								else 
-								_modal.modal("hide");
-
-						} else
-							performShortcutKey(e);
-
-						return false;
-
-					}, false);
-			}
-
-		}
-		EventStack.prototype.saveState = function() {
-			if (mainContainer.children.length < 1)
-				return;
-
-			function saveInstanceState(df) {
-				if (df instanceof DataForm && df.onSaveInstanceState)
-					df.onSaveInstanceState();
-			}
-
-			var _dataForm = this.getMainContainerDataForm();
-			var _sideBar = $("#sidebar .active")[0];
-			if (_dataForm) {
-				var obj = {
-					"dataForm": _dataForm,
-					"sideBar": _sideBar
-				};
-				if (this.push(obj)) {
-					saveInstanceState(_dataForm._getForm());
-					this.disableTabOf(obj);
-				}
-
-			} else
-				console.warn("Could not save current state(Invalid Node Type)");
-		}
-		EventStack.prototype.getMainContainerDataForm = function() {
-			var _dataForm = mainContainer.children[0];
-			if (_dataForm.nodeType == 1 && _dataForm.nodeName !== "script")
-				return _dataForm;
-			else
-				null;
-		}
-
-		EventStack.prototype.restoreState = function(fireCancel) {
-			this.removeCycle();
-			
-			function restoreInstanceState(df) {
-				if (df instanceof DataForm && df.onRestoreInstanceState)
-					df.onRestoreInstanceState();
-			}
-
-			var df = this.getMainContainerDataForm()._getForm();
-			if (fireCancel!==false && df.onCancel && !df.onCancel()) {
-				return false;
-			}
-			var obj = this.pop(); //remove the last saved state
-			if (obj && obj.dataForm == this.getMainContainerDataForm()) {
-				// console.warn("Can't restore the same state!");
-				// console.warn("Looking for previous state!");
-				this.enableTabOf(obj);
-				obj = this.pop();
-			}
-			if (obj) { 
-				clearMainContainer(); 
-				mainContainer.appendChild(obj.dataForm);
-				restoreInstanceState(obj.dataForm._getForm());
-				SideBar.selectTab(obj.dataForm._getForm().tabRef);
-				this.enableTabOf(obj);
-			}
-			return true;
-
-		}
-		EventStack.prototype.enableTabOf = function(obj) {
-			var tabRef = obj.dataForm._getForm().tabRef;
-			var stack = this.stack;
-			var enable = true;
-			for (var i = 0; i < stack.length; i++)
-				if (stack[i].dataForm._getForm().tabRef == tabRef) {
-					enable = false;
-					break;
-				}
-
-			if (enable && tabRef) {
-				tabRef._enable();
-			}
-		}
-		EventStack.prototype.disableTabOf = function(obj) {
-			var tabRef = obj.dataForm._getForm().tabRef;
-			if (tabRef) {
-				tabRef._disable();
-
-			}
-		}
-		EventStack.prototype.removeCycle = function() {
-			var cycleIndex = -1;
-			var index = 0;
-			var dataForm = this.getMainContainerDataForm();
-			this.stack.forEach(function(e) {
-				if (e.dataForm === dataForm) {
-					console.log("Cycle");
-					cycleIndex = index;
-				}
-				index++;
-			});
-			if (cycleIndex != -1) {
-				var pObj = this.stack.splice(cycleIndex, 1);
-				this.enableTabOf(pObj[0]);
-			}
-
-		}
-		EventStack.prototype.push = function(obj) {
-			if (this.stack.length > 0) {
-				var topObj = this.stack[this.stack.length - 1];
-
-				if (topObj.dataForm !== obj.dataForm) {
-					this.removeCycle();
-					if (this.stack.length >= 15) {
-						var pObj = this.stack.splice(0, 1);
-						this.enableTabOf(pObj[0]);
+						// console.log("After mapping: "+keyCode); 
+						return keyCode;
 					}
-					this.stack.push(obj);
-					return true;
-				} else {
-					// Discard 
+
+					function performShortcutKey(e) {
+						var element = _this.getMainContainerDataForm();
+						var dataForm = null;
+						if ((e.altKey) && element._getForm) {
+							dataForm = element._getForm();
+							var methodName = "on" + String.fromCharCode(e.which).toUpperCase();
+							if (dataForm[methodName] && (typeof dataForm[methodName] == "function")) {
+								dataForm[methodName]();
+								captureEvent(e);
+								return;
+							}
+						}
+						//else if (!($(e.target).is('input,textarea')) && (e.ctrlKey || e.shiftKey) && element._getForm)
+						//	dataForm = element._getForm();
+						else
+							return;
+
+						var keyCode = mapKeyCode(e.which);
+						switch (keyCode) {
+							case 65: // A
+								captureEvent(e);
+								showAccount();
+								break;
+							case 73: // I
+								captureEvent(e);
+								showItem();
+								break;
+							case 76: // L
+								captureEvent(e);
+								showAccountLedger();
+								break;
+
+							case 77: // M
+								captureEvent(e);
+								showItemLedger();
+								break;
+
+							case 80:
+								captureEvent(e);
+								showPurchaseForm();
+								break;
+							case 82: //R
+								captureEvent(e);
+								showReceiptSingleEntryForm();
+								break;
+
+							case 83: // S
+								captureEvent(e);
+								showSalesForm();
+								break;
+
+							case 84:
+								captureEvent(e);
+								showTransactions();
+								break;
+							case 89: //R
+								captureEvent(e);
+								showPaymentSingleEntryForm();
+								break;
+
+						}
+
+					}
+
+					// Cancel all shortcut keys if the client is offline 
+					if ($(".offline").length > 0) {
+						return;
+					}
+					if (e.which == 27) { // ESC
+						// restore the previous state only if theere is no visible Modal  
+						var _modal = $(".modal.show"); // get reference of visible modals
+						if (_modal.length == 0)
+							_this.restoreState();
+						else
+							_modal.modal("hide");
+
+					} else
+						performShortcutKey(e);
+
 					return false;
+
+				}, false);
+		}
+
+	}
+	EventStack.prototype.saveState = function() {
+		if (mainContainer.children.length < 1)
+			return;
+
+		function saveInstanceState(df) {
+			if (df instanceof DataForm && df.onSaveInstanceState)
+				df.onSaveInstanceState();
+		}
+
+		var _dataForm = this.getMainContainerDataForm();
+		var _sideBar = $("#sidebar .active")[0];
+		if (_dataForm) {
+			var obj = {
+				"dataForm": _dataForm,
+				"sideBar": _sideBar
+			};
+			if (this.push(obj)) {
+				saveInstanceState(_dataForm._getForm());
+				this.disableTabOf(obj);
+			}
+
+		} else
+			console.warn("Could not save current state(Invalid Node Type)");
+	}
+	EventStack.prototype.getMainContainerDataForm = function() {
+		var _dataForm = mainContainer.children[0];
+		if (_dataForm.nodeType == 1 && _dataForm.nodeName !== "script")
+			return _dataForm;
+		else
+			null;
+	}
+
+	EventStack.prototype.restoreState = function(fireCancel) {
+		this.removeCycle();
+
+		function restoreInstanceState(df) {
+			if (df instanceof DataForm && df.onRestoreInstanceState)
+				df.onRestoreInstanceState();
+		}
+
+		var df = this.getMainContainerDataForm()._getForm();
+		if (fireCancel !== false && df.onCancel && !df.onCancel()) {
+			return false;
+		}
+		var obj = this.pop(); //remove the last saved state
+		if (obj && obj.dataForm == this.getMainContainerDataForm()) {
+			// console.warn("Can't restore the same state!");
+			// console.warn("Looking for previous state!");
+			this.enableTabOf(obj);
+			obj = this.pop();
+		}
+		if (obj) {
+			clearMainContainer();
+			mainContainer.appendChild(obj.dataForm);
+			restoreInstanceState(obj.dataForm._getForm());
+			SideBar.selectTab(obj.dataForm._getForm().tabRef);
+			this.enableTabOf(obj);
+		}
+		return true;
+
+	}
+	EventStack.prototype.enableTabOf = function(obj) {
+		var tabRef = obj.dataForm._getForm().tabRef;
+		var stack = this.stack;
+		var enable = true;
+		for (var i = 0; i < stack.length; i++)
+			if (stack[i].dataForm._getForm().tabRef == tabRef) {
+				enable = false;
+				break;
+			}
+
+		if (enable && tabRef) {
+			tabRef._enable();
+		}
+	}
+	EventStack.prototype.disableTabOf = function(obj) {
+		var tabRef = obj.dataForm._getForm().tabRef;
+		if (tabRef) {
+			tabRef._disable();
+
+		}
+	}
+	EventStack.prototype.removeCycle = function() {
+		var cycleIndex = -1;
+		var index = 0;
+		var dataForm = this.getMainContainerDataForm();
+		this.stack.forEach(function(e) {
+			if (e.dataForm === dataForm) {
+				console.log("Cycle");
+				cycleIndex = index;
+			}
+			index++;
+		});
+		if (cycleIndex != -1) {
+			var pObj = this.stack.splice(cycleIndex, 1);
+			this.enableTabOf(pObj[0]);
+		}
+
+	}
+	EventStack.prototype.push = function(obj) {
+		if (this.stack.length > 0) {
+			var topObj = this.stack[this.stack.length - 1];
+
+			if (topObj.dataForm !== obj.dataForm) {
+				this.removeCycle();
+				if (this.stack.length >= 15) {
+					var pObj = this.stack.splice(0, 1);
+					this.enableTabOf(pObj[0]);
 				}
-			} else {
 				this.stack.push(obj);
 				return true;
+			} else {
+				// Discard 
+				return false;
+			}
+		} else {
+			this.stack.push(obj);
+			return true;
+		}
+	}
+	EventStack.prototype.pop = function() {
+		var obj;
+		if (this.stack.length == 1)
+			obj = this.stack[this.stack.length - 1];
+		else
+			obj = this.stack.pop();
+		return obj;
+	}
+
+	EventStack.prototype.addKeyConfigurationMethod = function(dataForm, keyFunctionality) {
+		var keyConfig = this.getKeyConfiguarationOf(keyFunctionality);
+		if (keyConfig) {
+			var methodName = this.getKeyConfigurationMethodName(keyConfig);
+			if (dataForm instanceof DataForm && !dataForm[methodName]) {
+				dataForm[methodName] = function() {}; // new Fun
 			}
 		}
-		EventStack.prototype.pop = function() {
-			var obj;
-			if (this.stack.length == 1)
-				obj = this.stack[this.stack.length - 1];
-			else
-				obj = this.stack.pop();
-			return obj;
-		}
 
-		EventStack.prototype.addKeyConfigurationMethod = function(dataForm, keyFunctionality) {
-			var keyConfig = this.getKeyConfiguarationOf(keyFunctionality);
-			if (keyConfig) {
-				var methodName = this.getKeyConfigurationMethodName(keyConfig);
-				if (dataForm instanceof DataForm && !dataForm[methodName]) {
-					dataForm[methodName] = function() {}; // new Fun
+	}
+	EventStack.prototype.getKeyConfiguarationOf = function(name) {
+		name = name.toLowerCase().trim();
+		var res = null;
+		if (SettingsForm.DATA && Array.isArray(SettingsForm.DATA.keyConfiguration.data)) {
+			var keys = SettingsForm.DATA.keyConfiguration.data;
+			for (var i = 0; i < keys.length; i++) {
+				if (keys[i].functionality.toLowerCase().indexOf(name) >= 0) {
+					res = keys[i];
+					break;
 				}
 			}
 
 		}
-		EventStack.prototype.getKeyConfiguarationOf = function(name) {
-			name = name.toLowerCase().trim();
-			var res = null;
-			if (SettingsForm.DATA && Array.isArray(SettingsForm.DATA.keyConfiguration.data)) {
-				var keys = SettingsForm.DATA.keyConfiguration.data;
-				for (var i = 0; i < keys.length; i++) {
-					if (keys[i].functionality.toLowerCase().indexOf(name) >= 0) {
-						res = keys[i];
-						break;
-					}
-				}
+		return res;
 
-			}
-			return res;
+	}
 
-		}
+	EventStack.prototype.getKeyConfigurationMethodName = function(keyConfig) {
+		var methodName = "on" + String.fromCharCode(keyConfig.keyCode).toUpperCase();
+		return methodName;
+	}
 
-		EventStack.prototype.getKeyConfigurationMethodName = function(keyConfig) {
-			var methodName = "on" + String.fromCharCode(keyConfig.keyCode).toUpperCase();
-			return methodName;
-		}
-
-		EventStack.prototype.keyCodeToMethod = function(keyCode) {
-			return "on" + String.fromCharCode(keyCode).toUpperCase();
-		}
-		EventStack.prototype.unlock=function(){
-			this.LOCKED=false;
-		}
-		EventStack.prototype.lock=function(){
-			this.LOCKED=new Date().getTime();
-		}
-		EventStack.prototype.isLocked=function(){
-			if(this.LOCKED && (this.LOCKED+500)>(new Date().getTime()))
-			     return true;
-			else 
-			  return this.LOCKED=false;	 
-		}
+	EventStack.prototype.keyCodeToMethod = function(keyCode) {
+		return "on" + String.fromCharCode(keyCode).toUpperCase();
+	}
+	EventStack.prototype.unlock = function() {
+		this.LOCKED = false;
+	}
+	EventStack.prototype.lock = function() {
+		this.LOCKED = new Date().getTime();
+	}
+	EventStack.prototype.isLocked = function() {
+		if (this.LOCKED && (this.LOCKED + 500) > (new Date().getTime()))
+			return true;
+		else
+			return this.LOCKED = false;
+	}
 
 
 
-		var eventStack = new EventStack();
+	var eventStack = new EventStack();
 
-		var hiddenContainer = document.getElementById("hiddenContainer");
-		var mainContainer = document.getElementById("mainContainer");
+	var hiddenContainer = document.getElementById("hiddenContainer");
+	var mainContainer = document.getElementById("mainContainer");
 
-		//var itemDetails= document.getElementById("itemDetails");
-		//var allItems=document.getElementById("allItems");
-		//var dashboard=document.getElementById("dashboard");
+	//var itemDetails= document.getElementById("itemDetails");
+	//var allItems=document.getElementById("allItems");
+	//var dashboard=document.getElementById("dashboard");
 
-		//var table;
+	//var table;
 
-		SideBar.init();
-		if (ItemForm)
-			ItemForm.init();
-		if (ItemsTable)
-			ItemsTable.init();
-		if (AccountForm)
-			AccountForm.init();
-		if (AccountsTable)
-			AccountsTable.init();
-		if (SalesForm)
-			SalesForm.init();
-		if (SalesTable)
-			SalesTable.init();
+	SideBar.init();
+	if (ItemForm)
+		ItemForm.init();
+	if (ItemsTable)
+		ItemsTable.init();
+	if (AccountForm)
+		AccountForm.init();
+	if (AccountsTable)
+		AccountsTable.init();
+	if (SalesForm)
+		SalesForm.init();
+	if (SalesTable)
+		SalesTable.init();
 
-		if (PurchaseForm)
-			PurchaseForm.init();
-		if (PurchaseTable)
-			PurchaseTable.init();
-		if (ReceiptSingleEntryTable)
-			ReceiptSingleEntryTable.init();
-		if (ReceiptSingleEntryForm)
-			ReceiptSingleEntryForm.init();
-		if (PaymentSingleEntryTable)
-			PaymentSingleEntryTable.init();
-		if (PaymentSingleEntryForm)
-			PaymentSingleEntryForm.init();
-		if (AccountLedger)
-			AccountLedger.init();
-		if (ItemLedger)
-			ItemLedger.init();
-		if (Transactions)
-			Transactions.init();
+	if (PurchaseForm)
+		PurchaseForm.init();
+	if (PurchaseTable)
+		PurchaseTable.init();
+	if (ReceiptSingleEntryTable)
+		ReceiptSingleEntryTable.init();
+	if (ReceiptSingleEntryForm)
+		ReceiptSingleEntryForm.init();
+	if (PaymentSingleEntryTable)
+		PaymentSingleEntryTable.init();
+	if (PaymentSingleEntryForm)
+		PaymentSingleEntryForm.init();
+	if (AccountLedger)
+		AccountLedger.init();
+	if (ItemLedger)
+		ItemLedger.init();
+	if (Transactions)
+		Transactions.init();
 
-		if (PromotionItem)
-			PromotionItem.init();
-		if (PromotionItemTable)
-			PromotionItemTable.init();
-		if (PromotionGroupItems)
-			PromotionGroupItems.init();
-		if (PromotionGroupItemsTable)
-			PromotionGroupItemsTable.init();
-		if (PromotionGroup)
-			PromotionGroup.init();
-		if (PromotionGroupTable)
-			PromotionGroupTable.init();
-		if (PromotionReceipt)
-			PromotionReceipt.init();
-		if (PromotionReceiptTable)
-			PromotionReceiptTable.init();
-
-
-
-		Dashboard.init();
-		//Dashboard.refresh();	
-		SettingsForm.init();
-		SalePurchasePrintPage.init();
-		//showDashboard();
-		//SideBar.init();
-		///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
-		//eventStack.saveState();
-		////////////////////////////////////////////////////////////////////////////////////////
-
-		// PROMOS START
-		function showPromotionItem(obj) {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionItem.getRoot());
-			if (obj)
-				PromotionItem.editPromo(obj);
-			else
-				PromotionItem.newPromo();
-		}
-
-		function showPromotionItemTable() {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionItemTable.getRoot());
-			PromotionItemTable.refresh();
-
-		}
+	if (PromotionItem)
+		PromotionItem.init();
+	if (PromotionItemTable)
+		PromotionItemTable.init();
+	if (PromotionGroupItems)
+		PromotionGroupItems.init();
+	if (PromotionGroupItemsTable)
+		PromotionGroupItemsTable.init();
+	if (PromotionGroup)
+		PromotionGroup.init();
+	if (PromotionGroupTable)
+		PromotionGroupTable.init();
+	if (PromotionReceipt)
+		PromotionReceipt.init();
+	if (PromotionReceiptTable)
+		PromotionReceiptTable.init();
 
 
-		function showPromotionGroupItems(obj) {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionGroupItems.getRoot());
-			if (obj)
-				PromotionGroupItems.editGroup(obj);
-			else
-				PromotionGroupItems.newGroup();
-		}
 
-		function showPromotionGroupItemsTable() {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionGroupItemsTable.getRoot());
-			PromotionGroupItemsTable.refresh();
-		}
+	Dashboard.init();
+	//Dashboard.refresh();	
+	SettingsForm.init();
+	SalePurchasePrintPage.init();
+	//showDashboard();
+	//SideBar.init();
+	///////////////////////////////////////////////  CAPTURE FIRST EVENT  ///////////////////
+	//eventStack.saveState();
+	////////////////////////////////////////////////////////////////////////////////////////
+
+	// PROMOS START
+	function showPromotionItem(obj) {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionItem.getRoot());
+		if (obj)
+			PromotionItem.editPromo(obj);
+		else
+			PromotionItem.newPromo();
+	}
+
+	function showPromotionItemTable() {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionItemTable.getRoot());
+		PromotionItemTable.refresh();
+
+	}
+
+
+	function showPromotionGroupItems(obj) {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionGroupItems.getRoot());
+		if (obj)
+			PromotionGroupItems.editGroup(obj);
+		else
+			PromotionGroupItems.newGroup();
+	}
+
+	function showPromotionGroupItemsTable() {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionGroupItemsTable.getRoot());
+		PromotionGroupItemsTable.refresh();
+	}
 
 
 
 
-		function showPromotionGroup(obj) {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionGroup.getRoot());
-			if (obj)
-				PromotionGroup.editPromo(obj);
-			else
-				PromotionGroup.newPromo();
-		}
+	function showPromotionGroup(obj) {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionGroup.getRoot());
+		if (obj)
+			PromotionGroup.editPromo(obj);
+		else
+			PromotionGroup.newPromo();
+	}
 
-		function showPromotionGroupTable() {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionGroupTable.getRoot());
-			PromotionGroupTable.refresh();
-		}
+	function showPromotionGroupTable() {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionGroupTable.getRoot());
+		PromotionGroupTable.refresh();
+	}
 
-		function showPromotionReceipt(obj) {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionReceipt.getRoot());
-			if (obj)
+	function showPromotionReceipt(obj) {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionReceipt.getRoot());
+		if (obj)
 			PromotionReceipt.editPromo(obj);
-			else
+		else
 			PromotionReceipt.newPromo();
+	}
+
+	function showPromotionReceiptTable() {
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PromotionReceiptTable.getRoot());
+		PromotionReceiptTable.refresh();
+
+
+	}
+
+	//PROMOS END
+
+	function showSalesTable() {
+		if (!SalesTable)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(SalesTable.getRoot());
+		SalesTable.refresh();
+		// eventStack.saveState();
+		SideBar.selectTab(SalesTable.tabRef);
+	}
+
+
+	function showSalesForm(obj) {
+		if (!SalesForm)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(SalesForm.getRoot());
+		if (obj)
+			SalesForm.edit(obj);
+		else
+			SalesForm.new();
+		SideBar.selectTab(SalesForm.tabRef);
+	}
+
+	function showPurchaseTable() {
+		if (!PurchaseTable)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PurchaseTable.getRoot());
+		PurchaseTable.refresh();
+		SideBar.selectTab(PurchaseTable.tabRef);
+	}
+
+	function showPurchaseForm(obj) {
+		if (!PurchaseForm)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PurchaseForm.getRoot());
+		if (obj)
+			PurchaseForm.edit(obj);
+		else
+			PurchaseForm.new();
+		SideBar.selectTab(PurchaseForm.tabRef);
+
+	}
+
+
+	function showReceiptSingleEntryTable() {
+		if (!ReceiptSingleEntryTable)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(ReceiptSingleEntryTable.getRoot());
+		ReceiptSingleEntryTable.refresh();
+		SideBar.selectTab(ReceiptSingleEntryTable.tabRef);
+	}
+
+
+	function showReceiptSingleEntryForm(obj) {
+		if (!ReceiptSingleEntryForm)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(ReceiptSingleEntryForm.getRoot());
+		if (obj)
+			ReceiptSingleEntryForm.edit(obj);
+		else
+			ReceiptSingleEntryForm.new();
+		SideBar.selectTab(ReceiptSingleEntryForm.tabRef);
+	}
+
+
+	function showPaymentSingleEntryTable() {
+		if (!PaymentSingleEntryTable)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PaymentSingleEntryTable.getRoot());
+		PaymentSingleEntryTable.refresh();
+		SideBar.selectTab(PaymentSingleEntryTable.tabRef);
+	}
+
+
+	function showPaymentSingleEntryForm(obj) {
+		if (!PaymentSingleEntryForm)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(PaymentSingleEntryForm.getRoot());
+		if (obj)
+			PaymentSingleEntryForm.edit(obj);
+		else
+			PaymentSingleEntryForm.new();
+		SideBar.selectTab(PaymentSingleEntryForm.tabRef);
+	}
+
+
+
+	function showItem(item) {
+		if (!ItemForm)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		if (item == null || item == undefined) {
+			ItemForm.newItem();
+		} else {
+			ItemForm.editItem(item);
+		}
+		mainContainer.appendChild(ItemForm.root);
+		SideBar.selectTab(ItemForm.tabRef);
+	}
+
+	function showSettings(item) {
+		eventStack.saveState();
+		clearMainContainer();
+		// SettingsForm.editSettings();
+		mainContainer.appendChild(SettingsForm.getRoot());
+		SideBar.selectTab(SettingsForm.tabRef);
+	}
+
+	function showAccount(item) {
+		if (!AccountForm) // Disabled
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		if (item == null || item == undefined) {
+			AccountForm.newAccount();
+		} else {
+			AccountForm.editAccount(item);
+		}
+		mainContainer.appendChild(AccountForm.getRoot());
+		SideBar.selectTab(AccountForm.tabRef);
+	}
+
+	function showAccountsTable() {
+		if (!AccountsTable) // Feature disabled
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(AccountsTable.getRoot());
+		AccountsTable.refresh();
+		SideBar.selectTab(AccountsTable.tabRef);
+	}
+
+
+	function showDashboard() {
+		eventStack.saveState();
+		clearMainContainer();
+		Dashboard.refresh();
+		mainContainer.appendChild(Dashboard.getRoot());
+		SideBar.selectTab(Dashboard.tabRef);
+	}
+
+	function showAllItems() {
+		if (!ItemsTable)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(ItemsTable.getRoot());
+		ItemsTable.refresh();
+		SideBar.selectTab(ItemsTable.tabRef);
+	}
+
+	function showAccountLedger(party) {
+		if (!AccountLedger)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(AccountLedger.getRoot());
+		AccountLedger.refresh();
+		if (party)
+			AccountLedger.showLedgerOf(party);
+		SideBar.selectTab(AccountLedger.tabRef);
+
+	}
+
+	function showItemLedger() {
+		if (!ItemLedger)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(ItemLedger.getRoot());
+		ItemLedger.refresh();
+		SideBar.selectTab(ItemLedger.tabRef);
+	}
+
+	function showTransactions() {
+		if (!Transactions)
+			return;
+		eventStack.saveState();
+		clearMainContainer();
+		mainContainer.appendChild(Transactions.getRoot());
+		Transactions.refresh();
+		SideBar.selectTab(Transactions.tabRef);
+	}
+
+	function clearMainContainer() {
+		while (mainContainer.hasChildNodes()) {
+			hiddenContainer.appendChild(mainContainer.firstChild);
 		}
 
-		function showPromotionReceiptTable() {
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PromotionReceiptTable.getRoot());
-			PromotionReceiptTable.refresh();
+	}
 
+	function showSalePurchasePrintPage(data, isSale) {
+		SalePurchasePrintPage.populate(data, isSale);
+		printPage(SalePurchasePrintPage);
+	}
 
-		}
-
-		//PROMOS END
-
-		function showSalesTable() {
-			if (!SalesTable)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(SalesTable.getRoot());
-			SalesTable.refresh();
-			// eventStack.saveState();
-			SideBar.selectTab(SalesTable.tabRef);
-		}
-
-
-		function showSalesForm(obj) {
-			if (!SalesForm)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(SalesForm.getRoot());
-			if (obj)
-				SalesForm.edit(obj);
-			else
-				SalesForm.new();
-			SideBar.selectTab(SalesForm.tabRef);
-		}
-
-		function showPurchaseTable() {
-			if (!PurchaseTable)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PurchaseTable.getRoot());
-			PurchaseTable.refresh();
-			SideBar.selectTab(PurchaseTable.tabRef);
-		}
-
-		function showPurchaseForm(obj) {
-			if (!PurchaseForm)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PurchaseForm.getRoot());
-			if (obj)
-				PurchaseForm.edit(obj);
-			else
-				PurchaseForm.new();
-			SideBar.selectTab(PurchaseForm.tabRef);
-
-		}
-
-
-		function showReceiptSingleEntryTable() {
-			if (!ReceiptSingleEntryTable)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(ReceiptSingleEntryTable.getRoot());
-			ReceiptSingleEntryTable.refresh();
-			SideBar.selectTab(ReceiptSingleEntryTable.tabRef);
-		}
-
-
-		function showReceiptSingleEntryForm(obj) {
-			if (!ReceiptSingleEntryForm)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(ReceiptSingleEntryForm.getRoot());
-			if (obj)
-				ReceiptSingleEntryForm.edit(obj);
-			else
-				ReceiptSingleEntryForm.new();
-			SideBar.selectTab(ReceiptSingleEntryForm.tabRef);
-		}
-
-
-		function showPaymentSingleEntryTable() {
-			if (!PaymentSingleEntryTable)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PaymentSingleEntryTable.getRoot());
-			PaymentSingleEntryTable.refresh();
-			SideBar.selectTab(PaymentSingleEntryTable.tabRef);
-		}
-
-
-		function showPaymentSingleEntryForm(obj) {
-			if (!PaymentSingleEntryForm)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(PaymentSingleEntryForm.getRoot());
-			if (obj)
-				PaymentSingleEntryForm.edit(obj);
-			else
-				PaymentSingleEntryForm.new();
-			SideBar.selectTab(PaymentSingleEntryForm.tabRef);
-		}
-
-
-
-		function showItem(item) {
-			if (!ItemForm)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			if (item == null || item == undefined) {
-				ItemForm.newItem();
-			} else {
-				ItemForm.editItem(item);
+	function showPaymentReceiptPrintPage(data, isPaymentTable) {
+		PaymentReceiptPrintPage.populate(data, isPaymentTable);
+		printPage(PaymentReceiptPrintPage);
+	}
+	/*
+			function showReceiptPrintPage(data) {
+				ReceiptPrintPage.populate(data);
+				printPage(ReceiptPrintPage);
 			}
-			mainContainer.appendChild(ItemForm.root);
-			SideBar.selectTab(ItemForm.tabRef);
-		}
+	*/
 
-		function showSettings(item) {
-			eventStack.saveState();
-			clearMainContainer();
-			// SettingsForm.editSettings();
-			mainContainer.appendChild(SettingsForm.getRoot());
-			SideBar.selectTab(SettingsForm.tabRef);
-		}
+	// AccountLedgerPrintPage
+	function showAccountLedgerPrintPage(data) {
+		AccountLedgerPrintPage.populate(data);
+		printPage(AccountLedgerPrintPage);
+	}
 
-		function showAccount(item) {
-			if (!AccountForm) // Disabled
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			if (item == null || item == undefined) {
-				AccountForm.newAccount();
-			} else {
-				AccountForm.editAccount(item);
-			}
-			mainContainer.appendChild(AccountForm.getRoot());
-			SideBar.selectTab(AccountForm.tabRef);
-		}
-
-		function showAccountsTable() {
-			if (!AccountsTable) // Feature disabled
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(AccountsTable.getRoot());
-			AccountsTable.refresh();
-			SideBar.selectTab(AccountsTable.tabRef);
-		}
+	function showItemLedgerPrintPage(data) {
+		ItemLedgerPrintPage.populate(data);
+		printPage(ItemLedgerPrintPage);
+	}
 
 
-		function showDashboard() {
-			eventStack.saveState();
-			clearMainContainer();
-			Dashboard.refresh();
-			mainContainer.appendChild(Dashboard.getRoot());
-			SideBar.selectTab(Dashboard.tabRef);
-		}
 
-		function showAllItems() {
-			if (!ItemsTable)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(ItemsTable.getRoot());
-			ItemsTable.refresh();
-			SideBar.selectTab(ItemsTable.tabRef);
-		}
 
-		function showAccountLedger(party) {
-			if (!AccountLedger)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(AccountLedger.getRoot());
-			AccountLedger.refresh();
-			if (party)
-				AccountLedger.showLedgerOf(party);
-			SideBar.selectTab(AccountLedger.tabRef);
+	function printPage(page) {
 
-		}
 
-		function showItemLedger() {
-			if (!ItemLedger)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(ItemLedger.getRoot());
-			ItemLedger.refresh();
-			SideBar.selectTab(ItemLedger.tabRef);
-		}
-
-		function showTransactions() {
-			if (!Transactions)
-				return;
-			eventStack.saveState();
-			clearMainContainer();
-			mainContainer.appendChild(Transactions.getRoot());
-			Transactions.refresh();
-			SideBar.selectTab(Transactions.tabRef);
-		}
-
-		function clearMainContainer() {
-			while (mainContainer.hasChildNodes()) {
-				hiddenContainer.appendChild(mainContainer.firstChild);
-			}
-
-		}
-
-		function showSalePurchasePrintPage(data, isSale) {
-			SalePurchasePrintPage.populate(data, isSale);
-			printPage(SalePurchasePrintPage);
-		}
-
-		function showPaymentReceiptPrintPage(data, isPaymentTable) {
-			PaymentReceiptPrintPage.populate(data, isPaymentTable);
-			printPage(PaymentReceiptPrintPage);
-		}
+		// var prtContent = document.getElementById("printshot");
 		/*
-				function showReceiptPrintPage(data) {
-					ReceiptPrintPage.populate(data);
-					printPage(ReceiptPrintPage);
-				}
-		*/
-
-		// AccountLedgerPrintPage
-		function showAccountLedgerPrintPage(data) {
-			AccountLedgerPrintPage.populate(data);
-			printPage(AccountLedgerPrintPage);
-		}
-
-		function showItemLedgerPrintPage(data) {
-			ItemLedgerPrintPage.populate(data);
-			printPage(ItemLedgerPrintPage);
-		}
-
-
-
-
-		function printPage(page) {
-
-
-			// var prtContent = document.getElementById("printshot");
-			/*
           var WinPrint = window.open('', '', 'letf=10,top=10,width=900,height=500');
           WinPrint.document.write(page.getRoot().innerHTML);
           WinPrint.document.close();
@@ -1906,42 +1943,42 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 return;
 */
 
-			// page.populate(data); 
-			var c = document.createElement("DIV");
-			c.setAttribute("id", "printDialog");
-			c.setAttribute("style", " width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-			c.appendChild(page.getRoot());
-			page.show();
-			document.body.appendChild(c);
-			window.onafterprint = function() {
-				// console.log("After");
-				page.hide();
-				document.body.appendChild(page.getRoot());
-				var d = document.getElementById("printDialog");
-				if (d) {
-					d.parentNode.removeChild(d);
-				}
+		// page.populate(data); 
+		var c = document.createElement("DIV");
+		c.setAttribute("id", "printDialog");
+		c.setAttribute("style", " width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+		c.appendChild(page.getRoot());
+		page.show();
+		document.body.appendChild(c);
+		window.onafterprint = function() {
+			// console.log("After");
+			page.hide();
+			document.body.appendChild(page.getRoot());
+			var d = document.getElementById("printDialog");
+			if (d) {
+				d.parentNode.removeChild(d);
 			}
-			window.print();
 		}
+		window.print();
+	}
 
-		function logout() {
-			SettingsForm.sendJSON("../functions.php?action=logout", {
-					a: 1
-				})
-				.then(function(response) {
-					if (response.status)
-						window.location = response.redirect;
-					else
-						location.reload();
-				})
-				.catch(function(e) {
+	function logout() {
+		SettingsForm.sendJSON("../functions.php?action=logout", {
+				a: 1
+			})
+			.then(function(response) {
+				if (response.status)
+					window.location = response.redirect;
+				else
+					location.reload();
+			})
+			.catch(function(e) {
 
-					console.log(e);
-				});
+				console.log(e);
+			});
 
 
-		}
+	}
 	</script>
 	<?php
 	include "CurrencyForm.php";
