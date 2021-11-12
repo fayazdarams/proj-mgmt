@@ -93,7 +93,7 @@ PromotionGroupItems.newGroup = function() {
 PromotionGroupItems.editGroup = function(obj) {
 	// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R : New Receipt");     
 	this.showShortcutBanner({
-		"Alt + S": "Update"
+		"Alt+S": "Update"
 	});
 
 	if (!(obj instanceof Object)) {
