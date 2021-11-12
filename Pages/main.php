@@ -484,11 +484,13 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		border-bottom: 2px solid #8397a7;
 	}
 
+	
 	[data-id='infoTableContainer'] .tabulator-row .tabulator-cell {
-		/*height: 20px;*/
-		padding: 1px 3px;
+		/*height: 20px; */ 
+		/* padding: 1px 3px;  DAR Weired Problem with this validator is fired when  mouse is oved the info tabulator
 		font-size: 0.95em;
 	}
+
 
 	[data-id='infoTableContainer'] .tabulator-col {
 		margin: 0px 0;
