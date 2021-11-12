@@ -276,7 +276,7 @@ ItemForm.newItem = function() {
 	this.save.innerHTML = "Save";
 	// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 	this.showShortcutBanner({
-		"Alt + S": "Save" // Include
+		"Alt+S": "Save" // Include
 
 	}, "new item"); // Exclude
 	this.focus();
@@ -286,7 +286,7 @@ ItemForm.newItem = function() {
 ItemForm.editItem = function(obj) {
 	this.clear();
 	this.showShortcutBanner({
-		"Alt + S": "Update" // Include
+		"Alt+S": "Update" // Include
 	}, "new item"); // Exclude
 	if (!(obj instanceof Object)) {
 		this.sendJSON("../functions.php?action=getitemdetails&id=" + obj, {})

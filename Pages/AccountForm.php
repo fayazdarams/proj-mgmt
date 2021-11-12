@@ -318,8 +318,8 @@ AccountForm.newAccount = function() {
 	this.save.innerHTML = "Save";
 	this.focus();
 	this.showShortcutBanner({
-		"Alt + S": "Save",
-		"Alt + L": "Account Legder",
+		"Alt+S": "Save",
+		"Alt+L": "Account Legder",
 	}, "New Account");
 	this.previousFields = this.getDataFieldsAsObject();
 }
@@ -327,8 +327,8 @@ AccountForm.newAccount = function() {
 AccountForm.editAccount = function(obj) {
 	this.clear();
 	this.showShortcutBanner({
-		"Alt + S": "Update",
-		"Alt + L": "Account Legder",
+		"Alt+S": "Update",
+		"Alt+L": "Account Legder",
 	}, "New Account");
 	if (!(obj instanceof Object)) {
 		this.sendJSON("../functions.php?action=getaccountdetails&id=" + obj, {})

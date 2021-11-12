@@ -128,6 +128,7 @@ if (isset($_REQUEST["action"])) {
 			$un = $_REQUEST['usernameEnc'];   // encrypted uname
 			$newPassword = $_REQUEST['newPassword'];
 			$confirmNewPassword = $_REQUEST['confirmNewPassword'];
+			if (strlen($newPassword) > 4) {
 			$newPassword = hash("sha256", $newPassword);
 			$confirmNewPassword = hash("sha256", $confirmNewPassword);
 			if (strcmp($newPassword, $confirmNewPassword) == 0) {
@@ -148,6 +149,10 @@ if (isset($_REQUEST["action"])) {
 			} else {
 				$response["message"] = "Passwords must be same!";
 			}
+		}
+		else {
+			$response["message"] = "Password must be more than 4 characters!";
+		}
 			echo json_encode($response);
 			break;
 

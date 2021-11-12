@@ -30,6 +30,13 @@ if (!isset($include_all))
 
 <script>
 var ItemsTable = new DataForm("ItemsTable");
+ItemsTable.onM = function() {
+	var pdata = null;
+	if (this.table.getSelectedRows().length > 0)
+		pdata = this.table.getSelectedRows()[0].getData();
+	console.log("pdata", pdata);
+	showItemLedger(pdata);
+}
 
 
 ItemsTable.onSaveInstanceState = function() {
@@ -148,8 +155,13 @@ ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 	div.appendChild(ledger);
 	return div;
 };
+
+
 ItemsTable.refresh = function(callback) {
-	ItemsTable.showShortcutBanner();
+
+	this.showShortcutBanner({
+		"Alt+M": "Item Legder"
+	});
 
 	this.sendJSON("../functions.php?action=getitemdetails", {})
 		.then(function(response) {

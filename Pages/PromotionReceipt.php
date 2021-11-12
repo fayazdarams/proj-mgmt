@@ -145,7 +145,7 @@ PromotionReceipt.newPromo = function() {
 	this.save.innerHTML = "Save";
 	// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 	this.showShortcutBanner({
-		"Alt + S": "Save" // Include
+		"Alt+S": "Save" // Include
 
 	}, "new receipt"); // Exclude
 	this.cancel.onclick = function() {
@@ -240,7 +240,7 @@ PromotionReceipt.editPromo = function(obj) {
 
 	//eventStack.addKeyConfigurationMethod(this, "new account");
 	this.showShortcutBanner({
-		"Alt + S": "Update"
+		"Alt+S": "Update"
 	});
 	this.previousFields = this.getDataFieldsAsObject();
 	return;

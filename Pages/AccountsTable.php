@@ -164,9 +164,8 @@ AccountsTable.getActionField = function(cell, formatterParams, onRendered) {
 	return div;
 };
 AccountsTable.refresh = function(callback) {
-	AccountsTable.showShortcutBanner();
 	this.showShortcutBanner({
-		"Alt + L": "Account Legder"
+		"Alt+L": "Account Legder"
 	});
 	this.sendJSON("../functions.php?action=getaccountdetails", {})
 		.then(function(response) {
