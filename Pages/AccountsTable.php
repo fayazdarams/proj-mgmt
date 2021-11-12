@@ -164,7 +164,6 @@ AccountsTable.getActionField = function(cell, formatterParams, onRendered) {
 	return div;
 };
 AccountsTable.refresh = function(callback) {
-	AccountsTable.showShortcutBanner();
 	this.showShortcutBanner({
 		"Alt+L": "Account Legder"
 	});
