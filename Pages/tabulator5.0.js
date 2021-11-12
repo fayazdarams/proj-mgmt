@@ -12075,7 +12075,7 @@
         fillInput();
       }
   
-      function chooseItem(item) {
+      function chooseItem(item,enterKeyFired) {
         hideList();
   
         if (!item) {
@@ -12084,7 +12084,7 @@
   
         if (item) {
           input.value = item.label;
-          success(item.value);
+          success(item.value,enterKeyFired);
         }
   
         initialDisplayValue = [item.value];
@@ -12272,7 +12272,7 @@
             if (multiselect) {
               toggleItem();
             } else {
-              chooseItem();
+              chooseItem(null,true);
             }
   
             break;

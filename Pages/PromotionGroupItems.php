@@ -27,9 +27,9 @@ if (!isset($include_all))
 					class="alert alert-success mt-2 p-2">Indicates a successful action</div>
 			</div>
 			<div class="col-4">
-				<button data-id="save" type="button" class="btn btn-success">Save</button>
-				<button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
-				<button data-id="_delete" type="button" class="btn btn-danger">Delete</button>
+				<button data-id="save" class="btn btn-success">Save</button>
+				<button data-id="cancel" class="btn btn-warning">Cancel</button>
+				<button data-id="_delete" class="btn btn-danger">Delete</button>
 			</div>
 		</div>
 	</div>

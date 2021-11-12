@@ -29,10 +29,6 @@ ConfirmForm.init=function(){
 			eventStack.unlock();
 		if(ConfirmForm.callback)
 		ConfirmForm.callback(ConfirmForm.BUTTON);
-		//setTimeout(()=>{ConfirmForm.callback(ConfirmForm.BUTTON);},500);
-
-		//$(".modal-backdrop.show").length
-
 	};
 	$(this.getRoot()).on('hidden.bs.modal',this.escCallback);
 	$(this.getRoot()).on('shown.bs.modal',function(){
