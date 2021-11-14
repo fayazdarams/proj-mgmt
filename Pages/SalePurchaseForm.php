@@ -550,7 +550,7 @@
 			}
 			if ((field == "amount") || (field == "overridenPrice")) {
 				if (cell.getRow().getData().filled && value < 0.01) {
-					str = field + "can't be zero or negative";
+					str = field + " can't be zero or negative";
 					_this.showError(str);
 					return false;
 				}
