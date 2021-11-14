@@ -131,7 +131,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
 
-	<link rel="stylesheet" href="style.css?a=<?=time(); ?>">
+	<link rel="stylesheet" href="style2.css?a=<?=time(); ?>">
 
 
 
@@ -300,25 +300,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 	}
 
-	.shortcut-banner,
-	.expiration-banner {
-		box-shadow: -1px 0px 3px #5050A0;
-		display: inline-block;
-		color: #1d0404;
-		border-left: 4px solid #4992ff;
-		border-right: 4px solid #4992ff;
-		/* 4px solid #ff7349; */
-		border-top: 1px solid #ddf4fb;
-		border-bottom: 1px solid #9696fe;
-		background-color: #c7ddf0;
-		/*#fffca7; */
-		padding: 3px 10px 3px 3px;
-		position: absolute;
-		bottom: 2px;
-		left: 5px;
-		font-size: 0.9em;
-		cursor: default;
-	}
+	
 
 	.expiration-banner {
 		/*top:1px;
@@ -1524,7 +1506,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			obj = this.stack.pop();
 		return obj;
 	}
-
+/*
 	EventStack.prototype.addKeyConfigurationMethod = function(dataForm, keyFunctionality) {
 		var keyConfig = this.getKeyConfiguarationOf(keyFunctionality);
 		if (keyConfig) {
@@ -1535,6 +1517,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 	}
+	*/
 	EventStack.prototype.getKeyConfiguarationOf = function(name) {
 		name = name.toLowerCase().trim();
 		var res = null;
@@ -1657,6 +1640,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			PromotionItem.editPromo(obj);
 		else
 			PromotionItem.newPromo();
+		SideBar.selectTab(PromotionItem.tabRef);	
 	}
 
 	function showPromotionItemTable() {
@@ -1664,6 +1648,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		clearMainContainer();
 		mainContainer.appendChild(PromotionItemTable.getRoot());
 		PromotionItemTable.refresh();
+		SideBar.selectTab(PromotionItemTable.tabRef);	
 
 	}
 
@@ -1676,6 +1661,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			PromotionGroupItems.editGroup(obj);
 		else
 			PromotionGroupItems.newGroup();
+			SideBar.selectTab(PromotionGroupItems.tabRef);		
 	}
 
 	function showPromotionGroupItemsTable() {
@@ -1683,6 +1669,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		clearMainContainer();
 		mainContainer.appendChild(PromotionGroupItemsTable.getRoot());
 		PromotionGroupItemsTable.refresh();
+		SideBar.selectTab(PromotionGroupItemsTable.tabRef);	
 	}
 
 
@@ -1696,6 +1683,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			PromotionGroup.editPromo(obj);
 		else
 			PromotionGroup.newPromo();
+			SideBar.selectTab(PromotionGroup.tabRef);		
 	}
 
 	function showPromotionGroupTable() {
@@ -1703,6 +1691,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		clearMainContainer();
 		mainContainer.appendChild(PromotionGroupTable.getRoot());
 		PromotionGroupTable.refresh();
+		SideBar.selectTab(PromotionGroupTable.tabRef);	
 	}
 
 	function showPromotionReceipt(obj) {
@@ -1713,6 +1702,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			PromotionReceipt.editPromo(obj);
 		else
 			PromotionReceipt.newPromo();
+			SideBar.selectTab(PromotionReceipt.tabRef);		
 	}
 
 	function showPromotionReceiptTable() {
@@ -1720,7 +1710,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		clearMainContainer();
 		mainContainer.appendChild(PromotionReceiptTable.getRoot());
 		PromotionReceiptTable.refresh();
-
+		SideBar.selectTab(PromotionReceiptTable.tabRef);	
 
 	}
 

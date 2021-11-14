@@ -70,7 +70,7 @@
 				<button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
 
 			</div>
-			<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
+			<div style="display:none; visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
 				Indicates a successful action
 			</div>
 		</div>

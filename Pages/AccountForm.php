@@ -296,6 +296,21 @@ AccountForm.init = function() {
 		eventStack.restoreState();
 	};
 	AccountForm.delete._disable();
+
+	this.save.onclick = function() {
+		AccountForm.updateAccount();
+	};
+
+	this.delete.onclick = function() {
+		ConfirmForm.show("Delete Account",
+			"Do you realy want to delete this Account?. All transactions pertaining to this account will be deleted!!!",
+			(BUTTON) => {
+				if (BUTTON == ConfirmForm.BUTTON_YES)
+					AccountForm.deleteAccount(AccountForm.id.value);
+				else if (BUTTON == ConfirmForm.BUTTON_NO)
+					eventStack.restoreState(false);
+			});
+	}
 };
 
 
@@ -322,6 +337,7 @@ AccountForm.newAccount = function() {
 		"Alt+L": "Account Legder",
 	}, "New Account");
 	this.previousFields = this.getDataFieldsAsObject();
+	this.previousFields.openingBalance=this.openingBalance.value;
 }
 
 AccountForm.editAccount = function(obj) {
@@ -356,37 +372,23 @@ AccountForm.editAccount = function(obj) {
 	this.populateWith(obj);
 	this.adjustCrDr(obj);
 	this.previousFields = this.getDataFieldsAsObject();
+	this.previousFields.openingBalance=this.openingBalance.value;
 	this.save.innerHTML = "Update";
 	this.setTitle("Update Account");
 	this.focus();
 	this.delete.style.display = "inline-block";
 
 
-	this.save.onclick = function() {
-		AccountForm.updateAccount();
-	};
 
-	AccountForm.delete.onclick = function() {
-		ConfirmForm.show("Delete Account",
-			"Do you realy want to delete this Account?. All transactions pertaining to this account will be deleted!!!",
-			(BUTTON) => {
-				if (BUTTON == ConfirmForm.BUTTON_YES)
-					AccountForm.deleteAccount(AccountForm.id.value);
-				else if (BUTTON == ConfirmForm.BUTTON_NO)
-					eventStack.restoreState(false);
-			});
-	}
-
-
-
-
-	eventStack.addKeyConfigurationMethod(this, "new account");
+//	eventStack.addKeyConfigurationMethod(this, "new account");
 
 
 }
 
 AccountForm.hasChanges = function() {
-	return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
+	var currentFields=this.getDataFieldsAsObject();
+	currentFields.openingBalance=this.openingBalance.value;
+	return !Object.equals(this.previousFields, currentFields);
 }
 AccountForm.setTitle = function(t) {
 	this.title.innerHTML = t;

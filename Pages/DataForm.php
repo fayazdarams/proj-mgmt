@@ -269,7 +269,7 @@ DataForm.prototype.showShortcutBanner = function(overridenKeys, clearKeys) {
 		allKeys.forEach(function(r) {
 			if (index++ != 0)
 				inner += '&nbsp;<b class="pipe">|</b>&nbsp;';
-			inner += '<span style="font-weight:500;">' + r.key + "</span> : " + r.functionality;
+			inner += '<span style="font-weight:550;">' + r.key + "</span> : " + r.functionality;
 		});
 		banner.innerHTML = inner;
 		this.root.appendChild(banner);

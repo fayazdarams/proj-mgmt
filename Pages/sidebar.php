@@ -5,9 +5,9 @@ if (!isset($include_all))
 <!--Menu-->
 <nav onclick="sidebar.style.marginLeft='';" id="sidebar" style="height:100%">
 
-	<ul class="list-unstyled components">
+	<ul data-id="menuContainer" class="list-unstyled components">
 		<li data-id="dashBoard" class="active">
-			<a href="#" class="item"><i class="fa fa-home fa-fw"></i> Dashboard</a>
+			<div class="item"><i class="fa fa-home fa-fw"></i> Dashboard</div>
 			<!--
 			<ul class="content"> 
 				  <li> <div class="item">Item 1</div> </li>
@@ -22,65 +22,95 @@ if (!isset($include_all))
 		</li>
 
 		<li style="display:none;" data-id="account">
-			<a href="#"><i class="fas fa-users fa-fw"></i> Account</a>
+			<div class="item"><i class="fas fa-users fa-fw"></i> Account</div>
 		</li>
 		<li style="display:none;" data-id="items">
-			<a href="#"><i class="fas fa-table fa-fw"></i> Items</a>
+			<div class="item"><i class="fas fa-table fa-fw"></i> Items</div>
 		</li>
 		<li style="display:none;" data-id="sales">
-			<a href="#"><i class="fas fa-box fa-fw"></i> Sales</a>
+			<div class="item"><i class="fas fa-box fa-fw"></i> Sales</div>
 		</li>
 		<li style="display:none;" data-id="purchase">
-			<a href="#"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</a>
+			<div class="item"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</div>
 		</li>
 
 		</li>
-		<li style="display:none;" data-id="payment">
-			<a href="#"><i class="fas fa-rupee-sign fa-fw"></i> Payment</a>
+		<li style="display:none;" data-id="payment"> 
+			<div class="item"><i class="fas fa-rupee-sign fa-fw"></i> Payment</div>
 		</li>
 		<li style="display:none;" data-id="receipt">
-			<a href="#"><i class="far fa-file-alt fa-fw"></i> Receipt</a>
+			<div class="item"><i class="fas fa-file-alt fa-fw"></i> Receipt</div>
 		</li>
+		<li data-id="reports">
+			<div class="item"><i class="fas fa-file fa-fw"></i> Reports <i class="right fa fa-chevron-right" ></i></div>
+			<ul class="content">
+				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Account Ledger</div></li>
+				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Ledger</div></li>
+				<li style="display:none;" data-id="transactions"><div class="item"><i class="fas fa-circle fa-fw"></i> Transactions</div></li>
+			</ul>	
+		</li>		
+<!--
 		<li>
-			<a data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </a>
+			<div data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </div>
 			<ul class="collapse list-unstyled" id="homeSubmenuReports">
-				<li style="display:none;" data-id="accountLedger"><a href="#"><i class="fas fa-circle fa-fw"></i> Account Ledger</a></li>
-				<li style="display:none;" data-id="itemLedger"><a href="#"><i class="fas fa-circle fa-fw"></i> Item Ledger</a></li>
-				<li style="display:none;" data-id="transactions"><a href="#"><i class="fas fa-circle fa-fw"></i> Transactions</a></li>
+				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Account Ledger</div></li>
+				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Ledger</div></li>
+				<li style="display:none;" data-id="transactions"><div class="item"><i class="fas fa-circle fa-fw"></i> Transactions</div></li>
 			</ul>
 		</li>
-		
-                <li>
-				<a data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promos</a>
-			     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
-					<li data-id="promotionItem"><a onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Prom</a></li>
-					<li data-id="groupPromotion"><a  href="#homeSubmenuGrouPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promo</a>
-				
-						<ul  class="_____collapse list-unstyled" id="_____homeSubmenuGrouPromotions">
-						   <li data-id="promotionGroupItems"><a onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Group</a></li>
-							<li data-id="promotionGroup"><a onclick="showPromotionGroupTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i>Promo</a></li>
+-->
+
+<li>
+				<div data-id="promotions" class="item"><i class="fa fa-receipt fa-fw"></i> Promos <i class="right fa fa-chevron-right" ></i></div>
+			     <ul class="content">
+					<li data-id="promotionItem"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Prom</div></li>
+					<li data-id="groupPromotion">
+						<div class="item"><i class="fas fa-circle fa-fw"></i> Group Promo <i class="right fa fa-chevron-right" ></i></div>
+						<ul class="content">
+						   <li data-id="promotionGroupItems"><div class="item"><i class="fas fa-circle fa-fw"></i> Group</div></li>
+							<li data-id="promotionGroup"><div class="item"><i class="fas fa-circle fa-fw"></i> Promo</div></li>
 						</ul>
 						
 				    </li>
-					<li data-id="promotionReceipt"><a onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promo</a></li>
+					<li data-id="promotionReceipt"><div class="item"><i class="fas fa-circle fa-fw"></i> Receipt Promo</div></li>
 				</ul>
 
 			
                 </li> 
+              <!--  <li>
+				<div data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promos</div>
+			     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
+					<li data-id="promotionItem"><div onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Prom</div></li>
+					<li data-id="groupPromotion"><div  href="#homeSubmenuGrouPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-circle fa-fw"></i> Group Promo</div>
+				
+						<ul  class="_____collapse list-unstyled" id="_____homeSubmenuGrouPromotions">
+						   <li data-id="promotionGroupItems"><div onclick="showPromotionGroupItemsTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i> Group</div></li>
+							<li data-id="promotionGroup"><div onclick="showPromotionGroupTable()"><i class="fa fa-chevron-right" aria-hidden="true"></i>Promo</div></li>
+						</ul>
+						
+				    </li>
+					<li data-id="promotionReceipt"><div onclick="showPromotionReceiptTable()"><i class="fas fa-circle fa-fw"></i> Receipt Promo</div></li>
+				</ul>
+
+			
+                </li> 
+-->
         
-		<li data-id="settings" onmousedown="showSettings()">
-			<a href="#" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</a>
+		<li data-id="settings">
+			<div class="item" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</div>
 
 		</li>
 
 
 	</ul>
-	<a onclick="logout()" class="btn btn-info m-2" style="display:block; width:80%;">
-		<span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</a>
+	<div onclick="logout()" class="btn btn-info m-2" style="display:block; width:80%;">
+		<span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</div>
 
 	<script>
 		var SideBar = new DataForm("sidebar");
+	
 		SideBar.init = function() {
+				
 			this.dashBoard.onmousedown = function(e) {
 				if (this._isEnabled())
 					showDashboard();
@@ -122,7 +152,29 @@ if (!isset($include_all))
 					showTransactions();
 			}
 
+			///Promos
+			this.promotionItem.onmousedown=function(){
+					if(this._isEnabled())
+					showPromotionItemTable();
+			}
+			this.promotionGroupItems.onmousedown=function(){
+					if(this._isEnabled())
+					showPromotionGroupItemsTable();
+			}
+			this.promotionGroup.onmousedown=function(){
+					if(this._isEnabled())
+					showPromotionGroupTable();
+			}
+			this.promotionReceipt.onmousedown=function(){
+					if(this._isEnabled())
+					showPromotionReceiptTable();
+			}
 
+			//Settings 
+			this.settings.onmousedown=function(){
+				if(this._isEnabled())
+				showSettings();
+			}
 			AccountsTable ? this.account._show() : this.account._hide();
 			ItemsTable ? this.items._show() : this.items._hide();
 			SalesTable ? this.sales._show() : this.sales._hide();
@@ -137,8 +189,8 @@ if (!isset($include_all))
 			else
 				this.reports._hide();
 		}
-		SideBar.selectTab = function(tab) {
 
+		SideBar.selectTab = function(tab) {
 			if (tab instanceof Node) {
 				this.clearTabs();
 				tab.classList.add("active")
