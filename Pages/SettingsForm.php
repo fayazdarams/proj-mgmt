@@ -363,9 +363,6 @@ if (!isset($include_all))
 			<!-- END KEY Config  -->
 		</div>
 
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">Indicates a successful
-			action</div>
-
 	</div>
 </div>
 <style type="text/css">

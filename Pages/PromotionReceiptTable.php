@@ -29,9 +29,6 @@ if (!isset($include_all))
 		</div>
 		<div tab-index="0" id="allPromotionReceiptTableContainer" class="" style="">
 		</div>
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-			Indicates a successful action
-		</div>
 	</div>
 </div>
 
@@ -178,7 +175,6 @@ if (!isset($include_all))
 					else
 						PromotionReceiptTable.focus();
 				} else
-					/*DAR this error should be dispalyed in a a global message box */
 					DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e)

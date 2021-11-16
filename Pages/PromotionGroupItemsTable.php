@@ -27,9 +27,6 @@ if (!isset($include_all))
 		</div>
 		<div tab-index="0" id="allPromotionGroupItemsTableContainer" class="" style="">
 		</div>
-		<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-			Indicates a successful action
-		</div>
 	</div>
 </div>
 

@@ -70,9 +70,7 @@
 				<button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
 
 			</div>
-			<div style="display:none; visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-				Indicates a successful action
-			</div>
+
 		</div>
 
 	</div>
@@ -391,13 +389,8 @@
 					if (response.status)
 					_this.edit(response);
 					else {
-						/*DAR this error should be dispalyed in a a global message box */
-						//%FormName%.new();
 						DataForm.showError(response.message);
-						console.error("Err: %FormName%.edit",response);
-						setTimeout(function() {
-							eventStack.restoreState();
-						}, 500);
+						eventStack.restoreState(false);
 					}
 					//_this=undefined;
 				}).catch(function(e) {
@@ -986,10 +979,10 @@
 							amount: ""
 						});
 						
-					//	%FormName%.autoFillSalesRow(cell);
-						//Editors.paintRow(cell.getRow(), cell);
-					   // cell.navigate(cell,1);  // right
-					//	%FormName%.updateAll();
+					  // var rowPosition = cell.getRow().getPosition(false);
+						%FormName%.updateAll(cell.getRow());
+						//this.focusOnCell(rowPosition,2);
+						console.log("Edited")
 					},
 					cellEditCancelled: function(cell) {
 						//console.log("name cancelled");
@@ -997,8 +990,11 @@
 						//	 cell.navigate(cell,1); 
 					},
 					cellEnterKeyFired:function(cell){
-					//	if (cell.getRow().getData().filled && cell.getValue() && cell.getValue().length > 0)
+						
+						if (cell.getRow().getData().filled)
 							 cell.navigate(cell,1); 
+							
+							
 					},
 				
 					editorParams: sundryEditorParams,
@@ -1041,22 +1037,24 @@
 							rowData.percent = Math.round(cell.getValue() * 100) / 100;
 
 
-						if (%FormName%.updateAll()) //Error Occured
+						if (this.CELL_ERROR=%FormName%.updateAll(cell.getRow())) //Error Occured
 						{
 							console.log("Error Occured");
-							this.focusOnCell(rowPosition, 2);
+						//	this.focusOnCell(rowPosition, 2);
 						}
 						else
 						{
 							console.log("All Good");
-							this.focusOnCell(rowPosition, 3);  
+						//	this.focusOnCell(rowPosition, 3);  
 						}
 
 					},
 					
 					cellEnterKeyFired:function(cell){
-						console.log("Enter Pressed");
-						cell.navigate(cell,1);
+						if(this.CELL_ERROR)
+							cell.getElement().focus();
+						else
+						 cell.navigate(cell,1);
 					},
 					editorParams: {
 						min:0.01,
@@ -1104,15 +1102,21 @@
 						}
 						
 
-						if (%FormName%.updateAll()) //Error Occured
-							this.focusOnCell(rowPosition, 3);
-						else
-							this.focusOnCell(rowPosition + 1, 1);
+						if (this.CELL_ERROR=%FormName%.updateAll(cell.getRow())){ //Error Occured
+						   console.log("Err occured in updateAll fun");
+							//this.focusOnCell(rowPosition, 3);
+							}
+						else{
+							//this.focusOnCell(rowPosition + 1, 1);
+						}
 					
 					},
+					
 					cellEnterKeyFired:function(cell){
-						console.log("Enter Pressed");
-						cell.navigate(cell,1);
+						if(this.CELL_ERROR)
+							cell.getElement().focus();
+						else
+						 cell.navigate(cell,1);
 					},
 					editorParams: {
 						min:1
@@ -1612,10 +1616,10 @@
 		return data[6].newAmount;
 	}
 
-	%FormName%.updateAll = function() { // Updates Sundrytable and info table 
-		var data = %FormName%.sundryTable.getData();
-		var totalSalesAmount = %FormName%.getSalesAmountOfSalesTable();
-		var totalRetAmount = %FormName%.getReturnedAmountOfSalesTable();
+	%FormName%.updateAll = function(exclude) { // Updates Sundrytable and info table 
+		var data = this.sundryTable.getData();
+		var totalSalesAmount = this.getSalesAmountOfSalesTable();
+		var totalRetAmount = this.getReturnedAmountOfSalesTable();
 		var rate = 0;
 		var totalDiscount = 0;
 		var totalTax = 0;
@@ -1702,7 +1706,15 @@
 			}
 
 		};
-		%FormName%.sundryTable.replaceData(data);
+		var i=0;
+		var rows=this.sundryTable.getRows();
+		rows.forEach(function(r){
+			data[i].ac=Math.random();
+			r.update(data[i++]);    
+			if(r!==exclude)
+				r.reformat();
+		});
+	//	%FormName%.sundryTable.replaceData(data);
 
 		var data = %FormName%.infoTable.getData();
 		data[0].newAmount = totalSalesAmount;
