@@ -152,7 +152,6 @@ AccountsTable.getActionField = function(cell, formatterParams, onRendered) {
 				if (response.status)
 					showAccountLedgerPrintPage(response);
 				else
-					/*DAR this error should be dispalyed in a a global message box */
 					DataForm.showError(response.message);
 
 			}).catch(function(e) {
