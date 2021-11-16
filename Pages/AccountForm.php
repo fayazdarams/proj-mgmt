@@ -227,10 +227,7 @@ if (!isset($include_all))
 					<button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
 					<button data-id="delete" type="button" class="btn btn-danger">Delete</button>
 				</div>
-				<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-					Indicates a successful action
-				</div>
-
+				
 			</div>
 
 		</div>
