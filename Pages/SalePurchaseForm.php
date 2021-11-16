@@ -1397,15 +1397,18 @@
 			return false;
 		}
 
-			
-		for (var i = 0; i < salesSundryChanges.length; i++) {
+	/*		
+	DAR Splice has a weired problem. If the number of deleted rows are more than number of inserted row, that array will be emptied by the splice thing!!!
+	for (var i = 0; i < salesSundryChanges.length; i++) {
 			
 			if (!salesSundryChanges[i].filled) { //This row has been deleted
-				//salesSundryChanges.splice([i, 1]); //DAR Splice has a weired problem. If the number of deleted rows are more than number of inserted row, that array will be emptied by the splice thing!!!
+				//salesSundryChanges.splice([i, 1]); 
 				//i--;
 			}
 
 		}
+	*/
+		
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
 		if (totalDiscount > amount) {
