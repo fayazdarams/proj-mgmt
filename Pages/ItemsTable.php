@@ -125,7 +125,7 @@ ItemsTable.init = function() {
 	}
 	this.table.setRowSelectListener(function(row) {
 		// showItem(row.getData().id);
-		showItem(row.getData());
+		showItem(row.getData().id);
 	});
 };
 ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
@@ -144,7 +144,6 @@ ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 				if (response.status)
 					showItemLedgerPrintPage(response);
 				else
-					/*DAR this error should be dispalyed in a a global message box */
 					DataForm.showError(response.message);
 
 			}).catch(function(e) {
@@ -171,8 +170,7 @@ ItemsTable.refresh = function(callback) {
 					callback();
 				else
 					ItemsTable.focus();
-			} else
-				/*DAR this error should be dispalyed in a a global message box */
+			} else 
 				DataForm.showError(response.message);
 		}).catch(function(e) {
 			alert(e)

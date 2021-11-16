@@ -70,9 +70,7 @@
 				<button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
 
 			</div>
-			<div style="display:none; visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-				Indicates a successful action
-			</div>
+
 		</div>
 
 	</div>
@@ -391,13 +389,8 @@
 					if (response.status)
 					_this.edit(response);
 					else {
-						/*DAR this error should be dispalyed in a a global message box */
-						//%FormName%.new();
 						DataForm.showError(response.message);
-						console.error("Err: %FormName%.edit",response);
-						setTimeout(function() {
-							eventStack.restoreState();
-						}, 500);
+						eventStack.restoreState(false);
 					}
 					//_this=undefined;
 				}).catch(function(e) {
