@@ -33,6 +33,8 @@
                 <div data-id="tableContainer" class="mx-0"></div>
             </div>
             <div class="text-center m-0 row">
+                <div class="col-8">
+                </div>
                 <div class="col-4">
                     <button data-id="_save" type="button" class="btn btn-success">Save</button>
                     <button data-id="cancel" type="button" class="btn btn-warning">Cancel</button>
@@ -142,9 +144,7 @@
 					 	%FormName%.edit(response.data);
 					else {
 								DataForm.showError(response.message);
-								//setTimeout(function() {
-									eventStack.restoreState(false);
-							//	}, 500);
+								eventStack.restoreState(false);
 							}
 				})
 				.catch(function(err){
