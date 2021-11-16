@@ -363,6 +363,10 @@ PromotionItem.validate = function() {
 		rval = false;
 		PromotionItem.showError("Discount can not be less than 0");
 		this.discount.focus();
+	} else if (Number(PromotionItem.discount.value) > 100) {
+		rval = false;
+		PromotionItem.showError("Discount can not be more than 100%");
+		this.discount.focus();
 	} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 		rval = false;
 		PromotionReceipt.showError("Max discount can not be less than 0");
