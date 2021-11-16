@@ -222,7 +222,7 @@ PromotionGroupItems.saveGroup = function() {
 			error++;
 		}
 		var obj = {
-			groupId: 2, //This number is not being used, A max number will be generated on insertion
+			groupId: "", 
 			serialNumber: "", // row.serialNumber,     ///name field is skipped
 			itemId: row.itemId,
 			threshQuantity: row.threshQuantity,
@@ -585,6 +585,7 @@ PromotionGroupItems.init = function() {
 						} //else {
 						cell.getTable().deleteRow(cell.getRow());
 						cell.getTable().addRow({
+							groupId:PromotionGroupItems.groupName.selectedAutocompleteData.id,
 							serialNumber: "",
 							itemName: "",
 							threshQuantity: "",
