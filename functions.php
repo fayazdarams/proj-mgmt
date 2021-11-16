@@ -627,7 +627,7 @@ if (isset($_REQUEST["action"])) {
 		case "getaccountdetails":
 
 			if (isset($_REQUEST["id"]))
-				$getAccountDetails = "SELECT * FROM accounts1 WHERE id=$_REQUEST[id];";
+				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
 			else
 				//$getAccountDetails = "SELECT * FROM accounts;";
 				$getAccountDetails = "SELECT   IFNULL(accounts.openingBalanceDr,0) + IFNULL(CEIL(SUM(account_ledger.debit)),0)  - IFNULL(accounts.openingBalanceCr,0) - IFNULL(CEIL(SUM(account_ledger.credit)),0) accountBalance , accounts.*
