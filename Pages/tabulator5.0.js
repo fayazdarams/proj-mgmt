@@ -13397,7 +13397,7 @@
           if(arguments.length>2){
             dir = arguments[2];
           }
-         var rows =cell.getTable().rowManager.getRows("display");
+        var rows =cell.getTable().rowManager.getRows("display");
          var cells= cell.getRow().getCells();
          var rowPosition = cell.getRow().getPosition(false);
          var columnNum=-1;
