@@ -167,7 +167,7 @@ PromotionReceipt.editPromo = function(obj) {
 				} else {
 					/*DAR this error should be dispalyed in a a global message box */
 					PromotionReceipt.newPromo();
-					PromotionReceipt.showError(response.message);
+					DataForm.showError(response.message);
 					setTimeout(function() {
 						eventStack.restoreState();
 					}, 500);
@@ -201,7 +201,7 @@ PromotionReceipt.editPromo = function(obj) {
 		$("#PromotionReceipt input").prop('disabled', true);
 		if (PromotionReceipt.validTo.value.length > 0) {
 			if (Number(moment(PromotionReceipt.validTo.value, "YYYY-MM-DD").format("YYYYMMDD")) < Number($today)) {
-				PromotionReceipt.showError("You can not change a closed promotion");
+				DataForm.showError("You can not change a closed promotion");
 				$("#PromotionReceipt button").prop('disabled', true);
 				PromotionReceipt.cancel._enable()
 			} else {
@@ -272,14 +272,14 @@ PromotionReceipt.validate = function() {
 	if (PromotionReceipt.validFrom.value.length > 0)
 		var $validFrom = moment(PromotionReceipt.validFrom.value).format("YYYYMMDD");
 	else {
-		PromotionReceipt.showError("Please fill Valid from");
+		DataForm.showError("Please fill Valid from");
 		this.validFrom.focus();
 		return false;
 	}
 	if ($validFrom < $today) {
 		if (this.validFrom._isEnabled()) {
 			rval = false;
-			PromotionReceipt.showError("valid From can not be in past!");
+			DataForm.showError("valid From can not be in past!");
 			this.validFrom.focus();
 			return false;
 		}
@@ -288,11 +288,11 @@ PromotionReceipt.validate = function() {
 		var $validTo = moment(PromotionReceipt.validTo.value).format("YYYYMMDD");
 		if ($validTo < $today) {
 			rval = false;
-			PromotionReceipt.showError("Valid to can not be in past!");
+			DataForm.showError("Valid to can not be in past!");
 			this.validTo.focus();
 		} else if ($validFrom > $validTo) {
 			rval = false;
-			PromotionReceipt.showError("Valid from can not be greater than valid to");
+			DataForm.showError("Valid from can not be greater than valid to");
 			if (this.validFrom._isEnabled())
 				this.validFrom.focus();
 			else
@@ -302,33 +302,33 @@ PromotionReceipt.validate = function() {
 	if (this.description.value.length == 0) {
 		rval = false;
 		// alert("Empty Item Name");
-		PromotionReceipt.showError("Empty promotion Name");
+		DataForm.showError("Empty promotion Name");
 		this.description.focus();
 	} else if (this.threshAmount.value.length == 0) {
 		rval = false;
-		PromotionReceipt.showError("Empty threshhold quantity");
+		DataForm.showError("Empty threshhold quantity");
 		this.threshQuantity.focus();
 
 	} else if (Number(this.threshAmount.value) < 1) {
 		rval = false;
-		PromotionReceipt.showError("Threshold quantity can not be less than 0");
+		DataForm.showError("Threshold quantity can not be less than 0");
 		this.threshAmount.focus();
 
 	} else if (!((PromotionReceipt.fixed.checked) || (PromotionReceipt.percent.checked))) {
 		rval = false;
-		PromotionReceipt.showError("Select either percent or fixed discout")
+		DataForm.showError("Select either percent or fixed discout")
 		this.percent.focus();
 	} else if (PromotionReceipt.discount.value.length == 0) {
 		rval = false;
-		PromotionReceipt.showError("Please fill discount amount");
+		DataForm.showError("Please fill discount amount");
 		this.discount.focus();
 	} else if (Number(PromotionReceipt.discount.value) < 1) {
 		rval = false;
-		PromotionReceipt.showError("Discount can not be less than 0");
+		DataForm.showError("Discount can not be less than 0");
 		this.discount.focus();
 	} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 		rval = false;
-		PromotionReceipt.showError("Max discount can not be less than 0");
+		DataForm.showError("Max discount can not be less than 0");
 		this.maxDiscount.focus();
 	}
 
@@ -359,10 +359,10 @@ PromotionReceipt.savePromo = function() { //ToDo Fix
 	this.sendJSON("../functions.php?action=savereceiptpromo", obj)
 		.then(function(response) {
 				if (response.status) {
-					PromotionReceipt.showSuccess(response.message);
+					DataForm.showSuccess(response.message);
 					PromotionReceipt.newPromo();
 				} else
-					PromotionReceipt.showError(response.message);
+				DataForm.showError(response.message);
 			}
 
 		).catch(function(e) {
@@ -382,9 +382,9 @@ PromotionReceipt.updatePromo = function() {
 	PromotionReceipt.sendJSON("../functions.php?action=updatereceiptpromo", obj)
 		.then(function(response) {
 			if (response.status)
-				PromotionReceipt.showSuccess(response.message);
+			DataForm.showSuccess(response.message);
 			else
-				PromotionReceipt.showError(response.message);
+			DataForm.showError(response.message);
 			PromotionReceipt.previousFields = PromotionReceipt.getDataFieldsAsObject();
 
 		}).catch(function(e) {
@@ -397,10 +397,10 @@ PromotionReceipt.deletePromotion = function(id) {
 	PromotionReceipt.sendJSON("../functions.php?action=deletereceiptpromo&id=" + id, {})
 		.then(function(response) {
 			if (response.status) {
-				PromotionReceipt.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				eventStack.restoreState();
 			} else
-				PromotionReceipt.showError(response.message);
+			DataForm.showError(response.message);
 			PromotionReceipt.previousFields = PromotionReceipt.getDataFieldsAsObject();
 
 		}).catch(function(e) {

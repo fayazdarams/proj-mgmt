@@ -145,7 +145,7 @@ ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 					showItemLedgerPrintPage(response);
 				else
 					/*DAR this error should be dispalyed in a a global message box */
-					ItemsTable.showError(response.message);
+					DataForm.showError(response.message);
 
 			}).catch(function(e) {
 				console.log(e);
@@ -173,7 +173,7 @@ ItemsTable.refresh = function(callback) {
 					ItemsTable.focus();
 			} else
 				/*DAR this error should be dispalyed in a a global message box */
-				ItemsTable.showError(response.message);
+				DataForm.showError(response.message);
 		}).catch(function(e) {
 			alert(e)
 		});

@@ -63,7 +63,7 @@ if (!isset($include_all))
 <li>
 				<div data-id="promotions" class="item"><i class="fa fa-receipt fa-fw"></i> Promos <i class="right fa fa-chevron-right" ></i></div>
 			     <ul class="content">
-					<li data-id="promotionItem"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Prom</div></li>
+					<li data-id="promotionItem"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Promo</div></li>
 					<li data-id="groupPromotion">
 						<div class="item"><i class="fas fa-circle fa-fw"></i> Group Promo <i class="right fa fa-chevron-right" ></i></div>
 						<ul class="content">

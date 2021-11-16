@@ -170,7 +170,7 @@ PromotionGroup.editPromo = function(obj) {
 				} else {
 					/*DAR this error should be dispalyed in a a global message box */
 					PromotionGroup.newPromo();
-					PromotionGroup.showError(response.message);
+					DataForm.showError(response.message);
 					setTimeout(function() {
 						eventStack.restoreState();
 					}, 500);
@@ -208,7 +208,7 @@ PromotionGroup.editPromo = function(obj) {
 		console.log("I am Here");
 		if (PromotionGroup.validTo.value.length > 0) {
 			if (Number(moment(PromotionGroup.validTo.value, "YYYY-MM-DD").format("YYYYMMDD")) < Number($today)) {
-				PromotionGroup.showError("You can not change a closed promotion");
+				DataForm.showError("You can not change a closed promotion");
 				$("#PromotionGroup button").prop('disabled', true);
 				PromotionGroup.cancel._enable()
 			} else {
@@ -280,14 +280,14 @@ PromotionGroup.validate = function() {
 	if (PromotionGroup.validFrom.value.length > 0)
 		var $validFrom = moment(PromotionGroup.validFrom.value).format("YYYYMMDD");
 	else {
-		PromotionGroup.showError("Please fill Valid from");
+		DataForm.showError("Please fill Valid from");
 		this.validFrom.focus();
 		return false;
 	}
 	if ($validFrom < $today) {
 		if (this.validFrom._isEnabled()) {
 			rval = false;
-			PromotionGroup.showError("valid From can not be in past!");
+			DataForm.showError("valid From can not be in past!");
 			this.validFrom.focus();
 			return false;
 		}
@@ -296,11 +296,11 @@ PromotionGroup.validate = function() {
 		var $validTo = moment(PromotionGroup.validTo.value).format("YYYYMMDD");
 		if ($validTo < $today) {
 			rval = false;
-			PromotionGroup.showError("Valid to can not be in past!");
+			DataForm.showError("Valid to can not be in past!");
 			this.validTo.focus();
 		} else if ($validFrom > $validTo) {
 			rval = false;
-			PromotionGroup.showError("Valid from can not be greater than valid to");
+			DataForm.showError("Valid from can not be greater than valid to");
 			if (this.validFrom._isEnabled())
 				this.validFrom.focus();
 			else
@@ -310,27 +310,27 @@ PromotionGroup.validate = function() {
 	if (this.description.value.length == 0) {
 		rval = false;
 		// alert("Empty Item Name");
-		PromotionGroup.showError("Empty promotion Name");
+		DataForm.showError("Empty promotion Name");
 		this.description.focus();
 	} else if (this.groupName.value.length == 0) {
 		rval = false;
-		PromotionGroup.showError("Empty Item Name");
+		DataForm.showError("Empty Item Name");
 		this.groupName.focus();
 	} else if (!((PromotionGroup.fixed.checked) || (PromotionGroup.percent.checked))) {
 		rval = false;
-		PromotionGroup.showError("Select either percent or fixed discout")
+		DataForm.showError("Select either percent or fixed discout")
 		this.percent.focus();
 	} else if (PromotionGroup.discount.value.length == 0) {
 		rval = false;
-		PromotionGroup.showError("Please fill discount amount");
+		DataForm.showError("Please fill discount amount");
 		this.discount.focus();
 	} else if (Number(PromotionGroup.discount.value) < 1) {
 		rval = false;
-		PromotionGroup.showError("Discount can not be less than 0");
+		DataForm.showError("Discount can not be less than 0");
 		this.discount.focus();
 	} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 		rval = false;
-		PromotionReceipt.showError("Max discount can not be less than 0");
+		DataForm.showError("Max discount can not be less than 0");
 		this.maxDiscount.focus();
 	}
 
@@ -367,10 +367,10 @@ PromotionGroup.savePromo = function() { //ToDo Fix
 	this.sendJSON("../functions.php?action=savegrouppromo", obj)
 		.then(function(response) {
 				if (response.status) {
-					PromotionGroup.showSuccess(response.message);
+					DataForm.showSuccess(response.message);
 					PromotionGroup.newPromo();
 				} else
-					PromotionGroup.showError(response.message);
+				DataForm.showError(response.message);
 			}
 
 		).catch(function(e) {
@@ -391,9 +391,9 @@ PromotionGroup.updatePromo = function() {
 	PromotionGroup.sendJSON("../functions.php?action=updategrouppromo", obj)
 		.then(function(response) {
 			if (response.status)
-				PromotionGroup.showSuccess(response.message);
+			DataForm.showSuccess(response.message);
 			else
-				PromotionGroup.showError(response.message);
+			DataForm.showError(response.message);
 			PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
 
 		}).catch(function(e) {
@@ -406,10 +406,10 @@ PromotionGroup.deletePromotion = function(id) {
 	PromotionGroup.sendJSON("../functions.php?action=deletegrouppromo&id=" + id, {})
 		.then(function(response) {
 			if (response.status) {
-				PromotionGroup.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				eventStack.restoreState();
 			} else
-				PromotionGroup.showError(response.message);
+			DataForm.showError(response.message);
 			PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
 
 		}).catch(function(e) {

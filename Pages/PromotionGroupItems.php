@@ -103,7 +103,7 @@ PromotionGroupItems.editGroup = function(obj) {
 				if (response.status) {
 					PromotionGroupItems.editGroup(response);
 				} else
-					PromotionGroupItems.showError(response.message);
+				DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e);
 			});
@@ -200,7 +200,7 @@ PromotionGroupItems.saveGroup = function() {
 	if (this.table.getInvalidCells().length > 0)
 		return;
 	if (!this.groupName.value) {
-		this.showError("Please specify Group Name");
+		DataForm.showError("Please specify Group Name");
 		this.groupName.focus();
 		return;
 	}
@@ -233,7 +233,7 @@ PromotionGroupItems.saveGroup = function() {
 		groupTableData.push(obj);
 	});
 	if (error) {
-		PromotionGroupItems.showError("Valid To can not be lesser than Valid From");
+		DataForm.showError("Valid To can not be lesser than Valid From");
 		return;
 	}
 
@@ -242,18 +242,18 @@ PromotionGroupItems.saveGroup = function() {
 		groupItems: JSON.stringify(groupTableData)
 	};
 	if (groupTableData.length == 0) {
-		this.showError("Empty Table!");
+		DataForm.showError("Empty Table!");
 		return;
 	}
 	PromotionGroupItems.sendJSON("../functions.php?action=savegroupitems", totalData)
 		.then(function(response) {
 			if (response.status) {
-				PromotionGroupItems.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				PromotionGroupItems.newGroup();
 			} else
-				PromotionGroupItems.showError(response.message);
+			DataForm.showError(response.message);
 		}).catch(function(e) {
-			PromotionGroupItems.showError("Error!");
+			DataForm.showError("Error!");
 			console.log(e)
 		});
 }
@@ -263,7 +263,7 @@ PromotionGroupItems.saveGroup = function() {
 
 PromotionGroupItems.updateGroup = function() {
 	if (!this.hasChanges()) {
-		this.showInfo("No Changes");
+		DataForm.showInfo("No Changes");
 		return;
 	}
 	if (this.table.getInvalidCells().length > 0)
@@ -271,7 +271,7 @@ PromotionGroupItems.updateGroup = function() {
 	var currentData = this.table.getData();
 	var trows = Object.getChangedData(currentData, this.previousFields);
 	if (!trows) {
-		this.showError("Something went wrong!");
+		DataForm.showError("Something went wrong!");
 		return false;
 	}
 
@@ -294,7 +294,7 @@ PromotionGroupItems.updateGroup = function() {
 
 
 	if (rows.length == 0 && PromotionGroupItems.groupDetailsDeleted.length == 0) {
-		PromotionGroupItems.showWarning("No Changes!");
+		DataForm.showWarning("No Changes!");
 		return;
 	}
 
@@ -311,9 +311,9 @@ PromotionGroupItems.updateGroup = function() {
 			if (response.status) {
 
 				PromotionGroupItems.editGroup(gId);
-				PromotionGroupItems.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 			} else
-				PromotionGroupItems.showError(response.message);
+			DataForm.showError(response.message);
 		}).
 	catch(function(e) {
 		console.log(e);
@@ -324,10 +324,10 @@ PromotionGroupItems.deleteGroup = function(id) {
 	PromotionGroupItems.sendJSON("../functions.php?action=deletegroupitems&id=" + id, {})
 		.then(function(response) {
 			if (response.status) {
-				PromotionGroupItems.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				eventStack.restoreState();
 			} else
-				PromotionGroupItems.showError(response.message);
+			DataForm.showError(response.message);
 		})
 		.catch(function(e) {
 			console.log(e);
@@ -367,7 +367,7 @@ PromotionGroupItems.init = function() {
 			if (data.threshQuantity > 0)
 				return true;
 		}
-		PromotionGroupItems.showError("Enter the previous row properly");
+		DataForm.showError("Enter the previous row properly");
 
 		return false;
 	}
@@ -423,10 +423,10 @@ PromotionGroupItems.init = function() {
 		var today = moment(new Date()).format("YYYYMMDD");
 
 		if (validFrom == "Invalid date") {
-			PromotionGroupItems.showError("Please correct date");
+			DataForm.showError("Please correct date");
 			return false;
 		} else if (validFrom < today) {
-			PromotionGroupItems.showError("Past dates not accepted");
+			DataForm.showError("Past dates not accepted");
 			return false;
 		}
 		return true;
@@ -437,10 +437,10 @@ PromotionGroupItems.init = function() {
 		var validTo = moment(value, "DD-MMM-YYYY").format("YYYYMMDD");
 		var validFrom = moment(cell.getRow().getData().validFrom, "DD-MMM-YYYY").format("YYYYMMDD");
 		if (validTo == "Invalid date") {
-			PromotionGroupItems.showError("Please correct date");
+			DataForm.showError("Please correct date");
 			return false;
 		} else if (validTo < validFrom) {
-			PromotionGroupItems.showError("Valid To can not be lesser than Valid From");
+			DataForm.showError("Valid To can not be lesser than Valid From");
 			return false;
 		}
 		return true;
@@ -450,7 +450,7 @@ PromotionGroupItems.init = function() {
 	var validatethreshQuantity = function(cell, value) {
 
 		if (Number(value) < 1) {
-			PromotionGroupItems.showError("ThreshHold Quantity can not be empty or zero");
+			DataForm.showError("ThreshHold Quantity can not be empty or zero");
 			// cell.getElement().focus();
 			return false;
 		}

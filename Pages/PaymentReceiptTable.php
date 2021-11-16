@@ -246,7 +246,7 @@
 							if (response.status)
 								showPaymentReceiptPrintPage(response,%IsPaymentTable%);
 							else
-							%FormName%.showError(response.message);
+							DataForm.showError(response.message);
 						}).catch(function(e) {	console.log(e)	});
 				};
 				print.innerHTML = '<i class="fa fa-print fa-fw"></i>';
@@ -274,7 +274,7 @@
 								});
 						} else
 							/*DAR this error should be dispalyed in a a global message box */
-							%FormName%.showError(response.message);
+							DataForm.showError(response.message);
 					}).catch(function(e) {
 						console.log(e)
 					});

@@ -354,7 +354,7 @@ AccountForm.editAccount = function(obj) {
 				else {
 					/*DAR this error should be dispalyed in a a global message box */
 					AccountForm.newAccount();
-					AccountForm.showError(response.message);
+					DataForm.showError(response.message);
 					setTimeout(function() {
 						eventStack.restoreState();
 					}, 500);
@@ -397,19 +397,19 @@ AccountForm.validate = function() {
 	var rval = true;
 	if (this.name.value.length == 0) {
 		rval = false;
-		AccountForm.showError("Empty Account Name");
+		DataForm.showError("Empty Account Name");
 		this.name.focus();
 	} else if (this.printName.value.length == 0) {
 		rval = false;
-		AccountForm.showError("Empty print name");
+		DataForm.showError("Empty print name");
 		this.printName.focus();
 	} else if (this.openingBalance.value.length == 0) {
 		rval = false;
-		AccountForm.showError("Opening balance is empty");
+		DataForm.showError("Opening balance is empty");
 		this.openingBalance.focus();
 	} else if (this.openingBalance.value < 0) {
 		rval = false;
-		AccountForm.showError("Opening balance can't be -ve");
+		DataForm.showError("Opening balance can't be -ve");
 		this.openingBalance.focus();
 	}
 
@@ -432,16 +432,16 @@ AccountForm.saveAccount = function() {
 	AccountForm.sendJSON("../functions.php?action=saveaccount", obj)
 		.then(function(response) {
 			if (response.status) {
-				AccountForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				AccountForm.clear();
 				AccountForm.openingBalance.value = 0;
 				AccountForm.name.focus();
 				AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
 			} else
-				AccountForm.showError(response.message);
+			DataForm.showError(response.message);
 		}).catch(function(e) {
 			console.log(e);
-			//AccountForm.showError(e);
+			//DataForm.showError(e);
 		});
 
 
@@ -461,10 +461,10 @@ AccountForm.updateAccount = function(callback) {
 	AccountForm.sendJSON("../functions.php?action=updateaccount", obj)
 		.then(function(response) {
 			if (response.status) {
-				AccountForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				AccountForm.name.focus();
 			} else
-				AccountForm.showError(response.message);
+			DataForm.showError(response.message);
 			AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
 		});
 
@@ -476,10 +476,10 @@ AccountForm.deleteAccount = function(id) {
 	AccountForm.sendJSON("../functions.php?action=deleteaccount&id=" + id, {})
 		.then(function(response) {
 			if (response.status) {
-				AccountForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				eventStack.restoreState();
 			} else
-				AccountForm.showError(response.message);
+			DataForm.showError(response.message);
 		}).catch(function(e) {
 			console.log(e)
 		});

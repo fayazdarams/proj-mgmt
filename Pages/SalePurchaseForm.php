@@ -185,7 +185,7 @@
 				} else {
 					/*DAR this error should be dispalyed in a a global message box */
 					%FormName%.new();
-					%FormName%.showError(response.message);
+					DataForm.showError(response.message);
 					setTimeout(function() {
 						eventStack.restoreState();
 					}, 500);
@@ -300,7 +300,7 @@
 					%FormName%.invoice.value = response.vchrNo;
 					%FormName%.dateTime.value = response.date;
 				} else
-					%FormName%.showError(response.message);
+				DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e);
 			});
@@ -393,7 +393,7 @@
 					else {
 						/*DAR this error should be dispalyed in a a global message box */
 						//%FormName%.new();
-						_this.showError(response.message);
+						DataForm.showError(response.message);
 						console.error("Err: %FormName%.edit",response);
 						setTimeout(function() {
 							eventStack.restoreState();
@@ -543,7 +543,7 @@
 					if (value === "")
 						return true;
 					else if (Number(value) < 0.01 || Number(value) > 100) {
-						_this.showError("Percent should be between 0.01 and 100");
+						DataForm.showError("Percent should be between 0.01 and 100");
 						return false;
 					}
 				}
@@ -551,7 +551,7 @@
 			if ((field == "amount") || (field == "overridenPrice")) {
 				if (cell.getRow().getData().filled && value < 0.01) {
 					str = field + " can't be zero or negative";
-					_this.showError(str);
+					DataForm.showError(str);
 					return false;
 				}
 
@@ -560,7 +560,7 @@
 			if (field == "quantity") {
 				if (cell.getRow().getData().filled && Number(value) < 1) {
 					str = field + " can't be zero or negative";
-					_this.showError(str);
+					DataForm.showError(str);
 					return false;
 				}
 				if (cell.getRow().getData().type == 1) {
@@ -584,7 +584,7 @@
 									});
 									totalQuantity = totalQuantity + diffValue;
 									if (k.stockBalance <= (totalQuantity + Number(k.minStockLevel)))
-										%FormName%.showWarning("Item is running out of stock. Threshhold =" + k.minStockLevel + " Remaining stock=" + (k.stockBalance - totalQuantity));
+									DataForm.showWarning("Item is running out of stock. Threshhold =" + k.minStockLevel + " Remaining stock=" + (k.stockBalance - totalQuantity));
 								}
 							}
 						})
@@ -638,7 +638,7 @@
 									// %FormName%.table.updateColumnDefinition("name",%FormName%.table.getColumnDefinitions()[1]);
 								}
 							//} else
-							//	%FormName%.showError(obj.message);
+							//	DataForm.showError(obj.message);
 
 						}).catch(function(errorCode) {});
 				}
@@ -1265,12 +1265,12 @@
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
 		if (!partyData) {
-			this.showError("Please specify Party Name");
+			DataForm.showError("Please specify Party Name");
 			this.account.focus();
 			return;
 		}
 		if (totalDiscount > amount) {
-			this.showError("Weired Discount!! Please correct discounts and then save!");
+			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
 			return;
 		}
 
@@ -1325,7 +1325,7 @@
 		};
 
 		if (salesTableData.length == 0) {
-			this.showError("Empty Table!");
+			DataForm.showError("Empty Table!");
 			return;
 		}
 
@@ -1333,7 +1333,7 @@
 			.then(function(response) {
 				//console.log(response);
 				if (response.status) {
-					%FormName%.showSuccess(response.message);
+					DataForm.showSuccess(response.message);
 					//%FormName%.invoice.value = response.vno;
 					
 					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
@@ -1353,7 +1353,7 @@
 					*/	
 
 				} else
-					%FormName%.showError(response.message);
+				DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e);
 			});
@@ -1371,11 +1371,11 @@
 		var salesSundryChanges = Object.getChangedData(this.newSundryTableData, this.prevSundryTableData);
 
 		if (!salesDetailChanges || !salesSundryChanges) {
-			this.showError("Something went wrong!");
+			DataForm.showError("Something went wrong!");
 			return false;
 		}
 		if (!salesDetailChanges.length && !salesSundryChanges.length) {
-			this.showInfo("No Changes!");
+			DataForm.showInfo("No Changes!");
 			return false;
 		}
 
@@ -1397,7 +1397,7 @@
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
 		if (totalDiscount > amount) {
-			this.showError("Weired Discount!! Please correct discounts and then save!");
+			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
 			return;
 		}
 		var salesDetails = [];
@@ -1458,7 +1458,7 @@
 		%FormName%.sendJSON("../functions.php?action=%UpdateCase%", totalData)
 			.then(function(res) {
 				if (res.status) {
-					%FormName%.showSuccess(res.message);
+					DataForm.showSuccess(res.message);
 					var vno = %FormName%.invoice.value;
 					%FormName%.sendJSON("../functions.php?action=%GetCase%&id=" + vno, {})
 						.then(function(response) {
@@ -1470,12 +1470,12 @@
 								}  */
 								%FormName%.edit(response);
 							} else
-								%FormName%.showError(res.message);
+							DataForm.showError(res.message);
 						}).catch(function(e) {
 							console.log(e);
 						});
 				} else
-					%FormName%.showError(res.message);
+				DataForm.showError(res.message);
 			}).catch(function(e) {
 				console.log(e);
 			});
@@ -1490,14 +1490,14 @@
 		this.sendJSON("../functions.php?action=%TransferCase%&id=" + vno + "&accountId=" + accountId)
 			.then(function(res) {
 				if (res.status) {
-					_this.showSuccess(res.message);
+					DataForm.showSuccess(res.message);
 					$('#tranferBill').modal('hide');
 					_this.transferAccount.value = "";
 					_this.transferAccount.selectedAutocompleteData = null;
 					_this.account.selectedAutocompleteData = party;
 					_this.account.value = party.name;
 				} else
-					_this.showError(res.message);
+				DataForm.showError(res.message);
 			}).catch(function(e) {
 				console.error("Error %FormName%.transfer ",e);
 			});
@@ -1619,7 +1619,7 @@
 						row.amount = Math.round(row.amount * 100) / 100;
 						if (row.amount < 0.01) {
 
-							%FormName%.showError("Amount can not be 0!!");
+							DataForm.showError("Amount can not be 0!!");
 							errorOccured++;
 						}
 					}
@@ -1627,7 +1627,7 @@
 					if (totalDiscount + row.amount > totalSalesAmount) {
 						row.percent = "";
 						row.amount = "";
-						%FormName%.showError("Discount can not be higher than sales Amount!!");
+						DataForm.showError("Discount can not be higher than sales Amount!!");
 						errorOccured++;
 					} else {
 						totalDiscount = Number(totalDiscount) + Number(row.amount);
@@ -1639,7 +1639,7 @@
 						totalDiscount = Number(totalDiscount) - Number(row.amount);
 						row.percent = "";
 						row.amount = "";
-						%FormName%.showError("Discount can not be higher than sales Amount!!");
+						DataForm.showError("Discount can not be higher than sales Amount!!");
 					} else if (Math.abs(diffAmount) > 0 && Math.abs(diffAmount) < 1) {
 						totalDiscount = Number(totalDiscount) - Number(row.amount);
 						row.amount = NumberFormat(totalSalesAmount - totalDiscount);
@@ -1663,7 +1663,7 @@
 					if (taxable_amount <= 0) {
 						row.percent = "";
 						row.amount = "";
-						%FormName%.showError("There is no Taxable amount in the bill!!");
+						DataForm.showError("There is no Taxable amount in the bill!!");
 						errorOccured++;
 					} else if (!(row.percent === "")) //If Percent is filled
 					{
@@ -1671,7 +1671,7 @@
 						row.amount = (taxable_amount * row.percent) / 100;
 						row.amount = Math.round(row.amount * 100) / 100;
 						if (row.amount < 0.01) {
-							%FormName%.showError("Amount can not be 0!!");
+							DataForm.showError("Amount can not be 0!!");
 							errorOccured++;
 						}
 					}
@@ -1681,7 +1681,7 @@
 						totalTax = Number(totalTax) - Number(row.amount);
 						row.percent = "";
 						row.amount = "";
-						%FormName%.showError("Tax can not be higher than taxable Amount!!");
+						DataForm.showError("Tax can not be higher than taxable Amount!!");
 						errorOccured++;
 					}
 
@@ -1781,7 +1781,7 @@
 							%FormName%.clearForm();
 							%FormName%.cancel.click();
 						} else
-							%FormName%.showError(response.message);
+						DataForm.showError(response.message);
 					}).catch(function(err) {
 						console.log(err)
 					});
@@ -1796,7 +1796,7 @@
 					%FormName%.cancel.click();
 
 				} else
-					%FormName%.showError(response.message);
+					DataForm.showError(response.message);
 			}).catch(function(err) {
 				console.log(err)
 			});
