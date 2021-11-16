@@ -376,14 +376,14 @@ $u->clearCookies();
 									document.body.innerHTML = "";
 									window.location = obj.redirect;
 								} else {
-									LoginPage.showError(obj.message);
+									DataForm.showError(obj.message);
 								}
 
 							})
 							.catch(function(ex) {
 								LoginPage.progress._invisible();
 								console.log(ex);
-								LoginPage.showError(ex.statusText);
+								DataForm.showError(ex.statusText);
 							});
 
 					}
@@ -405,39 +405,39 @@ $u->clearCookies();
 
 						if (NewUserForm.userName.value.length == 0) {
 							rval = false;
-							NewUserForm.showError("Empty user name");
+							DataForm.showError("Empty user name");
 							this.userName.focus();
 						} else if (NewUserForm.userName.value.length < 5) {
 							rval = false;
-							NewUserForm.showError("username must be more than 4 characters");
+							DataForm.showError("username must be more than 4 characters");
 							this.userName.focus();
 						} else if (NewUserForm.password.value.length == 0) {
 							rval = false;
-							NewUserForm.showError("Empty password");
+							DataForm.showError("Empty password");
 							this.password.focus();
 						} else if (NewUserForm.password.value.length < 5) {
 							rval = false;
-							NewUserForm.showError("Password must be more than 4 characters");
+							DataForm.showError("Password must be more than 4 characters");
 							this.password.focus();
 						} else if (this.password.value != this.cnfrmPassword.value) {
 							rval = false;
-							NewUserForm.showError("Password and confirm password must be same");
+							DataForm.showError("Password and confirm password must be same");
 							this.cnfrmPassword.focus();
 						} else if (NewUserForm.storeName.value.length == 0) {
 							rval = false;
-							NewUserForm.showError("Specify store name or company name");
+							DataForm.showError("Specify store name or company name");
 							this.storeName.focus();
 						} else if (NewUserForm.email.value.length < 5 || !(NewUserForm.email.validity.valid)) {
 							rval = false;
-							NewUserForm.showError("Enter a Valid E-mail address !");
+							DataForm.showError("Enter a Valid E-mail address !");
 							this.email.focus();
 						} else if (NewUserForm.mobile.value.length != 10) {
 							rval = false;
-							NewUserForm.showError("Enter a Valid 10 digit Mobile Number !");
+							DataForm.showError("Enter a Valid 10 digit Mobile Number !");
 							this.mobile.focus();
 						} else if (NewUserForm.whatsApp.value.length != 10) {
 							rval = false;
-							NewUserForm.showError("Enter a Valid 10 digit whatsapp Number !");
+							DataForm.showError("Enter a Valid 10 digit whatsapp Number !");
 							this.mobile.focus();
 						}
 
@@ -460,19 +460,19 @@ $u->clearCookies();
 								
 								if (response.status) {
 
-									NewUserForm.showSuccess(response.message);
+									DataForm.showSuccess(response.message);
 									// alert ("Your demo ends on ---------");
 									// window.location="../index.php";
 									window.location = "index.php";
-									//SettingsForm.showSuccess("Password updated Successfully");
+									DataForm.showSuccess("Password updated Successfully");
 
 								} else
-									NewUserForm.showError(response.message);
+								DataForm.showError(response.message);
 
 							})
 							.catch(function(e) {
 								console.log(e);
-								NewUserForm.showError(e);
+								DataForm.showError(e);
 							});
 
 					}
@@ -503,7 +503,7 @@ $u->clearCookies();
 								if (response.status) {
 									ForgotPassword.pn.value = response.pn;
 									ForgotPassword.usernameEnc.value = response.un;
-									ForgotPassword.showInfo(response.message);
+									DataForm.showInfo(response.message);
 									ForgotPassword.userName._disable();
 									ForgotPassword.verificationCode._show();
 									ForgotPassword.next.onclick = function() {
@@ -511,7 +511,7 @@ $u->clearCookies();
 									}
 
 								} else
-									ForgotPassword.showError(response.message);
+								DataForm.showError(response.message);
 							})
 							.catch(function(e) {
 								console.log(e);
@@ -525,7 +525,7 @@ $u->clearCookies();
 								if (response.status) {
 									//  ForgotPassword.pn.value=response.pn;
 									//  ForgotPassword.usernameEnc.value=response.un;
-									// ForgotPassword.showInfo(response.message);
+									// DataForm.showInfo(response.message);
 									ForgotPassword.userName._hide();
 									ForgotPassword.verificationCode._hide();
 									ForgotPassword.newPassword._show();
@@ -534,7 +534,7 @@ $u->clearCookies();
 										ForgotPassword.resetPassword();
 									}
 								} else
-									ForgotPassword.showError(response.message);
+								DataForm.showError(response.message);
 
 							}).catch(function(e) {
 								console.log(e)
@@ -548,13 +548,13 @@ $u->clearCookies();
 							.then(function(response) {
 								
 								if (response.status) {
-									ForgotPassword.showInfo(response.message);
+									DataForm.showInfo(response.message);
 									ForgotPassword.next._hide();
 									setTimeout(() => {
 										$("#_ForgotPassword").modal("hide");
 									}, 2000);
 								} else
-									ForgotPassword.showError(response.message);
+								DataForm.showError(response.message);
 
 							}).catch(function(e) {
 								console.log(e)

@@ -152,8 +152,7 @@ AccountsTable.getActionField = function(cell, formatterParams, onRendered) {
 				if (response.status)
 					showAccountLedgerPrintPage(response);
 				else
-					/*DAR this error should be dispalyed in a a global message box */
-					AccountsTable.showError(response.message);
+					DataForm.showError(response.message);
 
 			}).catch(function(e) {
 				console.log(e);
@@ -177,7 +176,7 @@ AccountsTable.refresh = function(callback) {
 					AccountsTable.focus();
 			} else
 				/*DAR this error should be dispalyed in a a global message box */
-				AccountsTable.showError(response.message);
+				DataForm.showError(response.message);
 		}).catch(function(e) {
 			alert(e)
 		});

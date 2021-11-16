@@ -219,7 +219,7 @@
 					else
 						%FormName%.focus();
 				} else
-					%FormName%.showError(response.message);
+				DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e)
 			});

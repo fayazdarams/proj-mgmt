@@ -670,9 +670,9 @@ SettingsForm.updateKeyConfiguration = function() {
 		.then(function(response) {
 			if (response.status) {
 				SettingsForm.DATA.keyConfiguration.data = keys;
-				SettingsForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 			} else
-				SettingsForm.showError(response.message);
+			DataForm.showError(response.message);
 
 		})
 		.catch(function(e) {
@@ -728,7 +728,7 @@ SettingsForm.onRestoreInstanceState = function() {
 SettingsForm.updatePassword = function() {
 
 	if (SettingsForm.newPswd.value.length < 5) {
-		this.showWarning("Password must be more than 4 characters");
+		DataForm.showWarning("Password must be more than 4 characters");
 		return;
 	}
 	var obj = {
@@ -740,12 +740,12 @@ SettingsForm.updatePassword = function() {
 	SettingsForm.sendJSON("../functions.php?action=updatepassword", obj)
 		.then(function(response) {
 			if (response.status) {
-				SettingsForm.showSuccess("Password updated Successfully");
+				DataForm.showSuccess("Password updated Successfully");
 				// window.location="../index.php";
 				location.reload();
 
 			} else
-				SettingsForm.showError(response.message);
+			DataForm.showError(response.message);
 
 		})
 		.catch(function(e) {
@@ -828,12 +828,12 @@ SettingsForm.updateOptions = function() {
 			"data": options
 		}).then(function(response) {
 			if (response.status) {
-				SettingsForm.showSuccess("Settings updated Successfully");
+				DataForm.showSuccess("Settings updated Successfully");
 				options.forEach(function(row) {
 					OPTIONS[row.a] = row.b;
 				});
 			} else {
-				SettingsForm.showError(response.message);
+				DataForm.showError(response.message);
 			}
 			SettingsForm.applySettings();
 
@@ -854,13 +854,13 @@ SettingsForm.updateContact = function() {
 	SettingsForm.sendJSON("../functions.php?action=updatecontact", obj)
 		.then(function(response) {
 			if (response.status) {
-				SettingsForm.showSuccess("Contacts updated Successfully");
+				DataForm.showSuccess("Contacts updated Successfully");
 				SettingsForm.saveContactState();
 				if (Dashboard) {
 					Dashboard.storeName.innerText = SettingsForm.storeName.value;
 				}
 			} else
-				SettingsForm.showError(response.message);
+			DataForm.showError(response.message);
 
 		})
 		.catch(function(e) {

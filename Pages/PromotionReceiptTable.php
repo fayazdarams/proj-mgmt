@@ -179,7 +179,7 @@ if (!isset($include_all))
 						PromotionReceiptTable.focus();
 				} else
 					/*DAR this error should be dispalyed in a a global message box */
-					PromotionReceiptTable.showError(response.message);
+					DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e)
 			});

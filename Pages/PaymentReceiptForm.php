@@ -147,7 +147,7 @@
 					else {
 								/*DAR this error should be dispalyed in a a global message box */
 								%FormName%.new();
-								%FormName%.showError(response.message);
+								DataForm.showError(response.message);
 								setTimeout(function() {
 									eventStack.restoreState();
 								}, 500);
@@ -195,7 +195,7 @@
 					if (response.status)    //// Global msg 
 						 eventStack.restoreState(false);
 					else
-					%FormName%.showError(response.message);
+					DataForm.showError(response.message);
 				})
 				.catch((e) =>{ console.log(e);});
              }
@@ -229,7 +229,7 @@
 				if (data.amount > 0)
 					return true;
 			}
-			%FormName%.showError("Enter the previous row properly");
+			DataForm.showError("Enter the previous row properly");
 
 			return false;
 		}
@@ -284,11 +284,11 @@ var enteredDate = moment(value, "DD-MMM-YYYY").format("YYYYMMDD");
 var today = moment(new Date()).format("YYYYMMDD");
 
 	if (enteredDate == "Invalid date") {
-		%FormName%.showError("Please correct date");
+		DataForm.showError("Please correct date");
 		return false;
 	} 
 	 if (enteredDate > today) {
-		%FormName%.showError("Future date not accepted");
+		DataForm.showError("Future date not accepted");
 		return false;
 	}
 return true;
@@ -298,7 +298,7 @@ return true;
 			// console.log ( "Validation on amount",cell.getValue()+" "+cell.getOldValue()+" "+value);
 
 			if (Number(value) < 1) {
-				%FormName%.showError("Amount can not be empty or zero");
+				DataForm.showError("Amount can not be empty or zero");
 				document.body.focus();
 				//cell.getElement().focus();
 				return false;
@@ -608,7 +608,7 @@ return true;
 		var tableData = [];
 		var data = this.getTableData();
 		if (data.length == 0) {
-			this.showError("Nothing to save!");
+			DataForm.showError("Nothing to save!");
 			return;
            }
 		data.forEach(function(row) {
@@ -636,10 +636,10 @@ return true;
 		this.sendJSON("../functions.php?action=%SaveCase%", totalData)
 			.then(function(response) {
 					if (response.status) {
-					%FormName%.showSuccess(response.message);
+					DataForm.showSuccess(response.message);
 					%FormName%.new();
 				} else
-					%FormName%.showError(response.message);
+					DataForm.showError(response.message);
 								
 			}).
 		catch(function(e) {
@@ -698,10 +698,10 @@ return true;
 			.then(function(response) {
 				// console.log(res);
 				if (response.status) {
-					_this.showSuccess(response.message);
+					DataForm.showSuccess(response.message);
 					_this.prevTableData=Object.clone(_this.table.getData());
 				} else
-					_this.showError(response.message);
+					DataForm.showError(response.message);
 			}).catch(function(e) {
 			console.log(e);
 		});

@@ -190,7 +190,7 @@ if (!isset($include_all))
 						PromotionItemTable.focus();
 				} else
 					/*DAR this error should be dispalyed in a a global message box */
-					PromotionItemTable.showError(response.message);
+					DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e)
 			});

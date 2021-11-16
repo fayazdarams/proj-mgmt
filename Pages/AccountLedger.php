@@ -84,7 +84,7 @@ if (!isset($include_all))
 						}
 					} else
 						/*DAR this error should be dispalyed in a a global message box */
-						AccountsLedger.showError(response.message);
+						DataForm.showError(response.message);
 
 				}).catch(function(e) {
 					console.log(e);

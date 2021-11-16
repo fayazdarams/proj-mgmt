@@ -187,7 +187,7 @@ if (!isset($include_all))
 					else
 						PromotionGroupItemsTable.focus();
 				} else
-					PromotionGroupItemsTable.showError(response.message);
+				DataForm.showError(response.message);
 			}).catch(function(e) {
 				console.log(e)
 			});

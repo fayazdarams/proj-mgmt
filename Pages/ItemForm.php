@@ -296,7 +296,7 @@ ItemForm.editItem = function(obj) {
 				else {
 					/*DAR this error should be dispalyed in a a global message box */
 					ItemForm.newItem();
-					ItemForm.showError(response.message);
+					DataForm.showError(response.message);
 					setTimeout(function() {
 						eventStack.restoreState();
 					}, 500);
@@ -341,31 +341,31 @@ ItemForm.validate = function() {
 	if (this.name.value.length == 0) {
 		rval = false;
 		// alert("Empty Item Name");
-		ItemForm.showError("Empty Item Name");
+		DataForm.showError("Empty Item Name");
 		this.name.focus();
 	} else if (this.printName.value.length == 0) {
 		rval = false;
-		ItemForm.showError("Empty printName");
+		DataForm.showError("Empty printName");
 		this.printName.focus();
 	} else if (this.openingStockQuantity.value.length == 0) {
 		// alert("Empty opening Stock Quantity");
 		rval = false;
-		ItemForm.showError("Empty opening stock quantity");
+		DataForm.showError("Empty opening stock quantity");
 		this.openingStockQuantity.focus();
 	} else if (this.openingStockValue.value.length == 0) {
 		rval = false;
 		//alert("Empty opening Stock Value");
-		ItemForm.showError("Empty opening Stock Value");
+		DataForm.showError("Empty opening Stock Value");
 		this.openingStockValue.focus();
 	} else if (this.purchasePrice.value.length == 0) {
 		rval = false;
 		//alert("Empty purchase Price");
-		ItemForm.showError("Empty purchase Price");
+		DataForm.showError("Empty purchase Price");
 		this.purchasePrice.focus();
 	} else if (this.salesPrice.value.length == 0) {
 		rval = false;
 		// alert("Empty sales Price");
-		ItemForm.showError("Empty sales Price");
+		DataForm.showError("Empty sales Price");
 		this.salesPrice.focus();
 	}
 	return rval;
@@ -382,15 +382,15 @@ ItemForm.saveItem = function() { //ToDo Fix
 	this.sendJSON("../functions.php?action=saveitem", obj)
 		.then(function(response) {
 			if (response.status) {
-				ItemForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				ItemForm.clear();
 				ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
 			} else
-				ItemForm.showError(response.message);
+			DataForm.showError(response.message);
 
 		}).catch(function(e) {
 			console.log(e);
-			//AccountForm.showError(e);
+			//DataForm.showError(e);
 		});
 
 }
@@ -404,10 +404,10 @@ ItemForm.updateItem = function() {
 	ItemForm.sendJSON("../functions.php?action=updateitem", obj)
 		.then(function(response) {
 			if (response.status) {
-				ItemForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				ItemForm.name.focus();
 			} else
-				ItemForm.showError(response.message);
+			DataForm.showError(response.message);
 			ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
 		})
 		.catch(function(e) {
@@ -421,10 +421,10 @@ ItemForm.deleteItem = function(id) {
 	ItemForm.sendJSON("../functions.php?action=deleteitem&id=" + id, {})
 		.then(function(response) {
 			if (response.status) {
-				ItemForm.showSuccess(response.message);
+				DataForm.showSuccess(response.message);
 				eventStack.restoreState();
 			} else
-				ItemForm.showError(response.message);
+			DataForm.showError(response.message);
 			ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
 
 		}).catch(function(e) {
