@@ -129,30 +129,29 @@ if (isset($_REQUEST["action"])) {
 			$newPassword = $_REQUEST['newPassword'];
 			$confirmNewPassword = $_REQUEST['confirmNewPassword'];
 			if (strlen($newPassword) > 4) {
-			$newPassword = hash("sha256", $newPassword);
-			$confirmNewPassword = hash("sha256", $confirmNewPassword);
-			if (strcmp($newPassword, $confirmNewPassword) == 0) {
-				$findUser = "SELECT 1 from auth where usernameEnc='" . $un . "';";
-				$result = $u->queryObject($findUser);
-				if (is_array($result)) {
-					if (count($result) == 1) {
-						$updateAuth = "UPDATE auth set password= '$newPassword' where usernameEnc= '$un';";
-						if ($u->rawQuery($updateAuth)) {
-							$response["status"] = true;
-							$response["message"] = "Passwords reset successfully!";
+				$newPassword = hash("sha256", $newPassword);
+				$confirmNewPassword = hash("sha256", $confirmNewPassword);
+				if (strcmp($newPassword, $confirmNewPassword) == 0) {
+					$findUser = "SELECT 1 from auth where usernameEnc='" . $un . "';";
+					$result = $u->queryObject($findUser);
+					if (is_array($result)) {
+						if (count($result) == 1) {
+							$updateAuth = "UPDATE auth set password= '$newPassword' where usernameEnc= '$un';";
+							if ($u->rawQuery($updateAuth)) {
+								$response["status"] = true;
+								$response["message"] = "Passwords reset successfully!";
+							} else
+								$response["message"] = "Updation of password Failed! Error: " . $u->errno();
 						} else
-							$response["message"] = "Updation of password Failed! Error: " . $u->errno();
+							$response["message"] = "User not found!"; //  usernameEnc key changed
 					} else
-						$response["message"] = "User not found!"; //  usernameEnc key changed
-				} else
-					$response["message"] = "Query Failed! Error: " . $u->errno();
+						$response["message"] = "Query Failed! Error: " . $u->errno();
+				} else {
+					$response["message"] = "Passwords must be same!";
+				}
 			} else {
-				$response["message"] = "Passwords must be same!";
+				$response["message"] = "Password must be more than 4 characters!";
 			}
-		}
-		else {
-			$response["message"] = "Password must be more than 4 characters!";
-		}
 			echo json_encode($response);
 			break;
 
@@ -375,18 +374,18 @@ if (isset($_REQUEST["action"])) {
 		case "getitemdetails":
 
 			if (isset($_REQUEST["id"]))
-				$getItemDetails="SELECT  * from items WHERE id=$_REQUEST[id]; ";
+				$getItemDetails = "SELECT  * from items WHERE id=$_REQUEST[id]; ";
 			else
-				$getItemDetails="SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
+				$getItemDetails = "SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
 				items.* FROM items LEFT JOIN   item_ledger 
 				ON items.id = item_ledger.itemId GROUP BY items.id ORDER BY Name; ";
-			
+
 			$data = $u->queryObject($getItemDetails);
 
 			if (is_array($data)) {
 				$response["status"] = true;
 				$response["itemDetails"] = $data;
-			
+
 				if (isset($_REQUEST["id"])) // We are expecting only one record
 				{
 					if (count($data) > 1) {
@@ -631,7 +630,7 @@ if (isset($_REQUEST["action"])) {
 				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
 			else
 				//$getAccountDetails = "SELECT * FROM accounts;";
-				$getAccountDetails="SELECT   IFNULL(accounts.openingBalanceDr,0) + IFNULL(CEIL(SUM(account_ledger.debit)),0)  - IFNULL(accounts.openingBalanceCr,0) - IFNULL(CEIL(SUM(account_ledger.credit)),0) accountBalance , accounts.*
+				$getAccountDetails = "SELECT   IFNULL(accounts.openingBalanceDr,0) + IFNULL(CEIL(SUM(account_ledger.debit)),0)  - IFNULL(accounts.openingBalanceCr,0) - IFNULL(CEIL(SUM(account_ledger.credit)),0) accountBalance , accounts.*
 				from 	accounts LEFT JOIN   account_ledger	ON accounts.id = account_ledger.accountId GROUP BY accounts.id ORDER BY accounts.name;";
 
 			$data = $u->queryObject($getAccountDetails);
@@ -988,14 +987,19 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 	}
 	$err = false;
 	$response["vno"] = $master->id;
+
 	$str = getParams($master);
 	if (strlen($str) > 0)
 		$insertMaster = "INSERT INTO $masterTableName VALUES" . $str . ";";
 
 	$index = 0;
 	$str = "";
+
+	$serialNumber = 0;
 	foreach ($details as $row) {
 		$row->transactionId = $master->id;
+		$serialNumber++;
+		$row->serialNumber = $serialNumber;
 		if ($index > 0)
 			$str .= ",";
 		$str .= getParams($row);
@@ -1007,8 +1011,11 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 	$index = 0;
 	$str = "";
 
+	$serialNumber = 0;
 	foreach ($sundry  as $row) {
 		$row->transactionId = $master->id;
+		$serialNumber++;
+		$row->serialNumber = $serialNumber;
 		if ($index > 0)
 			$str .= ",";
 		$str .= getParams($row);
@@ -1324,21 +1331,32 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
     		taxAmount = $master->taxAmount , retAmount= $master->retAmount where id=$master->id;";
 
 	if ($detailsDeletedCount > 0)
-		$deleteDetails = "DELETE  FROM $detailsTableName WHERE serialNumber IN " . getParams($detailsDeleted) . ";";
+		// $deleteDetails = "DELETE  FROM $detailsTableName WHERE serialNumber IN " . getParams($detailsDeleted) . ";";
+		$deleteDetails = "DELETE  FROM $detailsTableName WHERE transactionId=$master->id and serialNumber IN " . getParams($detailsDeleted) . ";";
+
 
 	if ($sundryDeletedCount > 0)
-		$deleteSundry = "DELETE  FROM $sundryTableName WHERE serialNumber IN " . getParams($sundryDeleted) . ";";
+		$deleteSundry = "DELETE  FROM $sundryTableName WHERE transactionId=$master->id and serialNumber IN " . getParams($sundryDeleted) . ";";
 
 	$str = "";
 	$index = 0;
-	foreach ($details as $row) {
-		if ($index > 0)
-			$str .= ",";
-		$str .= getParams($row);
-		$index++;
-	}
-	if (strlen($str) > 0)
-		$updateDetails = "
+	$getNextSerialNumber=0;
+	$getNextSerialNumber = "SELECT ( IFNULL(MAX(serialNumber),0) + 1  ) serialNumber from $detailsTableName where transactionId=$master->id;";
+	$nextserialNumber = $u->queryObject($getNextSerialNumber);
+	if (is_array(($nextserialNumber))) {
+		$serialNumber = $nextserialNumber[0]->serialNumber;
+		foreach ($details as $row) {
+			if ($row->serialNumber === "") {
+				$row->serialNumber = $serialNumber;
+				$serialNumber++;
+			}
+			if ($index > 0)
+				$str .= ",";
+			$str .= getParams($row);
+			$index++;
+		}
+		if (strlen($str) > 0)
+			$updateDetails = "
 				INSERT INTO $detailsTableName
 				VALUES
 				$str
@@ -1351,16 +1369,25 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 				orgPrice = VALUES(orgPrice),
 				overridenPrice = VALUES(overridenPrice) ; ";
 
-	$str = "";
-	$index = 0;
-	foreach ($sundry as $row) {
-		if ($index > 0)
-			$str .= ",";
-		$str .= getParams($row);
-		$index++;
-	}
-	if (strlen($str) > 0)
-		$updateSundry = "
+		$str = "";
+		$index = 0;
+		$getNextSerialNumber=0;
+		$getNextSerialNumber = "SELECT ( IFNULL(MAX(serialNumber),0) + 1  ) serialNumber from $sundryTableName where transactionId=$master->id;";
+		$nextserialNumber = $u->queryObject($getNextSerialNumber);
+		if (is_array(($nextserialNumber))) {
+			$serialNumber = $nextserialNumber[0]->serialNumber;
+			foreach ($sundry as $row) {
+				if ($row->serialNumber === "") {
+					$row->serialNumber = $serialNumber;
+					$serialNumber++;
+				}
+				if ($index > 0)
+					$str .= ",";
+				$str .= getParams($row);
+				$index++;
+			}
+			if (strlen($str) > 0)
+				$updateSundry = "
 				INSERT INTO $sundryTableName 
 				VALUES
 				$str
@@ -1371,32 +1398,40 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 				amount=VALUES(amount);";
 
 
-	$u->autocommit(FALSE);
-	try {
-		$u->beginTransaction();
-		if (isset($updateMaster))
-			if (!$u->rawQuery($updateMaster))
-				throw new Exception($u->errno());
-		if (isset($updateDetails))
-			if (!$u->rawQuery($updateDetails))
-				throw new Exception($u->errno());
-		if (isset($updateSundry))
-			if (!$u->rawQuery($updateSundry))
-				throw new Exception($u->errno());
-		if (isset($deleteDetails))
-			if (!$u->rawQuery($deleteDetails))
-				throw new Exception($u->errno());
-		if (isset($deleteSundry))
-			if (!$u->rawQuery($deleteSundry))
-				throw new Exception($u->errno());
+			$u->autocommit(FALSE);
+			try {
+				$u->beginTransaction();
+				if (isset($updateMaster))
+					if (!$u->rawQuery($updateMaster))
+						throw new Exception($u->errno());
+				if (isset($updateDetails))
+					if (!$u->rawQuery($updateDetails))
+						throw new Exception($u->errno());
+				if (isset($updateSundry))
+					if (!$u->rawQuery($updateSundry))
+						throw new Exception($u->errno());
+				if (isset($deleteDetails))
+					if (!$u->rawQuery($deleteDetails))
+						throw new Exception($u->errno());
+				if (isset($deleteSundry))
+					if (!$u->rawQuery($deleteSundry))
+						throw new Exception($u->errno());
 
-		$u->commit();
-		$response["status"] = true;
-		$response["message"] = "$transactionType updated successfully!";
-		echo json_encode($response);
-	} catch (Exception $exception) {
-		$u->rollback();
-		$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $exception->getMessage();
+				$u->commit();
+				$response["status"] = true;
+				$response["message"] = "$transactionType updated successfully!";
+				echo json_encode($response);
+			} catch (Exception $exception) {
+				$u->rollback();
+				$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $exception->getMessage();
+				echo json_encode($response);
+			}
+		} else {
+			$response["message"] = "Query for" . $transactionType . " Sundry Failed! Error: " . $u->errno();
+			echo json_encode($response);
+		}
+	} else {
+		$response["message"] = "Query for" . $transactionType . " Detail Failed! Error: " . $u->errno();
 		echo json_encode($response);
 	}
 }

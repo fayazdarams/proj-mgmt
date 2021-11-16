@@ -222,7 +222,7 @@ PromotionGroupItems.saveGroup = function() {
 			error++;
 		}
 		var obj = {
-			groupId: 2,
+			groupId: 2, //This number is not being used, A max number will be generated on insertion
 			serialNumber: "", // row.serialNumber,     ///name field is skipped
 			itemId: row.itemId,
 			threshQuantity: row.threshQuantity,
@@ -304,7 +304,6 @@ PromotionGroupItems.updateGroup = function() {
 		groupItems: JSON.stringify(rows),
 		groupItemsDeleted: JSON.stringify(PromotionGroupItems.groupDetailsDeleted)
 	};
-	console.log("row",rows);
 
 	PromotionGroupItems.sendJSON("../functions.php?action=updategroupitems", totalData)
 		.then(function(response) {

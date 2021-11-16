@@ -119,6 +119,7 @@ var PromotionItem = new DataForm("PromotionItem");
 
 
 PromotionItem.onCancel = function() {
+
 	if (this.hasChanges()) {
 		ConfirmForm.show("Save Changes", "Do you want to save Changes?", (BUTTON) => {
 			if (BUTTON == ConfirmForm.BUTTON_YES)
@@ -182,6 +183,7 @@ PromotionItem.newPromo = function() {
 
 	this.focus();
 	this.previousFields = this.getDataFieldsAsObject();
+	this.previousFields.discount=this.discount.value;
 
 }
 PromotionItem.editPromo = function(obj) {
@@ -272,11 +274,14 @@ PromotionItem.editPromo = function(obj) {
 		"Alt+S": "Update"
 	});
 	this.previousFields = this.getDataFieldsAsObject();
+	this.previousFields.discount=this.discount.value;
 	return;
 }
 
 PromotionItem.hasChanges = function() {
-	return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
+	var currentFields=this.getDataFieldsAsObject();
+	currentFields.discount=this.discount.value;
+	return !Object.equals(this.previousFields, currentFields);
 }
 PromotionItem.setTitle = function(t) {
 	this.title.innerHTML = t;
@@ -358,6 +363,10 @@ PromotionItem.validate = function() {
 		rval = false;
 		DataForm.showError("Discount can not be less than 0");
 		this.discount.focus();
+	} else if (Number(PromotionItem.discount.value) > 100) {
+		rval = false;
+		PromotionItem.showError("Discount can not be more than 100%");
+		this.discount.focus();
 	} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 		rval = false;
 		DataForm.showError("Max discount can not be less than 0");
@@ -421,6 +430,7 @@ PromotionItem.updatePromo = function() {
 			else
 			DataForm.showError(response.message);
 			PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
+			PromotionItem.previousFields.discount=PromotionItem.discount.value;
 
 		}).catch(function(e) {
 			console.log(e)

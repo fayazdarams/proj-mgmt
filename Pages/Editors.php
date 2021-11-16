@@ -98,7 +98,7 @@
 		function validate(e) {
 			success(editor.value);
 			//cell.navigateRight();
-			cell.nav().next();
+			//cell.nav().next();
 		}
 		editor.addEventListener("blur", function(e) { // blur
 		
