@@ -297,10 +297,6 @@ AccountForm.init = function() {
 	};
 	AccountForm.delete._disable();
 
-	this.save.onclick = function() {
-		AccountForm.updateAccount();
-	};
-
 	this.delete.onclick = function() {
 		ConfirmForm.show("Delete Account",
 			"Do you realy want to delete this Account?. All transactions pertaining to this account will be deleted!!!",
@@ -352,7 +348,7 @@ AccountForm.editAccount = function(obj) {
 				if (response.status)
 					AccountForm.editAccount(response.accountDetails[0]);
 				else {
-					/*DAR this error should be dispalyed in a a global message box */
+					/*DAR this error should be dispalyed in a global message box */
 					AccountForm.newAccount();
 					AccountForm.showError(response.message);
 					setTimeout(function() {
@@ -377,6 +373,10 @@ AccountForm.editAccount = function(obj) {
 	this.setTitle("Update Account");
 	this.focus();
 	this.delete.style.display = "inline-block";
+	
+	this.save.onclick = function() {
+		AccountForm.updateAccount();
+	};
 
 
 
@@ -433,10 +433,7 @@ AccountForm.saveAccount = function() {
 		.then(function(response) {
 			if (response.status) {
 				AccountForm.showSuccess(response.message);
-				AccountForm.clear();
-				AccountForm.openingBalance.value = 0;
-				AccountForm.name.focus();
-				AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
+				AccountForm.newAccount();
 			} else
 				AccountForm.showError(response.message);
 		}).catch(function(e) {
@@ -458,6 +455,7 @@ AccountForm.updateAccount = function(callback) {
 	var obj = {
 		data: AccountForm.getDataFieldsAsObject()
 	};
+	
 	AccountForm.sendJSON("../functions.php?action=updateaccount", obj)
 		.then(function(response) {
 			if (response.status) {
@@ -466,10 +464,10 @@ AccountForm.updateAccount = function(callback) {
 			} else
 				AccountForm.showError(response.message);
 			AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
+			AccountForm.previousFields.openingBalance=AccountForm.openingBalance.value;
 		});
 
 }
-
 
 AccountForm.deleteAccount = function(id) {
 
