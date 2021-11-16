@@ -656,7 +656,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				return false;
 			for (var i = 0; i < length; i++) {
 				if (!Object.equals(arr1[i], arr2[i])) {
+					console.log("arr1[i]",i,arr1[i]);
+					console.log("arr2[i]",i,arr2[i]);
 					res.push(arr1[i]);
+					console.log("res",res);
 				}
 			}
 		} else

@@ -974,29 +974,33 @@
 					field: "type",
 					width: 100,
 					editor: "autocomplete",
-					editable: editCheckType,
+				//	editable: editCheckType,
 					
-					cellEdited: function(cell) {
-						var rowData = cell.getRow().getData();
+				cellEdited: function(cell) {
+					var rowData = cell.getRow().getData();
 						rowData.filled = true;
-						this.updateRow(cell.getRow(), {
+						cell.getRow().update({
+						
 							filled: true,
-							percent: "",
+							percent: 1,
 							amount: ""
 						});
-
-					//	if (cell.getValue())
-					//		cell.nav().next();
+						
+					//	%FormName%.autoFillSalesRow(cell);
+						//Editors.paintRow(cell.getRow(), cell);
+					   // cell.navigate(cell,1);  // right
+					//	%FormName%.updateAll();
 					},
 					cellEditCancelled: function(cell) {
-
-						//if (cell.getRow().getData().filled)
-						//	cell.nav().next();
+						//console.log("name cancelled");
+						//if (cell.getRow().getData().filled && cell.getValue() && cell.getValue().length > 0)
+						//	 cell.navigate(cell,1); 
 					},
 					cellEnterKeyFired:function(cell){
-						if (cell.getValue())
-						cell.navigate(cell,1);
+					//	if (cell.getRow().getData().filled && cell.getValue() && cell.getValue().length > 0)
+							 cell.navigate(cell,1); 
 					},
+				
 					editorParams: sundryEditorParams,
 					formatter: function(cell, r, p) {
 						var rval = "";
@@ -1016,12 +1020,13 @@
 				{
 					title: "@",
 					field: "percent",
-					editor: Editors.input,
+					editor: "number",
 					width: 45,
 					editable: editCheck,
 					validator: [{
 						type: validate
 					}],
+					
 					cellEdited: function(cell) {
 						var rowData = cell.getRow().getData();
 						var rowPosition = cell.getRow().getPosition(false);
@@ -1037,20 +1042,26 @@
 
 
 						if (%FormName%.updateAll()) //Error Occured
+						{
+							console.log("Error Occured");
 							this.focusOnCell(rowPosition, 2);
+						}
 						else
-							this.focusOnCell(rowPosition, 3);
+						{
+							console.log("All Good");
+							this.focusOnCell(rowPosition, 3);  
+						}
 
-
-
+					},
+					
+					cellEnterKeyFired:function(cell){
+						console.log("Enter Pressed");
+						cell.navigate(cell,1);
 					},
 					editorParams: {
-						properties: {
-							type: "number",
-							min: 1,
-							max: 99
-						}
-					},
+						min:0.01,
+						max:99
+					},					
 					formatter: function(cell) {
 						var rowData = cell.getRow().getData();
 						if (rowData.filled && cell.getValue() > 0)
@@ -1063,7 +1074,7 @@
 				{
 					title: "Amount",
 					field: "amount",
-					editor: Editors.input,
+					editor: "number",
 					editable: editCheck,
 					validator: [{
 						type: validate
@@ -1091,19 +1102,21 @@
 							});
 
 						}
+						
 
 						if (%FormName%.updateAll()) //Error Occured
 							this.focusOnCell(rowPosition, 3);
 						else
 							this.focusOnCell(rowPosition + 1, 1);
-
-
+					
+					},
+					cellEnterKeyFired:function(cell){
+						console.log("Enter Pressed");
+						cell.navigate(cell,1);
 					},
 					editorParams: {
-						properties: {
-							type: "number"
-						}
-					},
+						min:1
+					},	
 					formatter: function(cell) {
 						if (cell.getRow().getData().filled)
 							return cell.getValue();
@@ -1370,6 +1383,7 @@
 		var salesDetailChanges = Object.getChangedData(this.newTableData, this.prevTableData);
 		var salesSundryChanges = Object.getChangedData(this.newSundryTableData, this.prevSundryTableData);
 
+		
 		if (!salesDetailChanges || !salesSundryChanges) {
 			this.showError("Something went wrong!");
 			return false;
@@ -1379,18 +1393,12 @@
 			return false;
 		}
 
-		for (var i = 0; i < salesDetailChanges.length; i++) {
-			if (!salesDetailChanges[i].filled) { //This row has been deleted
-				salesDetailChanges.splice([i, 1]);
-				i--;
-			}
-
-		}
-
+			
 		for (var i = 0; i < salesSundryChanges.length; i++) {
+			
 			if (!salesSundryChanges[i].filled) { //This row has been deleted
-				salesSundryChanges.splice([i, 1]);
-				i--;
+				//salesSundryChanges.splice([i, 1]); //DAR Splice has a weired problem. If the number of deleted rows are more than number of inserted row, that array will be emptied by the splice thing!!!
+				//i--;
 			}
 
 		}
@@ -1404,7 +1412,8 @@
 		var sundryDetails = [];
 		salesDetailChanges.forEach(function(r) {
 			var d = r;
-
+			if (d.filled)
+			{
 			var obj = {
 				transactionId: d.transactionId,
 				serialNumber: d.serialNumber,
@@ -1416,11 +1425,16 @@
 				overridenAmount: d.overridenPrice
 
 			};
+		}
 			salesDetails.push(obj);
 		});
+		
 		salesSundryChanges.forEach(function(r) {
 			var d = r;
-			if (d.amount > 0) {
+			if (d.filled)
+			{
+			if (d.amount > 0)
+			{
 				var obj = {
 					transactionId: d.transactionId,
 					serialNumber: d.serialNumber,
@@ -1432,6 +1446,7 @@
 			} else {
 				if (d.serialNumber && d.serialNumber.length > 0)
 					%FormName%.salesSundryDeleted[d.serialNumber] = d.serialNumber;
+			}
 			}
 		});
 		var data = this.infoTable.getData();
@@ -1454,7 +1469,7 @@
 			"detailsDeleted": JSON.stringify(%FormName%.salesDetailsDeleted),
 			"sundryDeleted": JSON.stringify(%FormName%.salesSundryDeleted)
 		};
-
+				
 		%FormName%.sendJSON("../functions.php?action=%UpdateCase%", totalData)
 			.then(function(res) {
 				if (res.status) {
@@ -1463,11 +1478,6 @@
 					%FormName%.sendJSON("../functions.php?action=%GetCase%&id=" + vno, {})
 						.then(function(response) {
 							if (response.status) {
-								/*if (%IsSaleForm% && confirm("Print voucher?")) {
-									%FormName%.onP(buttonText);
-									if (callback)
-										callback();
-								}  */
 								%FormName%.edit(response);
 							} else
 								%FormName%.showError(res.message);
