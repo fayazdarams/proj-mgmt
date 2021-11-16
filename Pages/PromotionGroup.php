@@ -144,27 +144,6 @@ if (!isset($include_all))
 		this.previousFields.discount = this.discount.value;
 
 
-}
-PromotionGroup.editPromo = function(obj) {
-
-	//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
-	if (!(obj instanceof Object)) {
-		this.sendJSON("../functions.php?action=getgrouppromo&id=" + obj, {})
-			.then(function(response) {
-				if (response.status) {
-					PromotionGroup.editPromo(response.data[0]);
-				} else {
-					/*DAR this error should be dispalyed in a a global message box */
-					PromotionGroup.newPromo();
-					DataForm.showError(response.message);
-					setTimeout(function() {
-						eventStack.restoreState();
-					}, 500);
-				}
-			}).catch(function(e) {
-				console.log(e)
-			});
-		return;
 	}
 	PromotionGroup.editPromo = function(obj) {
 
