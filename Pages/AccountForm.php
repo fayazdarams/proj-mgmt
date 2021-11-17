@@ -402,7 +402,7 @@ if (!isset($include_all))
 		AccountForm.sendJSON("../functions.php?action=saveaccount", obj)
 			.then(function(response) {
 				if (response.status) {
-					AccountForm.showSuccess(response.message);
+					DataForm.showSuccess(response.message);
 					AccountForm.newAccount();
 				} else
 					DataForm.showError(response.message);

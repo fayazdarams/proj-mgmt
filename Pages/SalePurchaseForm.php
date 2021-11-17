@@ -70,9 +70,7 @@
 				<button data-id="delete_" type="button" class="btn btn-danger">Delete</button>
 
 			</div>
-			<div style="display:none; visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-				Indicates a successful action
-			</div>
+
 		</div>
 
 	</div>
@@ -391,13 +389,8 @@
 					if (response.status)
 					_this.edit(response);
 					else {
-						/*DAR this error should be dispalyed in a a global message box */
-						//%FormName%.new();
 						DataForm.showError(response.message);
-						console.error("Err: %FormName%.edit",response);
-						setTimeout(function() {
-							eventStack.restoreState();
-						}, 500);
+						eventStack.restoreState(false);
 					}
 					//_this=undefined;
 				}).catch(function(e) {
@@ -1410,15 +1403,18 @@
 			return false;
 		}
 
-			
-		for (var i = 0; i < salesSundryChanges.length; i++) {
+	/*		
+	DAR Splice has a weired problem. If the number of deleted rows are more than number of inserted row, that array will be emptied by the splice thing!!!
+	for (var i = 0; i < salesSundryChanges.length; i++) {
 			
 			if (!salesSundryChanges[i].filled) { //This row has been deleted
-				//salesSundryChanges.splice([i, 1]); //DAR Splice has a weired problem. If the number of deleted rows are more than number of inserted row, that array will be emptied by the splice thing!!!
+				//salesSundryChanges.splice([i, 1]); 
 				//i--;
 			}
 
 		}
+	*/
+		
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
 		if (totalDiscount > amount) {

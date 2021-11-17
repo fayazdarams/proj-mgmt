@@ -34,8 +34,6 @@
             </div>
             <div class="text-center m-0 row">
                 <div class="col-8">
-                    <div style="visibility:hidden;max-width:400px;text-align:left;" data-id="messageBox" class="alert alert-success mt-1 p-0">Indicates a successful action</div>
-
                 </div>
                 <div class="col-4">
                     <button data-id="_save" type="button" class="btn btn-success">Save</button>
@@ -145,12 +143,8 @@
 					 if (response.status)
 					 	%FormName%.edit(response.data);
 					else {
-								/*DAR this error should be dispalyed in a a global message box */
-								%FormName%.new();
 								DataForm.showError(response.message);
-								setTimeout(function() {
-									eventStack.restoreState();
-								}, 500);
+								eventStack.restoreState(false);
 							}
 				})
 				.catch(function(err){

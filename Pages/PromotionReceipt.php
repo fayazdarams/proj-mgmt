@@ -75,10 +75,6 @@ if (!isset($include_all))
 				<button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
 				<button data-id="delete" type="button" class="btn btn-danger">Delete</button>
 			</div>
-
-			<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-				Indicates a successful action
-			</div>
 		</fieldset>
 
 	</div>
@@ -152,12 +148,8 @@ if (!isset($include_all))
 					if (response.status) {
 						PromotionReceipt.editPromo(response.data[0]);
 					} else {
-						/*DAR this error should be dispalyed in a a global message box */
-						PromotionReceipt.newPromo();
-						DataForm.showError(response.message);
-						setTimeout(function() {
-							eventStack.restoreState();
-						}, 500);
+				     	DataForm.showError(response.message);
+						 eventStack.restoreState(false);
 					}
 				}).catch(function(e) {
 					console.log(e)

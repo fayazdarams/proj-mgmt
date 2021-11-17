@@ -273,7 +273,6 @@
 									console.log(e);
 								});
 						} else
-							/*DAR this error should be dispalyed in a a global message box */
 							DataForm.showError(response.message);
 					}).catch(function(e) {
 						console.log(e)
