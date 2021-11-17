@@ -951,9 +951,7 @@
 			columnDefaults:{
 				headerSort: false,
    			 },
-			keybindings: {
-				"navRight": 40,
-			},
+			
 			columns: [{
 					title: "#",
 					field: "serialNumber",
@@ -1026,15 +1024,19 @@
 						var rowData = cell.getRow().getData();
 						var rowPosition = cell.getRow().getPosition(false);
 
-						if (cell.getValue() === "") // If percent is made empty
+						if (cell.getValue() == "") // If percent is made empty
 						{
-							if (!(rowData.amount === "")) // If amount is filled
+							/*if (!(rowData.amount == "")) // If amount is filled
 								cell.getRow().update({
 									amount: ""
-								});
+								}); */
+								rowData.amount = "";		
 						} else
 							rowData.percent = Math.round(cell.getValue() * 100) / 100;
-
+						cell.getRow().update({
+									amount: rowData.amount,
+									percenr: rowData.percent
+								});	
 
 						if (this.CELL_ERROR=%FormName%.updateAll(cell.getRow())) //Error Occured
 						{
@@ -1050,7 +1052,8 @@
 					},
 					
 					cellEnterKeyFired:function(cell){
-						if(this.CELL_ERROR)
+						var val=Number(cell.getValue());
+						if(this.CELL_ERROR || val < 0) 
 							cell.getElement().focus();
 						else
 						 cell.navigate(cell,1);
@@ -1071,13 +1074,14 @@
 				{
 					title: "Amount",
 					field: "amount",
+					hozAlign: "right",
+					sorter: "string",
 					editor: "number",
 					editable: editCheck,
 					validator: [{
 						type: validate
 					}],
-					hozAlign: "right",
-					sorter: "string",
+					
 					cellEdited: function(cell) {
 						var rowData = cell.getRow().getData();
 						var rowPosition = cell.getRow().getPosition(false);
@@ -1108,17 +1112,18 @@
 						else{
 							//this.focusOnCell(rowPosition + 1, 1);
 						}
-					
+						
+						
 					},
 					
 					cellEnterKeyFired:function(cell){
-						if(this.CELL_ERROR)
+						if(this.CELL_ERROR || !cell.isValid())
 							cell.getElement().focus();
 						else
 						 cell.navigate(cell,1);
 					},
 					editorParams: {
-						min:1
+						min:0
 					},	
 					formatter: function(cell) {
 						if (cell.getRow().getData().filled)
