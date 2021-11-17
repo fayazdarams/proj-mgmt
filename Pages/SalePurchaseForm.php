@@ -1118,7 +1118,7 @@
 							//this.focusOnCell(rowPosition + 1, 1);
 						}
 						
-						console.log("edited");
+						
 					},
 					
 					cellEnterKeyFired:function(cell){
