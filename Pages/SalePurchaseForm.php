@@ -844,7 +844,6 @@
 
 							if (rowData.serialNumber) {
 								%FormName%.salesDetailsDeleted[rowData.serialNumber] = rowData.serialNumber;
-
 							}
 							cell.getTable().deleteRow(cell.getRow());
 							if (rowData.transactionId) //DAR why should we add a record with transactionId
@@ -967,16 +966,16 @@
 					field: "type",
 					width: 100,
 					editor: "autocomplete",
-				//	editable: editCheckType,
-					
+					editable: editCheckType,
+				
 				cellEdited: function(cell) {
 					var rowData = cell.getRow().getData();
 						rowData.filled = true;
 						cell.getRow().update({
-						
 							filled: true,
 							percent: 1,
-							amount: ""
+							amount: "",
+							ac: Math.random()
 						});
 						
 					  // var rowPosition = cell.getRow().getPosition(false);
@@ -1381,18 +1380,112 @@
 		if (%FormName%.LOCKED)
 			return;
 
+
+		var amount = Number(this.getSalesAmountOfSalesTable());
+		var totalDiscount = Number(this.getTotalDiscount());
+		if (totalDiscount > amount) {
+			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
+			return;
+		}
+
 		this.newTableData = this.table.getData();
 		this.newSundryTableData = this.sundryTable.getData();
 
-		var salesDetailChanges = Object.getChangedData(this.newTableData, this.prevTableData);
-		var salesSundryChanges = Object.getChangedData(this.newSundryTableData, this.prevSundryTableData);
+		/*If any records were deleted let us delete them from previous copy also(prevTableData,prevSundryTableData) 
+		to make sure that correct and relevant records are comapred.
+		*/
+				
+		Object.values(%FormName%.salesDetailsDeleted).forEach(	val => 
+		{	
+				var index = this.prevTableData.findIndex(function (e) {
+					return e.serialNumber == val  ;
+				});
+				this.prevTableData.splice(index, 1);
+		
+		});
+			
+		
+		//const { transactionId,serialNumber,promoId,printName,ac,unit,unitName,type,filled,...employeeRest } = this.prevTableData;
+
+		for (var i = this.prevTableData.length; i < 100; i++)
+		this.prevTableData.push({
+				transactionId: %FormName%.invoice.value,
+				serialNumber: "",
+				type: "",
+				name: "",
+				quantity: 0,
+				unit: 1,
+				orgPrice: 0,
+				overridenPrice: 0,
+				amount: 0,
+				ac: "",
+				id: "",
+				filled: false
+			});
 
 		
+		//An Attempt to delete elements from the object which does not need to be compared
+			for (var i = 0; i < 100; i++)
+			{
+				
+				delete this.prevTableData[i].promoId;
+				delete this.prevTableData[i].printName;
+				delete this.prevTableData[i].unit;
+				delete this.prevTableData[i].unitName;
+				delete this.prevTableData[i].filled;
+				delete this.prevTableData[i].ac;
+				delete this.newTableData[i].promoId;
+				delete this.newTableData[i].printName;
+				delete this.newTableData[i].unit;
+				delete this.newTableData[i].unitName;
+				delete this.newTableData[i].filled;
+				delete this.newTableData[i].ac;
+		}
+
+			
+		Object.values(%FormName%.salesSundryDeleted).forEach(	val => 
+		{	
+					//	var index =this.prevTableData.indexOf(val),
+
+					var index = this.prevSundryTableData.findIndex(function (e) {
+					return e.serialNumber == val  ;
+					});
+					this.prevSundryTableData.splice(index, 1);
+					
+					
+		});
+
+		for (var i = this.prevSundryTableData.length; i < 16; i++)
+		this.prevSundryTableData.push({
+				transactionId:  %FormName%.invoice.value,
+				serialNumber: "",
+				type: "",
+				percent: "",
+				amount: "",
+				ac: "",
+				id: "",
+				filled: false
+			});
+		//An Attempt to delete elements from the object which does not need to be compared
+			for (var i = 0; i < 16; i++)
+			{
+				delete this.prevSundryTableData[i].filled;
+				delete this.prevSundryTableData[i].ac;
+				delete this.newSundryTableData[i].filled;
+				delete this.newSundryTableData[i].ac;
+			}
+		var salesDetailChanges = Object.getChangedData(this.newTableData, this.prevTableData);
+		var salesSundryChanges = Object.getChangedData(this.newSundryTableData, this.prevSundryTableData);
+			
+		
+	
 		if (!salesDetailChanges || !salesSundryChanges) {
 			DataForm.showError("Something went wrong!");
 			return false;
 		}
-		if (!salesDetailChanges.length && !salesSundryChanges.length) {
+		if (!salesDetailChanges.length && !salesSundryChanges.length && 
+		( Object.keys(%FormName%.salesDetailsDeleted).length === 0 ) && 
+		(Object.keys(%FormName%.salesSundryDeleted).length === 0)  ){
 			DataForm.showInfo("No Changes!");
 			return false;
 		}
@@ -1408,19 +1501,14 @@
 
 		}
 	*/
-		
-		var amount = Number(this.getSalesAmountOfSalesTable());
-		var totalDiscount = Number(this.getTotalDiscount());
-		if (totalDiscount > amount) {
-			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
-			return;
-		}
+	
+	console.log("salesDetailChanges",salesDetailChanges);
+	console.log("salesSundryChanges",salesSundryChanges);
+	
 		var salesDetails = [];
 		var sundryDetails = [];
 		salesDetailChanges.forEach(function(r) {
 			var d = r;
-			if (d.filled)
-			{
 			var obj = {
 				transactionId: d.transactionId,
 				serialNumber: d.serialNumber,
@@ -1432,14 +1520,12 @@
 				overridenAmount: d.overridenPrice
 
 			};
-		}
-			salesDetails.push(obj);
+		salesDetails.push(obj);
 		});
 		
 		salesSundryChanges.forEach(function(r) {
 			var d = r;
-			if (d.filled)
-			{
+
 			if (d.amount > 0)
 			{
 				var obj = {
@@ -1454,8 +1540,9 @@
 				if (d.serialNumber && d.serialNumber.length > 0)
 					%FormName%.salesSundryDeleted[d.serialNumber] = d.serialNumber;
 			}
-			}
+
 		});
+		
 		var data = this.infoTable.getData();
 		var partyData = {
 			id: %FormName%.invoice.value,
@@ -1476,6 +1563,7 @@
 			"detailsDeleted": JSON.stringify(%FormName%.salesDetailsDeleted),
 			"sundryDeleted": JSON.stringify(%FormName%.salesSundryDeleted)
 		};
+		
 				
 		%FormName%.sendJSON("../functions.php?action=%UpdateCase%", totalData)
 			.then(function(res) {
@@ -1539,7 +1627,7 @@
 				amount: rowData.type == 1 ? selectedItem.salesPrice : -selectedItem.salesPrice,
 				itemId: selectedItem.id,
 				type: rowData.type,
-				filled: true,
+				filled: true ,
 				ac: Math.random()
 			}
 
@@ -1709,11 +1797,12 @@
 		var i=0;
 		var rows=this.sundryTable.getRows();
 		rows.forEach(function(r){
-			data[i].ac=Math.random();
+	//		data[i].ac=Math.random();
 			r.update(data[i++]);    
 			if(r!==exclude)
 				r.reformat();
 		});
+	
 	//	%FormName%.sundryTable.replaceData(data);
 
 		var data = %FormName%.infoTable.getData();
