@@ -206,6 +206,8 @@
 	%FormName%.init = function() {
 		this.tabRef = %TabRef%;
 		this.cancel.onclick = function() {
+			if (%FormName%.table.getInvalidCells().length  > 0 )
+				return;
 			eventStack.restoreState();
 		};
 		this._delete.onclick =this.delete;
