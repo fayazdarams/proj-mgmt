@@ -1058,7 +1058,8 @@
 					},
 					
 					cellEnterKeyFired:function(cell){
-						if(this.CELL_ERROR)
+						var val=Number(cell.getValue());
+						if(this.CELL_ERROR || val < 0) 
 							cell.getElement().focus();
 						else
 						 cell.navigate(cell,1);
@@ -1116,10 +1117,15 @@
 						else{
 							//this.focusOnCell(rowPosition + 1, 1);
 						}
-					
+						
+						console.log("edited");
 					},
 					
 					cellEnterKeyFired:function(cell){
+					//	var val=Number(cell.getValue());
+					//	if(val<0)
+					//	   return;
+					console.log("fired");
 						if(this.CELL_ERROR)
 							cell.getElement().focus();
 						else
