@@ -11651,7 +11651,6 @@
             cellValue = value; //persist value if successfully validated incase editor is used as header filter
           }
         } else {
-          
           cancel();
         }
       } //submit new value on enter
@@ -13833,7 +13832,7 @@
               if (cell.column.modules.validate && self.table.modExists("validate") && self.table.options.validationMode != "manual") {
                 valid = self.table.modules.validate.validate(cell.column.modules.validate, cell, value);
               }
-              
+
               if (valid === true || self.table.options.validationMode === "highlight") {
                 self.clearEditor();
                   

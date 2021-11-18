@@ -346,10 +346,10 @@ DataForm.prototype.isElementDisabled = function(element) {
 }
 
 DataForm.ALERT_TYPE={
-	 SUCCESS:{alertType:"alert-success",iconType:"fa-check-circle"},
-	 INFO:{alertType:"alert-info",iconType:"fa-info-circle"},
-	 WARNING:{alertType:"alert-warning",iconType:"fa-exclamation-triangle"},
-	 ERROR:{alertType:"alert-danger",iconType:"fa-times-circle"} 
+	 SUCCESS:{alertType:"alert-success",iconType:"fa-check-circle",borderColor:"green"},
+	 INFO:{alertType:"alert-info",iconType:"fa-info-circle",borderColor:"#136572"},
+	 WARNING:{alertType:"alert-warning",iconType:"fa-exclamation-triangle",borderColor:"#97730a"},
+	 ERROR:{alertType:"alert-danger",iconType:"fa-times-circle",borderColor:"#89262f"} 
 }
 DataForm.showMessage=function(message,type){
   var tag=DataForm.globalMessageBox;
@@ -359,6 +359,7 @@ DataForm.showMessage=function(message,type){
 		document.body.appendChild(tag);
 	}
 	tag.setAttribute("class", "global-message-box alert "+type.alertType+" mt-2 p-2");
+	tag.setAttribute("style","border-left: 4px solid "+type.borderColor+"; border-bottom: 1px solid "+type.borderColor);
 	tag.innerHTML = '<div class="wrapper"><div><i class="fas '+type.iconType+' fa-fw"></i></div> <div class="ml-1">' + message+"</div></div>";
 	tag.style.display="block";
 	DataForm.beep();

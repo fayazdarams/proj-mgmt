@@ -81,6 +81,23 @@
 		this.search.focus();
 		this.search.select();
 	}
+	%FormName%.customFilter=function(data, filterParams){
+	   var filterName=filterParams.filterName;
+	   var value=filterParams.value;
+	   if(data[filterName]){
+		   var found=false;
+		    var keys=data[filterName];
+			  if(!Array.isArray(keys))
+			    keys=[keys];
+			 for(var i=0;i<keys.length;i++)
+		      if(keys[i].toString().toLowerCase().indexOf(value.toString().trim().toLowerCase())>=0){
+				  found=true;
+				  break;
+			  }
+		     return found;
+	   }
+   		   return true;
+	} 
 
 	%FormName%.init = function() {
 		this.tabRef = %TabRef%;
@@ -161,10 +178,12 @@
 		};
 		
 
+		
 		this.search.oninput = function() {
 			var val = this.value.trim();
 			if (val.length > 0)
-				%FormName%.table.setFilter(%FormName%.FILTER_NAME, "like", val);
+				//%FormName%.table.setFilter(%FormName%.FILTER_NAME, "like", val);
+				%FormName%.table.setFilter(%FormName%.customFilter, {filterName:%FormName%.FILTER_NAME,value: val});
 			else
 				%FormName%.table.clearFilter();
 		}
@@ -186,6 +205,7 @@
 					var groups = [];
 					var data;
 					var id = null;
+					var searchItemName =[];
 					for (var i = 0; i < response.data.length; i++) {
 						var data = response.data[i];
 						if (data.id != id) {
@@ -193,7 +213,7 @@
 							var p = Object.clone(data);
 							p._children = [];
 							p.searchAccountName = p.accountName; 
-							p.searchItemName = p.itemName; 
+							p.searchItemName = searchItemName =[]; 
 							p.searchId = p.id; 
 							p.searchDate = moment(data.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
 							p.itemName = "";
@@ -202,7 +222,8 @@
 							groups.push(p);
 						}
 						data.searchAccountName = data.accountName; 
-						data.searchItemName = data.itemName; 
+						data.searchItemName = searchItemName;
+						searchItemName.push(data.itemName); 
 						data.searchId = data.id; 
 						data.searchDate = moment(data.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
 						
