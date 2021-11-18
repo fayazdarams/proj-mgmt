@@ -33,7 +33,7 @@
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
 		</div>
-		<div tab-index="0" data-focus="" id="all%FormName%Container" class="" style="">
+		<div tab-index="0" data-focus="" data-id="tableContainer" class="" style="">
 		</div>
 		
 	</div>
@@ -101,7 +101,7 @@
 
 	%FormName%.init = function() {
 		this.tabRef = %TabRef%;
-		%FormName%.table = new Tabulator("#all%FormName%Container", {
+		%FormName%.table = new Tabulator(this.tableContainer, {
 			//ajaxURL:"../functions.php?action=getallitems",
 			//  layout:"fitData", //fit columns to width of table (optional)
 			layout: "fitColumns", //fit columns to width of table
