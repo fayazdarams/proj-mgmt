@@ -99,12 +99,12 @@ PromotionGroupItems.editGroup = function(obj) {
 
 		this.sendJSON("../functions.php?action=getgroupitems&id=" + obj, {})
 			.then(function(response) {
-				console.log(response);
 				if (response.status) {
 					PromotionGroupItems.editGroup(response);
-				} else
+				} else{
 				DataForm.showError(response.message);
 				eventStack.restoreState(false);
+				}
 			}).catch(function(e) {
 				console.log(e);
 			});

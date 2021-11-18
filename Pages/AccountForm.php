@@ -431,8 +431,9 @@ if (!isset($include_all))
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					AccountForm.name.focus();
-				} else
+				} else{
 					DataForm.showError(response.message);
+				}
 				AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
 				AccountForm.previousFields.openingBalance = AccountForm.openingBalance.value;
 			});

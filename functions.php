@@ -556,9 +556,9 @@ if (isset($_REQUEST["action"])) {
 					$response["group"] = $group;
 					$response["groupItems"] = $groupItems;
 				} else
-					$response["message"] = $groupItems . "Query for Items Failed! Error: " . $u->errno();
+					$response["message"] =  "Query for Items Failed! Error: " . $u->errno();
 			} else
-				$response["message"] = $getGroup .  "Query for group Failed! Error: " . $u->errno();
+				$response["message"] =  "Query for group Failed! Error: " . $u->errno();
 
 			echo json_encode($response);
 			break;
