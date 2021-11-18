@@ -371,9 +371,11 @@ if (!isset($include_all))
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					ItemForm.name.focus();
-				} else
+				} else{
 					DataForm.showError(response.message);
+				}
 				ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
+			
 			})
 			.catch(function(e) {
 				console.log(e)

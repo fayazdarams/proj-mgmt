@@ -378,11 +378,12 @@ if (!isset($include_all))
 			.then(function(response) {
 				if (response.status)
 					DataForm.showSuccess(response.message);
-				else
+				else{
 					DataForm.showError(response.message);
+				}
 				PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
 				PromotionGroup.previousFields.discount = PromotionGroup.discount.value;
-
+				
 			}).catch(function(e) {
 				console.log(e)
 			});
