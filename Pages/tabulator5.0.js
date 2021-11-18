@@ -11646,8 +11646,7 @@
           value = Number(value);
         }
         if (enterKeyFired || value != cellValue) {    // Nad replaced !== with !=
-       //   if(arg=="enter")
-         //     console.log("enter");
+       
           if (success(value,enterKeyFired)) {
             cellValue = value; //persist value if successfully validated incase editor is used as header filter
           }
@@ -13834,7 +13833,7 @@
               if (cell.column.modules.validate && self.table.modExists("validate") && self.table.options.validationMode != "manual") {
                 valid = self.table.modules.validate.validate(cell.column.modules.validate, cell, value);
               }
-  
+              
               if (valid === true || self.table.options.validationMode === "highlight") {
                 self.clearEditor();
                   
@@ -13853,7 +13852,7 @@
                 if (self.table.options.dataTree && self.table.modExists("dataTree")) {
                   self.table.modules.dataTree.checkForRestyle(cell);
                 }
-  
+               
                 if (valid !== true) {
                   element.classList.add("tabulator-validation-fail");
                   self.table.externalEvents.dispatch("validationFailed", cell.getComponent(), value, valid);
@@ -13867,7 +13866,7 @@
               } else {
                 self.invalidEdit = true;
                 element.classList.add("tabulator-validation-fail");
-                self.focusCellNoEvent(cell, true);
+               // self.focusCellNoEvent(cell, true);    // Nad removed
                 rendered();
                 self.table.externalEvents.dispatch("validationFailed", cell.getComponent(), value, valid);
                 return false;
