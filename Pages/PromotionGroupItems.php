@@ -22,6 +22,8 @@ if (!isset($include_all))
 			</div>
 		</div>
 		<div class="text-center m-2 row">
+			<div class="col-8">
+		</div>
 			
 			<div class="col-4">
 				<button data-id="save" class="btn btn-success">Save</button>
@@ -97,6 +99,7 @@ PromotionGroupItems.editGroup = function(obj) {
 
 		this.sendJSON("../functions.php?action=getgroupitems&id=" + obj, {})
 			.then(function(response) {
+				console.log(response);
 				if (response.status) {
 					PromotionGroupItems.editGroup(response);
 				} else

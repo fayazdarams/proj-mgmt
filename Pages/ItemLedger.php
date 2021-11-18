@@ -92,7 +92,6 @@ ItemLedger.showLedgerOf = function(item, callback) {
 						callback();
 					}
 				} else
-					/*DAR this error should be dispalyed in a a global message box */
 					DataForm.showError(response.message);
 
 			}).catch(function(e) {
