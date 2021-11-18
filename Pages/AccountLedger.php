@@ -82,8 +82,7 @@ if (!isset($include_all))
 						if (callback) {
 							callback();
 						}
-					} else
-						/*DAR this error should be dispalyed in a a global message box */
+					} else 
 						DataForm.showError(response.message);
 
 				}).catch(function(e) {

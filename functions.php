@@ -556,9 +556,9 @@ if (isset($_REQUEST["action"])) {
 					$response["group"] = $group;
 					$response["groupItems"] = $groupItems;
 				} else
-					$response["message"] = $groupItems . "Query for Items Failed! Error: " . $u->errno();
+					$response["message"] =  "Query for Items Failed! Error: " . $u->errno();
 			} else
-				$response["message"] = $getGroup .  "Query for group Failed! Error: " . $u->errno();
+				$response["message"] =  "Query for group Failed! Error: " . $u->errno();
 
 			echo json_encode($response);
 			break;
@@ -1566,7 +1566,7 @@ function getSaleOrPurchase($u, $transactionId, $transactionType)
 
 	$getMaster = "SELECT  DATE_FORMAT(dateTimestamp, '%d-%m-%Y') as date, $masterTableName.* FROM $masterTableName WHERE id=$transactionId";
 
-	$getAccountDetails = "SELECT 
+	$getAccountDetails = "SELECT
 	IFNULL(CEIL(SUM(account_ledger.debit)),0) AS 'debit', 
 	IFNULL(CEIL(SUM(account_ledger.credit)),0) AS 'credit',
 	IFNULL(MAX(lastpayment.amount),0) AS 'lastPayment', 
@@ -1624,7 +1624,7 @@ function getSaleOrPurchase($u, $transactionId, $transactionType)
 						$response["message"] = "Query for transaction details.Failed! Error: " . $u->errno();
 				}
 			} else
-				$response["message"] = $getAccountDetails . " Query for Account Failed! Error: " . $u->errno();
+				$response["message"] = "Query for Account Failed! Error: " . $u->errno();
 		}
 	} else
 		$response["message"] = "Query for Transaction Failed! Error: " . $u->errno();

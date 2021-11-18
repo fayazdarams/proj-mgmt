@@ -22,6 +22,8 @@ if (!isset($include_all))
 			</div>
 		</div>
 		<div class="text-center m-2 row">
+			<div class="col-8">
+		</div>
 			
 			<div class="col-4">
 				<button data-id="save" class="btn btn-success">Save</button>
@@ -99,9 +101,10 @@ PromotionGroupItems.editGroup = function(obj) {
 			.then(function(response) {
 				if (response.status) {
 					PromotionGroupItems.editGroup(response);
-				} else
+				} else{
 				DataForm.showError(response.message);
 				eventStack.restoreState(false);
+				}
 			}).catch(function(e) {
 				console.log(e);
 			});

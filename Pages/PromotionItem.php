@@ -402,8 +402,9 @@ if (!isset($include_all))
 			.then(function(response) {
 				if (response.status)
 					DataForm.showSuccess(response.message);
-				else
+				else{
 					DataForm.showError(response.message);
+				}
 				PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
 				PromotionItem.previousFields.discount = PromotionItem.discount.value;
 
