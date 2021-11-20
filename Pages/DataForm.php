@@ -541,6 +541,38 @@ DataForm.prototype.queryServer = function(url, async) {
 	return promise;
 }
 
+DataForm.prevSearchReq=null;
+DataForm.searchRequest = function(url, async) {
+	if (arguments.length == 1)
+		async = true;
+	var ref = this;
+	var promise = new Promise(function(resolve, reject) {
+		if(DataForm.prevSearchReq && DataForm.prevSearchReq.readyState!=4){
+		DataForm.prevSearchReq.abort();
+	    DataForm.prevSearchReq=null;
+		console.log("Search request aborted");
+	    }
+		var xhttp = new XMLHttpRequest();
+		xhttp.onreadystatechange = function() {
+			if (this.readyState == 4) {
+				if (this.status == 200)
+					resolve(this.responseText);
+				else
+					reject(this.status);
+
+			}
+		};
+		DataForm.prevSearchReq=xhttp;
+		xhttp.open("GET", url, async);
+		xhttp.send();
+
+
+	});
+	return promise;
+}
+
+
+
 DataForm.prototype.sendJSON = function(_url, _data) {
 
 	var _this = this;
@@ -613,8 +645,8 @@ DataForm.prototype.registerAutocomplete = function(input) {
 			link = input.getAttribute("data-autocomplete-url")
 		else
 			return;
-
-		sup.queryServer(link + input.value)
+		DataForm.searchRequest(link + input.value)
+		//sup.queryServer(link + input.value)
 			.then(function(response) {
 				var obj = JSON.parse(response);
 

@@ -166,6 +166,15 @@ AccountsTable.refresh = function(callback) {
 	this.showShortcutBanner({
 		"Alt+L": "Account Legder"
 	});
+	if(!this.hasDataChanged()){
+			this.table.redraw(true);
+			if (callback)
+				callback();
+			   else
+			this.focus();
+			return;
+		}
+
 	this.sendJSON("../functions.php?action=getaccountdetails", {})
 		.then(function(response) {
 			if (response.status) {
@@ -174,6 +183,7 @@ AccountsTable.refresh = function(callback) {
 					callback();
 				else
 					AccountsTable.focus();
+				AccountsTable.notifyDataChanged(false);	
 			} else
 				DataForm.showError(response.message);
 		}).catch(function(e) {

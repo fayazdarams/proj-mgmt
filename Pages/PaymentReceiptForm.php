@@ -634,6 +634,7 @@ return true;
 		this.sendJSON("../functions.php?action=%SaveCase%", totalData)
 			.then(function(response) {
 					if (response.status) {
+						%FormName%.notifyTables();	
 					DataForm.showSuccess(response.message);
 					%FormName%.new();
 				} else
@@ -718,7 +719,5 @@ return true;
 		Transactions.notifyDataChanged();
 		if(AccountLedger)
 		AccountLedger.notifyDataChanged();
-	//	if(ItemLedger)
-	//	ItemLedger.notifyDataChanged();
 	  }
 </script>

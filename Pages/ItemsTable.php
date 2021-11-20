@@ -127,6 +127,7 @@ ItemsTable.init = function() {
 		// showItem(row.getData().id);
 		showItem(row.getData().id);
 	});
+
 };
 ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 	var div = document.createElement("div");
@@ -157,10 +158,18 @@ ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 
 
 ItemsTable.refresh = function(callback) {
-
 	this.showShortcutBanner({
 		"Alt+M": "Item Legder"
 	});
+
+	if(!this.hasDataChanged()){
+			this.table.redraw(true);
+			if (callback)
+				callback();
+			   else
+			this.focus();
+			return;
+		}
 
 	this.sendJSON("../functions.php?action=getitemdetails", {})
 		.then(function(response) {
@@ -170,10 +179,11 @@ ItemsTable.refresh = function(callback) {
 					callback();
 				else
 					ItemsTable.focus();
+				ItemsTable.notifyDataChanged(false);	
 			} else 
 				DataForm.showError(response.message);
 		}).catch(function(e) {
-			alert(e)
+			DataForm.showError(e);
 		});
 };
 </script>

@@ -24,12 +24,12 @@ $u->clearCookies();
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
 
 
-
-	<!-- Custom styles for this template
-  <link href="sb-admin-2.min.cssd" rel="stylesheet">
-  -->
+	
+  
+  
 
 	<script>
 		window.addEventListener('online', function() {
@@ -70,6 +70,27 @@ $u->clearCookies();
 		body {
 			background-color: #4e73df;
 		}
+
+		.global-message-box {
+			right: 1px;
+			top: 2px;
+			cursor: default;
+			position: fixed;
+			box-shadow: -1px 1px 5px #404040;
+			border-left: 4px solid #4992ff;
+			border-top: 1px solid #ddf4fb;
+			border-right: 1px solid #ddf4fb;
+			border-bottom: 1px solid #9696fe;
+
+			margin-top: 0px !important;
+			max-width: 400px;
+			border-radius: 4px;
+		}
+	.wrapper {
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+	}
 	</style>
 </head>
 

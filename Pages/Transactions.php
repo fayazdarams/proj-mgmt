@@ -155,10 +155,12 @@
 			Transactions.table.setFilter("name", "like", this.value);
 		}
 		this.fromDate._onselect = function() {
+			Transactions.notifyDataChanged();
 			Transactions.refresh(function() {})
 		};
 
 		this.toDate._onselect = function() {
+			Transactions.notifyDataChanged();
 			Transactions.refresh(function() {})
 		};
 
@@ -191,10 +193,17 @@
 	Transactions.refresh = function(callback) {
 		var from = Transactions.fromDate.value;
 		var to = Transactions.toDate.value;
+		if(!this.hasDataChanged()){
+			this.table.redraw(true);
+			if (callback)
+				callback();
+			   else
+			this.focus();
+			return;
+		}
 
 		this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
 			.then(function(response) {
-				console.log(response);
 				if (response.status) {
 					Transactions.table.setData(response.data)
 						.then(function(e) {
@@ -202,6 +211,7 @@
 								callback();
 							else
 								Transactions.focus();
+								Transactions.notifyDataChanged(false);		
 						}).catch(function(e) {
 							console.log(e);
 						});

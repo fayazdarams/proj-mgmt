@@ -404,6 +404,7 @@ if (!isset($include_all))
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					AccountForm.newAccount();
+					AccountsTable.notifyDataChanged();
 				} else
 					DataForm.showError(response.message);
 			}).catch(function(e) {
@@ -431,6 +432,7 @@ if (!isset($include_all))
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					AccountForm.name.focus();
+					AccountForm.notifyTables();
 				} else{
 					DataForm.showError(response.message);
 				}
@@ -445,6 +447,7 @@ if (!isset($include_all))
 		AccountForm.sendJSON("../functions.php?action=deleteaccount&id=" + id, {})
 			.then(function(response) {
 				if (response.status) {
+					AccountForm.notifyTables();
 					DataForm.showSuccess(response.message);
 					eventStack.restoreState();
 				} else
@@ -484,5 +487,11 @@ if (!isset($include_all))
 			}
 
 		}
+	}
+	AccountForm.notifyTables=function(){
+		AccountsTable.notifyDataChanged();
+		if(AccountLedger)
+		AccountLedger.notifyDataChanged();
+	
 	}
 </script>
