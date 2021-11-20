@@ -190,9 +190,11 @@
 					%FormName%.table.clearFilter();
 				}
 				this.toDate._onselect = function() {
+					%FormName%.notifyDataChanged();
 					%FormName%.refresh(function() {});
 				};
 				this.fromDate._onselect = function() {
+					%FormName%.notifyDataChanged();
 					%FormName%.refresh(function() {});
 				};
 				this.table.setRowSelectListener(function(row) {
@@ -259,6 +261,14 @@
 		this.showShortcutBanner();
 		 var from = this.fromDate.value;
 		 var to = this.toDate.value;
+		 if(!this.hasDataChanged()){
+			this.table.redraw(true);
+			if (callback)
+				callback();
+			   else
+			this.focus();
+			return;
+		}
 		this.sendJSON("../functions.php?action=%GetCase%&from=" + from + "&to=" + to,{})
 			.then(function(response) {
 				  // console.log(response);
@@ -269,6 +279,7 @@
 										callback();
 									else
 									%FormName%.focus();
+									%FormName%.notifyDataChanged(false);
 								}).catch(function(e) {
 									console.log(e);
 								});

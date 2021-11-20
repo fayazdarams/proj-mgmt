@@ -186,8 +186,10 @@
 			   if(BUTTON==ConfirmForm.BUTTON_YES){
 				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {"id": id})
 				.then(function(response) {
-					if (response.status)    //// Global msg 
+					if (response.status){    //// Global msg 
 						 eventStack.restoreState(false);
+						 %FormName%.notifyTables();
+						}
 					else
 					DataForm.showError(response.message);
 				})
@@ -694,6 +696,7 @@ return true;
 			.then(function(response) {
 				// console.log(res);
 				if (response.status) {
+					%FormName%.notifyTables();
 					DataForm.showSuccess(response.message);
 					_this.prevTableData=Object.clone(_this.table.getData());
 				} else
@@ -702,4 +705,20 @@ return true;
 			console.log(e);
 		});
 	};
+
+	%FormName%.notifyTables=function(){
+		if("%FormName%"=="PaymentSingleEntryForm"){
+			if(PaymentSingleEntryTable)
+			PaymentSingleEntryTable.notifyDataChanged();
+		}
+		else if(ReceiptSingleEntryTable)
+		ReceiptSingleEntryTable.notifyDataChanged();
+
+		if(Transactions)
+		Transactions.notifyDataChanged();
+		if(AccountLedger)
+		AccountLedger.notifyDataChanged();
+	//	if(ItemLedger)
+	//	ItemLedger.notifyDataChanged();
+	  }
 </script>

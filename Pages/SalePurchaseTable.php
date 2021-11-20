@@ -203,10 +203,11 @@
 		var to = this.toDate.value;
 
 		if(!this.hasDataChanged()){
+			this.table.redraw(true);
 			if (callback)
 				callback();
 			   else
-			%FormName%.focus();
+			this.focus();
 			return;
 		}
 

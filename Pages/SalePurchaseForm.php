@@ -1628,21 +1628,7 @@
 			});
 	};
 
-	%FormName%.notifyTables=function(){
-		if(%IsSaleForm%){
-			if(SalesTable)
-			 SalesTable.notifyDataChanged();
-		}
-		else if(PurchaseTable)
-		 PurchaseTable.notifyDataChanged();
-
-		if(Transactions)
-		Transactions.notifyDataChanged();
-		if(AccountLedger)
-		AccountLedger.notifyDataChanged();
-		if(ItemLedger)
-		ItemLedger.notifyDataChanged();
-	  }
+	
 
 	%FormName%.transferSale = function(party) {
 		if (party == null)
@@ -1976,4 +1962,21 @@
 		else
 			return "Balance: 0.00";
 	};
+
+
+	%FormName%.notifyTables=function(){
+		if(%IsSaleForm%){
+			if(SalesTable)
+			 SalesTable.notifyDataChanged();
+		}
+		else if(PurchaseTable)
+		 PurchaseTable.notifyDataChanged();
+
+		if(Transactions)
+		Transactions.notifyDataChanged();
+		if(AccountLedger)
+		AccountLedger.notifyDataChanged();
+		if(ItemLedger)
+		ItemLedger.notifyDataChanged();
+	  }
 </script>
