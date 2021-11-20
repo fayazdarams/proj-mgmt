@@ -187,8 +187,8 @@
 				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {"id": id})
 				.then(function(response) {
 					if (response.status){    //// Global msg 
-						 eventStack.restoreState(false);
-						 %FormName%.notifyTables();
+						%FormName%.notifyTables();
+						eventStack.restoreState(false);
 						}
 					else
 					DataForm.showError(response.message);
