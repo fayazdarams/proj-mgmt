@@ -1619,12 +1619,30 @@
 						}).catch(function(e) {
 							console.log(e);
 						});
+				
+						%FormName%.notifyTables(); 	
 				} else
 				DataForm.showError(res.message);
 			}).catch(function(e) {
 				console.log(e);
 			});
 	};
+
+	%FormName%.notifyTables=function(){
+		if(%IsSaleForm%){
+			if(SalesTable)
+			 SalesTable.notifyDataChanged();
+		}
+		else if(PurchaseTable)
+		 PurchaseTable.notifyDataChanged();
+
+		if(Transactions)
+		Transactions.notifyDataChanged();
+		if(AccountLedger)
+		AccountLedger.notifyDataChanged();
+		if(ItemLedger)
+		ItemLedger.notifyDataChanged();
+	  }
 
 	%FormName%.transferSale = function(party) {
 		if (party == null)
@@ -1932,6 +1950,7 @@
 				%FormName%.sendJSON("../functions.php?action=%DeleteCase%&id=" + vno, {})
 					.then(function(response) {
 						if (response.status) {
+							%FormName%.notifyTables(); 
 							%FormName%.clearForm();
 							//All the data has been deleted and posted. So prevTableData and prevSundryTableData must be refreshed (i.e will have dummy data) 
 							%FormName%.prevTableData =Object.clone(%FormName%.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));

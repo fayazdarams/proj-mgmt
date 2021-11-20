@@ -21,7 +21,7 @@ class DataForm {
 			},
 			writable: false
 		});
-
+		this.DATA_CHANGED=true;
 		this.root = root;
 		this.children = root.querySelectorAll("[data-id]");
 		this.dataFields = root.querySelectorAll("[data-field]");
@@ -149,7 +149,12 @@ class DataForm {
 
 
 }
-
+DataForm.prototype.notifyDataChanged=function(){
+	this.DATA_CHANGED=(arguments.length>0?arguments[0]:true);
+}
+DataForm.prototype.hasDataChanged=function(){
+	return this.DATA_CHANGED;
+}
 DataForm.prototype.showProgress = function() {
 	var progress = this.getRoot().querySelector("._progress");
 	if (!progress) {
