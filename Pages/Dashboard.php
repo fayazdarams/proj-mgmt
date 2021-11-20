@@ -216,16 +216,16 @@ if (!isset($include_all))
 					var $str = "";
 					data = response.receipts.data;
 					data.forEach(function(row) {
-						if (row.mode == "Cash") {
+						if (row.mode1 == "Cash") {
 							Dashboard.receiptCashCount.innerHTML = "(" + row.count + ")";
 							Dashboard.receiptCash.innerHTML = row.amount;
-						} else if (row.mode == "Bank") {
+						} else if (row.mode1 == "Bank") {
 							Dashboard.receiptBankCount.innerHTML = "(" + row.count + ")";
 							Dashboard.receiptBank.innerHTML = row.amount;
-						} else if (row.mode == "Cheque") {
+						} else if (row.mode1 == "Cheque") {
 							Dashboard.receiptChequeCount.innerHTML = "(" + row.count + ")";
 							Dashboard.receiptCheque.innerHTML = row.amount;
-						} else if (row.mode == "Waived Off") {
+						} else if (row.mode1 == "Waived Off") {
 							Dashboard.receiptWaivedCount.innerHTML = "(" + row.count + ")";
 							Dashboard.receiptWaived.innerHTML = row.amount;
 						}
@@ -240,19 +240,20 @@ if (!isset($include_all))
 					var $str = "";
 					data = response.payments.data;
 					data.forEach(function(row) {
-						if (row.mode == "Cash") {
+						if (row.mode1 == "Cash") {
 							Dashboard.paymentCashCount.innerHTML = "(" + row.count + ")";
 							Dashboard.paymentCash.innerHTML = row.amount;
-						} else if (row.mode == "Bank") {
+						} else if (row.mode1 == "Bank") {
 							Dashboard.paymentBankCount.innerHTML = "(" + row.count + ")";
 							Dashboard.paymentBank.innerHTML = row.amount;
-						} else if (row.mode == "Cheque") {
+						} else if (row.mode1 == "Cheque") {
 							Dashboard.paymentChequeCount.innerHTML = "(" + row.count + ")";
 							Dashboard.paymentCheque.innerHTML = row.amount;
-						} else if (row.mode == "Waived Off") {
+						} else if (row.mode1 == "Waived Off") {
 							Dashboard.paymentWaivedCount.innerHTML = "(" + row.count + ")";
 							Dashboard.paymentWaived.innerHTML = row.amount;
 						}
+						
 						count = count + Number(row.count);
 					});
 					Dashboard.paymentCount.innerHTML = count;
