@@ -38,7 +38,23 @@ if (!isset($include_all))
 		"searchGroupName": "Search by Group Name",
 		"searchItemName": "Search by Item Name",
 	};
-
+    PromotionGroupItemsTable.customFilter=function(data, filterParams){
+	   var filterName=filterParams.filterName;
+	   var value=filterParams.value;
+	   if(data[filterName]){
+		   var found=false;
+		    var keys=data[filterName];
+			  if(!Array.isArray(keys))
+			    keys=[keys];
+			 for(var i=0;i<keys.length;i++)
+		      if(keys[i].toString().toLowerCase().indexOf(value.toString().trim().toLowerCase())>=0){
+				  found=true;
+				  break;
+			  }
+		     return found;
+	   }
+   		   return true;
+	}
 	PromotionGroupItemsTable.onSaveInstanceState = function() {
 		this.table.saveScroll();
 	}
@@ -57,6 +73,7 @@ if (!isset($include_all))
 		this.search.value = "";
 		PromotionGroupItemsTable.table.clearFilter();
 		this.search.oninput();
+		this.search.focus();
 	}
 
 	PromotionGroupItemsTable.init = function() {
@@ -136,7 +153,7 @@ if (!isset($include_all))
 		this.search.oninput = function() {
 			var val = this.value.trim();
 			if (val.length > 0)
-				PromotionGroupItemsTable.table.setFilter(PromotionGroupItemsTable.FILTER_NAME, "like", val);
+			PromotionGroupItemsTable.table.setFilter(PromotionGroupItemsTable.customFilter, {filterName:PromotionGroupItemsTable.FILTER_NAME,value: val});
 			else
 				PromotionGroupItemsTable.table.clearFilter();
 		}
@@ -157,6 +174,7 @@ if (!isset($include_all))
 					var groups = [];
 					var data;
 					var id = null;
+					var searchItemName =[];
 					for (var i = 0; i < response.data.length; i++) {
 						var data = response.data[i];
 						if (data.id != id) {
@@ -164,7 +182,7 @@ if (!isset($include_all))
 							var p = Object.clone(data);
 							p._children = [];
 							p.searchGroupName = p.groupName;
-							p.searchItemName = p.itemName;
+							p.searchItemName = searchItemName =[]; 
 							p.itemName = "";
 							p.threshQuantity = "";
 							p.validFromDMY = "";
@@ -172,7 +190,8 @@ if (!isset($include_all))
 							groups.push(p);
 						}
 						data.searchGroupName = data.groupName;
-						data.searchItemName = data.itemName;
+						data.searchItemName = searchItemName;
+						searchItemName.push(data.itemName); 
 						data.groupName = "";
 						groups[groups.length - 1]._children.push(data);
 
