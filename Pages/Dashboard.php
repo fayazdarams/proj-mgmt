@@ -96,7 +96,7 @@ if (!isset($include_all))
 							</tr>
 
 							<tr>
-								<td>Waived Off</td>
+								<td>Waived Off:</td>
 								<td data-id="receiptWaivedCount" align="right">--</td>
 								<td data-id="receiptWaived" align="right">--</td>
 							</tr>
@@ -132,7 +132,7 @@ if (!isset($include_all))
 								<td data-id="paymentCheque" align="right">--</td>
 							</tr>
 							<tr>
-								<td>Waived Off</td>
+								<td>Waived Off:</td>
 								<td data-id="paymentWaivedCount" align="right">--</td>
 								<td data-id="paymentWaived" align="right">--</td>
 							</tr>
@@ -185,7 +185,37 @@ if (!isset($include_all))
 		this.refresh();
 		// this.showShortcutBanner();
 	}
+
+	Dashboard.clear = function() {
+		this.salesCount.innerHTML = "--";
+		this.salesAmount.innerHTML = "--";
+		this.purchaseCount.innerHTML = "--";
+		this.purchaseAmount.innerHTML = "--";
+		this.productsCount.innerHTML = "--";
+		this.accountsCount.innerHTML = "--";
+		this.receiptCount.innerHTML = "--";
+		this.receiptCash.innerHTML = "--";
+		this.receiptCashCount.innerHTML = "--";
+		this.receiptCheque.innerHTML = "--";
+		this.receiptChequeCount.innerHTML = "--";
+		this.receiptBank.innerHTML = "--";
+		this.receiptBankCount.innerHTML = "--";
+		this.receiptWaived.innerHTML = "--";
+		this.receiptWaivedCount.innerHTML = "--";
+		this.paymentCount.innerHTML = "--";
+		this.paymentCash.innerHTML = "--";
+		this.paymentCashCount.innerHTML = "--";
+		this.paymentCheque.innerHTML = "--";
+		this.paymentChequeCount.innerHTML = "--";
+		this.paymentBank.innerHTML = "--";
+		this.paymentBankCount.innerHTML = "--";
+		this.paymentWaived.innerHTML = "--";
+		this.paymentWaivedCount.innerHTML = "--";
+
+
+	}
 	Dashboard.refresh = function() {
+		this.clear();
 		this.showShortcutBanner();
 		this.productsCount.innerHTML = '<i class="fa fa-spinner fa-pulse"></i>';
 		this.sendJSON("../functions.php?action=dashboardinfo", {})
@@ -253,7 +283,7 @@ if (!isset($include_all))
 							Dashboard.paymentWaivedCount.innerHTML = "(" + row.count + ")";
 							Dashboard.paymentWaived.innerHTML = row.amount;
 						}
-						
+
 						count = count + Number(row.count);
 					});
 					Dashboard.paymentCount.innerHTML = count;
