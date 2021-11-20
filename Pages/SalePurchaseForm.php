@@ -1358,22 +1358,14 @@
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					//%FormName%.invoice.value = response.vno;
-					
+					%FormName%.notifyTables();
 					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
 						if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
 							%FormName%.onP(buttonText);
 							%FormName%.new();
 							if (callback)
 								callback();  
-						});
-
-					/*
-					if (%IsSaleForm% && confirm("Print voucher?")) 
-						%FormName%.onP(buttonText);
-					%FormName%.new();
-					if (callback)
-						callback();
-					*/	
+						});	
 
 				} else
 				DataForm.showError(response.message);

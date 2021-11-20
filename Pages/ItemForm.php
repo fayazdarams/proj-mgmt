@@ -350,6 +350,8 @@ if (!isset($include_all))
 					DataForm.showSuccess(response.message);
 					ItemForm.clear();
 					ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
+					//ItemForm.notifyTables();
+					ItemsTable.notifyDataChanged();
 				} else
 					DataForm.showError(response.message);
 
@@ -371,6 +373,7 @@ if (!isset($include_all))
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					ItemForm.name.focus();
+					ItemForm.notifyTables();
 				} else{
 					DataForm.showError(response.message);
 				}
@@ -388,6 +391,7 @@ if (!isset($include_all))
 		ItemForm.sendJSON("../functions.php?action=deleteitem&id=" + id, {})
 			.then(function(response) {
 				if (response.status) {
+					ItemForm.notifyTables();
 					DataForm.showSuccess(response.message);
 					eventStack.restoreState();
 				} else
@@ -397,5 +401,15 @@ if (!isset($include_all))
 			}).catch(function(e) {
 				console.log(e)
 			});
+	}
+
+	ItemForm.notifyTables=function(){
+		ItemsTable.notifyDataChanged();
+		if(ItemLedger)
+		ItemLedger.notifyDataChanged();
+		if(SalesTable)
+		 SalesTable.notifyDataChanged();
+		if(PurchaseTable)
+			PurchaseTable.notifyDataChanged();
 	}
 </script>
