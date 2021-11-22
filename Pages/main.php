@@ -1341,7 +1341,13 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 									captureEvent(e);
 									showTransactions();
 									break;
-								case 89: //R
+
+								case 88: //Y
+									captureEvent(e);
+									//showPaymentSingleEntryForm();
+									break;
+
+								case 89: //Y
 									captureEvent(e);
 									showPaymentSingleEntryForm();
 									break;

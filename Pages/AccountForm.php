@@ -230,7 +230,7 @@ if (!isset($include_all))
 			return true;
 	}
 
-	AccountForm.onS = function() {
+	AccountForm.onX = function() {
 		this.save.onclick();
 	}
 
@@ -271,16 +271,17 @@ if (!isset($include_all))
 		};
 		AccountForm.delete._disable();
 
-		this.delete.onclick = function() {
-			ConfirmForm.show("Delete Account",
-				"Do you realy want to delete this Account?. All transactions pertaining to this account will be deleted!!!",
-				(BUTTON) => {
-					if (BUTTON == ConfirmForm.BUTTON_YES)
-						AccountForm.deleteAccount(AccountForm.id.value);
-					else if (BUTTON == ConfirmForm.BUTTON_NO)
-						eventStack.restoreState(false);
-				});
-		}
+		/*	this.delete.onclick = function() {
+				ConfirmForm.show("Delete Account",
+					"Do you realy want to delete this Account?. All transactions pertaining to this account will be deleted!!!",
+					(BUTTON) => {
+						if (BUTTON == ConfirmForm.BUTTON_YES)
+							AccountForm.deleteAccount(AccountForm.id.value);
+						else if (BUTTON == ConfirmForm.BUTTON_NO)
+							eventStack.restoreState(false);
+					});
+			} 
+			*/
 	};
 
 
@@ -303,7 +304,7 @@ if (!isset($include_all))
 		this.save.innerHTML = "Save";
 		this.focus();
 		this.showShortcutBanner({
-			"Alt+S": "Save",
+			"Alt+X": "Save",
 			"Alt+L": "Account Legder",
 		}, "New Account");
 		this.previousFields = this.getDataFieldsAsObject();
@@ -313,7 +314,7 @@ if (!isset($include_all))
 	AccountForm.editAccount = function(obj) {
 		this.clear();
 		this.showShortcutBanner({
-			"Alt+S": "Update",
+			"Alt+X": "Update",
 			"Alt+L": "Account Legder",
 		}, "New Account");
 		if (!(obj instanceof Object)) {
@@ -365,6 +366,22 @@ if (!isset($include_all))
 	};
 	AccountForm.validate = function() {
 		var rval = true;
+		if (this.mobile.value) {
+			if (this.mobile.value.length != 10) {
+				rval = false;
+				DataForm.showError("Please enter a Valid Mobile number");
+				this.mobile.focus();
+				return rval;
+			}
+		}
+		if (this.whatsapp.value) {
+				if (this.whatsapp.value.length != 10) {
+				rval = false;
+				DataForm.showError("Please enter a Valid whatsapp number");
+				this.whatsapp.focus();
+				return rval;
+			}
+		}
 		if (this.name.value.length == 0) {
 			rval = false;
 			DataForm.showError("Empty Account Name");
@@ -386,10 +403,6 @@ if (!isset($include_all))
 		return rval;
 
 	}
-
-
-
-
 
 	AccountForm.saveAccount = function() {
 		if (!this.validate())
@@ -419,7 +432,10 @@ if (!isset($include_all))
 	}
 
 	AccountForm.updateAccount = function(callback) {
-
+		if (!AccountForm.hasChanges()) {
+			DataForm.showInfo("No Changes!");
+			return;
+		}
 		if (!this.validate())
 			return;
 		this.adjustCrDr();
@@ -433,11 +449,12 @@ if (!isset($include_all))
 					DataForm.showSuccess(response.message);
 					AccountForm.name.focus();
 					AccountForm.notifyTables();
-				} else{
+					AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
+					AccountForm.previousFields.openingBalance = AccountForm.openingBalance.value;
+				} else {
 					DataForm.showError(response.message);
 				}
-				AccountForm.previousFields = AccountForm.getDataFieldsAsObject();
-				AccountForm.previousFields.openingBalance = AccountForm.openingBalance.value;
+
 			});
 
 	}
@@ -488,10 +505,10 @@ if (!isset($include_all))
 
 		}
 	}
-	AccountForm.notifyTables=function(){
+	AccountForm.notifyTables = function() {
 		AccountsTable.notifyDataChanged();
-		if(AccountLedger)
-		AccountLedger.notifyDataChanged();
-	
+		if (AccountLedger)
+			AccountLedger.notifyDataChanged();
+
 	}
 </script>
