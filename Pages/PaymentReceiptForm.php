@@ -723,5 +723,7 @@ return true;
 		Transactions.notifyDataChanged();
 		if(AccountLedger)
 		AccountLedger.notifyDataChanged();
+		if(AccountsTable)
+		AccountsTable.notifyDataChanged();
 	  }
 </script>

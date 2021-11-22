@@ -1973,7 +1973,10 @@
 		AccountLedger.notifyDataChanged();
 		if(ItemLedger)
 		ItemLedger.notifyDataChanged();
+		if(AccountsTable)
+		AccountsTable.notifyDataChanged();
 		if(ItemsTable)
 		ItemsTable.notifyDataChanged();
+
 	  }
 </script>
