@@ -1192,7 +1192,8 @@
 			columnDefaults:{//// 5.0
 				headerSort: false,
    			 },
-            height:"auto",
+			height: 240,
+            //height:"auto",
 			
 			columns: [{
 					title: "Desc",
