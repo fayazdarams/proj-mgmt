@@ -208,7 +208,7 @@ if (!isset($include_all))
 			return true;
 	}
 
-	ItemForm.onS = function() {
+	ItemForm.onX = function() {
 		this.save.onclick();
 	}
 
@@ -251,7 +251,7 @@ if (!isset($include_all))
 
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 		this.showShortcutBanner({
-			"Alt+S": "Save" // Include
+			"Alt+X": "Save" // Include
 
 		}, "new item"); // Exclude
 		this.focus();
@@ -261,7 +261,7 @@ if (!isset($include_all))
 	ItemForm.editItem = function(obj) {
 		this.clear();
 		this.showShortcutBanner({
-			"Alt+S": "Update" // Include
+			"Alt+X": "Update" // Include
 		}, "new item"); // Exclude
 		if (!(obj instanceof Object)) {
 			this.sendJSON("../functions.php?action=getitemdetails&id=" + obj, {})
@@ -346,6 +346,11 @@ if (!isset($include_all))
 			rval = false;
 			// alert("Empty sales Price");
 			DataForm.showError("Empty sales Price");
+			this.salesPrice.focus();
+		} else if (this.salesPrice.value < this.purchasePrice.value ) {
+			rval = false;
+			// alert("Empty sales Price");
+			DataForm.showError("Sales Price can not be lesser than purchase price");
 			this.salesPrice.focus();
 		} else if (this.enableCriticalLevel.checked) {
 			if (this.minStockLevel.value.length == 0 && this.minReorderLevel.value.length == 0) {
