@@ -95,8 +95,9 @@ if (!isset($include_all))
 
 <script>
 	var PromotionItem = new DataForm("PromotionItem");
-
-
+	PromotionItem.onX = function() {
+		this.save.onclick();
+	}
 	PromotionItem.onCancel = function() {
 
 		if (this.hasChanges()) {
@@ -151,11 +152,9 @@ if (!isset($include_all))
 		this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
 		this.setTitle("Add New Item Promotion");
 		this.save.innerHTML = "Save";
-		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 		this.showShortcutBanner({
-			"Alt+S": "Save" // Include
-
-		}, "new item"); // Exclude
+			"Alt+X": "Save"
+		});
 		this.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
@@ -246,7 +245,7 @@ if (!isset($include_all))
 
 		//eventStack.addKeyConfigurationMethod(this, "new account");
 		this.showShortcutBanner({
-			"Alt+S": "Update"
+			"Alt+X": "Update"
 		});
 		this.previousFields = this.getDataFieldsAsObject();
 		this.previousFields.discount = this.discount.value;
@@ -402,7 +401,7 @@ if (!isset($include_all))
 			.then(function(response) {
 				if (response.status)
 					DataForm.showSuccess(response.message);
-				else{
+				else {
 					DataForm.showError(response.message);
 				}
 				PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();

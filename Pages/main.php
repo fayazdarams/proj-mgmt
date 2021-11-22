@@ -1309,6 +1309,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 									captureEvent(e);
 									showAccount();
 									break;
+								case 70: // I
+									captureEvent(e);
+									//showItem();
+									break;
 								case 73: // I
 									captureEvent(e);
 									showItem();
@@ -1321,6 +1325,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 								case 77: // M
 									captureEvent(e);
 									showItemLedger();
+									break;
+								case 78: // M
+									captureEvent(e);
+									//showItemLedger();
 									break;
 
 								case 80:

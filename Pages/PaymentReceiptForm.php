@@ -49,7 +49,7 @@
 <script>
 	var %FormName% = new DataForm("%FormName%");
 	%FormName%.numberOfRows = 20;
-	%FormName%.onS = function() {
+	%FormName%.onX = function() {
 		this._save.onclick();
 	}
 
@@ -102,7 +102,7 @@
 		this.clear();
 		this._delete._hide();       
 		this.showShortcutBanner({
-			"Alt+S": "Save",
+			"Alt+X": "Save",
 			"Alt+L": "Account Legder",
 		}, "%ExcludeShortcut%");
 		this.title.innerHTML = "%NewFormTitle%";
@@ -134,7 +134,7 @@
 		//return;
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
 		this.showShortcutBanner({
-			"Alt+S": "Update",
+			"Alt+X": "Update",
 			"Alt+L": "Account Legder",
 		}, "%ExcludeShortcut%");
 		if (!(data instanceof Object)) {

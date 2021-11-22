@@ -198,7 +198,9 @@
 	};
 
 	%FormName%.refresh = function(callback) {
-		%FormName%.showShortcutBanner();
+		this.showShortcutBanner({
+		"Alt+L": "Account Legder"
+	});
 		var from = this.fromDate.value;
 		var to = this.toDate.value;
 

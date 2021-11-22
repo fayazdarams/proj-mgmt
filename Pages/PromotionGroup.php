@@ -87,6 +87,9 @@ if (!isset($include_all))
 <script>
 	var PromotionGroup = new DataForm("PromotionGroup");
 
+	PromotionGroup.onX = function() {
+		this.save.onclick();
+	}
 
 	PromotionGroup.onCancel = function() {
 		if (this.hasChanges()) {
@@ -126,11 +129,9 @@ if (!isset($include_all))
 		this.validTo.value = moment(new Date()).add(7, 'day').format("YYYY-MM-DD");
 		this.setTitle("Add New Group Promotion");
 		this.save.innerHTML = "Save";
-		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 		this.showShortcutBanner({
-			"Alt+S": "Save" // Include
-
-		}, "new item"); // Exclude
+			"Alt+X": "Save"
+		});
 		this.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
@@ -143,16 +144,15 @@ if (!isset($include_all))
 	}
 	PromotionGroup.editPromo = function(obj) {
 
-		//	this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");
 		if (!(obj instanceof Object)) {
 			this.sendJSON("../functions.php?action=getgrouppromo&id=" + obj, {})
 				.then(function(response) {
 					if (response.status) {
 						PromotionGroup.editPromo(response.data[0]);
 					} else {
-				 	DataForm.showError(response.message);
-                    eventStack.restoreState(false);
-					
+						DataForm.showError(response.message);
+						eventStack.restoreState(false);
+
 					}
 				}).catch(function(e) {
 					console.log(e)
@@ -226,7 +226,7 @@ if (!isset($include_all))
 
 		//eventStack.addKeyConfigurationMethod(this, "new account");
 		this.showShortcutBanner({
-			"Alt+S": "Update"
+			"Alt+X": "Update"
 		});
 		this.previousFields = this.getDataFieldsAsObject();
 		this.previousFields.discount = this.discount.value;
@@ -378,12 +378,12 @@ if (!isset($include_all))
 			.then(function(response) {
 				if (response.status)
 					DataForm.showSuccess(response.message);
-				else{
+				else {
 					DataForm.showError(response.message);
 				}
 				PromotionGroup.previousFields = PromotionGroup.getDataFieldsAsObject();
 				PromotionGroup.previousFields.discount = PromotionGroup.discount.value;
-				
+
 			}).catch(function(e) {
 				console.log(e)
 			});
