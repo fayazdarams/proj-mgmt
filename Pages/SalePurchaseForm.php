@@ -1364,7 +1364,7 @@
 					%FormName%.notifyTables();
 					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
 						if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
-							%FormName%.onP(buttonText);
+							%FormName%.onN(buttonText);
 							%FormName%.new();
 							if (callback)
 								callback();  
