@@ -225,6 +225,8 @@ if (!isset($include_all))
 				ItemForm.minStockLevel.removeAttribute("disabled");
 				ItemForm.minReorderLevel.removeAttribute("disabled");
 			} else {
+				ItemForm.minStockLevel.value = "";
+				ItemForm.minReorderLevel.value = "";
 				ItemForm.minStockLevel.setAttribute("disabled", "true");
 				ItemForm.minReorderLevel.setAttribute("disabled", "true");
 			}
@@ -243,6 +245,10 @@ if (!isset($include_all))
 		this.clear();
 		this.setTitle("Add New Item");
 		this.save.innerHTML = "Save";
+		this.enableCriticalLevel.checked = false;
+		ItemForm.minStockLevel.setAttribute("disabled", "true");
+		ItemForm.minReorderLevel.setAttribute("disabled", "true");
+
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger # Alt+A : Add new Account # Alt+S : New Sale # Alt+R: New Receipt");   
 		this.showShortcutBanner({
 			"Alt+S": "Save" // Include
@@ -276,6 +282,16 @@ if (!isset($include_all))
 		this.previousFields = this.getDataFieldsAsObject();
 		this.save.innerHTML = "Update";
 		this.setTitle("Update Item");
+		this.enableCriticalLevel.checked = false;
+		ItemForm.minStockLevel.setAttribute("disabled", "true");
+		ItemForm.minReorderLevel.setAttribute("disabled", "true");
+		if (obj.minStockLevel || obj.minReorderLevel)
+		{
+			this.enableCriticalLevel.checked = true;
+			ItemForm.minStockLevel.removeAttribute("disabled");
+			ItemForm.minReorderLevel.removeAttribute("disabled");
+		}
+
 		this.focus();
 		this.delete.style.display = "inline-block";
 
@@ -332,7 +348,14 @@ if (!isset($include_all))
 			// alert("Empty sales Price");
 			DataForm.showError("Empty sales Price");
 			this.salesPrice.focus();
+		} else if (this.enableCriticalLevel.checked) {
+			if (this.minStockLevel.value.length == 0 && this.minReorderLevel.value.length == 0) {
+				rval = false;
+				DataForm.showError("Empty Min Stock Level and Min Reorder Level");
+				this.minStockLevel.focus();
+			}
 		}
+
 		return rval;
 
 	}
@@ -365,20 +388,27 @@ if (!isset($include_all))
 	ItemForm.updateItem = function() {
 		if (!this.validate())
 			return;
+
+		if (!ItemForm.hasChanges()) {
+			DataForm.showInfo("No Changes!");
+			return;
+		}
+
 		var obj = {
 			data: ItemForm.getDataFieldsAsObject()
 		};
+
 		ItemForm.sendJSON("../functions.php?action=updateitem", obj)
 			.then(function(response) {
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					ItemForm.name.focus();
 					ItemForm.notifyTables();
-				} else{
+				} else {
 					DataForm.showError(response.message);
 				}
 				ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
-			
+
 			})
 			.catch(function(e) {
 				console.log(e)
@@ -403,13 +433,13 @@ if (!isset($include_all))
 			});
 	}
 
-	ItemForm.notifyTables=function(){
+	ItemForm.notifyTables = function() {
 		ItemsTable.notifyDataChanged();
-		if(ItemLedger)
-		ItemLedger.notifyDataChanged();
-		if(SalesTable)
-		 SalesTable.notifyDataChanged();
-		if(PurchaseTable)
+		if (ItemLedger)
+			ItemLedger.notifyDataChanged();
+		if (SalesTable)
+			SalesTable.notifyDataChanged();
+		if (PurchaseTable)
 			PurchaseTable.notifyDataChanged();
 	}
 </script>

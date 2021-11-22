@@ -1971,5 +1971,7 @@
 		AccountLedger.notifyDataChanged();
 		if(ItemLedger)
 		ItemLedger.notifyDataChanged();
+		if(ItemsTable)
+		ItemsTable.notifyDataChanged();
 	  }
 </script>
