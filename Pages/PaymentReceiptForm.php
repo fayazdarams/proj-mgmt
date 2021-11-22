@@ -128,7 +128,7 @@
 
 		this.table.setData(rows);
 		this.prevTableData=Object.clone(this.table.getData());
-		%FormName%.table.focusOnCell(0,3);
+		%FormName%.table.focusOnCell(0,1);
 	}
 
 	%FormName%.edit = function(data) {
@@ -219,9 +219,9 @@
 
 
 		var editAccountCheck = function(cell) {
-		/*	if (%FormName%.mode == 1) /// edit mode
+			if (%FormName%.mode == 1) /// edit mode
 				return false;
-		*/
+		
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
 				return true;
 			else //If the Previous Record is filled then only is the row editable
@@ -337,6 +337,7 @@ return true;
 					formatter: "rownum",
 					hozAlign: "left",
 					width: 30
+					
 				},
 
 				{
