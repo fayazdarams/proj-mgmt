@@ -128,6 +128,7 @@
 
 		this.table.setData(rows);
 		this.prevTableData=Object.clone(this.table.getData());
+		%FormName%.table.focusOnCell(0,3);
 	}
 
 	%FormName%.edit = function(data) {
@@ -177,6 +178,7 @@
 		row.transactionDate = dt;
 		this.table.setData(data);
 		this.prevTableData=Object.clone(this.table.getData()); //this.table.getData();
+		%FormName%.table.focusOnCell(0,3);
 		
 	}
 
@@ -217,8 +219,9 @@
 
 
 		var editAccountCheck = function(cell) {
-			if (%FormName%.mode == 1) /// edit mode
+		/*	if (%FormName%.mode == 1) /// edit mode
 				return false;
+		*/
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
 				return true;
 			else //If the Previous Record is filled then only is the row editable
