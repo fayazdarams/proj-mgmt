@@ -285,8 +285,7 @@ if (!isset($include_all))
 		this.enableCriticalLevel.checked = false;
 		ItemForm.minStockLevel.setAttribute("disabled", "true");
 		ItemForm.minReorderLevel.setAttribute("disabled", "true");
-		if (obj.minStockLevel || obj.minReorderLevel)
-		{
+		if (obj.minStockLevel || obj.minReorderLevel) {
 			this.enableCriticalLevel.checked = true;
 			ItemForm.minStockLevel.removeAttribute("disabled");
 			ItemForm.minReorderLevel.removeAttribute("disabled");
@@ -386,14 +385,12 @@ if (!isset($include_all))
 	}
 
 	ItemForm.updateItem = function() {
-		if (!this.validate())
-			return;
-
 		if (!ItemForm.hasChanges()) {
 			DataForm.showInfo("No Changes!");
 			return;
 		}
-
+		if (!this.validate())
+			return;
 		var obj = {
 			data: ItemForm.getDataFieldsAsObject()
 		};
