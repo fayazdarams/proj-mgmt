@@ -42,6 +42,8 @@ if (!isset($include_all))
 		this.save.onclick();
 	}
 	PromotionGroupItems.onCancel = function() {
+		if (this.table.getInvalidCells().length > 0)
+			return;
 		if (PromotionGroupItems.hasChanges()) {
 			ConfirmForm.show("Save Changes", "Do you want to save Changes?", (BUTTON) => {
 				if (BUTTON == ConfirmForm.BUTTON_YES)
