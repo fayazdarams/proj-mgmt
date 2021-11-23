@@ -130,11 +130,19 @@ function successFunc(e,enterKeyFired) {
 
 }
 editor.addEventListener("keydown", function(e) { //  change
-	if (e.which== 13 ) {
-		successFunc(e,true);
-	} 
-	 else if(e.which!=27)   // ESC
-		e.stopPropagation();
+	switch(e.which){
+		case 13:
+			successFunc(e,true);
+			break;
+		case 37:
+		case 38:
+		case 39:
+		case 40:
+			e.stopPropagation();
+			break;
+
+	}
+	
 });
 editor.addEventListener("keyup", function(e) { //  change
 

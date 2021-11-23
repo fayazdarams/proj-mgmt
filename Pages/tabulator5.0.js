@@ -13423,7 +13423,12 @@
                 else 
                 colNo+=dir;
                 var valid= (rowNo>=0 && rowNo<rows.length);
-                var editable=valid && cells[colNo].column.getDefinition().editor;
+                var colDef=cells[colNo].column.getDefinition();
+                var editable=valid && colDef.editor;  
+                if(typeof colDef.editable == 'boolean')
+                   editable=colDef.editable;
+                 else if(typeof colDef.editable == 'function')
+                 editable=colDef.editable( cells[colNo].getComponent());
                 var target=null;
                 if(editable)
                    target=cells[colNo];

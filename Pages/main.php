@@ -1378,6 +1378,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 							else
 								_modal.modal("hide");
 
+						} else if(e.which==18){   // Alt
+							 e.preventDefault();
 						} else
 							performShortcutKey(e);
 
@@ -1987,12 +1989,11 @@ return;
 			page.show();
 			document.body.appendChild(c);
 			window.onafterprint = function() {
-				// console.log("After");
 				page.hide();
-				document.body.appendChild(page.getRoot());
-				var d = document.getElementById("printDialog");
-				if (d) {
-					d.parentNode.removeChild(d);
+				hiddenContainer.appendChild(page.getRoot());
+				//var d = document.getElementById("printDialog");
+				if (c) {
+					c.parentNode.removeChild(c);
 				}
 			}
 			window.print();
