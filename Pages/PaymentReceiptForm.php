@@ -523,16 +523,31 @@ return true;
 					field: "ac",
 					width: 70,
 					formatter: function(cell, formatterParams, onRendered) {
-
+						var tableRef=this;
 						var p = document.createElement("span");
 						p.setAttribute("class", "text-danger pl-1");
 						p.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
 						p.onclick = function(e) {
-							rowValues = cell.getRow().getData(); // Get the data of the row to be deleted
+							var row=cell.getRow();
+							var sn=row.getData().serialNo;
+							row.delete();
+							row.getTable().addRow({
+								serialNo: sn,
+								name: "",
+								mode: 0,
+								transactionDate: "", 
+								amount: "",
+								remarks: "",
+								ac: "",
+								filled: false,
+							},false);
+						
+							/*
+							var rowValues = cell.getRow().getData(); // Get the data of the row to be deleted
 							var cellValue = rowValues.serialNo; // Get Serail Number of that row
 
 							if (cellValue != %FormName%.numberOfRows)
-								row = cell.getRow().getNextRow(); //Fetch next row only if the to be deleted row is not the last one.
+								row = cell.getRow().getNextRow(); //Fetch next row only if the row to be deleted is not the last one.
 							else row = cell.getRow(); //Fetch the to be deleted row if the it is the last one.
 
 							%FormName%.table.deleteRow(cell.getRow()) //Delete the Current Row , Row will shift up
@@ -569,7 +584,7 @@ return true;
 									console.log("Error Inserting Row");
 								});
 
-
+									*/
 						};
 
 						var rowData = cell.getRow().getData();
