@@ -23,7 +23,7 @@
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
 						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Account Name</a>
-						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'date')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date </a>
+						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'searchDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date </a>
 						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'type')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Type </a>
 						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'vchrNo')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
 					</div>
@@ -44,7 +44,7 @@
 
 	Transactions.FILTER_MAP = {
 		"name": "Search by Account Name",
-		"date": "Search by Date",
+		"searchDate": "Search by Date",
 		"type": "Search by Type",
 		"vchrNo": "Search by VchrNo"
 	};
@@ -104,11 +104,14 @@
 				{
 					title: "Date",
 					field: "date",
-					sorter: "date",
-					sorterParams: {
-						format: "DD-MM-YYYY"
+					sorter: "string",
+					headerSort: true,
+					formatter: function(cell, formatterParams, onRendered) {
+						if (cell.getValue())
+							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+						else
+							return "";
 					},
-					headerSort: true
 				},
 				{
 					title: "Type",
@@ -204,7 +207,7 @@
 				if (response.status) {
 					var data = response.data;
 					data.forEach((r) => {
-						r.date = moment(r.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
+						r.searchDate = moment(r.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
 					});
 					Transactions.table.setData(response.data)
 						.then(function(e) {

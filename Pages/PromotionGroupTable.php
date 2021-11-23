@@ -20,8 +20,8 @@ if (!isset($include_all))
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
 						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-percent fa-fw"></i>Promotion Name</a>
 						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'groupName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Group Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'validFrom')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid From</a>
-						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'validTo')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid To</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'searchValidFrom')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="PromotionGroupTable.toggleSearchBy(this,'searchValidTo')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid To</a>
 					</div>
 				</div>
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
@@ -29,7 +29,7 @@ if (!isset($include_all))
 		</div>
 		<div tab-index="0" data-focus="" data-id="allPromotionGroupTableContainer" class="" style="">
 		</div>
-		
+
 	</div>
 </div>
 
@@ -42,8 +42,8 @@ if (!isset($include_all))
 	PromotionGroupTable.FILTER_MAP = {
 		"description": "Search by Promotion Name",
 		"groupName": "Search by Group Name",
-		"validFrom": "Search by ValidFrom",
-		"validTo": "Search by validTo",
+		"searchValidFrom": "Search by ValidFrom",
+		"searchValidTo": "Search by validTo",
 	};
 
 	PromotionGroupTable.onSaveInstanceState = function() {
@@ -79,9 +79,9 @@ if (!isset($include_all))
 			// pagination:"local",       //paginate the data
 			paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
-			columnDefaults:{
+			columnDefaults: {
 				headerSort: false,
-   			 },
+			},
 			placeholder: "No Data!..",
 			maxHeight: "100%",
 			selectable: 1,
@@ -92,7 +92,7 @@ if (!isset($include_all))
 					field: "id",
 					hozAlign: "left",
 					visible: false,
-					
+
 				},
 				{
 					title: "Promo Name",
@@ -174,6 +174,11 @@ if (!isset($include_all))
 		this.sendJSON("../functions.php?action=getgrouppromo", {})
 			.then(function(response) {
 				if (response.status) {
+					var data = response.data;
+					data.forEach((r) => {
+						r.searchValidFrom = moment(r.validFrom, "YYYY-MM-DD").format("DD-MMM-YYYY");
+						r.searchValidTo = moment(r.validTo, "YYYY-MM-DD").format("DD-MMM-YYYY");
+					});
 					PromotionGroupTable.table.setData(response.data);
 					if (callback)
 						callback();
