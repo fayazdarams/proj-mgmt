@@ -128,12 +128,12 @@
 							field: "transactionDate",
 							headerSort: true,
 							sorter: "string",
-							formatter: function(cell, formatterParams, onRendered) {
-								if (cell.getValue())
-									return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
-								else
-									return "";
-							},
+							//formatter: function(cell, formatterParams, onRendered) {
+								//if (cell.getValue())
+								//	return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+								//else
+								//	return "";
+							//},
 						},
 						{
 							title: "Name",
@@ -271,8 +271,11 @@
 		}
 		this.sendJSON("../functions.php?action=%GetCase%&from=" + from + "&to=" + to,{})
 			.then(function(response) {
-				  // console.log(response);
 					if (response.status) {
+						  var data=response.data;
+						     data.forEach((r)=>{
+								r.transactionDate=moment(r.transactionDate, "YYYY-MM-DD").format("DD-MMM-YYYY");
+							 });
 							%FormName%.table.setData(response.data)
 								.then(function(e) {
 									if (callback)

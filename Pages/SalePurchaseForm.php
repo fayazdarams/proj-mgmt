@@ -619,21 +619,18 @@
                    // console.log("values",values);
 				if (%FormName%.prevTerm != term) {
 					%FormName%.prevTerm = term;
-					%FormName%.queryServer("../functions.php?action=getitemlistname&key=" + term)
+					DataForm.searchRequest("../functions.php?action=getitemlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
-							//if (obj.status) {
+							//if (obj.status) 
 								if (obj.values.length > 0) {
 									obj.values.forEach(function(r) {
 										r.value = r.name;
 										r.label = r.name;
 									});
 									_this.refreshList(obj.values);
-									
-									// %FormName%.table.updateColumnDefinition("name",%FormName%.table.getColumnDefinitions()[1]);
 								}
-							//} else
-							//	DataForm.showError(obj.message);
+							
 
 						}).catch(function(errorCode) {});
 				}
