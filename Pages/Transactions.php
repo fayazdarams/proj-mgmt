@@ -1,5 +1,5 @@
 <div id="Transactions" class="py-1" style="height:100%;">
-<div class="container shadow card px-4 pb-2 pt-1 form-border" >
+	<div class="container shadow card px-4 pb-2 pt-1 form-border">
 		<div class="row mb-0" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
@@ -23,7 +23,7 @@
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
 						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Account Name</a>
-						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'date')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date </a>
+						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'searchDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date </a>
 						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'type')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Type </a>
 						<a class="dropdown-item pl-2" onclick="Transactions.toggleSearchBy(this,'vchrNo')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
 					</div>
@@ -33,7 +33,7 @@
 		</div>
 		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
-		
+
 
 	</div>
 </div>
@@ -44,7 +44,7 @@
 
 	Transactions.FILTER_MAP = {
 		"name": "Search by Account Name",
-		"date": "Search by Date",
+		"searchDate": "Search by Date",
 		"type": "Search by Type",
 		"vchrNo": "Search by VchrNo"
 	};
@@ -80,9 +80,9 @@
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			selectable: 1,
-			columnDefaults:{
+			columnDefaults: {
 				headerSort: false,
-   			 },
+			},
 			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 			dataTreeChildIndent: 75, //indent child rows by 15 px
 			//  rowClick:function(e,row){ row.treeToggle();}, 
@@ -99,7 +99,7 @@
 					field: "name",
 					width: 250,
 					sorter: "string",
-					headerSort:true
+					headerSort: true
 				},
 				{
 					title: "Date",
@@ -118,7 +118,7 @@
 					field: "type",
 					sorter: "string",
 					width: 100,
-					headerSort:true
+					headerSort: true
 				},
 				{
 					title: "vchrNo",
@@ -126,7 +126,7 @@
 					sorter: "string",
 					hozAlign: "left",
 					width: 90,
-					headerSort:true
+					headerSort: true
 				},
 				{
 					title: "Amount",
@@ -193,25 +193,29 @@
 	Transactions.refresh = function(callback) {
 		var from = Transactions.fromDate.value;
 		var to = Transactions.toDate.value;
-		if(!this.hasDataChanged()){
+		if (!this.hasDataChanged()) {
 			this.table.redraw(true);
 			if (callback)
 				callback();
-			   else
-			this.focus();
+			else
+				this.focus();
 			return;
 		}
 
 		this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
 			.then(function(response) {
 				if (response.status) {
+					var data = response.data;
+					data.forEach((r) => {
+						r.searchDate = moment(r.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
+					});
 					Transactions.table.setData(response.data)
 						.then(function(e) {
 							if (callback)
 								callback();
 							else
 								Transactions.focus();
-								Transactions.notifyDataChanged(false);		
+							Transactions.notifyDataChanged(false);
 						}).catch(function(e) {
 							console.log(e);
 						});

@@ -19,8 +19,8 @@ if (!isset($include_all))
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
 						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'description')" data-toggle="modal" href="#"><i class="fa fa-percent fa-fw"></i>Promotion Name</a>
-						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'validFrom')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid From</a>
-						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'validTo')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid To</a>
+						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'searchValidFrom')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid From</a>
+						<a class="dropdown-item pl-2" onclick="PromotionReceiptTable.toggleSearchBy(this,'searchValidTo')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Valid To</a>
 
 					</div>
 				</div>
@@ -40,8 +40,8 @@ if (!isset($include_all))
 
 	PromotionReceiptTable.FILTER_MAP = {
 		"description": "Search by Promotion Name",
-		"validFrom": "Search by ValidFrom",
-		"validTo": "Search by validTo",
+		"searchValidFrom": "Search by ValidFrom",
+		"searchValidTo": "Search by validTo",
 	};
 
 	PromotionReceiptTable.onSaveInstanceState = function() {
@@ -169,6 +169,11 @@ if (!isset($include_all))
 		this.sendJSON("../functions.php?action=getreceiptpromo", {})
 			.then(function(response) {
 				if (response.status) {
+					var data=response.data;
+					data.forEach((r) => {
+						r.searchValidFrom = moment(r.validFrom, "YYYY-MM-DD").format("DD-MMM-YYYY");
+						r.searchValidTo = moment(r.validTo, "YYYY-MM-DD").format("DD-MMM-YYYY");
+					});
 					PromotionReceiptTable.table.setData(response.data);
 					if (callback)
 						callback();

@@ -25,7 +25,7 @@
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
 						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'id')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Vchr No</a>
-						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'transactionDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
+						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'searchTransactionDate')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> Date</a>
 						<a class="dropdown-item pl-2" onclick="%FormName%.toggleSearchBy(this,'name')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> Account Name</a>
 					</div>
 				</div>
@@ -47,7 +47,7 @@
 			%FormName%.FILTER_MAP={
 				"name" : "Search by Account Name",
 				"id" :"Search by VchrNo",
-				"transactionDate" :"Search by Date"
+				"searchTransactionDate" :"Search by Date"
 			};
 
 	%FormName%.onL = function() {
@@ -128,12 +128,12 @@
 							field: "transactionDate",
 							headerSort: true,
 							sorter: "string",
-							//formatter: function(cell, formatterParams, onRendered) {
-								//if (cell.getValue())
-								//	return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
-								//else
-								//	return "";
-							//},
+							formatter: function(cell, formatterParams, onRendered) {
+								if (cell.getValue())
+									return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
+								else
+									return "";
+							},
 						},
 						{
 							title: "Name",
@@ -274,7 +274,8 @@
 					if (response.status) {
 						  var data=response.data;
 						     data.forEach((r)=>{
-								r.transactionDate=moment(r.transactionDate, "YYYY-MM-DD").format("DD-MMM-YYYY");
+
+								r.searchTransactionDate=moment(r.transactionDate, "YYYY-MM-DD").format("DD-MMM-YYYY");
 							 });
 							%FormName%.table.setData(response.data)
 								.then(function(e) {
