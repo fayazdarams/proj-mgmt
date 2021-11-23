@@ -257,7 +257,7 @@
 					});
 				if (%FormName%.prevTerm != term) {
 					%FormName%.prevTerm = term;
-					%FormName%.queryServer("../functions.php?action=getaccountlistname&key=" + term)
+					DataForm.searchRequest("../functions.php?action=getaccountlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
 							if (obj.values.length > 0) {
