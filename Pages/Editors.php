@@ -130,10 +130,10 @@ function successFunc(e,enterKeyFired) {
 
 }
 editor.addEventListener("keydown", function(e) { //  change
-	if (e.keyCode == 13 ) {
+	if (e.which== 13 ) {
 		successFunc(e,true);
 	} 
-	  else
+	 else if(e.which!=27)   // ESC
 		e.stopPropagation();
 });
 editor.addEventListener("keyup", function(e) { //  change
