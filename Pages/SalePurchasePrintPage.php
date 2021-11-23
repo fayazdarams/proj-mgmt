@@ -246,24 +246,21 @@ if (!isset($include_all))
 		this.partyCell.innerText = party.mobile;
 		this.invoiceNumber.innerText = sale.id;
 		this.invoiceDate.innerText = sale.date;
-
+		this.title.innerHTML = "Invoice";
+		this.specialMessage.innerHTML = "";
+		this.statusText.innerHTML = "";
 
 		if (obj.printInfo.header)
 			this.title.innerHTML = obj.printInfo.header;
-		else
-			this.title.innerHTML = "";
-		if (!isSale)
-			this.title.innerHTML += "<small>(Purchase)</small>"
+
 		if (obj.printInfo.specialMessage)
 			this.specialMessage.innerHTML = "<b>" + obj.printInfo.specialMessage + "</b>";
-		else
-			this.specialMessage.innerHTML = "";
 
 		if (obj.printInfo.statusText)
 			this.statusText.innerHTML = "<b>" + obj.printInfo.statusText + "</b>";
-		else
-			this.statusText.innerHTML = "";
 
+		if (!isSale)
+			this.title.innerHTML += "<small>(Purchase)</small>"
 
 		this.qrcode.width = this.qrcode.width; //(Re)Update Property
 		if (OPTIONS.printQRcode == 1) {
