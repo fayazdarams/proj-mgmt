@@ -126,9 +126,11 @@
 				filled: false,
 			});
 
-		this.table.setData(rows);
+		this.table.setData(rows).then(()=>{
+			%FormName%.table.focusOnCell(0,1);
+		});
 		this.prevTableData=Object.clone(this.table.getData());
-		%FormName%.table.focusOnCell(0,1);
+		
 	}
 
 	%FormName%.edit = function(data) {
@@ -178,7 +180,7 @@
 		row.transactionDate = dt;
 		this.table.setData(data);
 		this.prevTableData=Object.clone(this.table.getData()); //this.table.getData();
-		%FormName%.table.focusOnCell(0,3);
+		this.table.focusOnCell(0,3);
 		
 	}
 

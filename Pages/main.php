@@ -829,10 +829,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				console.log("invalid rowNo");
 			if (cell != null) {
 				var rowManager = this.rowManager;
-				//	setTimeout(function() {
+					setTimeout(function() {
 				rowManager.getElement().focus();
 				cell.getElement().focus();
-				//	}, 10);
+					}, 10);
 
 			}
 
