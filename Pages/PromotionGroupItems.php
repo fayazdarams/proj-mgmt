@@ -392,7 +392,7 @@ if (!isset($include_all))
 					});
 				if (PromotionGroupItems.prevTerm != term) {
 					PromotionGroupItems.prevTerm = term;
-					PromotionGroupItems.queryServer("../functions.php?action=getitemlistname&key=" + term)
+					DataForm.searchRequest("../functions.php?action=getitemlistname&key=" + term)
 						.then(function(response) {
 							var obj = JSON.parse(response);
 							if (obj.values.length > 0) {

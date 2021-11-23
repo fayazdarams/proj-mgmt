@@ -712,9 +712,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		document.addEventListener("visibilitychange", event => {
 			if (document.visibilityState == "visible") {
-				console.log("tab is active")
+				//console.log("tab is active")
 			} else {
-				console.log("tab is inactive")
+				//console.log("tab is inactive")
 			}
 		})
 		var idleTime = 0;
@@ -829,10 +829,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				console.log("invalid rowNo");
 			if (cell != null) {
 				var rowManager = this.rowManager;
-				//	setTimeout(function() {
+					setTimeout(function() {
 				rowManager.getElement().focus();
 				cell.getElement().focus();
-				//	}, 10);
+					}, 10);
 
 			}
 
