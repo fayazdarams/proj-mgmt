@@ -255,6 +255,7 @@
 		this.clearForm();
 		this.focus();
 		this.showShortcutBanner(this.NEW_BANNER_OBJECT, "%ExcludeShortcut%");
+		this.invoice.value="";
 		this.transferOption._hide();
 		this.balanceBanner._hide();
 		this.nameEditorParams.values = [];
@@ -292,17 +293,7 @@
 
 		this.prevTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
 		this.prevSundryTableData = Object.clone(this.sundryTable.getData()); // JSON.parse(JSON.stringify(%FormName%.sundr
-		this.sendJSON("../functions.php?action=%NewDetailsCase%", {})
-			.then(function(response) {
-               // console.log(response);
-				if (response.status) {
-					%FormName%.invoice.value = response.vchrNo;
-					%FormName%.dateTime.value = response.date;
-				} else
-				DataForm.showError(response.message);
-			}).catch(function(e) {
-				console.log(e);
-			});
+		
 
 	}
 
@@ -511,6 +502,7 @@
 	}
 
 	%FormName%.init = function() {
+		
 		this.tabRef = %TabRef%; //SideBar.sales;
 	//	%FormName%.balanceBanner._hide();
 		var _this=this;
@@ -522,10 +514,22 @@
 		this.account._onselect = function(e) {
 			if (!e)
 				return; /// May return null 
+
 			_this.balanceBanner.innerHTML =  _this.getBalance(e);
 			_this.balanceBanner._show();
 			var data = _this.infoTable.getData();
 			_this.resetbuttons(data[6].newAmount);
+
+			_this.sendJSON("../functions.php?action=%NewDetailsCase%", {})
+			.then(function(response) {
+				if (response.status) {
+					_this.invoice.value = response.vchrNo;
+					_this.dateTime.value = response.date;
+				} else
+				DataForm.showError(response.message);
+			}).catch(function(e) {
+				console.log(e);
+			});
 			}
 
 		this.cancel.onclick = function() {
@@ -1371,6 +1375,7 @@
 					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
 						if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
 							%FormName%.onN(buttonText);
+							//%FormName%.LOCKED=false;
 							%FormName%.new();
 							if (callback)
 								callback();  
