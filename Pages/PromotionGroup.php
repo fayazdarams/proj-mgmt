@@ -366,6 +366,10 @@ if (!isset($include_all))
 	}
 
 	PromotionGroup.updatePromo = function() {
+		if (!this.hasChanges()) {
+			DataForm.showInfo("No Changes");
+			return;
+		}
 		if (!this.validate())
 			return;
 		this.adjustDiscount();

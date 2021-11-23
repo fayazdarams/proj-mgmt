@@ -389,13 +389,13 @@ if (!isset($include_all))
 	}
 
 	PromotionItem.updatePromo = function() {
-		if (!this.validate())
-			return;
 		if (!this.hasChanges())
 		{
 			DataForm.showInfo("No Changes!");
 			return ;
 		}
+		if (!this.validate())
+			return;
 		this.adjustDiscount();
 		var obj = {
 			data: PromotionItem.getDataFieldsAsObject()
