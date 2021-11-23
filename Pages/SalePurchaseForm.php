@@ -643,6 +643,13 @@
 			highlightFirst: true
 		};
 
+		var isPriceOverrideAllowed = function(cell) {
+			if (OPTIONS.overridePrice == 1 )
+				return true;
+			else
+				return false;
+		}
+
 		%FormName%.nameEditorParams = nameEditorParams;
 		var bl = function() {};
 		this.table = new Tabulator(this.tableContainer, {
@@ -770,7 +777,8 @@
 
 					},
 					cellEnterKeyFired:function(cell){
-						cell.navigate(cell,1);
+							cell.navigate(cell,1);
+							
 					},
 					editorParams: {
 						min:1
@@ -785,6 +793,7 @@
 					editorParams: {
 						min: 1
 					},
+					editable:isPriceOverrideAllowed,
 					formatter: clearNotFilledFormatter,
 					validator: [{
 						type: validate

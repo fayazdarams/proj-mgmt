@@ -226,7 +226,7 @@ if (!isset($include_all))
 
 	};
 
-	SalePurchasePrintPage.populate = function(obj,isSale) {
+	SalePurchasePrintPage.populate = function(obj, isSale) {
 
 		/// process Is sale
 		var party, sale, salesDetail, salesSundry, prevDetails;
@@ -246,15 +246,21 @@ if (!isset($include_all))
 		this.partyCell.innerText = party.mobile;
 		this.invoiceNumber.innerText = sale.id;
 		this.invoiceDate.innerText = sale.date;
+		this.title.innerHTML = "Invoice";
+		this.specialMessage.innerHTML = "";
+		this.statusText.innerHTML = "";
 
 		if (obj.printInfo.header)
-		this.title.innerHTML = obj.printInfo.header; 
-		if(!isSale)
-		this.title.innerHTML+="<small>(Purchase)</small>"
+			this.title.innerHTML = obj.printInfo.header;
+
 		if (obj.printInfo.specialMessage)
-		this.specialMessage.innerHTML = "<b>" + obj.printInfo.specialMessage + "</b>";
+			this.specialMessage.innerHTML = "<b>" + obj.printInfo.specialMessage + "</b>";
+
 		if (obj.printInfo.statusText)
 			this.statusText.innerHTML = "<b>" + obj.printInfo.statusText + "</b>";
+
+		if (!isSale)
+			this.title.innerHTML += "<small>(Purchase)</small>"
 
 		this.qrcode.width = this.qrcode.width; //(Re)Update Property
 		if (OPTIONS.printQRcode == 1) {
@@ -280,13 +286,12 @@ if (!isset($include_all))
 		var j = 0;
 		var totalItemsToPrint = salesDetail.length;
 		var NumberOfItemsPerpage = OPTIONS.linesPerPage; //Maximum Number of items user wants to print per page. (This can not exceed 34 for the last page and 44 for leading pages) 
-		var NumberOfItemsWithFooter = 30; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
+		var NumberOfItemsWithFooter = 29; //Number of items that can be printed on a page with footer --Fixed untill font/size is changed
 		var NumberOfItemsWithoutFooter = 46; //Number of items that can be printed on a page without footer --Fixed untill font/size is changed
 		var pageLength = NumberOfItemsWithoutFooter;
 		var length = 0;
 		var numberOfPages = 1;
 		var serialnumber = 0;
-
 
 		if ((NumberOfItemsPerpage < 1) || (NumberOfItemsPerpage > NumberOfItemsWithoutFooter))
 			NumberOfItemsPerpage = NumberOfItemsWithoutFooter //Default
@@ -387,16 +392,16 @@ if (!isset($include_all))
 		this.discountPercent.innerText = "Discount";
 		if (Number(sale.discount) > 0) {
 			if (Number(discount) > 0)
-			this.discountPercent.innerText = "Discount(" + discount + "%)";
+				this.discountPercent.innerText = "Discount(" + discount + "%)";
 			else
-			this.discountPercent.innerText = "Discount(Fixed)";
+				this.discountPercent.innerText = "Discount(Fixed)";
 		}
 		this.gstPercent.innerText = "Gst";
 		if (Number(sale.taxAmount)) {
 			if (Number(tax) > 0)
-			this.gstPercent.innerText = "Gst(" + tax + "%)";
+				this.gstPercent.innerText = "Gst(" + tax + "%)";
 			else
-			this.gstPercent.innerText = "Gst(Fixed)";
+				this.gstPercent.innerText = "Gst(Fixed)";
 		}
 		this.discount.innerText = NumberFormat(sale.discount);
 		this.totAmount.innerText = NumberFormat(totAmount);
@@ -407,7 +412,7 @@ if (!isset($include_all))
 		var sign = '';
 		if (netAmount < 0)
 			sign = '-';
-			this.amountInFigures.innerHTML = "<b>Rupees " + sign + " (" + numToString(Math.round(Math.abs(netAmount))) + " Only) </b>";
+		this.amountInFigures.innerHTML = "<b>Rupees " + sign + " (" + numToString(Math.round(Math.abs(netAmount))) + " Only) </b>";
 		this.lastPayment.innerHTML = "";
 		this.lastBalance.innerHTML = "";
 		this.netBalance.innerHTML = "";

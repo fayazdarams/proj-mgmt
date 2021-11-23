@@ -95,14 +95,14 @@ if (!isset($include_all))
 						<!-- <div class="wrapper"> -->
 						<div class="col-4">Apply Gst automatically</div>
 						<div class="col-1 custom-control custom-switch">
-							<input data-id="autoApplyGst" type="checkbox" class="custom-control-input" id="autoApplyGst"
+							<input disabled=true data-id="autoApplyGst" type="checkbox" class="custom-control-input" id="autoApplyGst"
 								data-field="autoApplyGst">
 							<label class="custom-control-label " for="autoApplyGst"></label>
 						</div>
 
 						<div class="col-4">Apply Discount automatically</div>
 						<div class="col-1 custom-control custom-switch">
-							<input data-id="autoApplyDiscount" data-field="autoApplyDiscount" type="checkbox"
+							<input disabled=true data-id="autoApplyDiscount" data-field="autoApplyDiscount" type="checkbox"
 								class="custom-control-input " id="autoApplyDiscount" data-field="">
 							<label class="custom-control-label " for="autoApplyDiscount"></label>
 						</div>
@@ -466,6 +466,7 @@ if (!isset($include_all))
 </style>
 <script>
 var SettingsForm = new DataForm("SettingsForm");
+
 var keyDownFormatter = function(e) {
 	var target = e.target;
 	var sVal = target.value.toLowerCase();
