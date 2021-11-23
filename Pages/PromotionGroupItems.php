@@ -144,7 +144,12 @@ if (!isset($include_all))
 				filled: false,
 				ac: ""
 			});
-		this.table.setData(groupItems);
+
+		this.table.setData(groupItems).then(() => {
+
+			this.table.focusOnCell(0, 2);
+		});
+
 		this.previousFields = Object.clone(groupItems);
 
 		this.groupName._disable();
@@ -344,7 +349,7 @@ if (!isset($include_all))
 	PromotionGroupItems.init = function() {
 		this.tabRef = SideBar.promotionGroupItems;
 		this.groupDetailsDeleted = [];
-	
+
 		this.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
