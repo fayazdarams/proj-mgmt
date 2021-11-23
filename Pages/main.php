@@ -712,9 +712,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		document.addEventListener("visibilitychange", event => {
 			if (document.visibilityState == "visible") {
-				console.log("tab is active")
+				//console.log("tab is active")
 			} else {
-				console.log("tab is inactive")
+				//console.log("tab is inactive")
 			}
 		})
 		var idleTime = 0;
