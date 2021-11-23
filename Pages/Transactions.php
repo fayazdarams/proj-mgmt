@@ -1,5 +1,5 @@
 <div id="Transactions" class="py-1" style="height:100%;">
-<div class="container shadow card px-4 pb-2 pt-1 form-border" >
+	<div class="container shadow card px-4 pb-2 pt-1 form-border">
 		<div class="row mb-0" style="">
 			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>Transactions</b> </div>
 		</div>
@@ -33,7 +33,7 @@
 		</div>
 		<div id="allTransactionsContainer" data-focus="" tab-index="0" class="" style="">
 		</div>
-		
+
 
 	</div>
 </div>
@@ -80,9 +80,9 @@
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			selectable: 1,
-			columnDefaults:{
+			columnDefaults: {
 				headerSort: false,
-   			 },
+			},
 			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 			dataTreeChildIndent: 75, //indent child rows by 15 px
 			//  rowClick:function(e,row){ row.treeToggle();}, 
@@ -99,26 +99,23 @@
 					field: "name",
 					width: 250,
 					sorter: "string",
-					headerSort:true
+					headerSort: true
 				},
 				{
 					title: "Date",
 					field: "date",
-					sorter: "string",
-					headerSort: true,
-					formatter: function(cell, formatterParams, onRendered) {
-						if (cell.getValue())
-							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
-						else
-							return "";
+					sorter: "date",
+					sorterParams: {
+						format: "DD-MM-YYYY"
 					},
+					headerSort: true
 				},
 				{
 					title: "Type",
 					field: "type",
 					sorter: "string",
 					width: 100,
-					headerSort:true
+					headerSort: true
 				},
 				{
 					title: "vchrNo",
@@ -126,7 +123,7 @@
 					sorter: "string",
 					hozAlign: "left",
 					width: 90,
-					headerSort:true
+					headerSort: true
 				},
 				{
 					title: "Amount",
@@ -193,25 +190,29 @@
 	Transactions.refresh = function(callback) {
 		var from = Transactions.fromDate.value;
 		var to = Transactions.toDate.value;
-		if(!this.hasDataChanged()){
+		if (!this.hasDataChanged()) {
 			this.table.redraw(true);
 			if (callback)
 				callback();
-			   else
-			this.focus();
+			else
+				this.focus();
 			return;
 		}
 
 		this.sendJSON("../functions.php?action=gettransactionslist&from=" + from + "&to=" + to, {})
 			.then(function(response) {
 				if (response.status) {
+					var data = response.data;
+					data.forEach((r) => {
+						r.date = moment(r.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
+					});
 					Transactions.table.setData(response.data)
 						.then(function(e) {
 							if (callback)
 								callback();
 							else
 								Transactions.focus();
-								Transactions.notifyDataChanged(false);		
+							Transactions.notifyDataChanged(false);
 						}).catch(function(e) {
 							console.log(e);
 						});
