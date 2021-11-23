@@ -459,7 +459,7 @@ if (!isset($include_all))
 		}
 		this.table = new Tabulator(this.tableContainer, {
 			layout: "fitColumns", //fit columns to width of table
-			height: 430,
+			height: 410,
 			paginationSize: 10, //allow 7 rows per page of data
 			columnDefaults: {
 				headerSort: false,
