@@ -1309,6 +1309,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 									captureEvent(e);
 									showAccount();
 									break;
+								case 70: // I
+									captureEvent(e);
+									//showItem();
+									break;
 								case 73: // I
 									captureEvent(e);
 									showItem();
@@ -1321,6 +1325,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 								case 77: // M
 									captureEvent(e);
 									showItemLedger();
+									break;
+								case 78: // M
+									captureEvent(e);
+									//showItemLedger();
 									break;
 
 								case 80:
@@ -1341,7 +1349,13 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 									captureEvent(e);
 									showTransactions();
 									break;
-								case 89: //R
+
+								case 88: //Y
+									captureEvent(e);
+									//showPaymentSingleEntryForm();
+									break;
+
+								case 89: //Y
 									captureEvent(e);
 									showPaymentSingleEntryForm();
 									break;

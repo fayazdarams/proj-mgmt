@@ -1490,7 +1490,7 @@ function updateReceiptOrPayment($u, $data, $transactionType)
 
 	if ($u->rawQuery($updateMaster)) {
 		$response["status"] = true;
-		$response["message"] = "$transactionType updated successfully!";
+		$response["message"] =  "$transactionType updated successfully!";
 	} else
 		$response["message"] = "Updation of " . $transactionType . " Failed! Error: " . $u->errno();
 	echo json_encode($response);

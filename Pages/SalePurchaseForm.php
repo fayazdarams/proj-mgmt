@@ -134,7 +134,7 @@
 		this.table.setVerticalScroll(Number(this.vs));
 		this.sundryTable.redraw(true);
 	}
-	%FormName%.onP = function(buttonText) {
+	%FormName%.onN = function(buttonText) {
 	//	if(!%IsSaleForm%)  
 	//	    return;
 		var partyData = this.account.selectedAutocompleteData;
@@ -191,7 +191,7 @@
 
 
 
-	%FormName%.onT = function() {
+	%FormName%.onF = function() {
 		if (this.transferOption._isVisible())
 			$("#tranferBill").modal({
  		   backdrop: 'static',
@@ -204,7 +204,7 @@
 		showAccountLedger(partyData);
 	}
 
-	%FormName%.onS = function() {
+	%FormName%.onX = function() {
 		this._save.onclick(null, null);
 	};
 
@@ -364,16 +364,18 @@
 	}
 
 	%FormName%.NEW_BANNER_OBJECT= {
-			"Alt+S": "Save",
-			"Alt+L": "Account Legder",
-			"right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return")
+			"Alt+X": "Save",
+			"right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"),
+			"Alt+L": "Account Legder"
+			
 		}
 	%FormName%.EDIT_BANNER_OBJECT= {
-			"Alt+S": "Update",
-			"Alt+P": "Print",
-			"Alt+L": "Account Legder",
-			"Right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return")
-		};
+			"Alt+X": "Update",
+			"Right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"),
+			"Alt+N": "Print",
+			"Alt+F": "Transfer",
+			"Alt+L": "Account Legder"
+			};
 
 	%FormName%.edit = function(obj) {
 		//var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return";
@@ -382,7 +384,7 @@
 		this.table.setData([]);
 		this.sundryTable.setData([]);
 		this.infoTable.setData([]);
-		this.showShortcutBanner(this.EDIT_BANNER_OBJECT);
+		this.showShortcutBanner(this.EDIT_BANNER_OBJECT,"%ExcludeShortcut%");
 
 		if (!(obj instanceof Object)) {
 			this.sendJSON("../functions.php?action=%GetCase%&id=" + obj, {})
@@ -1189,7 +1191,8 @@
 			columnDefaults:{//// 5.0
 				headerSort: false,
    			 },
-            height:"auto",
+			height: 240,
+            //height:"auto",
 			
 			columns: [{
 					title: "Desc",
@@ -1358,7 +1361,7 @@
 					%FormName%.notifyTables();
 					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
 						if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
-							%FormName%.onP(buttonText);
+							%FormName%.onN(buttonText);
 							%FormName%.new();
 							if (callback)
 								callback();  
@@ -1967,5 +1970,10 @@
 		AccountLedger.notifyDataChanged();
 		if(ItemLedger)
 		ItemLedger.notifyDataChanged();
+		if(AccountsTable)
+		AccountsTable.notifyDataChanged();
+		if(ItemsTable)
+		ItemsTable.notifyDataChanged();
+
 	  }
 </script>

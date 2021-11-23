@@ -27,7 +27,7 @@ if (!isset($include_all))
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
 		</div>
-		<div tab-index="0" id="allPromotionItemTableContainer" class="" style="">
+		<div tab-index="0" data-focus="" data-id="allPromotionItemTableContainer" class="" style="">
 		</div>
 	</div>
 </div>
@@ -63,11 +63,13 @@ if (!isset($include_all))
 		this.search.value = "";
 		PromotionItemTable.table.clearFilter();
 		this.search.oninput();
+		this.search.focus();
+		this.search.select();
 	}
 
 	PromotionItemTable.init = function() {
 		this.tabRef = SideBar.promotionItem;
-		PromotionItemTable.table = new Tabulator("#allPromotionItemTableContainer", {
+		PromotionItemTable.table = new Tabulator(this.allPromotionItemTableContainer, {
 			//ajaxURL:"../functions.php?action=getallitems",
 			//  layout:"fitData", //fit columns to width of table (optional)
 			layout: "fitColumns", //fit columns to width of table

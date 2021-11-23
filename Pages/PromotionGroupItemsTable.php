@@ -25,7 +25,7 @@ if (!isset($include_all))
 				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
 			</div>
 		</div>
-		<div tab-index="0" id="allPromotionGroupItemsTableContainer" class="" style="">
+		<div tab-index="0" data-focus="" data-id="allPromotionGroupItemsTableContainer" class="" style="">
 		</div>
 	</div>
 </div>
@@ -78,7 +78,7 @@ if (!isset($include_all))
 
 	PromotionGroupItemsTable.init = function() {
 		this.tabRef = SideBar.promotionGroupItems;
-		PromotionGroupItemsTable.table = new Tabulator("#allPromotionGroupItemsTableContainer", {
+		PromotionGroupItemsTable.table = new Tabulator(this.allPromotionGroupItemsTableContainer, {
 			//ajaxURL:"../functions.php?action=getallitems",
 			//  layout:"fitData", //fit columns to width of table (optional)
 			layout: "fitColumns", //fit columns to width of table

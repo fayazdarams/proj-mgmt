@@ -258,7 +258,7 @@
 
 	%FormName%.refresh = function(callback) {
 		// return;
-		this.showShortcutBanner();
+		this.showShortcutBanner({"Alt+L": "Account Ledger"} );
 		 var from = this.fromDate.value;
 		 var to = this.toDate.value;
 		 if(!this.hasDataChanged()){

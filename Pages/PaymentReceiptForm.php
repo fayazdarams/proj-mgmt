@@ -49,7 +49,7 @@
 <script>
 	var %FormName% = new DataForm("%FormName%");
 	%FormName%.numberOfRows = 20;
-	%FormName%.onS = function() {
+	%FormName%.onX = function() {
 		this._save.onclick();
 	}
 
@@ -102,7 +102,7 @@
 		this.clear();
 		this._delete._hide();       
 		this.showShortcutBanner({
-			"Alt+S": "Save",
+			"Alt+X": "Save",
 			"Alt+L": "Account Legder",
 		}, "%ExcludeShortcut%");
 		this.title.innerHTML = "%NewFormTitle%";
@@ -128,13 +128,14 @@
 
 		this.table.setData(rows);
 		this.prevTableData=Object.clone(this.table.getData());
+		%FormName%.table.focusOnCell(0,1);
 	}
 
 	%FormName%.edit = function(data) {
 		//return;
 		// this.showShortcutBanner("Esc : Back/Cancel # Alt+L : Ledger  # Alt+I : Add Item # Alt+A : Add new Account");     
 		this.showShortcutBanner({
-			"Alt+S": "Update",
+			"Alt+X": "Update",
 			"Alt+L": "Account Legder",
 		}, "%ExcludeShortcut%");
 		if (!(data instanceof Object)) {
@@ -177,6 +178,7 @@
 		row.transactionDate = dt;
 		this.table.setData(data);
 		this.prevTableData=Object.clone(this.table.getData()); //this.table.getData();
+		%FormName%.table.focusOnCell(0,3);
 		
 	}
 
@@ -219,6 +221,7 @@
 		var editAccountCheck = function(cell) {
 			if (%FormName%.mode == 1) /// edit mode
 				return false;
+		
 			if (!cell.getRow().getPosition()) //If it is the first row the cell is editable
 				return true;
 			else //If the Previous Record is filled then only is the row editable
@@ -334,6 +337,7 @@ return true;
 					formatter: "rownum",
 					hozAlign: "left",
 					width: 30
+					
 				},
 
 				{
@@ -719,5 +723,7 @@ return true;
 		Transactions.notifyDataChanged();
 		if(AccountLedger)
 		AccountLedger.notifyDataChanged();
+		if(AccountsTable)
+		AccountsTable.notifyDataChanged();
 	  }
 </script>
