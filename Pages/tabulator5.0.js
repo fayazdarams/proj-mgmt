@@ -12516,7 +12516,7 @@
             addNotice(editorParams.emptyPlaceholder);
           }
         }
-        autoSelect();   // nad added
+          autoSelect();   // nad added
       }
   
       function fillList(items, intialLoad) {
