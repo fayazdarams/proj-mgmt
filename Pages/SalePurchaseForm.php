@@ -479,6 +479,7 @@
 			});
 		this.table.setData(salesDetail).then(()=>{
 			_this.hideProgress();
+			%FormName%.table.focusOnCell(0,2);
 		});
 		this.sundryTable.setData(salesSundry);
 		var data = this.infoTable.getData();

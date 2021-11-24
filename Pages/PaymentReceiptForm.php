@@ -312,7 +312,7 @@ return true;
 		}
 		this.table = new Tabulator(this.tableContainer, {
 			layout: "fitColumns", //fit columns to width of table
-			height: 430,
+			height: 420,
 			paginationSize: 10, //allow 7 rows per page of data
 			//headerSort: false,
 			//responsiveLayout: "hide",    /// This caused error

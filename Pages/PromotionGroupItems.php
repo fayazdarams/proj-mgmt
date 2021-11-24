@@ -42,6 +42,8 @@ if (!isset($include_all))
 		this.save.onclick();
 	}
 	PromotionGroupItems.onCancel = function() {
+		if (this.table.getInvalidCells().length > 0)
+			return;
 		if (PromotionGroupItems.hasChanges()) {
 			ConfirmForm.show("Save Changes", "Do you want to save Changes?", (BUTTON) => {
 				if (BUTTON == ConfirmForm.BUTTON_YES)
@@ -142,7 +144,12 @@ if (!isset($include_all))
 				filled: false,
 				ac: ""
 			});
-		this.table.setData(groupItems);
+
+		this.table.setData(groupItems).then(() => {
+
+			this.table.focusOnCell(0, 2);
+		});
+
 		this.previousFields = Object.clone(groupItems);
 
 		this.groupName._disable();
@@ -342,7 +349,7 @@ if (!isset($include_all))
 	PromotionGroupItems.init = function() {
 		this.tabRef = SideBar.promotionGroupItems;
 		this.groupDetailsDeleted = [];
-	
+
 		this.cancel.onclick = function() {
 			eventStack.restoreState();
 		};
@@ -457,7 +464,7 @@ if (!isset($include_all))
 		}
 		this.table = new Tabulator(this.tableContainer, {
 			layout: "fitColumns", //fit columns to width of table
-			height: 430,
+			height: 410,
 			paginationSize: 10, //allow 7 rows per page of data
 			columnDefaults: {
 				headerSort: false,
