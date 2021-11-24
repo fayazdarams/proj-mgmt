@@ -624,7 +624,7 @@
 						}
 					});
                    // console.log("values",values);
-				if (%FormName%.prevTerm != term) {
+				if (%FormName%.prevTerm != term || values.length==0) {
 					%FormName%.prevTerm = term;
 					DataForm.searchRequest("../functions.php?action=getitemlistname&key=" + term)
 						.then(function(response) {
@@ -649,10 +649,7 @@
 		};
 
 		var isPriceOverrideAllowed = function(cell) {
-			if (OPTIONS.overridePrice == 1 )
-				return true;
-			else
-				return false;
+			return (OPTIONS.overridePrice == 1 )
 		}
 
 		%FormName%.nameEditorParams = nameEditorParams;

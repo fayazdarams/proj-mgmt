@@ -116,7 +116,7 @@
 		var rows = [];
 		for (var i = 1; i <= %FormName%.numberOfRows; i++)
 			rows.push({
-				serialNo: i,
+				serialNo: "",
 				name: "",
 				mode: 0,
 				transactionDate: "", 
@@ -534,7 +534,7 @@ return true;
 							var sn=row.getData().serialNo;
 							row.delete();
 							row.getTable().addRow({
-								serialNo: sn,
+								serialNo: "",
 								name: "",
 								mode: 0,
 								transactionDate: "", 
@@ -543,7 +543,10 @@ return true;
 								ac: "",
 								filled: false,
 							},false);
-						
+						//var i=1;	
+						// tableRef.getData().forEach((row)=>{
+						//		row.
+						// })
 							/*
 							var rowValues = cell.getRow().getData(); // Get the data of the row to be deleted
 							var cellValue = rowValues.serialNo; // Get Serail Number of that row
@@ -688,14 +691,16 @@ return true;
 
 	%FormName%.update = function() {
 		var _this=this;
+		if (this.table.getInvalidCells().length  > 0 )
+			return;
+			
 		if (!this.hasChanges())
 		{
 			DataForm.showInfo("No Changes!");
 			return ;
 		}
 		
-		if (this.table.getInvalidCells().length  > 0 )
-			return;
+		
 			
 		var editedCells = this.table.getEditedCells();
 		var rows = [];

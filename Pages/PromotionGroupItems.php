@@ -269,12 +269,14 @@ if (!isset($include_all))
 
 
 	PromotionGroupItems.updateGroup = function() {
+
+		if (this.table.getInvalidCells().length > 0)
+			return;
+
 		if (!this.hasChanges()) {
 			DataForm.showInfo("No Changes");
 			return;
 		}
-		if (this.table.getInvalidCells().length > 0)
-			return;
 		var currentData = this.table.getData();
 		var trows = Object.getChangedData(currentData, this.previousFields);
 		if (!trows) {

@@ -7,7 +7,7 @@ if (!isset($include_all))
 
 	<ul data-id="menuContainer" class="list-unstyled components">
 		<li data-id="dashBoard" class="active">
-			<div class="item"><i class="fa fa-home fa-fw"></i> Dashboard</div>
+			<div class="item"><i class="icon fa fa-home fa-fw"></i> Dashboard</div>
 			<!--
 			<ul class="content"> 
 				  <li> <div class="item">Item 1</div> </li>
@@ -22,31 +22,31 @@ if (!isset($include_all))
 		</li>
 
 		<li style="display:none;" data-id="account">
-			<div class="item"><i class="fas fa-users fa-fw"></i> Account</div>
+			<div class="item"><i class="icon fas fa-users fa-fw"></i> Account</div>
 		</li>
 		<li style="display:none;" data-id="items">
-			<div class="item"><i class="fas fa-table fa-fw"></i> Items</div>
+			<div class="item"><i class="icon fas fa-table fa-fw"></i> Items</div>
 		</li>
 		<li style="display:none;" data-id="sales">
-			<div class="item"><i class="fas fa-box fa-fw"></i> Sales</div>
+			<div class="item"><i class="icon fas fa-box fa-fw"></i> Sales</div>
 		</li>
 		<li style="display:none;" data-id="purchase">
-			<div class="item"><i class="fas fa-shopping-cart fa-fw"></i> Purchase</div>
+			<div class="item"><i class="icon fas fa-shopping-cart fa-fw"></i> Purchase</div>
 		</li>
 
 		</li>
 		<li style="display:none;" data-id="payment"> 
-			<div class="item"><i class="fas fa-rupee-sign fa-fw"></i> Payment</div>
+			<div class="item"><i class="icon fas fa-rupee-sign fa-fw"></i> Payment</div>
 		</li>
 		<li style="display:none;" data-id="receipt">
-			<div class="item"><i class="fas fa-file-alt fa-fw"></i> Receipt</div>
+			<div class="item"><i class="icon fas fa-file-alt fa-fw"></i> Receipt</div>
 		</li>
 		<li data-id="reports">
-			<div class="item"><i class="fas fa-file fa-fw"></i> Reports <i class="right fa fa-chevron-right" ></i></div>
+			<div class="item"><i class="icon fas fa-file fa-fw"></i> Reports <i class="arrow fa fa-chevron-right" ></i></div>
 			<ul class="content">
-				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Account Ledger</div></li>
-				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Ledger</div></li>
-				<li style="display:none;" data-id="transactions"><div class="item"><i class="fas fa-circle fa-fw"></i> Transactions</div></li>
+				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Account Ledger</div></li>
+				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Ledger</div></li>
+				<li style="display:none;" data-id="transactions"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Transactions</div></li>
 			</ul>	
 		</li>		
 <!--
@@ -61,18 +61,18 @@ if (!isset($include_all))
 -->
 
 <li>
-				<div data-id="promotions" class="item"><i class="fa fa-receipt fa-fw"></i> Promos <i class="right fa fa-chevron-right" ></i></div>
+				<div data-id="promotions" class="item"><i class="icon fa fa-receipt fa-fw"></i> Promos <i class="arrow fa fa-chevron-right" ></i></div>
 			     <ul class="content">
-					<li data-id="promotionItem"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Promo</div></li>
+					<li data-id="promotionItem"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Promo</div></li>
 					<li data-id="groupPromotion">
-						<div class="item"><i class="fas fa-circle fa-fw"></i> Group Promo <i class="right fa fa-chevron-right" ></i></div>
+						<div class="item"><i class="icon fas fa-circle fa-fw"></i> Group Promo <i class="arrow fa fa-chevron-right" ></i></div>
 						<ul class="content">
-						   <li data-id="promotionGroupItems"><div class="item"><i class="fas fa-circle fa-fw"></i> Group</div></li>
-							<li data-id="promotionGroup"><div class="item"><i class="fas fa-circle fa-fw"></i> Promo</div></li>
+						   <li data-id="promotionGroupItems"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Group</div></li>
+							<li data-id="promotionGroup"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Promo</div></li>
 						</ul>
 						
 				    </li>
-					<li data-id="promotionReceipt"><div class="item"><i class="fas fa-circle fa-fw"></i> Receipt Promo</div></li>
+					<li data-id="promotionReceipt"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Receipt Promo</div></li>
 				</ul>
 
 			
@@ -206,9 +206,21 @@ if (!isset($include_all))
 			});
 		}
 		SideBar.NavigateRight = function() {
+		   var root=this.getRoot();
+				 root.classList.remove("left"); 
+			     root.classList.add("right");
+			$("#sidebar ul li .item .fa-chevron-right").each((i,e)=>{
+				e.classList.replace("fa-chevron-right","fa-chevron-left");
+			})
 			mainWrapper.appendChild(SideBar.getRoot());
 		}
 		SideBar.NavigateLeft = function() {
+			var root=this.getRoot();
+				 root.classList.remove("right"); 
+			     root.classList.add("left");
+			 $("#sidebar ul li .item .fa-chevron-left").each((i,e)=>{
+				e.classList.replace("fa-chevron-left","fa-chevron-right");
+			})	 
 			mainWrapper.appendChild(mainContainer);
 		}
 	</script>
