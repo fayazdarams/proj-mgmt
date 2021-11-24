@@ -145,6 +145,8 @@ if (!isset($include_all))
 		this.focus();
 		this.previousFields = this.getDataFieldsAsObject();
 		this.previousFields.discount = this.discount.value;
+		this.previousFields.fixed = this.fixed.checked;
+		this.previousFields.percent = this.percent.checked;
 
 	}
 	PromotionItem.editPromo = function(obj) {
@@ -168,6 +170,8 @@ if (!isset($include_all))
 		$("*", "#PromotionItem").prop('disabled', false);
 		this.itemName._disable();
 		this.itemName.value = obj.itemName;
+		this.itemName.selectedAutocompleteData= this.itemName.selectedAutocompleteData ||{};
+		this.itemName.selectedAutocompleteData.salesPrice=obj.salesPrice;
 
 		if (obj.percentDiscount == 0) {
 			PromotionItem.discount.value = obj.fixedDiscount;
@@ -232,12 +236,16 @@ if (!isset($include_all))
 		});
 		this.previousFields = this.getDataFieldsAsObject();
 		this.previousFields.discount = this.discount.value;
+		this.previousFields.fixed = this.fixed.checked;
+		this.previousFields.percent = this.percent.checked;
 		return;
 	}
 
 	PromotionItem.hasChanges = function() {
 		var currentFields = this.getDataFieldsAsObject();
 		currentFields.discount = this.discount.value;
+		currentFields.fixed = this.fixed.checked;
+		currentFields.percent = this.percent.checked;
 		return !Object.equals(this.previousFields, currentFields);
 	}
 	PromotionItem.setTitle = function(t) {
@@ -291,15 +299,15 @@ if (!isset($include_all))
 					this.validTo.focus();
 			}
 		}
-		
+			
 		if (this.fixed.checked && this.itemName.selectedAutocompleteData) {
 			
 				var itemPrice = Number(this.itemName.selectedAutocompleteData.salesPrice);
-				console.log("itemPrice:",itemPrice, "discount:",this.discount.value);
 				if (Number(this.discount.value) >= Number(itemPrice)) {
 					//console.log("err");
 					rval = false;
-					DataForm.showWarning("Discount cannot be greater than item price");
+					var msg="Dis. can't be more than item price( " + itemPrice + " )";
+					DataForm.showError(msg);
 					this.discount.focus();
 				}
 
@@ -408,6 +416,9 @@ if (!isset($include_all))
 				}
 				PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
 				PromotionItem.previousFields.discount = PromotionItem.discount.value;
+				PromotionItem.previousFields.fixed = PromotionItem.fixed.checked;
+				PromotionItem.previousFields.percent = PromotionItem.percent.checked;
+				
 
 			}).catch(function(e) {
 				console.log(e)

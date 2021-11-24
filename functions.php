@@ -448,7 +448,7 @@ if (isset($_REQUEST["action"])) {
 
 		case "getitempromo":
 			$getItemPromotion = "SELECT a.*
-			,b.name 'itemName'
+			,b.name 'itemName',b.salesPrice
 			FROM item_promotion a
 			left join items b
 			on a.itemid=b.id ";
