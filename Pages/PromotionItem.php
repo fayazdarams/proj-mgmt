@@ -118,23 +118,6 @@ if (!isset($include_all))
 		this.save.onclick = function() {
 			PromotionItem.savePromo();
 		};
-
-		var _this = this;
-		this.discount.addEventListener("blur", function() {
-			if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
-				var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
-				if (Number(this.value) >= Number(itemPrice)) {
-					//console.log("err");
-					DataForm.showWarning("Discount cannot be greater than item price");
-					this.focus();
-				}
-
-			}
-
-		});
-
-
-
 	};
 	PromotionItem.newPromo = function() {
 		$("*", "#PromotionItem").prop('disabled', false);
@@ -308,7 +291,20 @@ if (!isset($include_all))
 					this.validTo.focus();
 			}
 		}
-		if (this.description.value.length == 0) {
+		
+		if (this.fixed.checked && this.itemName.selectedAutocompleteData) {
+			
+				var itemPrice = Number(this.itemName.selectedAutocompleteData.salesPrice);
+				console.log("itemPrice:",itemPrice, "discount:",this.discount.value);
+				if (Number(this.discount.value) >= Number(itemPrice)) {
+					//console.log("err");
+					rval = false;
+					DataForm.showWarning("Discount cannot be greater than item price");
+					this.discount.focus();
+				}
+
+			}
+		else if (this.description.value.length == 0) {
 			rval = false;
 			// alert("Empty Item Name");
 			DataForm.showError("Empty promotion Name");
