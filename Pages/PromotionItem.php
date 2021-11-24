@@ -337,10 +337,12 @@ if (!isset($include_all))
 			rval = false;
 			DataForm.showError("Discount can not be less than 0");
 			this.discount.focus();
-		} else if (Number(PromotionItem.discount.value) > 100) {
-			rval = false;
-			PromotionItem.showError("Discount can not be more than 100%");
-			this.discount.focus();
+		} else if (PromotionItem.percent.checked) {
+			if (Number(PromotionItem.discount.value) > 100) {
+				rval = false;
+				PromotionItem.showError("Percentage Discount can not be more than 100%");
+				this.discount.focus();
+			}
 		} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 			rval = false;
 			DataForm.showError("Max discount can not be less than 0");
@@ -389,10 +391,9 @@ if (!isset($include_all))
 	}
 
 	PromotionItem.updatePromo = function() {
-		if (!this.hasChanges())
-		{
+		if (!this.hasChanges()) {
 			DataForm.showInfo("No Changes!");
-			return ;
+			return;
 		}
 		if (!this.validate())
 			return;

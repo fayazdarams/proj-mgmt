@@ -163,11 +163,11 @@ if (!isset($include_all))
 		$("*", "#PromotionReceipt").prop('disabled', false);
 		if (obj.fixedDiscount == 0) {
 			PromotionReceipt.discount.value = obj.percentDiscount;
-			PromotionReceipt.maxDiscount.value = obj.percentDiscount;
+			PromotionReceipt.maxDiscount.value = obj.maxDiscount;
 			PromotionReceipt.percent.checked = true;
 			PromotionReceipt.showMaxDiscount();
 		} else {
-			PromotionReceipt.fixed.value = obj.percentDiscount;
+			PromotionReceipt.discount.value = obj.fixedDiscount;
 			PromotionReceipt.fixed.checked = true;
 			PromotionReceipt.showMaxDiscount();
 		}
@@ -290,12 +290,12 @@ if (!isset($include_all))
 			this.description.focus();
 		} else if (this.threshAmount.value.length == 0) {
 			rval = false;
-			DataForm.showError("Empty threshhold quantity");
-			this.threshQuantity.focus();
+			DataForm.showError("Empty threshhold amount");
+			this.threshAmount.focus();
 
 		} else if (Number(this.threshAmount.value) < 1) {
 			rval = false;
-			DataForm.showError("Threshold quantity can not be less than 0");
+			DataForm.showError("Threshold amount can not be less than 0");
 			this.threshAmount.focus();
 
 		} else if (!((PromotionReceipt.fixed.checked) || (PromotionReceipt.percent.checked))) {
@@ -310,10 +310,12 @@ if (!isset($include_all))
 			rval = false;
 			DataForm.showError("Discount can not be less than 0");
 			this.discount.focus();
-		} else if (Number(PromotionReceipt.discount.value) > 100) {
-			rval = false;
-			DataForm.showError("Discount can not be more than 100%");
-			this.discount.focus();
+		} else if (PromotionReceipt.percent.checked) {
+			if (Number(PromotionReceipt.discount.value) > 100) {
+				rval = false;
+				PromotionReceipt.showError("Percentage Discount can not be more than 100%");
+				this.discount.focus();
+			}
 		} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 			rval = false;
 			DataForm.showError("Max discount can not be less than 0");
