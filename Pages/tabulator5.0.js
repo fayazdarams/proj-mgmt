@@ -12430,7 +12430,7 @@
             })["catch"](function (err) {
               console.err("error in autocomplete search promise:", err);
             });
-          } else {
+          } else {  
             fillListIfNotEmpty(parseItems(matches), intialLoad);
           }
         } else {
@@ -12516,6 +12516,7 @@
             addNotice(editorParams.emptyPlaceholder);
           }
         }
+        autoSelect();   // nad added
       }
   
       function fillList(items, intialLoad) {
@@ -12719,7 +12720,6 @@
 				autoSelect();
 			}	
 			var autoSelect=function(){
-
 				  if(!currentItem){   //Nadeem
 					  var _in=-1;
 					  var _index=0;
