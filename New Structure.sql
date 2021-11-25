@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2021 at 11:54 AM
+-- Generation Time: Nov 25, 2021 at 12:05 PM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -238,10 +238,10 @@ CREATE TABLE `purchase` (
   `mode` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Training, 1=Normal',
   `status` tinyint(1) UNSIGNED NOT NULL DEFAULT 1 COMMENT '0=Cancelled, 1=Normal',
   `dateTimestamp` timestamp NOT NULL DEFAULT current_timestamp(),
-  `amount` decimal(12,2) UNSIGNED NOT NULL,
-  `discount` decimal(12,2) UNSIGNED NOT NULL,
-  `taxAmount` decimal(12,2) UNSIGNED NOT NULL,
-  `retAmount` decimal(12,2) UNSIGNED NOT NULL
+  `amount` decimal(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
+  `discount` decimal(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
+  `taxAmount` decimal(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
+  `retAmount` decimal(12,2) UNSIGNED NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -252,7 +252,7 @@ CREATE TABLE `purchase` (
 
 CREATE TABLE `purchase_detail` (
   `transactionId` double UNSIGNED NOT NULL,
-  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `serialNumber` int(10) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
@@ -269,7 +269,7 @@ CREATE TABLE `purchase_detail` (
 
 CREATE TABLE `purchase_sundry` (
   `transactionId` double UNSIGNED NOT NULL,
-  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `serialNumber` int(10) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
   `percent` decimal(12,2) UNSIGNED DEFAULT NULL,
   `amount` decimal(12,2) NOT NULL
@@ -336,7 +336,7 @@ CREATE TABLE `sales` (
 
 CREATE TABLE `sales_detail` (
   `transactionId` double UNSIGNED NOT NULL,
-  `serialNumber` int(11) NOT NULL,
+  `serialNumber` int(10) NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
