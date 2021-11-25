@@ -1919,7 +1919,7 @@
 			} else {
 				this._save.innerHTML = "Cash";
 				this.refund._hide();
-				this.bank._show();
+				//this.bank._show();
 			}
 		} else {
 			this.refund._hide();
