@@ -1041,10 +1041,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			SalesTable = null,
 			PurchaseForm = null,
 			PurchaseTable = null,
-			ReceiptSingleEntryForm = null,
-			ReceiptSingleEntryTable = null,
-			PaymentSingleEntryForm = null,
-			PaymentSingleEntryTable = null,
+			ReceiptForm = null,
+			ReceiptTable = null,
+			PaymentForm = null,
+			PaymentTable = null,
 			AccountLedger = null,
 			ItemLedger = null,
 			Transactions = null,
@@ -1084,30 +1084,30 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			"%ListCaseName%" =>	"getsaleslist"
 		];
 		$paymentTableMap = [
-			"%FormName%" => "PaymentSingleEntryTable",
+			"%FormName%" => "PaymentTable",
 			"%Title%" => "Payments",
 			"%NewButtonText%" => "New Payment",
-			"%NewButtonClick%" => "showPaymentSingleEntryForm()",
+			"%NewButtonClick%" => "showPaymentForm()",
 			"%NewButtonDisabled%" => $expiryDays < 0 ? 'disabled="true"' : "",
 			"%TabRef%" => "SideBar.payment",
-			"%RowEnter%" => "showPaymentSingleEntryForm",
+			"%RowEnter%" => "showPaymentForm",
 			"%GetCase%" => "getpayment",
 			"%IsPaymentTable%" => true
 		];
 		$receiptTableMap = [
-			"%FormName%" => "ReceiptSingleEntryTable",
+			"%FormName%" => "ReceiptTable",
 			"%Title%" => "Receipts",
 			"%NewButtonText%" => "New Receipt",
-			"%NewButtonClick%" => "showReceiptSingleEntryForm()",
+			"%NewButtonClick%" => "showReceiptForm()",
 			"%NewButtonDisabled%" => $expiryDays < -5 ? 'disabled="true"' : "",
 			"%TabRef%" => "SideBar.receipt",
-			"%RowEnter%" => "showReceiptSingleEntryForm",
+			"%RowEnter%" => "showReceiptForm",
 			"%GetCase%" => "getreceipt",
 			"%IsPaymentTable%" => false
 		];
 
 		$paymentFormMap = [
-			"%FormName%" => "PaymentSingleEntryForm",
+			"%FormName%" => "PaymentForm",
 			"%NewFormTitle%" => "New Payment Voucher",
 			"%EditFormTitle%" => "Edit Payment Voucher",
 			"%GetCase%" => "getpayment",
@@ -1119,7 +1119,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			"%IsPaymentForm%" => "true"
 		];
 		$receiptFormMap = [
-			"%FormName%" => "ReceiptSingleEntryForm",
+			"%FormName%" => "ReceiptForm",
 			"%NewFormTitle%" => "New Receipt Voucher",
 			"%EditFormTitle%" => "Edit Receipt Voucher",
 			"%GetCase%" => "getreceipt",
@@ -1179,34 +1179,28 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			include "ItemsTable.php";
 		if ($role & (1 << 4))
 			echo getFile("SalePurchaseForm.php", $GLOBALS["saleFormMap"]);
-		//include "SalesForm.php";
+		
 		if ($role & (1 << 5))
 			echo getFile("SalePurchaseTable.php", $GLOBALS["salesTableMap"]);
 
 		if ($role & (1 << 6))
 			echo getFile("SalePurchaseForm.php", $GLOBALS["purchaseFormMap"]);
-		//include "PurchaseForm.php";
+		
 		if ($role & (1 << 7))
 			echo getFile("SalePurchaseTable.php", $GLOBALS["purchaseTableMap"]);
-		//	echo getPurchaseTable();
-		//include "PurchaseTable.php";
-
+	
 		if ($role & (1 << 8))
 			echo  getFile("PaymentReceiptForm.php", $GLOBALS["receiptFormMap"]);
-		//include "receiptSingleEntryForm.php";
+	
 		if ($role & (1 << 9))
 			echo  getFile("PaymentReceiptTable.php", $GLOBALS["receiptTableMap"]);
-		//echo getReceiptTable();
-		//	include "receiptSingleEntryTable.php";
 
 		if ($role & (1 << 10))
 			echo  getFile("PaymentReceiptForm.php", $GLOBALS["paymentFormMap"]);
-		//	include "paymentSingleEntryForm.php";
+		
 		if ($role & (1 << 11))
 			echo  getFile("PaymentReceiptTable.php", $GLOBALS["paymentTableMap"]);
-		//	echo getPaymentTable();
-		//	include "paymentSingleEntryTable.php";
-
+		
 		if ($role & (1 << 12))
 			include "AccountLedger.php";
 		if ($role & (1 << 13))
@@ -1332,7 +1326,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 									break;
 								case 82: //R
 									captureEvent(e);
-									showReceiptSingleEntryForm();
+									showReceiptForm();
 									break;
 
 								case 83: // S
@@ -1347,12 +1341,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 								case 88: //Y
 									captureEvent(e);
-									//showPaymentSingleEntryForm();
 									break;
 
 								case 89: //Y
 									captureEvent(e);
-									showPaymentSingleEntryForm();
+									showPaymentForm();
 									break;
 
 							}
@@ -1591,14 +1584,14 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			PurchaseForm.init();
 		if (PurchaseTable)
 			PurchaseTable.init();
-		if (ReceiptSingleEntryTable)
-			ReceiptSingleEntryTable.init();
-		if (ReceiptSingleEntryForm)
-			ReceiptSingleEntryForm.init();
-		if (PaymentSingleEntryTable)
-			PaymentSingleEntryTable.init();
-		if (PaymentSingleEntryForm)
-			PaymentSingleEntryForm.init();
+		if (ReceiptTable)
+			ReceiptTable.init();
+		if (ReceiptForm)
+			ReceiptForm.init();
+		if (PaymentTable)
+			PaymentTable.init();
+		if (PaymentForm)
+			PaymentForm.init();
 		if (AccountLedger)
 			AccountLedger.init();
 		if (ItemLedger)
@@ -1742,53 +1735,53 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 
-		function showReceiptSingleEntryTable() {
-			if (!ReceiptSingleEntryTable)
+		function showReceiptTable() {
+			if (!ReceiptTable)
 				return;
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ReceiptSingleEntryTable.getRoot());
-			ReceiptSingleEntryTable.refresh();
-			SideBar.selectTab(ReceiptSingleEntryTable.tabRef);
+			mainContainer.appendChild(ReceiptTable.getRoot());
+			ReceiptTable.refresh();
+			SideBar.selectTab(ReceiptTable.tabRef);
 		}
 
 
-		function showReceiptSingleEntryForm(obj) {
-			if (!ReceiptSingleEntryForm)
+		function showReceiptForm(obj) {
+			if (!ReceiptForm)
 				return;
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(ReceiptSingleEntryForm.getRoot());
+			mainContainer.appendChild(ReceiptForm.getRoot());
 			if (obj)
-				ReceiptSingleEntryForm.edit(obj);
+				ReceiptForm.edit(obj);
 			else
-				ReceiptSingleEntryForm.new();
-			SideBar.selectTab(ReceiptSingleEntryForm.tabRef);
+				ReceiptForm.new();
+			SideBar.selectTab(ReceiptForm.tabRef);
 		}
 
 
-		function showPaymentSingleEntryTable() {
-			if (!PaymentSingleEntryTable)
+		function showPaymentTable() {
+			if (!PaymentTable)
 				return;
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(PaymentSingleEntryTable.getRoot());
-			PaymentSingleEntryTable.refresh();
-			SideBar.selectTab(PaymentSingleEntryTable.tabRef);
+			mainContainer.appendChild(PaymentTable.getRoot());
+			PaymentTable.refresh();
+			SideBar.selectTab(PaymentTable.tabRef);
 		}
 
 
-		function showPaymentSingleEntryForm(obj) {
-			if (!PaymentSingleEntryForm)
+		function showPaymentForm(obj) {
+			if (!PaymentForm)
 				return;
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(PaymentSingleEntryForm.getRoot());
+			mainContainer.appendChild(PaymentForm.getRoot());
 			if (obj)
-				PaymentSingleEntryForm.edit(obj);
+				PaymentForm.edit(obj);
 			else
-				PaymentSingleEntryForm.new();
-			SideBar.selectTab(PaymentSingleEntryForm.tabRef);
+				PaymentForm.new();
+			SideBar.selectTab(PaymentForm.tabRef);
 		}
 
 		function showAccountLedger(party) {

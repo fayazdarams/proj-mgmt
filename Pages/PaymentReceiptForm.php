@@ -188,7 +188,7 @@
    var id=%FormName%.vchrNo;
 	ConfirmForm.show("Delete","Delete?",(BUTTON)=>{
 			   if(BUTTON==ConfirmForm.BUTTON_YES){
-				ReceiptSingleEntryForm.sendJSON("../functions.php?action=%DeleteCase%", {"id": id})
+				ReceiptForm.sendJSON("../functions.php?action=%DeleteCase%", {"id": id})
 				.then(function(response) {
 					if (response.status){    //// Global msg 
 						%FormName%.notifyTables();
@@ -741,12 +741,12 @@ return true;
 	};
 
 	%FormName%.notifyTables=function(){
-		if("%FormName%"=="PaymentSingleEntryForm"){
-			if(PaymentSingleEntryTable)
-			PaymentSingleEntryTable.notifyDataChanged();
+		if("%FormName%"=="PaymentForm"){
+			if(PaymentTable)
+			PaymentTable.notifyDataChanged();
 		}
-		else if(ReceiptSingleEntryTable)
-		ReceiptSingleEntryTable.notifyDataChanged();
+		else if(ReceiptTable)
+		ReceiptTable.notifyDataChanged();
 
 		if(Transactions)
 		Transactions.notifyDataChanged();
