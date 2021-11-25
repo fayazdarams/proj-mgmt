@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2021 at 12:12 PM
+-- Generation Time: Nov 25, 2021 at 12:21 PM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -298,7 +298,7 @@ CREATE TABLE `receipts` (
 --
 
 CREATE TABLE `receipt_promotion` (
-  `id` int(11) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
+  `id` int(10) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
   `description` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
   `threshAmount` int(10) UNSIGNED NOT NULL DEFAULT 1,
   `percentDiscount` int(10) UNSIGNED NOT NULL DEFAULT 0,
@@ -336,7 +336,7 @@ CREATE TABLE `sales` (
 
 CREATE TABLE `sales_detail` (
   `transactionId` double UNSIGNED NOT NULL,
-  `serialNumber` int(10) NOT NULL,
+  `serialNumber` int(10) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
@@ -592,7 +592,7 @@ ALTER TABLE `receipts`
 -- AUTO_INCREMENT for table `receipt_promotion`
 --
 ALTER TABLE `receipt_promotion`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY';
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY';
 
 --
 -- AUTO_INCREMENT for table `units`
