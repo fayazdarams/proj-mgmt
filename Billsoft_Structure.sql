@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 25, 2021 at 12:32 PM
+-- Generation Time: Nov 25, 2021 at 02:38 PM
 -- Server version: 5.7.35-cll-lve
 -- PHP Version: 7.3.32
 
@@ -19,7 +19,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `cqjkgznz_bill`
+-- Database: `cqjkgznz_new`
 --
 
 -- --------------------------------------------------------
@@ -101,6 +101,51 @@ CREATE TABLE `backups` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `groups`
+--
+
+CREATE TABLE `groups` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `group_items`
+--
+
+CREATE TABLE `group_items` (
+  `groupId` int(10) UNSIGNED NOT NULL,
+  `serialNumber` int(11) UNSIGNED NOT NULL,
+  `itemId` int(11) UNSIGNED NOT NULL,
+  `threshQuantity` int(11) UNSIGNED NOT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `group_promotion`
+--
+
+CREATE TABLE `group_promotion` (
+  `id` int(11) UNSIGNED NOT NULL,
+  `description` varchar(255) CHARACTER SET latin1 NOT NULL,
+  `groupId` int(11) UNSIGNED NOT NULL,
+  `percentDiscount` int(10) NOT NULL,
+  `fixedDiscount` int(10) NOT NULL,
+  `maxDiscount` int(10) DEFAULT NULL,
+  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT '0',
+  `couponCode` varchar(2) CHARACTER SET latin1 DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `items`
 --
 
@@ -125,6 +170,26 @@ CREATE TABLE `items` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `item_promotion`
+--
+
+CREATE TABLE `item_promotion` (
+  `id` int(11) UNSIGNED NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `itemId` int(11) UNSIGNED NOT NULL,
+  `threshQuantity` int(10) UNSIGNED NOT NULL DEFAULT '1',
+  `percentDiscount` int(10) NOT NULL DEFAULT '0',
+  `fixedDiscount` int(10) NOT NULL DEFAULT '0',
+  `maxDiscount` int(10) DEFAULT NULL,
+  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT '0',
+  `couponCode` int(10) UNSIGNED DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `key_configuration`
 --
 
@@ -138,14 +203,25 @@ CREATE TABLE `key_configuration` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `options`
+--
+
+CREATE TABLE `options` (
+  `optionName` varchar(100) NOT NULL,
+  `value` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `payments`
 --
 
 CREATE TABLE `payments` (
-  `vchrNo` int(10) UNSIGNED NOT NULL,
+  `id` int(10) UNSIGNED NOT NULL,
   `accountId` int(11) UNSIGNED NOT NULL,
   `entryDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Date on which this entry was made',
-  `paymentDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'date on which payment was received',
+  `transactionDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
   `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
   `remarks` varchar(255) DEFAULT NULL
@@ -162,7 +238,11 @@ CREATE TABLE `purchase` (
   `accountId` int(11) UNSIGNED NOT NULL,
   `mode` tinyint(1) UNSIGNED NOT NULL DEFAULT '1' COMMENT '0=Training, 1=Normal',
   `status` tinyint(1) UNSIGNED NOT NULL DEFAULT '1' COMMENT '0=Cancelled, 1=Normal',
-  `dateTimestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `dateTimestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `amount` decimal(12,2) UNSIGNED NOT NULL,
+  `discount` decimal(12,2) UNSIGNED NOT NULL,
+  `taxAmount` decimal(12,2) UNSIGNED NOT NULL,
+  `retAmount` decimal(12,2) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -178,8 +258,8 @@ CREATE TABLE `purchase_detail` (
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
   `quantity` int(11) UNSIGNED NOT NULL,
-  `price` decimal(12,2) UNSIGNED NOT NULL,
-  `overridenAmount` decimal(12,2) UNSIGNED NOT NULL
+  `orgPrice` decimal(12,2) DEFAULT NULL,
+  `overridenPrice` decimal(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -192,7 +272,8 @@ CREATE TABLE `purchase_sundry` (
   `transactionId` double UNSIGNED NOT NULL,
   `serialNumber` int(11) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
-  `value` int(11) UNSIGNED DEFAULT NULL
+  `percent` decimal(12,2) DEFAULT NULL,
+  `amount` decimal(12,2) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -202,14 +283,33 @@ CREATE TABLE `purchase_sundry` (
 --
 
 CREATE TABLE `receipts` (
-  `vchrNo` int(10) UNSIGNED NOT NULL,
+  `id` int(10) UNSIGNED NOT NULL,
   `accountId` int(11) UNSIGNED NOT NULL,
   `entryDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Date on which this entry was made',
-  `receiptDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'date on which payment was received',
+  `transactionDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `mode` int(10) UNSIGNED NOT NULL COMMENT '0 -> Cash, 1->Bank, 3->Cheque',
   `amount` int(10) UNSIGNED NOT NULL COMMENT 'Amount Received',
   `remarks` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `receipt_promotion`
+--
+
+CREATE TABLE `receipt_promotion` (
+  `id` int(11) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
+  `description` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
+  `threshAmount` int(10) UNSIGNED NOT NULL DEFAULT '1',
+  `percentDiscount` int(10) UNSIGNED NOT NULL DEFAULT '0',
+  `fixedDiscount` int(10) UNSIGNED NOT NULL DEFAULT '0',
+  `maxDiscount` int(10) UNSIGNED DEFAULT NULL,
+  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT '0',
+  `couponCode` int(10) UNSIGNED DEFAULT NULL,
+  `validFrom` date NOT NULL,
+  `validTo` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
@@ -222,7 +322,11 @@ CREATE TABLE `sales` (
   `accountId` int(11) UNSIGNED NOT NULL,
   `mode` tinyint(1) UNSIGNED NOT NULL DEFAULT '1' COMMENT '0=Training, 1=Normal',
   `status` tinyint(1) UNSIGNED NOT NULL DEFAULT '1' COMMENT '0=Cancelled, 1=Normal',
-  `dateTimestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `dateTimestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `amount` decimal(12,2) UNSIGNED NOT NULL,
+  `discount` decimal(12,2) UNSIGNED NOT NULL,
+  `taxAmount` decimal(12,2) UNSIGNED NOT NULL,
+  `retAmount` decimal(12,2) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -238,8 +342,8 @@ CREATE TABLE `sales_detail` (
   `itemId` int(11) UNSIGNED DEFAULT NULL,
   `promoId` int(11) UNSIGNED DEFAULT NULL,
   `quantity` int(11) UNSIGNED NOT NULL,
-  `price` decimal(12,2) UNSIGNED NOT NULL,
-  `overridenAmount` decimal(12,2) UNSIGNED NOT NULL
+  `orgPrice` decimal(12,2) DEFAULT NULL,
+  `overridenPrice` decimal(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -252,7 +356,8 @@ CREATE TABLE `sales_sundry` (
   `transactionId` double UNSIGNED NOT NULL,
   `serialNumber` int(10) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
-  `value` int(11) UNSIGNED DEFAULT NULL
+  `percent` decimal(12,2) DEFAULT NULL,
+  `amount` decimal(12,2) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -267,17 +372,6 @@ CREATE TABLE `sessions` (
   `createdOn` datetime NOT NULL,
   `validUpTo` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `settings`
---
-
-CREATE TABLE `settings` (
-  `optionName` varchar(100) NOT NULL,
-  `value` double(10,2) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -317,6 +411,28 @@ ALTER TABLE `auth`
   ADD UNIQUE KEY `storeNumber` (`storeNumber`);
 
 --
+-- Indexes for table `groups`
+--
+ALTER TABLE `groups`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indexes for table `group_items`
+--
+ALTER TABLE `group_items`
+  ADD PRIMARY KEY (`groupId`,`serialNumber`),
+  ADD KEY `group_items_item_itemid` (`itemId`),
+  ADD KEY `serialNumber` (`serialNumber`);
+
+--
+-- Indexes for table `group_promotion`
+--
+ALTER TABLE `group_promotion`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `DESCRIPTION` (`description`);
+
+--
 -- Indexes for table `items`
 --
 ALTER TABLE `items`
@@ -325,16 +441,30 @@ ALTER TABLE `items`
   ADD KEY `unitId` (`unitId`);
 
 --
+-- Indexes for table `item_promotion`
+--
+ALTER TABLE `item_promotion`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `DESCRIPTION` (`description`),
+  ADD KEY `ITEM_ID` (`itemId`) USING BTREE;
+
+--
 -- Indexes for table `key_configuration`
 --
 ALTER TABLE `key_configuration`
   ADD PRIMARY KEY (`key`);
 
 --
+-- Indexes for table `options`
+--
+ALTER TABLE `options`
+  ADD PRIMARY KEY (`optionName`);
+
+--
 -- Indexes for table `payments`
 --
 ALTER TABLE `payments`
-  ADD PRIMARY KEY (`vchrNo`),
+  ADD PRIMARY KEY (`id`),
   ADD KEY `payments_accounts_accountId` (`accountId`);
 
 --
@@ -364,8 +494,15 @@ ALTER TABLE `purchase_sundry`
 -- Indexes for table `receipts`
 --
 ALTER TABLE `receipts`
-  ADD PRIMARY KEY (`vchrNo`),
+  ADD PRIMARY KEY (`id`),
   ADD KEY `receipt_accounts_accountId` (`accountId`);
+
+--
+-- Indexes for table `receipt_promotion`
+--
+ALTER TABLE `receipt_promotion`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `DESCRIPTION` (`description`);
 
 --
 -- Indexes for table `sales`
@@ -389,12 +526,6 @@ ALTER TABLE `sales_sundry`
   ADD PRIMARY KEY (`serialNumber`),
   ADD KEY `SALES_SUNDRY_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `SALES_SUNDRY_TYPE` (`type`);
-
---
--- Indexes for table `settings`
---
-ALTER TABLE `settings`
-  ADD PRIMARY KEY (`optionName`);
 
 --
 -- Indexes for table `units`
@@ -426,16 +557,28 @@ ALTER TABLE `auth`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `group_promotion`
+--
+ALTER TABLE `group_promotion`
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `items`
 --
 ALTER TABLE `items`
   MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `item_promotion`
+--
+ALTER TABLE `item_promotion`
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `vchrNo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `purchase_detail`
@@ -453,7 +596,13 @@ ALTER TABLE `purchase_sundry`
 -- AUTO_INCREMENT for table `receipts`
 --
 ALTER TABLE `receipts`
-  MODIFY `vchrNo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `receipt_promotion`
+--
+ALTER TABLE `receipt_promotion`
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY';
 
 --
 -- AUTO_INCREMENT for table `sales_detail`
@@ -482,6 +631,13 @@ ALTER TABLE `units`
 --
 ALTER TABLE `accounts`
   ADD CONSTRAINT `accounts_account_types_type` FOREIGN KEY (`type`) REFERENCES `account_types` (`id`);
+
+--
+-- Constraints for table `group_items`
+--
+ALTER TABLE `group_items`
+  ADD CONSTRAINT `aaa` FOREIGN KEY (`groupId`) REFERENCES `groups` (`id`),
+  ADD CONSTRAINT `group_items_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`);
 
 --
 -- Constraints for table `items`
