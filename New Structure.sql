@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2021 at 11:21 AM
+-- Generation Time: Nov 25, 2021 at 11:54 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -173,7 +173,7 @@ CREATE TABLE `items` (
 --
 
 CREATE TABLE `item_promotion` (
-  `id` int(11) UNSIGNED NOT NULL,
+  `id` int(10) UNSIGNED NOT NULL,
   `description` varchar(255) NOT NULL,
   `itemId` int(11) UNSIGNED NOT NULL,
   `threshQuantity` int(10) UNSIGNED NOT NULL DEFAULT 1,
@@ -271,7 +271,7 @@ CREATE TABLE `purchase_sundry` (
   `transactionId` double UNSIGNED NOT NULL,
   `serialNumber` int(11) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
-  `percent` decimal(12,2) UNSIGNED NOT NULL,
+  `percent` decimal(12,2) UNSIGNED DEFAULT NULL,
   `amount` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -574,7 +574,7 @@ ALTER TABLE `items`
 -- AUTO_INCREMENT for table `item_promotion`
 --
 ALTER TABLE `item_promotion`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `payments`
