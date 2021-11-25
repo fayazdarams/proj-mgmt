@@ -1721,7 +1721,7 @@ function getReceiptOrPayment($u, $condition, $transactionType)
 		$response["status"] = true;
 		$response["data"] = $data;
 	} else
-		$response["message"] = $getData .  "Query for " . $transactionType . " Failed! Error: " . $u->errno();
+		$response["message"] = "Query for " . $transactionType . " Failed! Error: " . $u->errno();
 	echo json_encode($response);
 }
 
