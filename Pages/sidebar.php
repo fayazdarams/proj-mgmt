@@ -63,8 +63,8 @@ if (!isset($include_all))
 <li>
 				<div data-id="promotions" class="item"><i class="icon fa fa-receipt fa-fw"></i> Promos <i class="arrow fa fa-chevron-right" ></i></div>
 			     <ul class="content">
-					<li data-id="promotionItem"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Promo</div></li>
-					<li data-id="groupPromotion">
+					<li style="display:none;" data-id="promotionItem"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Promo</div></li>
+					<li style="display:none;" data-id="groupPromotion">
 						<div class="item"><i class="icon fas fa-circle fa-fw"></i> Group Promo <i class="arrow fa fa-chevron-right" ></i></div>
 						<ul class="content">
 						   <li data-id="promotionGroupItems"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Group</div></li>
@@ -72,7 +72,7 @@ if (!isset($include_all))
 						</ul>
 						
 				    </li>
-					<li data-id="promotionReceipt"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Receipt Promo</div></li>
+					<li style="display:none;" data-id="promotionReceipt"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Receipt Promo</div></li>
 				</ul>
 
 			
@@ -121,7 +121,7 @@ if (!isset($include_all))
 			}
 			this.items.onmousedown = function(e) {
 				if (this._isEnabled())
-					showAllItems();
+				showItemsTable();
 			}
 			this.sales.onmousedown = function(e) {
 				if (this._isEnabled())
@@ -184,10 +184,19 @@ if (!isset($include_all))
 			AccountLedger ? this.accountLedger._show() : this.accountLedger._hide();
 			ItemLedger ? this.itemLedger._show() : this.itemLedger._hide();
 			Transactions ? this.transactions._show() : this.transactions._hide();
+			PromotionItemTable ? this.promotionItem._show() : this.promotionItem._hide();
+			PromotionGroupItemsTable ? this.groupPromotion._show() : this.groupPromotion._hide();
+			PromotionReceiptTable ? this.promotionReceipt._show() : this.promotionReceipt._hide();
 			if (AccountLedger || ItemLedger || Transactions)
 				this.reports._show();
 			else
 				this.reports._hide();
+			
+			if (PromotionItemTable || PromotionGroupItemsTable || PromotionReceiptTable )
+				this.promotions._show();
+			else
+				this.promotions._hide();
+
 		}
 
 		SideBar.selectTab = function(tab) {
