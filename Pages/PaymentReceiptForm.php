@@ -630,7 +630,7 @@ return true;
 		var tableData = [];
 		var data = this.getTableData();
 		if (data.length == 0) {
-			DataForm.showError("Nothing to save!");
+			DataForm.showError("Empty Table!");
 			return;
            }
 		data.forEach(function(row) {
