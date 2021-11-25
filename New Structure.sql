@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 01, 2021 at 05:24 AM
+-- Generation Time: Nov 25, 2021 at 11:21 AM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -100,35 +100,11 @@ CREATE TABLE `backups` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `club_registration`
---
-
-CREATE TABLE `club_registration` (
-  `bonusCardNumber` int(11) UNSIGNED NOT NULL,
-  `clubCode` varchar(2) NOT NULL,
-  `validFrom` date NOT NULL,
-  `validTo` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `groups`
 --
 
 CREATE TABLE `groups` (
   `id` int(10) UNSIGNED NOT NULL,
-  `name` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `groups_backup`
---
-
-CREATE TABLE `groups_backup` (
-  `id` int(11) UNSIGNED NOT NULL DEFAULT 0,
   `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -150,63 +126,20 @@ CREATE TABLE `group_items` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `group_items_backup`
---
-
-CREATE TABLE `group_items_backup` (
-  `groupId` int(11) UNSIGNED NOT NULL,
-  `itemId` int(11) UNSIGNED NOT NULL,
-  `threshQuantity` int(11) UNSIGNED NOT NULL,
-  `validFrom` date NOT NULL,
-  `validTo` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `group_promotion`
 --
 
 CREATE TABLE `group_promotion` (
-  `id` int(11) UNSIGNED NOT NULL,
-  `description` varchar(255) NOT NULL,
-  `percentDiscount` decimal(12,2) NOT NULL,
-  `fixedDiscount` decimal(12,2) NOT NULL,
-  `maxDiscount` decimal(12,2) DEFAULT NULL,
-  `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
-  `couponCode` varchar(2) DEFAULT NULL,
-  `validFrom` date NOT NULL,
-  `validTo` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `group_promotion_backup`
---
-
-CREATE TABLE `group_promotion_backup` (
-  `id` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `id` int(10) UNSIGNED NOT NULL,
   `description` varchar(255) CHARACTER SET latin1 NOT NULL,
   `groupId` int(11) UNSIGNED NOT NULL,
-  `percentDiscount` decimal(12,2) NOT NULL,
-  `fixedDiscount` decimal(12,2) NOT NULL,
-  `maxDiscount` decimal(12,2) DEFAULT NULL,
+  `percentDiscount` int(10) NOT NULL,
+  `fixedDiscount` int(10) NOT NULL,
+  `maxDiscount` int(10) DEFAULT NULL,
   `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
   `couponCode` varchar(2) CHARACTER SET latin1 DEFAULT NULL,
   `validFrom` date NOT NULL,
   `validTo` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `gst_rates`
---
-
-CREATE TABLE `gst_rates` (
-  `id` int(10) UNSIGNED NOT NULL,
-  `rate` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -243,10 +176,10 @@ CREATE TABLE `item_promotion` (
   `id` int(11) UNSIGNED NOT NULL,
   `description` varchar(255) NOT NULL,
   `itemId` int(11) UNSIGNED NOT NULL,
-  `threshQuantity` int(11) UNSIGNED NOT NULL DEFAULT 1,
-  `percentDiscount` int(11) NOT NULL DEFAULT 0,
-  `fixedDiscount` int(11) NOT NULL DEFAULT 0,
-  `maxDiscount` decimal(12,2) DEFAULT NULL,
+  `threshQuantity` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `percentDiscount` int(10) NOT NULL DEFAULT 0,
+  `fixedDiscount` int(10) NOT NULL DEFAULT 0,
+  `maxDiscount` int(10) DEFAULT NULL,
   `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
   `couponCode` int(10) UNSIGNED DEFAULT NULL,
   `validFrom` date NOT NULL,
@@ -269,24 +202,12 @@ CREATE TABLE `key_configuration` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `menu_roll`
---
-
-CREATE TABLE `menu_roll` (
-  `id` int(10) UNSIGNED NOT NULL COMMENT 'This will also serve as bitposition for deciding which role can have this menu',
-  `name` varchar(40) NOT NULL,
-  `parentId` int(10) UNSIGNED NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `options`
 --
 
 CREATE TABLE `options` (
   `optionName` varchar(100) NOT NULL,
-  `value` varchar(255) NOT NULL
+  `value` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -380,9 +301,9 @@ CREATE TABLE `receipt_promotion` (
   `id` int(11) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
   `description` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
   `threshAmount` int(10) UNSIGNED NOT NULL DEFAULT 1,
-  `percentDiscount` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `fixedDiscount` int(11) UNSIGNED NOT NULL DEFAULT 0,
-  `maxDiscount` decimal(12,2) UNSIGNED DEFAULT NULL,
+  `percentDiscount` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `fixedDiscount` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `maxDiscount` int(10) UNSIGNED DEFAULT NULL,
   `bonusCardRequired` tinyint(1) NOT NULL DEFAULT 0,
   `couponCode` int(10) UNSIGNED DEFAULT NULL,
   `validFrom` date NOT NULL,
@@ -434,7 +355,7 @@ CREATE TABLE `sales_sundry` (
   `transactionId` double UNSIGNED NOT NULL,
   `serialNumber` int(10) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
-  `percent` decimal(12,2) UNSIGNED NOT NULL,
+  `percent` decimal(12,2) UNSIGNED DEFAULT NULL,
   `amount` decimal(12,2) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -489,12 +410,6 @@ ALTER TABLE `auth`
   ADD UNIQUE KEY `storeNumber` (`storeNumber`);
 
 --
--- Indexes for table `club_registration`
---
-ALTER TABLE `club_registration`
-  ADD PRIMARY KEY (`bonusCardNumber`,`clubCode`) USING BTREE;
-
---
 -- Indexes for table `groups`
 --
 ALTER TABLE `groups`
@@ -506,21 +421,16 @@ ALTER TABLE `groups`
 --
 ALTER TABLE `group_items`
   ADD PRIMARY KEY (`groupId`,`serialNumber`),
-  ADD KEY `group_items_item_itemid` (`itemId`),
-  ADD KEY `serialNumber` (`serialNumber`);
+  ADD KEY `serialNumber` (`serialNumber`),
+  ADD KEY `group_items_item_itemid` (`itemId`);
 
 --
 -- Indexes for table `group_promotion`
 --
 ALTER TABLE `group_promotion`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `DESCRIPTION` (`description`);
-
---
--- Indexes for table `gst_rates`
---
-ALTER TABLE `gst_rates`
-  ADD PRIMARY KEY (`id`);
+  ADD UNIQUE KEY `DESCRIPTION` (`description`),
+  ADD KEY `group_promotion_group_groupid` (`groupId`);
 
 --
 -- Indexes for table `items`
@@ -543,13 +453,6 @@ ALTER TABLE `item_promotion`
 --
 ALTER TABLE `key_configuration`
   ADD PRIMARY KEY (`key`);
-
---
--- Indexes for table `menu_roll`
---
-ALTER TABLE `menu_roll`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `name` (`name`);
 
 --
 -- Indexes for table `options`
@@ -575,7 +478,7 @@ ALTER TABLE `purchase`
 -- Indexes for table `purchase_detail`
 --
 ALTER TABLE `purchase_detail`
-  ADD PRIMARY KEY (`serialNumber`),
+  ADD PRIMARY KEY (`transactionId`,`serialNumber`) USING BTREE,
   ADD KEY `PURCHASE_TABLE_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `PURCHASE_detail_tran_types_type` (`type`),
   ADD KEY `purchase_detail_itemId_index` (`itemId`) USING BTREE;
@@ -584,7 +487,7 @@ ALTER TABLE `purchase_detail`
 -- Indexes for table `purchase_sundry`
 --
 ALTER TABLE `purchase_sundry`
-  ADD PRIMARY KEY (`serialNumber`),
+  ADD PRIMARY KEY (`transactionId`,`serialNumber`) USING BTREE,
   ADD KEY `PURCHASE_SUNDRY_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `PURCHASE_SUNDRY_TYPE_TRAN_TYPE` (`type`);
 
@@ -613,7 +516,7 @@ ALTER TABLE `sales`
 -- Indexes for table `sales_detail`
 --
 ALTER TABLE `sales_detail`
-  ADD PRIMARY KEY (`serialNumber`),
+  ADD PRIMARY KEY (`transactionId`,`serialNumber`) USING BTREE,
   ADD KEY `SALES_TABLE_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `sales_detail_tran_types_type` (`type`),
   ADD KEY `sales_detail_itemId_index` (`itemId`) USING BTREE;
@@ -622,7 +525,7 @@ ALTER TABLE `sales_detail`
 -- Indexes for table `sales_sundry`
 --
 ALTER TABLE `sales_sundry`
-  ADD PRIMARY KEY (`serialNumber`),
+  ADD PRIMARY KEY (`transactionId`,`serialNumber`) USING BTREE,
   ADD KEY `SALES_SUNDRY_SALES_TRANSACTION_ID` (`transactionId`),
   ADD KEY `SALES_SUNDRY_TYPE` (`type`);
 
@@ -659,12 +562,6 @@ ALTER TABLE `auth`
 -- AUTO_INCREMENT for table `group_promotion`
 --
 ALTER TABLE `group_promotion`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `gst_rates`
---
-ALTER TABLE `gst_rates`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
@@ -680,28 +577,10 @@ ALTER TABLE `item_promotion`
   MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `menu_roll`
---
-ALTER TABLE `menu_roll`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'This will also serve as bitposition for deciding which role can have this menu';
-
---
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `purchase_detail`
---
-ALTER TABLE `purchase_detail`
-  MODIFY `serialNumber` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `purchase_sundry`
---
-ALTER TABLE `purchase_sundry`
-  MODIFY `serialNumber` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `receipts`
@@ -714,18 +593,6 @@ ALTER TABLE `receipts`
 --
 ALTER TABLE `receipt_promotion`
   MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY';
-
---
--- AUTO_INCREMENT for table `sales_detail`
---
-ALTER TABLE `sales_detail`
-  MODIFY `serialNumber` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `sales_sundry`
---
-ALTER TABLE `sales_sundry`
-  MODIFY `serialNumber` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `units`
@@ -747,8 +614,14 @@ ALTER TABLE `accounts`
 -- Constraints for table `group_items`
 --
 ALTER TABLE `group_items`
-  ADD CONSTRAINT `aaa` FOREIGN KEY (`groupId`) REFERENCES `groups` (`id`),
-  ADD CONSTRAINT `group_items_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`);
+  ADD CONSTRAINT `aaa` FOREIGN KEY (`groupId`) REFERENCES `groups` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `group_items_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `group_promotion`
+--
+ALTER TABLE `group_promotion`
+  ADD CONSTRAINT `group_promotion_group_groupid` FOREIGN KEY (`groupId`) REFERENCES `groups` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `items`
