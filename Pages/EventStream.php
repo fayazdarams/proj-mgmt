@@ -1,7 +1,7 @@
 <?php
 //("America/New_York");
 set_time_limit(0);   // MAX 
-include "../user.php";
+include "user.php";
 header("Cache-Control: no-cache");
 header("Content-Type: text/event-stream");
 $u = new User();

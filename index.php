@@ -1,5 +1,5 @@
 <?php
-include "user.php";
+include "pages/user.php";
 header("Cache-Control: no-cache");
 $u = new User();
 $u->clearCookies();

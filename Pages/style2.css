@@ -54,10 +54,27 @@ a, a:hover, a:focus {
 	align-items: stretch;
 }
 
+.pattern1 {
+	background-image:url('/busy/images/my-little-plaid.png');
+}
+.pattern2 {
+	background-image:url('/busy/images/fabric-plaid.png');
+}
+.pattern3 {
+	background-image:url('/busy/images/cross-scratches.png');
+}
+.pattern4 {
+	background-image:url('/busy/images/binding-light.png');
+}
+.pattern5 {
+	background-image:url('/busy/images/fabric-plaid.png');
+}
+
+
 #sidebar {
-	min-width: 250px;
-	max-width: 250px;
-	background: #3d40a9;
+	min-width: 160px;
+	max-width: 160px;
+	background-color: #3d40a9;
 	color: #fff;
 	transition: all 0.3s;
 }
@@ -89,8 +106,9 @@ a, a:hover, a:focus {
 }
 #sidebar ul li.active {
 	color: #7386D5;
-	background: #fff;
+	background-color: #fff;
 	background-image: linear-gradient(#fff, #eef);
+	
 }
 
 /*NAd*/

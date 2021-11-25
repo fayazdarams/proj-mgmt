@@ -149,6 +149,8 @@ class DataForm {
 
 
 }
+
+DataForm.FUNCTIONS_URL="/busy/pages/functions.php?";
 DataForm.prototype.notifyDataChanged=function(){
 	this.DATA_CHANGED=(arguments.length>0?arguments[0]:true);
 }
@@ -546,6 +548,7 @@ DataForm.searchRequest = function(url, async) {
 	if (arguments.length == 1)
 		async = true;
 	var ref = this;
+	url=DataForm.FUNCTIONS_URL+url.substr(url.indexOf("?")+1);
 	var promise = new Promise(function(resolve, reject) {
 		if(DataForm.prevSearchReq && DataForm.prevSearchReq.readyState!=4){
 		DataForm.prevSearchReq.abort();
@@ -574,7 +577,8 @@ DataForm.searchRequest = function(url, async) {
 
 
 DataForm.prototype.sendJSON = function(_url, _data) {
-
+	_url=DataForm.FUNCTIONS_URL+_url.substr(_url.indexOf("?")+1);
+	//console.log("url",_url);
 	var _this = this;
 	return $.ajax({
 		url: _url,

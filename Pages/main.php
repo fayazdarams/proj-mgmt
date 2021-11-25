@@ -5,7 +5,7 @@ header("Access-Control-Expose-Headers: Cache-Control, Content-Encoding, Content-
 header("Cache-Control: no-cache");
 date_default_timezone_set("Asia/Kolkata");
 
-include "../user.php";
+include "user.php";
 
 $include_all = true;
 $u = new User();
@@ -335,16 +335,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			color: #346aa1;
 		}
 
-		#sidebar {
-			max-width: 160px;
-			min-width: 160px;
-			background: #3d40a9;
-		}
-
-		#sidebar ul li a {
-			font-size: 1em;
-		}
-
+	
 
 		.tabulator {
 			border: 1px solid rgba(34, 36, 78, 0.6);
