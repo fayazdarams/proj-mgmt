@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2021 at 12:05 PM
+-- Generation Time: Nov 25, 2021 at 12:12 PM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -272,7 +272,7 @@ CREATE TABLE `purchase_sundry` (
   `serialNumber` int(10) UNSIGNED NOT NULL,
   `type` int(11) UNSIGNED NOT NULL,
   `percent` decimal(12,2) UNSIGNED DEFAULT NULL,
-  `amount` decimal(12,2) NOT NULL
+  `amount` decimal(12,2) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
