@@ -630,7 +630,7 @@ return true;
 		var tableData = [];
 		var data = this.getTableData();
 		if (data.length == 0) {
-			DataForm.showError("Nothing to save!");
+			DataForm.showError("Empty Table!");
 			return;
            }
 		data.forEach(function(row) {
@@ -691,14 +691,16 @@ return true;
 
 	%FormName%.update = function() {
 		var _this=this;
+		if (this.table.getInvalidCells().length  > 0 )
+			return;
+			
 		if (!this.hasChanges())
 		{
 			DataForm.showInfo("No Changes!");
 			return ;
 		}
 		
-		if (this.table.getInvalidCells().length  > 0 )
-			return;
+		
 			
 		var editedCells = this.table.getEditedCells();
 		var rows = [];

@@ -1294,7 +1294,7 @@
 		if (this.LOCKED)
 			return;
 			if(this.table.getInvalidCells().length>0)
-				return;				  
+				return;		
 		var partyData = this.account.selectedAutocompleteData;
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
@@ -1303,6 +1303,12 @@
 			this.account.focus();
 			return;
 		}
+		
+		if (salesTableData.length == 0) {
+			DataForm.showError("Empty Table!");
+			return;
+		}		  
+
 		if (totalDiscount > amount) {
 			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
 			return;
@@ -1357,11 +1363,7 @@
 			"details": JSON.stringify(salesTableData),
 			"sundry": JSON.stringify(sundryTableData)
 		};
-
-		if (salesTableData.length == 0) {
-			DataForm.showError("Empty Table!");
-			return;
-		}
+		
 
 		%FormName%.sendJSON("../functions.php?action=%SaveCase%", totalData)
 			.then(function(response) {
@@ -1919,7 +1921,7 @@
 			} else {
 				this._save.innerHTML = "Cash";
 				this.refund._hide();
-				this.bank._show();
+				//this.bank._show();
 			}
 		} else {
 			this.refund._hide();

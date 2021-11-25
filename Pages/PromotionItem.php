@@ -118,23 +118,6 @@ if (!isset($include_all))
 		this.save.onclick = function() {
 			PromotionItem.savePromo();
 		};
-
-		var _this = this;
-		this.discount.addEventListener("blur", function() {
-			if (_this.fixed.checked && _this.itemName.selectedAutocompleteData) {
-				var itemPrice = _this.itemName.selectedAutocompleteData.salesPrice;
-				if (Number(this.value) >= Number(itemPrice)) {
-					//console.log("err");
-					DataForm.showWarning("Discount cannot be greater than item price");
-					this.focus();
-				}
-
-			}
-
-		});
-
-
-
 	};
 	PromotionItem.newPromo = function() {
 		$("*", "#PromotionItem").prop('disabled', false);
@@ -162,6 +145,8 @@ if (!isset($include_all))
 		this.focus();
 		this.previousFields = this.getDataFieldsAsObject();
 		this.previousFields.discount = this.discount.value;
+		this.previousFields.fixed = this.fixed.checked;
+		this.previousFields.percent = this.percent.checked;
 
 	}
 	PromotionItem.editPromo = function(obj) {
@@ -185,6 +170,8 @@ if (!isset($include_all))
 		$("*", "#PromotionItem").prop('disabled', false);
 		this.itemName._disable();
 		this.itemName.value = obj.itemName;
+		this.itemName.selectedAutocompleteData= this.itemName.selectedAutocompleteData ||{};
+		this.itemName.selectedAutocompleteData.salesPrice=obj.salesPrice;
 
 		if (obj.percentDiscount == 0) {
 			PromotionItem.discount.value = obj.fixedDiscount;
@@ -249,12 +236,16 @@ if (!isset($include_all))
 		});
 		this.previousFields = this.getDataFieldsAsObject();
 		this.previousFields.discount = this.discount.value;
+		this.previousFields.fixed = this.fixed.checked;
+		this.previousFields.percent = this.percent.checked;
 		return;
 	}
 
 	PromotionItem.hasChanges = function() {
 		var currentFields = this.getDataFieldsAsObject();
 		currentFields.discount = this.discount.value;
+		currentFields.fixed = this.fixed.checked;
+		currentFields.percent = this.percent.checked;
 		return !Object.equals(this.previousFields, currentFields);
 	}
 	PromotionItem.setTitle = function(t) {
@@ -308,7 +299,20 @@ if (!isset($include_all))
 					this.validTo.focus();
 			}
 		}
-		if (this.description.value.length == 0) {
+			
+		if (this.fixed.checked && this.itemName.selectedAutocompleteData) {
+			
+				var itemPrice = Number(this.itemName.selectedAutocompleteData.salesPrice);
+				if (Number(this.discount.value) >= Number(itemPrice)) {
+					//console.log("err");
+					rval = false;
+					var msg="Dis. can't be more than item price( " + itemPrice + " )";
+					DataForm.showError(msg);
+					this.discount.focus();
+				}
+
+			}
+		else if (this.description.value.length == 0) {
 			rval = false;
 			// alert("Empty Item Name");
 			DataForm.showError("Empty promotion Name");
@@ -337,10 +341,12 @@ if (!isset($include_all))
 			rval = false;
 			DataForm.showError("Discount can not be less than 0");
 			this.discount.focus();
-		} else if (Number(PromotionItem.discount.value) > 100) {
-			rval = false;
-			PromotionItem.showError("Discount can not be more than 100%");
-			this.discount.focus();
+		} else if (PromotionItem.percent.checked) {
+			if (Number(PromotionItem.discount.value) > 100) {
+				rval = false;
+				PromotionItem.showError("Percentage Discount can not be more than 100%");
+				this.discount.focus();
+			}
 		} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
 			rval = false;
 			DataForm.showError("Max discount can not be less than 0");
@@ -389,10 +395,9 @@ if (!isset($include_all))
 	}
 
 	PromotionItem.updatePromo = function() {
-		if (!this.hasChanges())
-		{
+		if (!this.hasChanges()) {
 			DataForm.showInfo("No Changes!");
-			return ;
+			return;
 		}
 		if (!this.validate())
 			return;
@@ -411,6 +416,9 @@ if (!isset($include_all))
 				}
 				PromotionItem.previousFields = PromotionItem.getDataFieldsAsObject();
 				PromotionItem.previousFields.discount = PromotionItem.discount.value;
+				PromotionItem.previousFields.fixed = PromotionItem.fixed.checked;
+				PromotionItem.previousFields.percent = PromotionItem.percent.checked;
+				
 
 			}).catch(function(e) {
 				console.log(e)
