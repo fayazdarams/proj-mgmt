@@ -133,11 +133,11 @@ if (!isset($include_all))
 			}
 			this.payment.onmousedown = function(e) {
 				if (this._isEnabled())
-					showPaymentSingleEntryTable();
+					showPaymentTable();
 			}
 			this.receipt.onmousedown = function(e) {
 				if (this._isEnabled())
-					showReceiptSingleEntryTable();
+					showReceiptTable();
 			}
 			this.accountLedger.onmousedown = function(e) {
 				if (this._isEnabled())
@@ -179,8 +179,8 @@ if (!isset($include_all))
 			ItemsTable ? this.items._show() : this.items._hide();
 			SalesTable ? this.sales._show() : this.sales._hide();
 			PurchaseTable ? this.purchase._show() : this.purchase._hide();
-			PaymentSingleEntryTable ? this.payment._show() : this.payment._hide();
-			ReceiptSingleEntryTable ? this.receipt._show() : this.receipt._hide();
+			PaymentTable ? this.payment._show() : this.payment._hide();
+			ReceiptTable ? this.receipt._show() : this.receipt._hide();
 			AccountLedger ? this.accountLedger._show() : this.accountLedger._hide();
 			ItemLedger ? this.itemLedger._show() : this.itemLedger._hide();
 			Transactions ? this.transactions._show() : this.transactions._hide();

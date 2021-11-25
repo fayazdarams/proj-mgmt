@@ -184,9 +184,9 @@
 			else if (type == "purc")
 				showPurchaseForm(rowData.vchrNo);
 			else if (type == "rcpt")
-				showReceiptSingleEntryForm(rowData.vchrNo);
+				showReceiptForm(rowData.vchrNo);
 			else if (type == "pymt")
-				showPaymentSingleEntryForm(rowData.vchrNo);
+				showPaymentForm(rowData.vchrNo);
 		});
 	};
 
