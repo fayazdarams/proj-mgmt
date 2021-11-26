@@ -27,7 +27,6 @@
 <script>
     var FootFall = new DataForm("FootFall");
 
-
     FootFall.onSaveInstanceState = function() {
         this.table.saveScroll();
     }
@@ -48,7 +47,7 @@
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
             paginationSize: 14, //allow 7 rows per page of data
-            height: 490,
+            height: 340,
             dataTree: true,
             dataTreeStartExpanded: true,
             selectable: 1,
@@ -61,69 +60,72 @@
             columns: [ //Define Table Columns
                 {
                     title: "Time Interval",
-                    field: "interval",
+                    field: "timeInterval",
                     width: 120,
                 },
                 {
                     title: "Mon",
-                    field: "monday",
+                    field: "mon",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
                 {
                     title: "Tue",
-                    field: "tuesday",
+                    field: "tue",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum",
                 },
                 {
                     title: "Wed",
-                    field: "wednesday",
+                    field: "wed",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
-                
                 {
                     title: "Thu",
-                    field: "thursday",
+                    field: "thu",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
+
                 },
-                
                 {
                     title: "Fri",
-                    field: "friday",
+                    field: "fri",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
                 {
                     title: "Sat",
-                    field: "saturday",
+                    field: "sat",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
+
                 },
                 {
                     title: "Sun",
-                    field: "Sunday",
+                    field: "sun",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
-                
-                
-
+                {
+                    title: "Total",
+                    field: "total",
+                    bottomCalc: "sum"
+                }
             ]
 
         });
 
 
         this.fromDate._onselect = function() {
+            inputDate = new Date(FootFall.fromDate.value);
+            if (inputDate.getDay() !=0)
+                var firstday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 1));
+            else
+                var firstday = new Date(inputDate.setDate(inputDate.getDate() - 6 ));
+            var lastday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 7));
+            FootFall.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
+            FootFall.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
             FootFall.notifyDataChanged();
             FootFall.refresh(function() {})
         };
@@ -132,10 +134,31 @@
             FootFall.notifyDataChanged();
             FootFall.refresh(function() {})
         };
+        // this.fromDate=
 
     };
 
+
     FootFall.refresh = function(callback) {
+        console.log("I am Here");
+        var rows = [];
+        var timeInterval = ["06:00-08:00", "08:00-10:00", "10:00-12:00", "12:00-14:00", "14:00-16:00", "16:00-18:00", "18:00-20:00", "20:00-22:00", "22:00-24:00"];
+        timeInterval.forEach(function(d) {
+            rows.push({
+                timeInterval: d,
+                mon: 100,
+                tue: 150,
+                wed: 200,
+                thu: 250,
+                fri: 300,
+                sat: 350,
+                sun: 400,
+                total: 1750
+            });
+        });
+        this.table.setData(rows);
+        return;
+
         var from = FootFall.fromDate.value;
         var to = FootFall.toDate.value;
         if (!this.hasDataChanged()) {
