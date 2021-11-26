@@ -130,9 +130,9 @@
 	}
 
 	%FormName%.onRestoreInstanceState = function() {
-		this.table.redraw(true);
+		//this.table.redraw(true);
 		this.table.setVerticalScroll(Number(this.vs));
-		this.sundryTable.redraw(true);
+		//this.sundryTable.redraw(true);
 	}
 	%FormName%.onN = function(buttonText) {
 	//	if(!%IsSaleForm%)  
@@ -252,8 +252,10 @@
 	
 	%FormName%.new = function() {
 		let _this=this;
-		this.clearForm();
+		
 		this.focus();
+		this.showProgress();
+		this.clearForm();
 		this.showShortcutBanner(this.NEW_BANNER_OBJECT, "%ExcludeShortcut%");
 		this.invoice.value="";
 		this.transferOption._hide();
@@ -290,26 +292,33 @@
 		this.bank.onclick = function() {
 			%FormName%.saveSale(null, this.innerHTML.toLowerCase());
 		};
-
+		setTimeout(() => {
+			_this.fillDummyData();
+			_this.saveState();
+			_this.hideProgress();
+		}, 5);
+		
+    
+	}
+    %FormName%.saveState=function(){
 		this.prevTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
 		this.prevSundryTableData = Object.clone(this.sundryTable.getData()); // JSON.parse(JSON.stringify(%FormName%.sundr
-		
-
 	}
-
 	%FormName%.clearForm = function() {
 	//	%FormName%.balanceBanner._hide();
 		this.DELETED = false;
 		this.account.selectedAutocompleteData = null;
 		this.account.value = "";
 		this.nameEditorParams.values = [];
-		this.fillDummyData();
+	//	this.fillDummyData();
 		this.salesDetailsDeleted = {};
 		this.salesSundryDeleted = {};
+		this.table.setData([]);
+		this.sundryTable.setData([]);
+		this.infoTable.setData([]);
 	};
 
 	%FormName%.fillDummyData = function() {
-		console.log("Dummy 0",new Date().getTime()/1000);
 		var rows = [];
 		for (var i = 1; i < 101; i++)
 			rows.push({
@@ -348,12 +357,11 @@
 			variation: ""
 		   });
         });
-		console.log("Dummy 1",new Date().getTime()/1000);
-		this.table.setData(rows);
-		this.sundryTable.setData(sundryRows);
-       	this.infoTable.setData(infoRows);
-		   console.log("Dummy 2",new Date().getTime()/1000);   
-	}
+		this.table.setData(rows); // printElapsedTime("Elsapsed time 1");
+		this.sundryTable.setData(sundryRows); // printElapsedTime("Elsapsed time 2");
+       	this.infoTable.setData(infoRows); // printElapsedTime("Elsapsed time 3");
+		 
+		 }
 
 	%FormName%.NEW_BANNER_OBJECT= {
 			"Alt+X": "Save",
@@ -371,12 +379,11 @@
 
 	%FormName%.edit = function(obj) {
 		//var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"; 
-		console.log("Edit start",new Date().getTime()/1000);
+		
 		this.showProgress();
 		let _this=this;
-		this.table.setData([]);
-		this.sundryTable.setData([]);
-		this.infoTable.setData([]);
+		this.clear();
+		this.clearForm();
 		this.showShortcutBanner(this.EDIT_BANNER_OBJECT,"%ExcludeShortcut%");
 
 		if (!(obj instanceof Object)) {
@@ -394,10 +401,8 @@
 				});
 			return;
 		}
-		console.log("Edit 1",new Date().getTime()/1000);
-		this.clear();
-		this.clearForm();
-		 console.log("Edit 1.2",new Date().getTime()/1000);
+		
+		
 		this.transferOption._show();
 		this.balanceBanner._hide();
 		this.refund._hide();
@@ -432,7 +437,7 @@
 		this.nameEditorParams.values = [];
 		this.account._disable();
 		this.dateTime._disable();
-	//	console.log(obj);
+	
 		var party, sale, salesDetail, salesSundry;
 		party = obj.party[0];
 		sale = obj.master[0];
@@ -481,11 +486,25 @@
 				id: "",
 				filled: false
 			});
-		this.table.setData(salesDetail).then(()=>{
-			_this.hideProgress();
-			_this.table.focusOnCell(0,2);
-		});
-		this.sundryTable.setData(salesSundry);
+			
+		
+	
+		var _totAmt=Math.round((sale.amount - sale.discount) * 100) / 100;
+        var _grdAmt= Math.round((_totAmt + Number(sale.taxAmount)) * 100) / 100;
+		var _netAmt=Math.round(_grdAmt - sale.retAmount);
+	var data=[
+		{description:"Sale amt",newAmount:sale.amount,oldAmount:sale.amount,variation: ""},
+		{description:"Discount",newAmount:sale.discount,oldAmount:sale.discount,variation: ""},
+		{description:"Tot. amt",newAmount:_totAmt,oldAmount:_totAmt,variation: ""},
+		{description:"Tax. amt",newAmount:sale.taxAmount,oldAmount:sale.taxAmount,variation: ""},
+		{description:"Grd. tot",newAmount:_grdAmt,oldAmount:_grdAmt,variation: ""},
+		{description:"Ret. amt",newAmount:-sale.retAmount,oldAmount:-sale.retAmount,variation: ""},
+		{description:"Net. amt",newAmount:_netAmt,oldAmount:_netAmt,variation: ""}];
+   
+
+	
+	/*
+	printElapsedTime("El time");
 		var data = this.infoTable.getData();
 		data[0].oldAmount = data[0].newAmount = sale.amount; //Sale amt
 		data[1].oldAmount = data[1].newAmount = sale.discount; //Discount
@@ -494,16 +513,26 @@
 		data[4].oldAmount = data[4].newAmount = Math.round((data[2].newAmount + Number(data[3].newAmount)) * 100) / 100; //Grd.tot
 		data[5].oldAmount = data[5].newAmount = -sale.retAmount; //Ret.amt
 		data[6].oldAmount = data[6].newAmount = Math.round(data[4].newAmount + data[5].newAmount)
-
-		this.infoTable.setData(data);
+*/
+		
+		
 		//this.newTableData = Object.clone(this.table.getData()); //JSON.parse(JSON.stringify(%FormName%.table.getData()));
-		this.prevTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
+		//this.prevTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
 		//this.newSundryTableData = Object.clone(this.sundryTable.getData()); //JSON.parse(JSON.stringify(%FormName%.sundryTable.getData()));
-		this.prevSundryTableData = Object.clone(this.sundryTable.getData()); // JSON.parse(JSON.stringify(%FormName%.sundryTable.getData()));
+		//this.prevSundryTableData = Object.clone(this.sundryTable.getData()); // JSON.parse(JSON.stringify(%FormName%.sundryTable.getData()));
 		this.delete_.onclick = function() {
 			_this.delete(sale.id);
 		}
-		console.log("Edit 2",new Date().getTime()/1000);
+		setTimeout(() => {
+		_this.table.setData(salesDetail);
+		_this.sundryTable.setData(salesSundry);
+		_this.infoTable.setData(data);
+		_this.hideProgress();
+		_this.table.focusOnCell(0,2);
+		_this.saveState();	
+		}, 5);
+		
+		
 	}
 
 	%FormName%.init = function() {

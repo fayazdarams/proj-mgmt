@@ -44,7 +44,7 @@ ItemLedger.onSaveInstanceState = function() {
 }
 
 ItemLedger.onRestoreInstanceState = function() {
-		this.table.redraw(true);
+		//this.table.redraw(true);
 		if (this.itemName.selectedAutocompleteData) {
 			this.showLedgerOf(this.itemName.selectedAutocompleteData, function() {
 				ItemLedger.table.restoreScroll();
