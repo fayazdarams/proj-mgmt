@@ -777,6 +777,29 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
+
+
+			case "getFootFalllist":
+				$fromDate = $_REQUEST["from"];
+				$toDate = $_REQUEST["to"];
+				$getTransactionList = "SELECT accounts.name AS name, transactions.*
+				from transactions 
+				left join accounts 
+				ON transactions .accountid = accounts.id
+				where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
+				and   '$toDate' 
+				order by transactions.date ASC,transactions.accountid;";
+	
+				$transactionlist = $u->queryObject($getTransactionList);
+				if (is_array($transactionlist)) {
+					$response["status"] = true;
+					$response["data"] = $transactionlist;
+				} else
+					$response["message"] = "Query for Accounts Failed! Error: " . $u->errno();
+				echo json_encode($response);
+				break;
+
+
 		case "getsettings":
 
 			$getKeys = "SELECT * FROM key_configuration;";

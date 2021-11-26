@@ -335,7 +335,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			color: #346aa1;
 		}
 
-	
+
 
 		.tabulator {
 			border: 1px solid rgba(34, 36, 78, 0.6);
@@ -1105,6 +1105,7 @@ function printElapsedTime(msg){
 			AccountLedger = null,
 			ItemLedger = null,
 			Transactions = null,
+			FootFall = null,
 			PromotionItem = null,
 			PromotionItemTable = null,
 			PromotionGroupItems = null,
@@ -1236,28 +1237,28 @@ function printElapsedTime(msg){
 			include "ItemsTable.php";
 		if ($role & (1 << 4))
 			echo getFile("SalePurchaseForm.php", $GLOBALS["saleFormMap"]);
-		
+
 		if ($role & (1 << 5))
 			echo getFile("SalePurchaseTable.php", $GLOBALS["salesTableMap"]);
 
 		if ($role & (1 << 6))
 			echo getFile("SalePurchaseForm.php", $GLOBALS["purchaseFormMap"]);
-		
+
 		if ($role & (1 << 7))
 			echo getFile("SalePurchaseTable.php", $GLOBALS["purchaseTableMap"]);
-	
+
 		if ($role & (1 << 8))
 			echo  getFile("PaymentReceiptForm.php", $GLOBALS["receiptFormMap"]);
-	
+
 		if ($role & (1 << 9))
 			echo  getFile("PaymentReceiptTable.php", $GLOBALS["receiptTableMap"]);
 
 		if ($role & (1 << 10))
 			echo  getFile("PaymentReceiptForm.php", $GLOBALS["paymentFormMap"]);
-		
+
 		if ($role & (1 << 11))
 			echo  getFile("PaymentReceiptTable.php", $GLOBALS["paymentTableMap"]);
-		
+
 		if ($role & (1 << 12))
 			include "AccountLedger.php";
 		if ($role & (1 << 13))
@@ -1265,27 +1266,28 @@ function printElapsedTime(msg){
 		if ($role & (1 << 14))
 			include "Transactions.php";
 
-		if ($role & (1 << 15))                           //65535
+		if ($role & (1 << 15))
+			include "FootFall.php";
+
+		if ($role & (1 << 16))
 			include "PromotionItemTable.php";
 
-		if ($role & (1 << 16))							 //131071
+		if ($role & (1 << 17))
 			include "PromotionItem.php";
 
-		if ($role & (1 << 17))							 //262143
-		{
+		if ($role & (1 << 18)) {
 			include "PromotionGroupItemsTable.php";
 			include "PromotionGroupTable.php";
 		}
-		if ($role & (1 << 18))							//524287
-		{
+		if ($role & (1 << 19)) {
 			include "PromotionGroupItems.php";
 			include "PromotionGroup.php";
 		}
-		if ($role & (1 << 19))                          //1048575
+		if ($role & (1 << 20))
 			include "PromotionReceiptTable.php";
 
-		if ($role & (1 << 20))
-			include "PromotionReceipt.php";				//2097151
+		if ($role & (1 << 21))
+			include "PromotionReceipt.php";
 
 		include "SettingsForm.php";
 		include "SalePurchasePrintPage.php";
@@ -1656,6 +1658,9 @@ function printElapsedTime(msg){
 		if (Transactions)
 			Transactions.init();
 
+		if (FootFall)
+			FootFall.init();
+
 		if (PromotionItem)
 			PromotionItem.init();
 		if (PromotionItemTable)
@@ -1874,6 +1879,16 @@ function printElapsedTime(msg){
 			mainContainer.appendChild(Transactions.getRoot());
 			Transactions.refresh();
 			SideBar.selectTab(Transactions.tabRef);
+		}
+
+		function showFootFall() {
+			if (!FootFall)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(FootFall.getRoot());
+			FootFall.refresh();
+			SideBar.selectTab(FootFall.tabRef);
 		}
 
 
