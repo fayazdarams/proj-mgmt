@@ -47,6 +47,7 @@ if (!isset($include_all))
 				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Account Ledger</div></li>
 				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Ledger</div></li>
 				<li style="display:none;" data-id="transactions"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Transactions</div></li>
+				<li style="display:none;" data-id="FootFall"><div class="item"><i class="icon fas fa-circle fa-fw"></i> FootFall</div></li>
 			</ul>	
 		</li>		
 <!--
@@ -152,6 +153,11 @@ if (!isset($include_all))
 					showTransactions();
 			}
 
+			this.FootFall.onmousedown = function(e) {
+				if (this._isEnabled())
+					showFootFall();
+			}
+
 			///Promos
 			this.promotionItem.onmousedown=function(){
 					if(this._isEnabled())
@@ -184,10 +190,11 @@ if (!isset($include_all))
 			AccountLedger ? this.accountLedger._show() : this.accountLedger._hide();
 			ItemLedger ? this.itemLedger._show() : this.itemLedger._hide();
 			Transactions ? this.transactions._show() : this.transactions._hide();
+			FootFall ? this.FootFall._show() : this.FootFall._hide();
 			PromotionItemTable ? this.promotionItem._show() : this.promotionItem._hide();
 			PromotionGroupItemsTable ? this.groupPromotion._show() : this.groupPromotion._hide();
 			PromotionReceiptTable ? this.promotionReceipt._show() : this.promotionReceipt._hide();
-			if (AccountLedger || ItemLedger || Transactions)
+			if (AccountLedger || ItemLedger || Transactions || FootFall)
 				this.reports._show();
 			else
 				this.reports._hide();
