@@ -781,17 +781,22 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		};
 		Tabulator.prototype.restoreScroll = function() {
-			if (this.getRows().length > this._rowPosition) {
-				this.deselectRow();
-				var row = this.getRows()[this._rowPosition];
-				row.select();
-				row.scrollTo();
-				this.makeSelectedVisible(); // Nad new for tabulator 5 
-				// console.log(row.getElement().getBoundingClientRect());  
+		/*	if(this.getSelectedRows().length > 0){
+				this.makeSelectedVisible();
+				return;
 			}
-			//  this.setVerticalScroll(Number(this._vs)); 
-			// this.scrollToSelectedRow();    // ToDo  
-
+			  */
+			var rows= this.getRows(); 
+			if (rows.length > this._rowPosition) {
+				this.blockRedraw();
+				this.deselectRow();
+				var row = rows[this._rowPosition];
+				row.select();
+				this.restoreRedraw();
+				//row.scrollTo();    // Nad removed in 5.0, makeSelectedVisible does include it
+				this.makeSelectedVisible(); // Nad new for tabulator 5  
+			}
+			
 		};
 
 		Tabulator.prototype.getVerticalScroll = function() {
@@ -832,11 +837,35 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		Tabulator.prototype.makeSelectedVisible = function() {
 			var selectedRow = this.getSelectedRows()[0];
+			var selectedRowElement=selectedRow.getElement();
 			var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
 			var pos = selectedRow.getPosition();
-			selectedRow.getElement().scrollIntoView({
-				block: "center"
-			});
+			//if(this.rowManager.getElement().childNodes.length){
+			//	var firstNode=selectedRow.getElement().parentNode;
+				//rowHeight = firstNode.getBoundingClientRect().height;
+			//	console.log(this.rowManager.getElement())
+		//	}
+			
+			if(selectedRowElement.parentNode){
+			  selectedRowElement.scrollIntoView({
+					behavior: "auto",
+					block: "center"
+				});
+			}
+				else
+			this.scrollToRow(selectedRow, "center", false);
+		return;
+			
+			// else
+				/* var rowManagerHeight=this.rowManager.getElement().getBoundingClientRect().height;
+				console.log("vs "+this.getVerticalScroll()+"   t: "+pos*rowHeight+"   ht"+rowManagerHeight);
+				if(pos*rowHeight<this.getVerticalScroll() || pos*rowHeight>(this.getVerticalScroll()+rowManagerHeight)){
+					this.setVerticalScroll(this.getVerticalScroll()+rowManagerHeight/2);
+				} */
+				 
+				
+				
+			
 		}
 
 		Tabulator.prototype.setRowSelectListener = function(callback) {
@@ -856,52 +885,70 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			}
 
 			function selectNextRow() {
-				if (table.getSelectedRows().length > 0) {
-					var row = table.getSelectedRows()[0];
+				var selectedRows=table.getSelectedRows();
+				if (selectedRows.length > 0) {
+					var row = selectedRows[0];
 					if (row = row.getNextRow()) {
+						table.blockRedraw();
 						table.deselectRow();
-						// row.select();
-						//  row.scrollTo();
 						row.select();
+						//  row.scrollTo();
+						
+						table.restoreRedraw();
 
 					}
 
 				}
+				else 
+				initialSelect();
 			}
 
 			function selectPrevRow() {
-				if (table.getSelectedRows().length > 0) {
-					var row = table.getSelectedRows()[0];
+				var selectedRows=table.getSelectedRows();
+				if (selectedRows.length > 0) {
+					var row = selectedRows[0];
 					if (row = row.getPrevRow()) {
+						table.blockRedraw();
 						table.deselectRow();
-						// row.select();
-						//  row.scrollTo();
-						row.select();
+						 row.select();
+						 // row.scrollTo();
+						table.restoreRedraw();
 
 					}
 
 				}
+				else 
+				initialSelect();
 			}
 
 
-
+			table.prevTimeStamp=0;
 			el.addEventListener("keydown", function(e) {
 				e.preventDefault();
-				initialSelect();
+				//initialSelect();
+			
 				switch (e.which) {
 					case 37:
 						break;
 					case 38: //NAV UP
-						selectPrevRow();
+						
 						// table.scrollToSelectedRow();
+						if(e.timeStamp-table.prevTimeStamp>10){
+							selectPrevRow();
 						table.makeSelectedVisible();
+						table.prevTimeStamp=e.timeStamp;
+					   }
 						break;
 					case 39:
 						break;
 					case 40: // NAV DOWN
-						selectNextRow();
+						
 						//  table.scrollToSelectedRow();
+						if(e.timeStamp-table.prevTimeStamp>10){
+							selectNextRow();
 						table.makeSelectedVisible();
+						table.prevTimeStamp=e.timeStamp;
+					   }
 						break;
 					case 13: // Enter
 						if (callback && table.getSelectedRows().length > 0) {
@@ -909,9 +956,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 						}
 						break;
 				}
+				
 			});
 			el.addEventListener("focusout", function(e) {
-				table.deselectRow();
+				//table.deselectRow();
 			});
 			el.addEventListener("focusin", function(e) {
 				initialSelect();

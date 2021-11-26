@@ -309,6 +309,7 @@
 	};
 
 	%FormName%.fillDummyData = function() {
+		console.log("Dummy 0",new Date().getTime()/1000);
 		var rows = [];
 		for (var i = 1; i < 101; i++)
 			rows.push({
@@ -324,9 +325,7 @@
 				id: "",
 				filled: false
 			});
-		this.table.setData(rows);
-		//this.newTableData = Object.clone(rows); //JSON.parse(JSON.stringify(rows));
-		//this.prevTableData = Object.clone(rows); // JSON.parse(JSON.stringify(rows));
+		
 		var sundryRows = [];
 		for (var i = 1; i < 17; i++)
 			sundryRows.push({
@@ -338,9 +337,7 @@
 				id: "",
 				filled: false
 			});
-		this.sundryTable.setData(sundryRows);
-		//this.SundryTableData = Object.clone(sundryRows);// JSON.parse(JSON.stringify(sundryRows));
-		//this.prevSundryTableData = Object.clone(sundryRows); //JSON.parse(JSON.stringify(sundryRows));
+		
 		var infoRows = [];
         var infoRowsDescription=["Sale amt","Discount","Tot. amt","Tax. amt","Grd. tot","Ret. amt","Net. amt"];
         infoRowsDescription.forEach(function(d){
@@ -351,7 +348,11 @@
 			variation: ""
 		   });
         });
+		console.log("Dummy 1",new Date().getTime()/1000);
+		this.table.setData(rows);
+		this.sundryTable.setData(sundryRows);
        	this.infoTable.setData(infoRows);
+		   console.log("Dummy 2",new Date().getTime()/1000);   
 	}
 
 	%FormName%.NEW_BANNER_OBJECT= {
@@ -369,7 +370,8 @@
 			};
 
 	%FormName%.edit = function(obj) {
-		//var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return";
+		//var toggleText=%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"; 
+		console.log("Edit start",new Date().getTime()/1000);
 		this.showProgress();
 		let _this=this;
 		this.table.setData([]);
@@ -392,15 +394,17 @@
 				});
 			return;
 		}
+		console.log("Edit 1",new Date().getTime()/1000);
 		this.clear();
 		this.clearForm();
+		 console.log("Edit 1.2",new Date().getTime()/1000);
 		this.transferOption._show();
 		this.balanceBanner._hide();
 		this.refund._hide();
 		this.bank._hide();
 		this._save.innerHTML = "Update";
 		this.title.innerHTML = "%EditFormTitle%";
-		this.delete_.style.display = "inline-block";
+		this.delete_.style.display = "inline-block"; 
 		this._save.onclick = function(e, callback) {
 			var buttonText = this.innerHTML.toLowerCase();
 			var netAmount = Number( _this.getNetAmount());
@@ -479,7 +483,7 @@
 			});
 		this.table.setData(salesDetail).then(()=>{
 			_this.hideProgress();
-			%FormName%.table.focusOnCell(0,2);
+			_this.table.focusOnCell(0,2);
 		});
 		this.sundryTable.setData(salesSundry);
 		var data = this.infoTable.getData();
@@ -499,7 +503,7 @@
 		this.delete_.onclick = function() {
 			_this.delete(sale.id);
 		}
-		
+		console.log("Edit 2",new Date().getTime()/1000);
 	}
 
 	%FormName%.init = function() {
@@ -1256,7 +1260,7 @@
 		});
 
 		
-	//	%FormName%.fillDummyData();
+		
 		
 
 	
@@ -1303,11 +1307,7 @@
 			this.account.focus();
 			return;
 		}
-		
-		if (salesTableData.length == 0) {
-			DataForm.showError("Empty Table!");
-			return;
-		}		  
+				  
 
 		if (totalDiscount > amount) {
 			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
@@ -1343,6 +1343,12 @@
 			};
 			salesTableData.push(obj);
 		});
+
+		if (salesTableData.length == 0) {
+			DataForm.showError("Empty Table!");
+			return;
+		}
+		
 		var data = %FormName%.getFilledSundryTableData();
 		data.forEach(function(row) {
 			if (row.amount > 0) {
@@ -1501,7 +1507,7 @@
 			serialNumber: "",
 			transactionId: "",
 			type: ""
-}
+};
 
 %FormName%.sundyTableDataRecord=
 {
@@ -1511,9 +1517,9 @@
 	percent: "",
 	serialNumber: "",
 	transactionId: "",
-	type: "",
+	type: ""
 
-}
+};
 
 
 	%FormName%.update = function(callback, buttonText) {

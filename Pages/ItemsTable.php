@@ -44,10 +44,10 @@ ItemsTable.onSaveInstanceState = function() {
 }
 
 ItemsTable.onRestoreInstanceState = function() {
-	//console.log("in",this.table.initialized);
 	this.refresh(function() {
-		ItemsTable.table.restoreScroll();
 		ItemsTable.table.focus();
+		ItemsTable.table.restoreScroll();	
+
 	});
 }
 
@@ -139,8 +139,8 @@ ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
 		var rowData = cell.getRow().getData();
 		ItemsTable.sendJSON("../functions.php?action=getitemledger&id=" + rowData.id, {})
 			.then(function(response) {
-				console.log(rowData);
-				console.log(response);
+			//	console.log(rowData);
+			//	console.log(response);
 
 				if (response.status)
 					showItemLedgerPrintPage(response);
@@ -161,7 +161,6 @@ ItemsTable.refresh = function(callback) {
 	this.showShortcutBanner({
 		"Alt+M": "Item Legder"
 	});
-
 	if(!this.hasDataChanged()){
 			this.table.redraw(true);
 			if (callback)
