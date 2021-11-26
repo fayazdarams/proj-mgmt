@@ -40,7 +40,7 @@ if (!isset($include_all))
 	}
 
 	AccountLedger.onRestoreInstanceState = function() {
-		this.table.redraw(true);
+		//this.table.redraw(true);
 		if (this.partyName.selectedAutocompleteData) {
 			this.showLedgerOf(this.partyName.selectedAutocompleteData, function() {
 				AccountLedger.table.restoreScroll();

@@ -162,7 +162,7 @@ ItemsTable.refresh = function(callback) {
 		"Alt+M": "Item Legder"
 	});
 	if(!this.hasDataChanged()){
-			this.table.redraw(true);
+			//this.table.redraw(true);
 			if (callback)
 				callback();
 			   else

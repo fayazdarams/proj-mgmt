@@ -966,8 +966,17 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			});
 
 		};
+var INITIAL_TIME;
+function startTimer(msg){
+   INITIAL_TIME= new Date().getTime();
+   console.log(msg);
+}
 
-
+function printElapsedTime(msg){
+	var newTime=new Date().getTime();
+	console.log(msg,newTime-INITIAL_TIME);
+	INITIAL_TIME=newTime;
+}
 
 
 		var source = new EventSource("EventStream.php");
