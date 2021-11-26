@@ -42,6 +42,7 @@ if (!isset($include_all))
 		this.save.onclick();
 	}
 	PromotionGroupItems.onCancel = function() {
+		this.cancel.focus();
 		if (this.table.getInvalidCells().length > 0)
 			return;
 		if (PromotionGroupItems.hasChanges()) {
@@ -168,10 +169,6 @@ if (!isset($include_all))
 						eventStack.restoreState(false);
 				});
 		}
-
-		PromotionGroupItems.cancel.onclick = function() {
-			eventStack.restoreState();
-		};
 
 
 	}
@@ -333,7 +330,7 @@ if (!isset($include_all))
 			.then(function(response) {
 				if (response.status) {
 					DataForm.showSuccess(response.message);
-					eventStack.restoreState();
+					eventStack.restoreState(false);
 				} else
 					DataForm.showError(response.message);
 			})
@@ -578,10 +575,7 @@ if (!isset($include_all))
 						p.innerHTML = '<i class="fa fa-trash fa-fw"></i>';
 						p.onclick = function(e) {
 							//console.log(getFilledGroupItemsTableCount);
-							if (PromotionGroupItems.getFilledGroupItemsTableCount() <= 1 && rowData
-								.serialNumber) {
-
-
+							if (PromotionGroupItems.getFilledGroupItemsTableCount() <= 1 && rowData.serialNumber) {
 								PromotionGroupItems._delete.click(); // Delete group
 								return;
 							}

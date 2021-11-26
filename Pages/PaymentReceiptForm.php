@@ -69,8 +69,9 @@
 	}
 
 	%FormName%.onCancel = function() {
+		  this.cancel.focus();
 		if (this.table.getInvalidCells().length > 0)
-			return;
+			return false;
 				if (this.hasChanges()) {
 
 				ConfirmForm.show("Save Changes","Do you want to save Changes?",(BUTTON)=>{
