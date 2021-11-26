@@ -66,8 +66,9 @@
 
 	%FormName%.onRestoreInstanceState = function() {
 		this.refresh(function() {
-			%FormName%.table.restoreScroll();
 			%FormName%.table.focus();
+			%FormName%.table.restoreScroll();
+			
 		});
 
 	}
@@ -205,7 +206,7 @@
 		var to = this.toDate.value;
 
 		if(!this.hasDataChanged()){
-			this.table.redraw(true);
+			//this.table.redraw(true);
 			if (callback)
 				callback();
 			   else

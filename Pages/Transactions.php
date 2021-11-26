@@ -55,8 +55,8 @@
 
 	Transactions.onRestoreInstanceState = function() {
 		this.refresh(function() {
-			Transactions.table.restoreScroll();
 			Transactions.table.focus();
+			Transactions.table.restoreScroll();
 		});
 		// this.table.setVerticalScroll(Number(this.vs));
 	}
@@ -83,12 +83,13 @@
 			columnDefaults: {
 				headerSort: false,
 			},
+			renderVertical:"virtual",
 			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 			dataTreeChildIndent: 75, //indent child rows by 15 px
 			//  rowClick:function(e,row){ row.treeToggle();}, 
 			columns: [ //Define Table Columns
 				{
-					title: "Acc </br> Id",
+					title: "Acc Id",
 					field: "id",
 					width: 80,
 					sorter: "string",
@@ -194,7 +195,7 @@
 		var from = Transactions.fromDate.value;
 		var to = Transactions.toDate.value;
 		if (!this.hasDataChanged()) {
-			this.table.redraw(true);
+			//this.table.redraw(true);
 			if (callback)
 				callback();
 			else
