@@ -4421,18 +4421,17 @@
           var margin = this.vDomWindowBuffer * 2;
           var rows = this.rows();
           this.scrollTop = top;
-  
           if (-topDiff > margin || bottomDiff > margin) {
             //if big scroll redraw table;
             var left = this.table.rowManager.scrollLeft;
   
             this._virtualRenderFill(Math.floor(this.elementVertical.scrollTop / this.elementVertical.scrollHeight * rows.length));
-  
+            
             this.scrollColumns(left);
           } else {
-            if (dir) {
+            if (dir) { 
               //scrolling up
-              if (topDiff < 0) {
+              if (topDiff < 0) { 
                 this._addTopRow(rows, -topDiff);
               }
   
@@ -4458,7 +4457,7 @@
                   this.vDomScrollPosTop = this.scrollTop;
                 }
               }
-            }
+            }  
           }
         }
       }, {
@@ -4669,10 +4668,10 @@
                   this.vDomTop--;
                   index--;
                   i++;
-                } else {
+                } else { 
                   break;
                 }
-              } else {
+              } else {  
                 break;
               }
             } else {
@@ -5019,7 +5018,7 @@
               _this2.dispatchExternal("scrollHorizontal", left, leftDir);
             } //handle verical scrolling
   
-  
+           
             if (_this2.scrollTop != top) {
               _this2.scrollTop = top;
   
@@ -5029,6 +5028,13 @@
   
               _this2.dispatchExternal("scrollVertical", top, topDir);
             }
+              
+              if(_this2.table.FIRE_SCROLL) {
+                _this2.table.makeSelectedVisible2(); 
+               _this2.table.FIRE_SCROLL=false;  
+            }
+             
+            
           });
         } ////////////////// Row Manipulation //////////////////
   
@@ -19269,11 +19275,11 @@
         value: function bindEvents() {
           var self = this;
   
-          this.keyupBinding = function (e) {
+          this.keyupBinding = function (e) { 
             var code = e.keyCode;
             var bindings = self.watchKeys[code];
   
-            if (bindings) {
+            if (bindings) { 
               self.pressedKeys.push(code);
               bindings.forEach(function (binding) {
                 self.checkBinding(e, binding);
@@ -19293,7 +19299,7 @@
               }
             }
           };
-  
+           
           this.table.element.addEventListener("keydown", this.keyupBinding);
           this.table.element.addEventListener("keyup", this.keydownBinding);
         }
