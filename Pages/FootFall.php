@@ -8,17 +8,16 @@
                 <div class="input-group-prepend ml-0">
                     <span class="input-group-text">From</span>
                 </div>
-                <input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
+                <input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('monday this week')); ?>>
 
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">To</span>
                 </div>
-                <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
+                <input disabled data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
             </div>
         </div>
         <div id="allFootFallContainer" data-focus="" tab-index="0" class="" style="">
         </div>
-
 
     </div>
 </div>
@@ -26,7 +25,6 @@
 
 <script>
     var FootFall = new DataForm("FootFall");
-
 
     FootFall.onSaveInstanceState = function() {
         this.table.saveScroll();
@@ -43,15 +41,46 @@
 
     FootFall.init = function() {
         this.tabRef = SideBar.FootFall;
+
+        var rows = [{
+                timeInterval: "06:00-08:00"
+            },
+            {
+                timeInterval: "08:00-10:00"
+            },
+            {
+                timeInterval: "10:00-12:00"
+            },
+            {
+                timeInterval: "12:00-14:00"
+            },
+            {
+                timeInterval: "14:00-16:00"
+            },
+            {
+                timeInterval: "16:00-18:00"
+            },
+            {
+                timeInterval: "18:00-20:00"
+            },
+            {
+                timeInterval: "20:00-22:00"
+            },
+            {
+                timeInterval: "22:00-24:00"
+            }
+        ]
+
         FootFall.table = new Tabulator("#allFootFallContainer", {
             layout: "fitColumns", //fit columns to width of table
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
             paginationSize: 14, //allow 7 rows per page of data
-            height: 490,
+            height: 340,
             dataTree: true,
             dataTreeStartExpanded: true,
             selectable: 1,
+            data: rows,
             columnDefaults: {
                 headerSort: false,
             },
@@ -61,69 +90,72 @@
             columns: [ //Define Table Columns
                 {
                     title: "Time Interval",
-                    field: "interval",
+                    field: "timeInterval",
                     width: 120,
                 },
                 {
                     title: "Mon",
-                    field: "monday",
+                    field: "mon",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
                 {
                     title: "Tue",
-                    field: "tuesday",
+                    field: "tue",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum",
                 },
                 {
                     title: "Wed",
-                    field: "wednesday",
+                    field: "wed",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
-                
                 {
                     title: "Thu",
-                    field: "thursday",
+                    field: "thu",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
+
                 },
-                
                 {
                     title: "Fri",
-                    field: "friday",
+                    field: "fri",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
                 {
                     title: "Sat",
-                    field: "saturday",
+                    field: "sat",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
+
                 },
                 {
                     title: "Sun",
-                    field: "Sunday",
+                    field: "sun",
                     width: 90,
-                    sorter: "string",
-                
+                    bottomCalc: "sum"
                 },
-                
-                
-
+                {
+                    title: "Total",
+                    field: "total",
+                    bottomCalc: "sum"
+                }
             ]
 
         });
 
 
         this.fromDate._onselect = function() {
+            inputDate = new Date(FootFall.fromDate.value);
+            if (inputDate.getDay() != 0)
+                var firstday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 1));
+            else
+                var firstday = new Date(inputDate.setDate(inputDate.getDate() - 6));
+            var lastday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 7));
+            FootFall.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
+            FootFall.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
             FootFall.notifyDataChanged();
             FootFall.refresh(function() {})
         };
@@ -132,8 +164,8 @@
             FootFall.notifyDataChanged();
             FootFall.refresh(function() {})
         };
-
     };
+
 
     FootFall.refresh = function(callback) {
         var from = FootFall.fromDate.value;
@@ -146,15 +178,30 @@
                 this.focus();
             return;
         }
-
-        this.sendJSON("../functions.php?action=getFootFalllist&from=" + from + "&to=" + to, {})
+        console.log("I am Here");
+        this.sendJSON("../functions.php?action=getfootfalllist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
-                    var data = response.data;
-                    data.forEach((r) => {
-                        r.searchDate = moment(r.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
-                    });
-                    FootFall.table.setData(response.data)
+                    console.log(response.data);
+                    var rows=[];
+                    var infoRows = [];
+                    var timeInterval=[
+                        "06:00-08:00",
+                        "08:00-10:00",
+                        "10:00-12:00",
+                        "12:00-14:00",
+                        "14:00-14:00",
+        infoRowsDescription.forEach(function(d){
+            infoRows.push({
+			description: d,
+			oldAmount: "",
+			newAmount: "",
+			variation: ""
+		   });
+        });
+
+                    
+                        FootFall.table.setData(response.data)
                         .then(function(e) {
                             if (callback)
                                 callback();
@@ -163,7 +210,7 @@
                             FootFall.notifyDataChanged(false);
                         }).catch(function(e) {
                             console.log(e);
-                        });
+                        }); 
                 } else
                     DataForm.showError(response.message);
             }).catch(function(e) {

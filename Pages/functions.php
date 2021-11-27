@@ -779,25 +779,24 @@ if (isset($_REQUEST["action"])) {
 
 
 
-			case "getFootFalllist":
-				$fromDate = $_REQUEST["from"];
-				$toDate = $_REQUEST["to"];
-				$getTransactionList = "SELECT accounts.name AS name, transactions.*
-				from transactions 
-				left join accounts 
-				ON transactions .accountid = accounts.id
-				where DATE_FORMAT(transactions.Date,'%Y-%m-%d') between  '$fromDate'
-				and   '$toDate' 
-				order by transactions.date ASC,transactions.accountid;";
-	
-				$transactionlist = $u->queryObject($getTransactionList);
-				if (is_array($transactionlist)) {
-					$response["status"] = true;
-					$response["data"] = $transactionlist;
-				} else
-					$response["message"] = "Query for Accounts Failed! Error: " . $u->errno();
-				echo json_encode($response);
-				break;
+		case "getfootfalllist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$getFootFallList = "select WEEKDAY(dateTimestamp) + 1 AS Day,
+								CONCAT( ( HOUR(dateTimestamp) div 2 )*2, ':00-', ( HOUR(dateTimestamp) div 2 )*2 + 2,':00') AS Hours,
+								COUNT(*) numberOfcustomers 
+								FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') BETWEEN '$fromDate'
+								and   '$toDate' GROUP BY   Day, Hours ORDER BY Day,Hours;";
+
+
+			$footfalllist = $u->queryObject($getFootFallList);
+			if (is_array($footfalllist)) {
+				$response["status"] = true;
+				$response["data"] = $footfalllist;
+			} else
+				$response["message"] =  "Query for sales Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
 
 
 		case "getsettings":
@@ -1363,7 +1362,7 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 
 	$str = "";
 	$index = 0;
-	$getNextSerialNumber=0;
+	$getNextSerialNumber = 0;
 	$getNextSerialNumber = "SELECT ( IFNULL(MAX(serialNumber),0) + 1  ) serialNumber from $detailsTableName where transactionId=$master->id;";
 	$nextserialNumber = $u->queryObject($getNextSerialNumber);
 	if (is_array(($nextserialNumber))) {
@@ -1394,7 +1393,7 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 
 		$str = "";
 		$index = 0;
-		$getNextSerialNumber=0;
+		$getNextSerialNumber = 0;
 		$getNextSerialNumber = "SELECT ( IFNULL(MAX(serialNumber),0) + 1  ) serialNumber from $sundryTableName where transactionId=$master->id;";
 		$nextserialNumber = $u->queryObject($getNextSerialNumber);
 		if (is_array(($nextserialNumber))) {
@@ -1730,7 +1729,7 @@ function getReceiptOrPayment($u, $condition, $transactionType)
 	,mode 'codeOfmode'
 	,case  when mode = 0 then 'Cash'  when mode = 1 then 'Bank' when mode = 2 then 'Cheque' when a.mode = 3 then 'Waive off' end as 'mode'
 	,a.amount 
-	,a.remarks
+	,IFNULL(a.remarks,'') remarks
 	,b.name
 	,b.printName
 	,b.address

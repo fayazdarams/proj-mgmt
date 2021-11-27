@@ -50,6 +50,7 @@
 	var %FormName% = new DataForm("%FormName%");
 	%FormName%.numberOfRows = 20;
 	%FormName%.onX = function() {
+		this._save.focus();
 		this._save.onclick();
 	}
 
@@ -181,6 +182,7 @@
 		var dt = row.transactionDate.split(" ")[0];
 		dt = moment(dt, "YYYY-MM-DD").format("DD-MMM-YYYY");
 		row.transactionDate = dt;
+		
 		this.table.setData(data);
 		this.prevTableData=Object.clone(this.table.getData()); //this.table.getData();
 		this.table.focusOnCell(0,3);
@@ -702,21 +704,17 @@ return true;
 			DataForm.showInfo("No Changes!");
 			return ;
 		}
-		
-		
 			
-		var editedCells = this.table.getEditedCells();
-		var rows = [];
-		var row = [];
-		editedCells.forEach(function(cell) {
-			var row = cell.getRow();
-			if (!rows.includes(row) && row.getData().filled)
-				rows.push(row);
-		});
-		var paymentTableData = [];
-		var obj;
-		//   rows.forEach(function(r){
-		var d = this.table.getData()[0];
+		this.newTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
+
+		var dataChanges = Object.getChangedData(this.newTableData, this.prevTableData);	
+		console.log("this.newTableData",this.newTableData);
+		console.log("this.prevTableData",this.prevTableData);
+		console.log("dataChanges",dataChanges);
+					
+		var data=[];
+		dataChanges.forEach(function(r) {
+			var d = r;
 		var obj = {
 			id: d.id,
 			accountId: d.accountId, //Todo Account Id to be collected Here
@@ -726,8 +724,10 @@ return true;
 			amount: d.amount,
 			remarks: d.remarks
 		};
-		var totalData = {
-			data: JSON.stringify(obj)
+		data.push(obj);
+	});
+			var totalData = {
+			data: JSON.stringify(data[0])
 		};
 		this.sendJSON("../functions.php?action=%UpdateCase%", totalData)
 			.then(function(response) {
