@@ -71,6 +71,37 @@
             }
         ]
 
+
+        var rows = [{
+                timeInterval: "06:00-08:00"
+            },
+            {
+                timeInterval: "08:00-10:00"
+            },
+            {
+                timeInterval: "10:00-12:00"
+            },
+            {
+                timeInterval: "12:00-14:00"
+            },
+            {
+                timeInterval: "14:00-16:00"
+            },
+            {
+                timeInterval: "16:00-18:00"
+            },
+            {
+                timeInterval: "18:00-20:00"
+            },
+            {
+                timeInterval: "20:00-22:00"
+            },
+            {
+                timeInterval: "22:00-24:00"
+            }
+        ]
+
+
         FootFall.table = new Tabulator("#allFootFallContainer", {
             layout: "fitColumns", //fit columns to width of table
             placeholder: "No Data....",
@@ -178,30 +209,28 @@
                 this.focus();
             return;
         }
-        console.log("I am Here");
         this.sendJSON("../functions.php?action=getfootfalllist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
-                    console.log(response.data);
-                    var rows=[];
-                    var infoRows = [];
-                    var timeInterval=[
-                        "06:00-08:00",
-                        "08:00-10:00",
-                        "10:00-12:00",
-                        "12:00-14:00",
-                        "14:00-14:00",
-        infoRowsDescription.forEach(function(d){
-            infoRows.push({
-			description: d,
-			oldAmount: "",
-			newAmount: "",
-			variation: ""
-		   });
-        });
+                    var data = FootFall.table.getData();
+                    response.data.forEach(function(row) {
+                        if (row.Day == 0)
+                            data[row.Hour - 3].mon = row.numberOfcustomers;
+                        if (row.Day == 1)
+                            data[row.Hour - 3].tue = row.numberOfcustomers;
+                        if (row.Day == 2)
+                            data[row.Hour - 3].wed = row.numberOfcustomers;
+                        if (row.Day == 3)
+                            data[row.Hour - 3].thu = row.numberOfcustomers;
+                        if (row.Day == 4)
+                            data[row.Hour - 3].fri = row.numberOfcustomers;
+                        if (row.Day == 5)
+                            data[row.Hour - 3].sat = row.numberOfcustomers;
+                        if (row.Day == 6)
+                            data[row.Hour - 3].sun = row.numberOfcustomers;
 
-                    
-                        FootFall.table.setData(response.data)
+                    });
+                    FootFall.table.setData(data)
                         .then(function(e) {
                             if (callback)
                                 callback();
@@ -210,7 +239,7 @@
                             FootFall.notifyDataChanged(false);
                         }).catch(function(e) {
                             console.log(e);
-                        }); 
+                        });
                 } else
                     DataForm.showError(response.message);
             }).catch(function(e) {

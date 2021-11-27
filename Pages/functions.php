@@ -782,11 +782,11 @@ if (isset($_REQUEST["action"])) {
 		case "getfootfalllist":
 			$fromDate = $_REQUEST["from"];
 			$toDate = $_REQUEST["to"];
-			$getFootFallList = "select WEEKDAY(dateTimestamp) + 1 AS Day,
-								CONCAT( ( HOUR(dateTimestamp) div 2 )*2, ':00-', ( HOUR(dateTimestamp) div 2 )*2 + 2,':00') AS Hours,
+			$getFootFallList = "select WEEKDAY(dateTimestamp) AS Day,
+								HOUR(dateTimestamp) div 2  AS Hour,
 								COUNT(*) numberOfcustomers 
 								FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') BETWEEN '$fromDate'
-								and   '$toDate' GROUP BY   Day, Hours ORDER BY Day,Hours;";
+								and   '$toDate' GROUP BY   Day, Hour ORDER BY Day,Hour;";
 
 
 			$footfalllist = $u->queryObject($getFootFallList);
