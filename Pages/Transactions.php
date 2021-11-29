@@ -75,7 +75,7 @@
 			layout: "fitColumns", //fit columns to width of table
 			placeholder: "No Data....",
 			//  pagination:"local",       //paginate the data
-			paginationSize: 14, //allow 7 rows per page of data
+			//paginationSize: 14, //allow 7 rows per page of data
 			height: 490,
 			dataTree: true,
 			dataTreeStartExpanded: true,

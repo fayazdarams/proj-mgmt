@@ -835,7 +835,26 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			// console.log(this.rowManager.getRows("display")[0].getCells()[0].getElement());      // display,active
 		}
 
+		Tabulator.prototype.makeSelectedVisible2 = function() {
+			
+
+			var selectedRow = this.getSelectedRows()[0];
+			var selectedRowElement=selectedRow.getElement();
+			
+			if(selectedRowElement.parentNode){
+			 selectedRowElement.scrollIntoView({
+					behavior: "auto",
+					block: "center"
+				});  
+			}
+				else
+			this.scrollToRow(selectedRow, "center", false);	 
+			
+		}
+
 		Tabulator.prototype.makeSelectedVisible = function() {
+			
+
 			var selectedRow = this.getSelectedRows()[0];
 			var selectedRowElement=selectedRow.getElement();
 			var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
@@ -845,12 +864,47 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				//rowHeight = firstNode.getBoundingClientRect().height;
 			//	console.log(this.rowManager.getElement())
 		//	}
-			
+		
+	
+			var rowManagerElement=this.rowManager.getElement();
+			var rowTopMargin=pos*(selectedRowElement.getBoundingClientRect().height);
+			var displayRowsCount=this.rowManager.displayRowsCount;
+			var rowManagerHeight=rowManagerElement.getBoundingClientRect().height;
+			 
+		//	console.log(rowManagerElement);
 			if(selectedRowElement.parentNode){
-			  selectedRowElement.scrollIntoView({
+				if(selectedRowElement.getBoundingClientRect().top<(rowManagerHeight/2)){
+				/*	
+					var tHeight=0;
+				  var els=rowManagerElement.firstChild.childNodes;
+				   for(var i=0;i<els.length;i++){
+					   
+						if(els[i]===selectedRowElement){
+							break;
+						}
+						tHeight+=els[i].getBoundingClientRect().height;
+
+				   }
+				   console.log("Height",tHeight)
+			   */
+				//rowManagerElement.scrollTop=(tHeight-(rowManagerHeight/2));
+				
+				this.FIRE_SCROLL=true;
+				  
+				}  
+				
+				
+				
+				//rowManagerElement.scrollBy(selectedRowElement.getBoundingClientRect().height,0);
+				//  rowManagerElement.scrollTop=index*(selectedRowElement.getBoundingClientRect().height) - 50;
+				//console.log(selectedRowElement.parentNode.childNodes[0]);
+				 selectedRowElement.scrollIntoView({
 					behavior: "auto",
 					block: "center"
-				});
+				});  
+				
+				
+			  
 			}
 				else
 			this.scrollToRow(selectedRow, "center", false);
@@ -863,14 +917,12 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					this.setVerticalScroll(this.getVerticalScroll()+rowManagerHeight/2);
 				} */
 				 
-				
-				
 			
 		}
 
 		Tabulator.prototype.setRowSelectListener = function(callback) {
 			var table = this;
-			var el = table.element;
+			var el = table.rowManager.getElement();
 
 			function selectFirstRow() {
 				table.deselectRow();
@@ -923,49 +975,59 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 			table.prevTimeStamp=0;
-			el.addEventListener("keydown", function(e) {
-				e.preventDefault();
-				//initialSelect();
-			
+
+			var keyDownListener= function(e) {
+			//
+				
+				//e.stopPropagation();
+				//e.stopImmediatePropagation();
+
 				switch (e.which) {
 					case 37:
 						break;
 					case 38: //NAV UP
+						e.preventDefault();
+						selectPrevRow();
 						
-						// table.scrollToSelectedRow();
-						if(e.timeStamp-table.prevTimeStamp>10){
-							selectPrevRow();
 						table.makeSelectedVisible();
-						table.prevTimeStamp=e.timeStamp;
-					   }
+						
 						break;
 					case 39:
 						break;
 					case 40: // NAV DOWN
-						
-						//  table.scrollToSelectedRow();
-						if(e.timeStamp-table.prevTimeStamp>10){
-							selectNextRow();
+						e.preventDefault();
+						selectNextRow();
+						//table.FIRE_SCROLL=true;
 						table.makeSelectedVisible();
-						table.prevTimeStamp=e.timeStamp;
-					   }
+					   
 						break;
 					case 13: // Enter
+						e.preventDefault();
 						if (callback && table.getSelectedRows().length > 0) {
 							callback(table.getSelectedRows()[0]);
 						}
 						break;
 				}
 				
-			});
+			};
+		/*	el.firstChild.onkeydown=function(e){
+				e.preventDefault();
+				console.log("prevented def");
+			}  
+   		*/
+			//this.element.onkeydown=keyDownListener;
+			el.addEventListener("keydown",keyDownListener);
+			el.onkeyup=function(e){table.FIRE_SCROLL=true;};
 			el.addEventListener("focusout", function(e) {
-				//table.deselectRow();
+					table.deselectRow();
 			});
 			el.addEventListener("focusin", function(e) {
-				initialSelect();
+					initialSelect();
 			});
 
 		};
+	
+
 var INITIAL_TIME;
 function startTimer(msg){
    INITIAL_TIME= new Date().getTime();
@@ -1353,6 +1415,7 @@ function printElapsedTime(msg){
 
 							var keyCode = mapKeyCode(e.which);
 							switch (keyCode) {
+								
 								case 65: // A
 									captureEvent(e);
 									showAccount();
@@ -1427,6 +1490,8 @@ function printElapsedTime(msg){
 							e.preventDefault();
 						} else
 							performShortcutKey(e);
+
+							
 
 						return false;
 
