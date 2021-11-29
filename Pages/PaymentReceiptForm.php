@@ -707,11 +707,7 @@ return true;
 			
 		this.newTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
 
-		var dataChanges = Object.getChangedData(this.newTableData, this.prevTableData);	
-		console.log("this.newTableData",this.newTableData);
-		console.log("this.prevTableData",this.prevTableData);
-		console.log("dataChanges",dataChanges);
-					
+		var dataChanges = Object.getChangedData(this.newTableData, this.prevTableData);						
 		var data=[];
 		dataChanges.forEach(function(r) {
 			var d = r;
