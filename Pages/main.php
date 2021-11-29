@@ -374,7 +374,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		.tabulator-row .tabulator-cell {
 			border-right: 1px solid rgba(34, 36, 38, .3);
 			padding: 3px 4px;
-			cursor:default;
+			cursor: default;
 			/* padding: 8px 4px; */
 		}
 
@@ -731,6 +731,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				marginTop: 0,
 				opacity: 1
 			}, 800);
+<<<<<<< HEAD
 
 			window.addEventListener("afterprint", function() {
 				if(!activePrintPage)
@@ -757,6 +758,21 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				idleTime = 0;
 			});
 		}
+=======
+			if (false) { // GREETINGS OPTION
+				var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
+				$(this).mousemove(function(e) {
+					if (idleTime > 0)
+						showMainScreen();
+					idleTime = 0;
+				});
+				$(this).keydown(function(e) {
+					if (idleTime > 0)
+						showMainScreen();
+					idleTime = 0;
+				});
+			}
+>>>>>>> 5228b25d344e38521ff2e121d5ebb5044e1b5904
 
 		});
 
@@ -817,11 +833,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			var _this=this;
 			//_this.makeSelectedVisible(new Event("scroll")); 
 				setTimeout(() => {
-				_this.makeSelectedVisible(new Event("scroll")); 
-			 }, 10);
-			//	this.makeSelectedVisible(); // Nad new for tabulator 5  
+					_this.makeSelectedVisible(new Event("scroll"));
+				}, 10);
+				//	this.makeSelectedVisible(); // Nad new for tabulator 5  
 			}
-			
+
 		};
 
 		Tabulator.prototype.getVerticalScroll = function() {
@@ -861,30 +877,30 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		}
 
 
-	Tabulator.prototype.makeSelectedVisible = function(e) {
+		Tabulator.prototype.makeSelectedVisible = function(e) {
 			var selectedRow = this.getSelectedRows()[0];
-			var selectedRowElement=selectedRow.getElement();
-		//	var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
-		//	var pos = selectedRow.getPosition();
+			var selectedRowElement = selectedRow.getElement();
+			//	var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
+			//	var pos = selectedRow.getPosition();
 			//if(this.rowManager.getElement().childNodes.length){
 			//	var firstNode=selectedRow.getElement().parentNode;
-				//rowHeight = firstNode.getBoundingClientRect().height;
+			//rowHeight = firstNode.getBoundingClientRect().height;
 			//	console.log(this.rowManager.getElement())
-		//	}
-		
-		//	var rowManagerElement=this.rowManager.getElement();
-		//	var rowTopMargin=pos*(selectedRowElement.getBoundingClientRect().height);
-		//	var displayRowsCount=this.rowManager.displayRowsCount;
-		//	var rowManagerHeight=rowManagerElement.getBoundingClientRect().height;
-			 
-		//	console.log(rowManagerElement);
-			if(selectedRowElement.parentNode){
-			/*	if(selectedRowElement.getBoundingClientRect().top<(rowManagerHeight/2)){
-				this.FIRE_SCROLL=true;
-				console.log("Height")  
-				}  
-			*/	
-			selectedRowElement.scrollIntoView({
+			//	}
+
+			//	var rowManagerElement=this.rowManager.getElement();
+			//	var rowTopMargin=pos*(selectedRowElement.getBoundingClientRect().height);
+			//	var displayRowsCount=this.rowManager.displayRowsCount;
+			//	var rowManagerHeight=rowManagerElement.getBoundingClientRect().height;
+
+			//	console.log(rowManagerElement);
+			if (selectedRowElement.parentNode) {
+				/*	if(selectedRowElement.getBoundingClientRect().top<(rowManagerHeight/2)){
+					this.FIRE_SCROLL=true;
+					console.log("Height")  
+					}  
+				*/
+				selectedRowElement.scrollIntoView({
 					behavior: "auto",
 					block: "center"
 				}); 
@@ -913,7 +929,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		Tabulator.prototype.setRowSelectListener = function(callback) {
 			var table = this;
 			var el = table.rowManager.getElement();
-			this.prevTimeStamp=0;
+			this.prevTimeStamp = 0;
+
 			function selectFirstRow() {
 				table.deselectRow();
 				if (table.getRows("active").length > 0)
@@ -927,48 +944,46 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			}
 
 			function selectNextRow() {
-				var selectedRows=table.getSelectedRows();
+				var selectedRows = table.getSelectedRows();
 				if (selectedRows.length > 0) {
 					var row = selectedRows[0];
 					if (row = row.getNextRow()) {
-					//	table.blockRedraw();
+						//	table.blockRedraw();
 						table.deselectRow();
 						row.select();
 						//  row.scrollTo();
-						
-					//	table.restoreRedraw();
+
+						//	table.restoreRedraw();
 
 					}
 
-				}
-				else 
-				initialSelect();
+				} else
+					initialSelect();
 			}
 
 			function selectPrevRow() {
-				var selectedRows=table.getSelectedRows();
+				var selectedRows = table.getSelectedRows();
 				if (selectedRows.length > 0) {
 					var row = selectedRows[0];
 					if (row = row.getPrevRow()) {
-					//	table.blockRedraw();
+						//	table.blockRedraw();
 						table.deselectRow();
-						 row.select();
-						 // row.scrollTo();
-					//	table.restoreRedraw();
+						row.select();
+						// row.scrollTo();
+						//	table.restoreRedraw();
 
 					}
 
-				}
-				else 
-				initialSelect();
+				} else
+					initialSelect();
 			}
 
 
-			table.prevTimeStamp=0;
+			table.prevTimeStamp = 0;
 
-			var keyDownListener= function(e) {
-			//
-				
+			var keyDownListener = function(e) {
+				//
+
 				//e.stopPropagation();
 				//e.stopImmediatePropagation();
 
@@ -976,22 +991,22 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					case 37:
 						break;
 					case 38: //NAV UP
-					
-						table.KEYBOARD_SCROLL=true;
+
+						table.KEYBOARD_SCROLL = true;
 						e.preventDefault();
 						selectPrevRow();
-						
+
 						table.makeSelectedVisible(e);
-						
+
 						break;
 					case 39:
 						break;
 					case 40: // NAV DOWN
-						table.KEYBOARD_SCROLL=true;
+						table.KEYBOARD_SCROLL = true;
 						e.preventDefault();
 						selectNextRow();
 						table.makeSelectedVisible(e);
-					   
+
 						break;
 					case 13: // Enter
 						e.preventDefault();
@@ -1000,47 +1015,50 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 						}
 						break;
 				}
-				
+
 			};
-			 
-   		
+
+
 			//this.element.onkeydown=keyDownListener;
-			el.addEventListener("keydown",keyDownListener);
-			el.onkeyup=function(e){ table.KEYBOARD_SCROLL=false;};
+			el.addEventListener("keydown", keyDownListener);
+			el.onkeyup = function(e) {
+				table.KEYBOARD_SCROLL = false;
+			};
 			el.addEventListener("focusout", function(e) {
-					table.deselectRow();
-					table.KEYBOARD_SCROLL=false;
+				table.deselectRow();
+				table.KEYBOARD_SCROLL = false;
 			});
 			el.addEventListener("focusin", function(e) {
-					initialSelect();
-					table.KEYBOARD_SCROLL=false;
+				initialSelect();
+				table.KEYBOARD_SCROLL = false;
 			});
-			
-			this.on("rowClick",function(e,row){
+
+			this.on("rowClick", function(e, row) {
 				row.select();
 			});
-			this.on("rowDblClick",function(e,row){
-				
+			this.on("rowDblClick", function(e, row) {
+
 				if (callback && table.getSelectedRows().length > 0) {
-							callback(table.getSelectedRows()[0]);
-						}
+					callback(table.getSelectedRows()[0]);
+				}
 				//row.select();
 			});
-			
+
 		};
-	
 
-var INITIAL_TIME;
-function startTimer(msg){
-   INITIAL_TIME= new Date().getTime();
-   console.log(msg);
-}
 
-function printElapsedTime(msg){
-	var newTime=new Date().getTime();
-	console.log(msg,newTime-INITIAL_TIME);
-	INITIAL_TIME=newTime;
-}
+		var INITIAL_TIME;
+
+		function startTimer(msg) {
+			INITIAL_TIME = new Date().getTime();
+			console.log(msg);
+		}
+
+		function printElapsedTime(msg) {
+			var newTime = new Date().getTime();
+			console.log(msg, newTime - INITIAL_TIME);
+			INITIAL_TIME = newTime;
+		}
 
 
 		var source = new EventSource("EventStream.php");
@@ -1169,7 +1187,7 @@ function printElapsedTime(msg){
 			AccountLedger = null,
 			ItemLedger = null,
 			Transactions = null,
-			DailyFootFall = null,
+			FootFallDaily = null,
 			PromotionItem = null,
 			PromotionItemTable = null,
 			PromotionGroupItems = null,
@@ -1330,8 +1348,10 @@ function printElapsedTime(msg){
 		if ($role & (1 << 14))
 			include "Transactions.php";
 
-		if ($role & (1 << 15))
-			include "DailyFootFall.php";
+		if ($role & (1 << 15)) {
+			include "FootFallDaily.php";
+			include "FootFallMonthly.php";
+		}
 
 		if ($role & (1 << 16))
 			include "PromotionItemTable.php";
@@ -1417,7 +1437,7 @@ function printElapsedTime(msg){
 
 							var keyCode = mapKeyCode(e.which);
 							switch (keyCode) {
-								
+
 								case 65: // A
 									captureEvent(e);
 									showAccount();
@@ -1493,7 +1513,7 @@ function printElapsedTime(msg){
 						} else
 							performShortcutKey(e);
 
-							
+
 
 						return false;
 
@@ -1725,8 +1745,11 @@ function printElapsedTime(msg){
 		if (Transactions)
 			Transactions.init();
 
-		if (DailyFootFall)
-			DailyFootFall.init();
+		if (FootFallDaily) {
+			FootFallDaily.init();
+			FootFallMonthly.init();
+		}
+
 
 		if (PromotionItem)
 			PromotionItem.init();
@@ -1948,14 +1971,25 @@ function printElapsedTime(msg){
 			SideBar.selectTab(Transactions.tabRef);
 		}
 
-		function showDailyFootFall() {
-			if (!DailyFootFall)
+		function showFootFallDaily() {
+			if (!FootFallDaily)
 				return;
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(DailyFootFall.getRoot());
-			DailyFootFall.refresh();
-			SideBar.selectTab(DailyFootFall.tabRef);
+			mainContainer.appendChild(FootFallDaily.getRoot());
+			FootFallDaily.refresh();
+			SideBar.selectTab(FootFallDaily.tabRef);
+		}
+
+
+		function showFootFallMonthly() {
+			if (!FootFallMonthly)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(FootFallMonthly.getRoot());
+			FootFallMonthly.refresh();
+			SideBar.selectTab(FootFallMonthly.tabRef);
 		}
 
 

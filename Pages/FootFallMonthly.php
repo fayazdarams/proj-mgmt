@@ -1,7 +1,7 @@
-<div id="DailyFootFall" class="py-1" style="height:100%;">
+<div id="FootFallMonthly" class="py-1" style="height:100%;">
     <div class="container shadow card px-4 pb-2 pt-1 form-border">
         <div class="row mb-0" style="">
-            <div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>DailyFootFall</b> </div>
+            <div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>FootFallMonthly</b> </div>
         </div>
         <div id="tabulator-controls" class="table-controls  hidden-xs">
             <div class="input-group btn-group-sm input-group-sm mb-0">
@@ -16,7 +16,7 @@
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
             </div>
         </div>
-        <div id="allDailyFootFallContainer" data-focus="" tab-index="0" class="" style="">
+        <div id="allFootFallMonthlyContainer" data-focus="" tab-index="0" class="" style="">
         </div>
 
     </div>
@@ -24,23 +24,23 @@
 
 
 <script>
-    var DailyFootFall = new DataForm("DailyFootFall");
+    var FootFallMonthly = new DataForm("FootFallMonthly");
 
-    DailyFootFall.onSaveInstanceState = function() {
+    FootFallMonthly.onSaveInstanceState = function() {
         this.table.saveScroll();
     }
 
-    DailyFootFall.onRestoreInstanceState = function() {
+    FootFallMonthly.onRestoreInstanceState = function() {
         this.refresh(function() {
-            DailyFootFall.table.restoreScroll();
-            DailyFootFall.table.focus();
+            FootFallMonthly.table.restoreScroll();
+            FootFallMonthly.table.focus();
         });
         // this.table.setVerticalScroll(Number(this.vs));
     }
 
 
-    DailyFootFall.init = function() {
-        this.tabRef = SideBar.DailyFootFall;
+    FootFallMonthly.init = function() {
+        this.tabRef = SideBar.FootFallMonthly;
 
         var rows = [{
                 timeInterval: "00:00-06:00"
@@ -76,7 +76,7 @@
         ]
 
 
-        DailyFootFall.table = new Tabulator("#allDailyFootFallContainer", {
+        FootFallMonthly.table = new Tabulator("#allFootFallMonthlyContainer", {
             layout: "fitColumns", //fit columns to width of table
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
@@ -164,28 +164,28 @@
 
 
         this.fromDate._onselect = function() {
-            inputDate = new Date(DailyFootFall.fromDate.value);
+            inputDate = new Date(FootFallMonthly.fromDate.value);
             if (inputDate.getDay() != 0)
                 var firstday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 1));
             else
                 var firstday = new Date(inputDate.setDate(inputDate.getDate() - 6));
             var lastday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 7));
-            DailyFootFall.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
-            DailyFootFall.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
-            DailyFootFall.notifyDataChanged();
-            DailyFootFall.refresh(function() {})
+            FootFallMonthly.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
+            FootFallMonthly.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
+            FootFallMonthly.notifyDataChanged();
+            FootFallMonthly.refresh(function() {})
         };
 
         this.toDate._onselect = function() {
-            DailyFootFall.notifyDataChanged();
-            DailyFootFall.refresh(function() {})
+            FootFallMonthly.notifyDataChanged();
+            FootFallMonthly.refresh(function() {})
         };
     };
 
 
-    DailyFootFall.refresh = function(callback) {
-        var from = DailyFootFall.fromDate.value;
-        var to = DailyFootFall.toDate.value;
+    FootFallMonthly.refresh = function(callback) {
+        var from = FootFallMonthly.fromDate.value;
+        var to = FootFallMonthly.toDate.value;
         if (!this.hasDataChanged()) {
             this.table.redraw(true);
             if (callback)
@@ -194,10 +194,10 @@
                 this.focus();
             return;
         }
-        this.sendJSON("../functions.php?action=getdailyfootfalllist&from=" + from + "&to=" + to, {})
+        this.sendJSON("../functions.php?action=getfootfallmonthlylist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
-                    var data = DailyFootFall.table.getData();
+                    var data = FootFallMonthly.table.getData();
                     data.forEach((r) => {
                         r.mon = r.tue = r.wed = r.thu = r.fri = r.sat = r.sun = "";
                     });
@@ -245,13 +245,13 @@
                             Number(data[i].sun);
                     }
 
-                    DailyFootFall.table.setData(data)
+                    FootFallMonthly.table.setData(data)
                         .then(function(e) {
                             if (callback)
                                 callback();
                             else
-                                DailyFootFall.focus();
-                            DailyFootFall.notifyDataChanged(false);
+                                FootFallMonthly.focus();
+                            FootFallMonthly.notifyDataChanged(false);
                         }).catch(function(e) {
                             console.log(e);
                         });
