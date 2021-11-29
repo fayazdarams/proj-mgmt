@@ -124,7 +124,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<!--
 	<script type="text/javascript" src="luxon.js"></script>
 	-->
-	<script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
+	<script src="moment.js"></script>
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<!--
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
@@ -781,20 +781,18 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		};
 		Tabulator.prototype.restoreScroll = function() {
-		/*	if(this.getSelectedRows().length > 0){
-				this.makeSelectedVisible();
-				return;
-			}
-			  */
+		
 			var rows= this.getRows(); 
 			if (rows.length > this._rowPosition) {
-				this.blockRedraw();
 				this.deselectRow();
 				var row = rows[this._rowPosition];
 				row.select();
-				this.restoreRedraw();
 				//row.scrollTo();    // Nad removed in 5.0, makeSelectedVisible does include it
-				this.makeSelectedVisible(); // Nad new for tabulator 5  
+			var _this=this;
+				setTimeout(() => {
+				_this.makeSelectedVisible(new Event("scroll")); 
+			 }, 100);
+			//	this.makeSelectedVisible(); // Nad new for tabulator 5  
 			}
 			
 		};
@@ -835,95 +833,57 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			// console.log(this.rowManager.getRows("display")[0].getCells()[0].getElement());      // display,active
 		}
 
-		Tabulator.prototype.makeSelectedVisible2 = function() {
-			
 
+	Tabulator.prototype.makeSelectedVisible = function(e) {
 			var selectedRow = this.getSelectedRows()[0];
 			var selectedRowElement=selectedRow.getElement();
-			
-			if(selectedRowElement.parentNode){
-			 selectedRowElement.scrollIntoView({
-					behavior: "auto",
-					block: "center"
-				});  
-			}
-				else
-			this.scrollToRow(selectedRow, "center", false);	 
-			
-		}
-
-		Tabulator.prototype.makeSelectedVisible = function() {
-			
-
-			var selectedRow = this.getSelectedRows()[0];
-			var selectedRowElement=selectedRow.getElement();
-			var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
-			var pos = selectedRow.getPosition();
+		//	var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
+		//	var pos = selectedRow.getPosition();
 			//if(this.rowManager.getElement().childNodes.length){
 			//	var firstNode=selectedRow.getElement().parentNode;
 				//rowHeight = firstNode.getBoundingClientRect().height;
 			//	console.log(this.rowManager.getElement())
 		//	}
 		
-	
-			var rowManagerElement=this.rowManager.getElement();
-			var rowTopMargin=pos*(selectedRowElement.getBoundingClientRect().height);
-			var displayRowsCount=this.rowManager.displayRowsCount;
-			var rowManagerHeight=rowManagerElement.getBoundingClientRect().height;
+		//	var rowManagerElement=this.rowManager.getElement();
+		//	var rowTopMargin=pos*(selectedRowElement.getBoundingClientRect().height);
+		//	var displayRowsCount=this.rowManager.displayRowsCount;
+		//	var rowManagerHeight=rowManagerElement.getBoundingClientRect().height;
 			 
 		//	console.log(rowManagerElement);
 			if(selectedRowElement.parentNode){
-				if(selectedRowElement.getBoundingClientRect().top<(rowManagerHeight/2)){
-				/*	
-					var tHeight=0;
-				  var els=rowManagerElement.firstChild.childNodes;
-				   for(var i=0;i<els.length;i++){
-					   
-						if(els[i]===selectedRowElement){
-							break;
-						}
-						tHeight+=els[i].getBoundingClientRect().height;
-
-				   }
-				   console.log("Height",tHeight)
-			   */
-				//rowManagerElement.scrollTop=(tHeight-(rowManagerHeight/2));
-				
+			/*	if(selectedRowElement.getBoundingClientRect().top<(rowManagerHeight/2)){
 				this.FIRE_SCROLL=true;
-				  
+				console.log("Height")  
 				}  
-				
-				
-				
-				//rowManagerElement.scrollBy(selectedRowElement.getBoundingClientRect().height,0);
-				//  rowManagerElement.scrollTop=index*(selectedRowElement.getBoundingClientRect().height) - 50;
-				//console.log(selectedRowElement.parentNode.childNodes[0]);
-				 selectedRowElement.scrollIntoView({
+			*/	
+			selectedRowElement.scrollIntoView({
 					behavior: "auto",
 					block: "center"
-				});  
-				
-				
-			  
+				}); 
+		//		if((e.timeStamp-this.prevTimeStamp)>100){
+		//		this.restoreRedraw();
+		  // e= e || new Event("scroll");	
+				this.SCROLL_EVENT(e);  // keyboard event
+			  //  this.prevTimeStamp=e.timeStamp;
+		//		this.blockRedraw();
+		//		}
+
 			}
 				else
 			this.scrollToRow(selectedRow, "center", false);
-		return;
 			
-			// else
-				/* var rowManagerHeight=this.rowManager.getElement().getBoundingClientRect().height;
-				console.log("vs "+this.getVerticalScroll()+"   t: "+pos*rowHeight+"   ht"+rowManagerHeight);
-				if(pos*rowHeight<this.getVerticalScroll() || pos*rowHeight>(this.getVerticalScroll()+rowManagerHeight)){
-					this.setVerticalScroll(this.getVerticalScroll()+rowManagerHeight/2);
-				} */
-				 
+			 
 			
+		
+	
+	
 		}
 
 		Tabulator.prototype.setRowSelectListener = function(callback) {
 			var table = this;
 			var el = table.rowManager.getElement();
-
+			this.prevTimeStamp=0;
 			function selectFirstRow() {
 				table.deselectRow();
 				if (table.getRows("active").length > 0)
@@ -986,19 +946,20 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					case 37:
 						break;
 					case 38: //NAV UP
+						table.KEYBOARD_SCROLL=true;
 						e.preventDefault();
 						selectPrevRow();
 						
-						table.makeSelectedVisible();
+						table.makeSelectedVisible(e);
 						
 						break;
 					case 39:
 						break;
 					case 40: // NAV DOWN
+						table.KEYBOARD_SCROLL=true;
 						e.preventDefault();
 						selectNextRow();
-						//table.FIRE_SCROLL=true;
-						table.makeSelectedVisible();
+						table.makeSelectedVisible(e);
 					   
 						break;
 					case 13: // Enter
@@ -1010,19 +971,18 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				}
 				
 			};
-		/*	el.firstChild.onkeydown=function(e){
-				e.preventDefault();
-				console.log("prevented def");
-			}  
-   		*/
+			 
+   		
 			//this.element.onkeydown=keyDownListener;
 			el.addEventListener("keydown",keyDownListener);
-			el.onkeyup=function(e){table.FIRE_SCROLL=true;};
+			el.onkeyup=function(e){ table.KEYBOARD_SCROLL=false;};
 			el.addEventListener("focusout", function(e) {
 					table.deselectRow();
+					table.KEYBOARD_SCROLL=false;
 			});
 			el.addEventListener("focusin", function(e) {
 					initialSelect();
+					table.KEYBOARD_SCROLL=false;
 			});
 
 		};

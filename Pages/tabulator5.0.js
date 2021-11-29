@@ -4644,20 +4644,19 @@
               if (row && i < this.vDomMaxRenderChain) {
                 rowHeight = row.getHeight() || this.vDomRowHeight;
                 initialized = row.initialized;
-  
+                // console.log(this.vDomRowHeight+" "+row.getHeight())
                 if (fillableSpace >= rowHeight) {
                   this.styleRow(row, index);
                   table.insertBefore(row.getElement(), table.firstChild);
   
                   if (!row.initialized || !row.heightInitialized) {
-                    addedRows.push(row);
+                    addedRows.push(row); 
                   }
   
                   row.initialize();
   
                   if (!initialized) {
                     rowHeight = row.getElement().offsetHeight;
-  
                     if (rowHeight > this.vDomWindowBuffer) {
                       this.vDomWindowBuffer = rowHeight * 2;
                     }
@@ -4679,22 +4678,22 @@
             }
           }
   
-          for (var _i = 0, _addedRows = addedRows; _i < _addedRows.length; _i++) {
+         for (var _i = 0, _addedRows = addedRows; _i < _addedRows.length; _i++) {
             var _row = _addedRows[_i];
   
-            _row.clearCellHeight();
+           _row.clearCellHeight();
           }
-  
-          this._quickNormalizeRowHeight(addedRows);
-  
-          if (paddingAdjust) {
+          
+        //this._quickNormalizeRowHeight(addedRows);  //Nad Commented
+          
+          if (paddingAdjust) { 
             this.vDomTopPad -= paddingAdjust;
   
-            if (this.vDomTopPad < 0) {
+            if (this.vDomTopPad < 0) {  
               this.vDomTopPad = index * this.vDomRowHeight;
             }
   
-            if (index < 1) {
+            if (index < 1) { 
               this.vDomTopPad = 0;
             }
   
@@ -4802,7 +4801,7 @@
             _row3.clearCellHeight();
           }
   
-          this._quickNormalizeRowHeight(addedRows);
+         // this._quickNormalizeRowHeight(addedRows);
   
           if (paddingAdjust) {
             this.vDomBottomPad -= paddingAdjust;
@@ -5003,8 +5002,49 @@
   
           this.element.appendChild(this.tableElement);
           this.firstRender = true; //scroll header along with table body
-  
-          this.element.addEventListener("scroll", function () {
+          this.table.LAST_SCROLLED_TIMESTAMP=0;
+          this.table.LAST_KEYBOARD_TIMESTAMP=0;
+          this.table.SCROLL_DELAY=40; 
+          this.table.KEYBOARD_DELAY=120;   /// Must be greater than 100
+          this.element.addEventListener("scroll", this.table.SCROLL_EVENT= function (e) {
+             var _tab= _this2.table;
+               // e= e || new Event("scroll");
+              if(!e.which && _tab.KEYBOARD_SCROLL){  /// Mouse event and key down
+                // console.log("ret")
+                   return; 
+                   
+                   }
+                //  console.log(e);
+               if(!e.which){   // Mouse Event
+                  if((e.timeStamp-_tab.LAST_SCROLLED_TIMESTAMP)>_tab.SCROLL_DELAY)
+                      _tab.LAST_SCROLLED_TIMESTAMP=e.timeStamp;
+                   else
+                     return;
+                }
+                else{   // Keyboard event
+                    if((e.timeStamp - _tab.LAST_KEYBOARD_TIMESTAMP) > _tab.KEYBOARD_DELAY){
+                      _tab.LAST_KEYBOARD_TIMESTAMP=e.timeStamp;
+                      _tab.LAST_SCROLLED_TIMESTAMP=e.timeStamp;
+                    }
+                    else 
+                    return;
+                }
+                
+                  
+             /*    
+                e= e || new Event("scroll");
+               if( (e.timeStamp - _tab.LAST_KEYBOARD_TIMESTAMP)>_tab.KEYBOARD_DELAY){
+                    if(e.type!="scroll"){   // Keyboard event
+                      _tab.LAST_KEYBOARD_TIMESTAMP=e.timeStamp;
+                     }
+                    else if( (e.timeStamp-_tab.LAST_SCROLLED_TIMESTAMP)<_tab.SCROLL_DELAY)
+                           return; 
+                        _tab.LAST_SCROLLED_TIMESTAMP=e.timeStamp;
+                  }
+                    else
+                    return;    
+           */
+          _tab.blockRedraw();
             var left = _this2.element.scrollLeft,
                 leftDir = _this2.scrollLeft > left,
                 top = _this2.element.scrollTop,
@@ -5029,11 +5069,8 @@
               _this2.dispatchExternal("scrollVertical", top, topDir);
             }
               
-              if(_this2.table.FIRE_SCROLL) {
-                _this2.table.makeSelectedVisible2(); 
-               _this2.table.FIRE_SCROLL=false;  
-            }
              
+            _this2.table.restoreRedraw();
             
           });
         } ////////////////// Row Manipulation //////////////////

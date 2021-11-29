@@ -84,6 +84,7 @@
 				headerSort: false,
 			},
 			renderVertical:"virtual",
+			//renderVerticalBuffer:300,
 			//dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
 			dataTreeChildIndent: 75, //indent child rows by 15 px
 			//  rowClick:function(e,row){ row.treeToggle();}, 
@@ -112,7 +113,7 @@
 							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
 						else
 							return "";
-					},
+					},  
 				},
 				{
 					title: "Type",
@@ -209,6 +210,7 @@
 					var data = response.data;
 					data.forEach((r) => {
 						r.searchDate = moment(r.date, "YYYY-MM-DD").format("DD-MMM-YYYY");
+					   // r.date=r.searchDate;
 					});
 					Transactions.table.setData(response.data)
 						.then(function(e) {
