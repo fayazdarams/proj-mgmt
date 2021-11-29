@@ -194,7 +194,7 @@
                 this.focus();
             return;
         }
-        this.sendJSON("../functions.php?action=getFootFallDailylist&from=" + from + "&to=" + to, {})
+        this.sendJSON("../functions.php?action=getfootfalldailylist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
                     var data = FootFallDaily.table.getData();

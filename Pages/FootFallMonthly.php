@@ -194,7 +194,7 @@
                 this.focus();
             return;
         }
-        this.sendJSON("../functions.php?action=getFootFallMonthlylist&from=" + from + "&to=" + to, {})
+        this.sendJSON("../functions.php?action=getfootfallmonthlylist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
                     var data = FootFallMonthly.table.getData();
