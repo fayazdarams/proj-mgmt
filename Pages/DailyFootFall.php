@@ -1,22 +1,22 @@
-<div id="FootFall" class="py-1" style="height:100%;">
+<div id="DailyFootFall" class="py-1" style="height:100%;">
     <div class="container shadow card px-4 pb-2 pt-1 form-border">
         <div class="row mb-0" style="">
-            <div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>FootFall</b> </div>
+            <div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>DailyFootFall</b> </div>
         </div>
         <div id="tabulator-controls" class="table-controls  hidden-xs">
             <div class="input-group btn-group-sm input-group-sm mb-0">
                 <div class="input-group-prepend ml-0">
                     <span class="input-group-text">From</span>
                 </div>
-                <input data-focus="" data-first-focus="" class="form-control " style="" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('monday this week')); ?>>
+                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('monday this week')); ?>>
 
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">To</span>
                 </div>
-                <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
+                <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
             </div>
         </div>
-        <div id="allFootFallContainer" data-focus="" tab-index="0" class="" style="">
+        <div id="allDailyFootFallContainer" data-focus="" tab-index="0" class="" style="">
         </div>
 
     </div>
@@ -24,23 +24,23 @@
 
 
 <script>
-    var FootFall = new DataForm("FootFall");
+    var DailyFootFall = new DataForm("DailyFootFall");
 
-    FootFall.onSaveInstanceState = function() {
+    DailyFootFall.onSaveInstanceState = function() {
         this.table.saveScroll();
     }
 
-    FootFall.onRestoreInstanceState = function() {
+    DailyFootFall.onRestoreInstanceState = function() {
         this.refresh(function() {
-            FootFall.table.restoreScroll();
-            FootFall.table.focus();
+            DailyFootFall.table.restoreScroll();
+            DailyFootFall.table.focus();
         });
         // this.table.setVerticalScroll(Number(this.vs));
     }
 
 
-    FootFall.init = function() {
-        this.tabRef = SideBar.FootFall;
+    DailyFootFall.init = function() {
+        this.tabRef = SideBar.DailyFootFall;
 
         var rows = [{
                 timeInterval: "00:00-06:00"
@@ -76,7 +76,7 @@
         ]
 
 
-        FootFall.table = new Tabulator("#allFootFallContainer", {
+        DailyFootFall.table = new Tabulator("#allDailyFootFallContainer", {
             layout: "fitColumns", //fit columns to width of table
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
@@ -97,6 +97,7 @@
                     title: "Time Interval",
                     field: "timeInterval",
                     width: 120,
+                    
                 },
                 {
                     title: "Mon",
@@ -163,28 +164,28 @@
 
 
         this.fromDate._onselect = function() {
-            inputDate = new Date(FootFall.fromDate.value);
+            inputDate = new Date(DailyFootFall.fromDate.value);
             if (inputDate.getDay() != 0)
                 var firstday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 1));
             else
                 var firstday = new Date(inputDate.setDate(inputDate.getDate() - 6));
             var lastday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 7));
-            FootFall.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
-            FootFall.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
-            FootFall.notifyDataChanged();
-            FootFall.refresh(function() {})
+            DailyFootFall.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
+            DailyFootFall.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
+            DailyFootFall.notifyDataChanged();
+            DailyFootFall.refresh(function() {})
         };
 
         this.toDate._onselect = function() {
-            FootFall.notifyDataChanged();
-            FootFall.refresh(function() {})
+            DailyFootFall.notifyDataChanged();
+            DailyFootFall.refresh(function() {})
         };
     };
 
 
-    FootFall.refresh = function(callback) {
-        var from = FootFall.fromDate.value;
-        var to = FootFall.toDate.value;
+    DailyFootFall.refresh = function(callback) {
+        var from = DailyFootFall.fromDate.value;
+        var to = DailyFootFall.toDate.value;
         if (!this.hasDataChanged()) {
             this.table.redraw(true);
             if (callback)
@@ -193,10 +194,10 @@
                 this.focus();
             return;
         }
-        this.sendJSON("../functions.php?action=getfootfalllist&from=" + from + "&to=" + to, {})
+        this.sendJSON("../functions.php?action=getdailyfootfalllist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
-                    var data = FootFall.table.getData();
+                    var data = DailyFootFall.table.getData();
                     data.forEach((r) => {
                         r.mon = r.tue = r.wed = r.thu = r.fri = r.sat = r.sun = "";
                     });
@@ -244,13 +245,13 @@
                             Number(data[i].sun);
                     }
 
-                    FootFall.table.setData(data)
+                    DailyFootFall.table.setData(data)
                         .then(function(e) {
                             if (callback)
                                 callback();
                             else
-                                FootFall.focus();
-                            FootFall.notifyDataChanged(false);
+                                DailyFootFall.focus();
+                            DailyFootFall.notifyDataChanged(false);
                         }).catch(function(e) {
                             console.log(e);
                         });
