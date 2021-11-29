@@ -111,7 +111,7 @@
 			//  addRowPos:"top",          //when adding a new row, add it to the top of the table
 			// history:true,             //allow undo and redo actions on the table
 			// pagination:"local",       //paginate the data
-			paginationSize: 10, //allow 7 rows per page of data
+			//paginationSize: 10, //allow 7 rows per page of data
 			height: 490,
 			//headerSort: false,
 			columnDefaults:{
@@ -120,7 +120,7 @@
 			dataTree: true,
 			dataTreeStartExpanded: true,
 			placeholder: "No Data!..",
-			maxHeight: "100%",
+			//maxHeight: "100%",
 			selectable: 1,
 
 			columns: [ //Define Table Columns
@@ -136,13 +136,13 @@
 					title: "Date",
 					field: "date",
 					headerSort: true,
-					sorter: "string",
+					sorter: "string",   // remove the formatter to achieve smooth rendering
 					formatter: function(cell, formatterParams, onRendered) {
 						if (cell.getValue())
 							return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
 						else
 							return "";
-					},
+					},  
 				},
 				{
 					title: "Account",
@@ -234,6 +234,7 @@
 							p.itemName = "";
 							p.quantity = "";
 							p.overridenPrice = "";
+						//	p.date=p.searchDate;    /// Nad added
 							groups.push(p);
 						}
 						data.searchAccountName = data.accountName; 
