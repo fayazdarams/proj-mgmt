@@ -731,7 +731,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				marginTop: 0,
 				opacity: 1
 			}, 800);
-<<<<<<< HEAD
 
 			window.addEventListener("afterprint", function() {
 				if(!activePrintPage)
@@ -758,21 +757,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				idleTime = 0;
 			});
 		}
-=======
-			if (false) { // GREETINGS OPTION
-				var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
-				$(this).mousemove(function(e) {
-					if (idleTime > 0)
-						showMainScreen();
-					idleTime = 0;
-				});
-				$(this).keydown(function(e) {
-					if (idleTime > 0)
-						showMainScreen();
-					idleTime = 0;
-				});
-			}
->>>>>>> 5228b25d344e38521ff2e121d5ebb5044e1b5904
 
 		});
 
