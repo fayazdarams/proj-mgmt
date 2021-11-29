@@ -141,10 +141,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		  top:0px; 
 		  z-index:100;
 		   margin:auto;
-		   display:none;
-	  }
+		   display:none; 
+	   }
 		@media print {
-			body * {}
+			body > *:not(.printDialog){
+					display:none;
+			}
+			.printDialog {
+				display:block;
+			}
+			/*
+			.global-message-box {
+				display:none;
+			}
 			.printDialog {
 				display:block;
 			}
@@ -161,7 +170,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 			#section-to-print,
 			#section-to-print * {}
-
+			
 			#section-to-print {
 				position: absolute;
 				left: 0;
@@ -169,9 +178,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			}
 
 			.tabulator-edit-select-list {
-				/* hide tabulator item list */
 				display: none;
 			}
+			*/
 		}
 		
 
@@ -937,9 +946,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 						table.deselectRow();
 						row.select();
 						//  row.scrollTo();
-
 						//	table.restoreRedraw();
-
 					}
 
 				} else
@@ -967,8 +974,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			table.prevTimeStamp = 0;
 
 			var keyDownListener = function(e) {
-				//
-
 				//e.stopPropagation();
 				//e.stopImmediatePropagation();
 

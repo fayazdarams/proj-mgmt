@@ -6353,6 +6353,7 @@
   
                   case "cell":
                     if (listener.components.includes("cell")) {
+                      if(targets["row"].findCell)  // Nad Added
                       component = targets["row"].findCell(target);
                     }
   
@@ -19046,6 +19047,9 @@
       }, {
         key: "dispatchEvent",
         value: function dispatchEvent(action, e, component) {
+         // console.log(component);
+          if(!component.getComponent)   // nad added
+              return;
           var componentObj = component.getComponent(),
               callback;
   

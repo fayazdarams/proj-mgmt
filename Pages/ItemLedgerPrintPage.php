@@ -2,7 +2,7 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="ItemLedgerPrintPage" style="" class="printDialog container bootdey bg-white">
+<div id="ItemLedgerPrintPage" style="" class="printDialog bg-white">
 
 	<style type="text/css">
 	.ItemLedgerPrintPage {
@@ -36,7 +36,7 @@ if (!isset($include_all))
 	}
 	</style>
 
-	<table style="box-sizing:border-box; border:1px dashed #c8c8c8;" width="100%" border="0" cellspacing="0"
+	<table style="box-sizing:border-box; border:1px dashed #585858;" width="100%" border="0" cellspacing="0"
 		cellpadding="0">
 		<tr>
 			<td height="" style="text-align:center;">

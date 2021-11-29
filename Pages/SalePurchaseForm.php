@@ -695,6 +695,8 @@
    			 },
 			rowContextMenu: function(row, e) {
 				var menu = [];
+				 if(!row._row.getData)  
+				     return;
 				var rowData = row.getData();
 				if (!rowData.serialNumber) {
 					if (rowData.filled) {
