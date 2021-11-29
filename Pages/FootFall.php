@@ -13,7 +13,7 @@
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">To</span>
                 </div>
-                <input disabled data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
+                <input data-focus="" class="form-control" style="" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
             </div>
         </div>
         <div id="allFootFallContainer" data-focus="" tab-index="0" class="" style="">
@@ -43,6 +43,9 @@
         this.tabRef = SideBar.FootFall;
 
         var rows = [{
+                timeInterval: "00:00-06:00"
+            },
+            {
                 timeInterval: "06:00-08:00"
             },
             {
@@ -69,36 +72,7 @@
             {
                 timeInterval: "22:00-24:00"
             }
-        ]
 
-
-        var rows = [{
-                timeInterval: "06:00-08:00"
-            },
-            {
-                timeInterval: "08:00-10:00"
-            },
-            {
-                timeInterval: "10:00-12:00"
-            },
-            {
-                timeInterval: "12:00-14:00"
-            },
-            {
-                timeInterval: "14:00-16:00"
-            },
-            {
-                timeInterval: "16:00-18:00"
-            },
-            {
-                timeInterval: "18:00-20:00"
-            },
-            {
-                timeInterval: "20:00-22:00"
-            },
-            {
-                timeInterval: "22:00-24:00"
-            }
         ]
 
 
@@ -107,7 +81,7 @@
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
             paginationSize: 14, //allow 7 rows per page of data
-            height: 340,
+            height: 370,
             dataTree: true,
             dataTreeStartExpanded: true,
             selectable: 1,
@@ -171,10 +145,20 @@
                 {
                     title: "Total",
                     field: "total",
-                    bottomCalc: "sum"
+                    bottomCalc: "sum",
+                    formatter: function(cell, formatterParams, onRendered) {
+                        if (cell.getValue())
+                            return cell.getValue();
+                        else
+                            return "";
+                    },
+
                 }
             ]
 
+        });
+
+        this.table.setRowSelectListener(function(row) {
         });
 
 
@@ -213,23 +197,53 @@
             .then(function(response) {
                 if (response.status) {
                     var data = FootFall.table.getData();
+                    data.forEach((r) => {
+                        r.mon = r.tue = r.wed = r.thu = r.fri = r.sat = r.sun = "";
+                    });
+                    var _i;
+                    var _r;
+                    var rest = [0, 0, 0, 0, 0, 0, 0];
+
                     response.data.forEach(function(row) {
-                        if (row.Day == 0)
-                            data[row.Hour - 3].mon = row.numberOfcustomers;
-                        if (row.Day == 1)
-                            data[row.Hour - 3].tue = row.numberOfcustomers;
-                        if (row.Day == 2)
-                            data[row.Hour - 3].wed = row.numberOfcustomers;
-                        if (row.Day == 3)
-                            data[row.Hour - 3].thu = row.numberOfcustomers;
-                        if (row.Day == 4)
-                            data[row.Hour - 3].fri = row.numberOfcustomers;
-                        if (row.Day == 5)
-                            data[row.Hour - 3].sat = row.numberOfcustomers;
-                        if (row.Day == 6)
-                            data[row.Hour - 3].sun = row.numberOfcustomers;
+                        _i = row.Hour - 2;
+                        if (_i >= 0) {
+                            _r = data[_i];
+                            if (row.Day == 0)
+                                _r.mon = row.numberOfcustomers;
+                            if (row.Day == 1)
+                                _r.tue = row.numberOfcustomers;
+                            if (row.Day == 2)
+                                _r.wed = row.numberOfcustomers;
+                            if (row.Day == 3)
+                                _r.thu = row.numberOfcustomers;
+                            if (row.Day == 4)
+                                _r.fri = row.numberOfcustomers;
+                            if (row.Day == 5)
+                                _r.sat = row.numberOfcustomers;
+                            if (row.Day == 6)
+                                _r.sun = row.numberOfcustomers;
+                        } else {
+                            rest[row.Day] = Number(rest[row.Day]) + Number(row.numberOfcustomers);
+                        }
 
                     });
+                    rest[0] ? data[0].mon = rest[0] : "";
+                    rest[1] ? data[0].tue = rest[1] : "";
+                    rest[2] ? data[0].wed = rest[2] : "";
+                    rest[3] ? data[0].thu = rest[3] : "";
+                    rest[4] ? data[0].fri = rest[4] : "";
+                    rest[5] ? data[0].sat = rest[5] : "";
+                    rest[6] ? data[0].sun = rest[6] : "";
+                    for (i = 0; i < 10; i++) {
+                        data[i].total = Number(data[i].mon) +
+                            Number(data[i].tue) +
+                            Number(data[i].wed) +
+                            Number(data[i].thu) +
+                            Number(data[i].fri) +
+                            Number(data[i].sat) +
+                            Number(data[i].sun);
+                    }
+
                     FootFall.table.setData(data)
                         .then(function(e) {
                             if (callback)
