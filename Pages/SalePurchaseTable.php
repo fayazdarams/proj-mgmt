@@ -69,6 +69,7 @@
 			%FormName%.table.focus();
 			%FormName%.table.restoreScroll();
 			
+			
 		});
 
 	}

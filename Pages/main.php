@@ -769,9 +769,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		Tabulator.prototype.saveScroll = function() {
 			this._vs = this.getVerticalScroll();
 			this._rowPosition = 0;
-			if (this.getSelectedRows().length > 0) {
-				var row = this.getSelectedRows()[0];
-				this._rowPosition = row.getPosition();
+			var selectedRows=this.getSelectedRows();
+			if (selectedRows.length > 0) {
+				var row = selectedRows[0];
+				this._rowPosition=this.getRows("display").indexOf(row);
+				//this._rowPosition = row.getPosition();
 				if (this._rowPosition < 0 && (row = row.getTreeParent()))
 					this._rowPosition = row.getPosition();
 				// console.log(row.getPosition(true));
@@ -782,13 +784,14 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		};
 		Tabulator.prototype.restoreScroll = function() {
 		
-			var rows= this.getRows(); 
+			var rows= this.getRows("display"); 
 			if (rows.length > this._rowPosition) {
 				this.deselectRow();
 				var row = rows[this._rowPosition];
 				row.select();
 				//row.scrollTo();    // Nad removed in 5.0, makeSelectedVisible does include it
 			var _this=this;
+			//_this.makeSelectedVisible(new Event("scroll")); 
 				setTimeout(() => {
 				_this.makeSelectedVisible(new Event("scroll")); 
 			 }, 10);
@@ -864,14 +867,17 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		//		if((e.timeStamp-this.prevTimeStamp)>100){
 		//		this.restoreRedraw();
 		  // e= e || new Event("scroll");	
-				this.SCROLL_EVENT(e);  // keyboard event
+			//	this.SCROLL_EVENT(e);  // keyboard event
 			  //  this.prevTimeStamp=e.timeStamp;
 		//		this.blockRedraw();
 		//		}
 
 			}
-				else
+		else{  
 			this.scrollToRow(selectedRow, "center", false);
+		 }
+
+		 this.SCROLL_EVENT(e);  // keyboard event
 			
 			 
 			
@@ -2088,6 +2094,8 @@ return;
 			c.appendChild(page.getRoot());
 			page.show();
 			document.body.appendChild(c);
+			activePrintPage=page;
+			/*
 			window.onafterprint = function() {
 				page.hide();
 				hiddenContainer.appendChild(page.getRoot());
@@ -2096,8 +2104,22 @@ return;
 					c.parentNode.removeChild(c);
 				}
 			}
+			*/
 			window.print();
 		}
+var activePrintPage=null;		
+window.addEventListener("afterprint", function() {
+	   if(!activePrintPage)
+	       return
+		   activePrintPage.hide();
+		   var root= activePrintPage.getRoot();
+		   var temp=root.parentNode;
+			hiddenContainer.appendChild(root);
+				if (temp) {
+					temp.parentNode.removeChild(temp);
+				}
+});
+
 
 		function logout() {
 			SettingsForm.sendJSON("../functions.php?action=logout", {

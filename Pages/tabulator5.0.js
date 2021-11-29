@@ -5005,7 +5005,7 @@
           this.table.LAST_SCROLLED_TIMESTAMP=0;
           this.table.LAST_KEYBOARD_TIMESTAMP=0;
           this.table.SCROLL_DELAY=40; 
-          this.table.KEYBOARD_DELAY=120;   /// Must be greater than 100
+          this.table.KEYBOARD_DELAY=110;   /// Must be greater than 100
           this.element.addEventListener("scroll", this.table.SCROLL_EVENT= function (e) {
              var _tab= _this2.table;
                // e= e || new Event("scroll");
