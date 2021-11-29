@@ -135,9 +135,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 	<style type="text/css">
+	  .printDialog {
+		width:100%;
+		 position:absolute;
+		  top:0px; 
+		  z-index:100;
+		   margin:auto;
+		   display:none;
+	  }
 		@media print {
 			body * {}
-
+			.printDialog {
+				display:block;
+			}
 			#mainWrapper,
 			#hiddenContainer {
 				display: none;
@@ -163,6 +173,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				display: none;
 			}
 		}
+		
 
 		::-webkit-scrollbar {
 			width: 16px;
@@ -720,6 +731,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				marginTop: 0,
 				opacity: 1
 			}, 800);
+
+			window.addEventListener("afterprint", function() {
+				if(!activePrintPage)
+					return
+					activePrintPage.hide();
+					var root= activePrintPage.getRoot();
+					var temp=root.parentNode;
+						hiddenContainer.appendChild(root);
+							if (temp) {
+								temp.parentNode.removeChild(temp);
+							}
+			});
+
          if(false)    {   // GREETINGS OPTION
 			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
 			$(this).mousemove(function(e) {
@@ -2088,13 +2112,13 @@ return;
 */
 
 			// page.populate(data); 
-			var c = document.createElement("DIV");
-			c.setAttribute("id", "printDialog");
-			c.setAttribute("style", " width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-			c.appendChild(page.getRoot());
-			page.show();
-			document.body.appendChild(c);
-			activePrintPage=page;
+			//var c = document.createElement("DIV");
+		//	c.setAttribute("id", "printDialog");
+		//	c.setAttribute("style", " width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+		//	c.appendChild(page.getRoot());
+			//page.show();
+			document.body.appendChild(page.getRoot());
+			activePrintPage=null;
 			/*
 			window.onafterprint = function() {
 				page.hide();
@@ -2108,17 +2132,6 @@ return;
 			window.print();
 		}
 var activePrintPage=null;		
-window.addEventListener("afterprint", function() {
-	   if(!activePrintPage)
-	       return
-		   activePrintPage.hide();
-		   var root= activePrintPage.getRoot();
-		   var temp=root.parentNode;
-			hiddenContainer.appendChild(root);
-				if (temp) {
-					temp.parentNode.removeChild(temp);
-				}
-});
 
 
 		function logout() {
