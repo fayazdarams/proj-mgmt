@@ -731,7 +731,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				marginTop: 0,
 				opacity: 1
 			}, 800);
-
+			/*
 			window.addEventListener("afterprint", function() {
 				if(!activePrintPage)
 					return
@@ -743,6 +743,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 								temp.parentNode.removeChild(temp);
 							}
 			});
+			*/
 
          if(false)    {   // GREETINGS OPTION
 			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
