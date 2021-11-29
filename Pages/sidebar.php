@@ -35,50 +35,64 @@ if (!isset($include_all))
 		</li>
 
 		</li>
-		<li style="display:none;" data-id="payment"> 
+		<li style="display:none;" data-id="payment">
 			<div class="item"><i class="icon fas fa-rupee-sign fa-fw"></i> Payment</div>
 		</li>
 		<li style="display:none;" data-id="receipt">
 			<div class="item"><i class="icon fas fa-file-alt fa-fw"></i> Receipt</div>
 		</li>
 		<li data-id="reports">
-			<div class="item"><i class="icon fas fa-file fa-fw"></i> Reports <i class="arrow fa fa-chevron-right" ></i></div>
+			<div class="item"><i class="icon fas fa-file fa-fw"></i> Reports <i class="arrow fa fa-chevron-right"></i></div>
 			<ul class="content">
-				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Account Ledger</div></li>
-				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Ledger</div></li>
-				<li style="display:none;" data-id="transactions"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Transactions</div></li>
-				<li style="display:none;" data-id="DailyFootFall"><div class="item"><i class="icon fas fa-circle fa-fw"></i> DailyFootFall</div></li>
-			</ul>	
-		</li>		
-<!--
-		<li>
-			<div data-id="reports" href="#homeSubmenuReports" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-file" aria-hidden="true"></i> Reports </div>
-			<ul class="collapse list-unstyled" id="homeSubmenuReports">
-				<li style="display:none;" data-id="accountLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Account Ledger</div></li>
-				<li style="display:none;" data-id="itemLedger"><div class="item"><i class="fas fa-circle fa-fw"></i> Item Ledger</div></li>
-				<li style="display:none;" data-id="transactions"><div class="item"><i class="fas fa-circle fa-fw"></i> Transactions</div></li>
+				<li style="display:none;" data-id="accountLedger">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Account Ledger</div>
+				</li>
+				<li style="display:none;" data-id="itemLedger">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Ledger</div>
+				</li>
+				<li style="display:none;" data-id="transactions">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Transactions</div>
+				</li>
+
+				<li style="display:none;" data-id="FootFall">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> FootFall <i class="arrow fa fa-chevron-right"></i></div>
+					<ul class="content">
+						<li data-id="FootFallDaily">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Daily</div>
+						</li>
+						<li data-id="FootFallMonthly">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Monthly</div>
+						</li>
+					</ul>
+				</li>
 			</ul>
 		</li>
--->
 
-<li>
-				<div data-id="promotions" class="item"><i class="icon fa fa-receipt fa-fw"></i> Promos <i class="arrow fa fa-chevron-right" ></i></div>
-			     <ul class="content">
-					<li style="display:none;" data-id="promotionItem"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Promo</div></li>
-					<li style="display:none;" data-id="groupPromotion">
-						<div class="item"><i class="icon fas fa-circle fa-fw"></i> Group Promo <i class="arrow fa fa-chevron-right" ></i></div>
-						<ul class="content">
-						   <li data-id="promotionGroupItems"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Group</div></li>
-							<li data-id="promotionGroup"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Promo</div></li>
-						</ul>
-						
-				    </li>
-					<li style="display:none;" data-id="promotionReceipt"><div class="item"><i class="icon fas fa-circle fa-fw"></i> Receipt Promo</div></li>
-				</ul>
+		<li>
+			<div data-id="promotions" class="item"><i class="icon fa fa-receipt fa-fw"></i> Promos <i class="arrow fa fa-chevron-right"></i></div>
+			<ul class="content">
+				<li style="display:none;" data-id="promotionItem">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Promo</div>
+				</li>
+				<li style="display:none;" data-id="groupPromotion">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Group Promo <i class="arrow fa fa-chevron-right"></i></div>
+					<ul class="content">
+						<li data-id="promotionGroupItems">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Group</div>
+						</li>
+						<li data-id="promotionGroup">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Promo</div>
+						</li>
+					</ul>
+				</li>
+				<li style="display:none;" data-id="promotionReceipt">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Receipt Promo</div>
+				</li>
+			</ul>
 
-			
-                </li> 
-              <!--  <li>
+
+		</li>
+		<!--  <li>
 				<div data-id="promotions" href="#homeSubmenuPromotions" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-receipt fa-fw"></i> Promos</div>
 			     <ul class="collapse list-unstyled" id="homeSubmenuPromotions">
 					<li data-id="promotionItem"><div onclick="showPromotionItemTable()"><i class="fas fa-circle fa-fw"></i> Item Prom</div></li>
@@ -96,7 +110,7 @@ if (!isset($include_all))
 			
                 </li> 
 -->
-        
+
 		<li data-id="settings">
 			<div class="item" style=" text-shadow:0px 0px 1px blue;"><i class="fas fa-cog fa-fw"></i> Settings</div>
 
@@ -105,13 +119,14 @@ if (!isset($include_all))
 
 	</ul>
 	<div onclick="logout()" class="btn btn-info m-2" style="display:block; width:80%;">
-		<span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out</div>
+		<span class="glyphicon glyphicon-log-out"><i class="fas fa-sign-out-alt"></i></span> Log out
+	</div>
 
 	<script>
 		var SideBar = new DataForm("sidebar");
-	
+
 		SideBar.init = function() {
-				
+
 			this.dashBoard.onmousedown = function(e) {
 				if (this._isEnabled())
 					showDashboard();
@@ -122,7 +137,7 @@ if (!isset($include_all))
 			}
 			this.items.onmousedown = function(e) {
 				if (this._isEnabled())
-				showItemsTable();
+					showItemsTable();
 			}
 			this.sales.onmousedown = function(e) {
 				if (this._isEnabled())
@@ -153,33 +168,38 @@ if (!isset($include_all))
 					showTransactions();
 			}
 
-			this.DailyFootFall.onmousedown = function(e) {
+			this.FootFallDaily.onmousedown = function(e) {
 				if (this._isEnabled())
-					showDailyFootFall();
+					showFootFallDaily();
+			}
+
+			this.FootFallMonthly.onmousedown = function(e) {
+				if (this._isEnabled())
+					showFootFallMonthly();
 			}
 
 			///Promos
-			this.promotionItem.onmousedown=function(){
-					if(this._isEnabled())
+			this.promotionItem.onmousedown = function() {
+				if (this._isEnabled())
 					showPromotionItemTable();
 			}
-			this.promotionGroupItems.onmousedown=function(){
-					if(this._isEnabled())
+			this.promotionGroupItems.onmousedown = function() {
+				if (this._isEnabled())
 					showPromotionGroupItemsTable();
 			}
-			this.promotionGroup.onmousedown=function(){
-					if(this._isEnabled())
+			this.promotionGroup.onmousedown = function() {
+				if (this._isEnabled())
 					showPromotionGroupTable();
 			}
-			this.promotionReceipt.onmousedown=function(){
-					if(this._isEnabled())
+			this.promotionReceipt.onmousedown = function() {
+				if (this._isEnabled())
 					showPromotionReceiptTable();
 			}
 
 			//Settings 
-			this.settings.onmousedown=function(){
-				if(this._isEnabled())
-				showSettings();
+			this.settings.onmousedown = function() {
+				if (this._isEnabled())
+					showSettings();
 			}
 			AccountsTable ? this.account._show() : this.account._hide();
 			ItemsTable ? this.items._show() : this.items._hide();
@@ -190,16 +210,16 @@ if (!isset($include_all))
 			AccountLedger ? this.accountLedger._show() : this.accountLedger._hide();
 			ItemLedger ? this.itemLedger._show() : this.itemLedger._hide();
 			Transactions ? this.transactions._show() : this.transactions._hide();
-			DailyFootFall ? this.DailyFootFall._show() : this.DailyFootFall._hide();
+			FootFallDaily ? this.FootFall._show() : this.FootFall._hide();
 			PromotionItemTable ? this.promotionItem._show() : this.promotionItem._hide();
 			PromotionGroupItemsTable ? this.groupPromotion._show() : this.groupPromotion._hide();
 			PromotionReceiptTable ? this.promotionReceipt._show() : this.promotionReceipt._hide();
-			if (AccountLedger || ItemLedger || Transactions || DailyFootFall)
+			if (AccountLedger || ItemLedger || Transactions || FootFallDaily)
 				this.reports._show();
 			else
 				this.reports._hide();
-			
-			if (PromotionItemTable || PromotionGroupItemsTable || PromotionReceiptTable )
+
+			if (PromotionItemTable || PromotionGroupItemsTable || PromotionReceiptTable)
 				this.promotions._show();
 			else
 				this.promotions._hide();
@@ -222,21 +242,21 @@ if (!isset($include_all))
 			});
 		}
 		SideBar.NavigateRight = function() {
-		   var root=this.getRoot();
-				 root.classList.remove("left"); 
-			     root.classList.add("right");
-			$("#sidebar ul li .item .fa-chevron-right").each((i,e)=>{
-				e.classList.replace("fa-chevron-right","fa-chevron-left");
+			var root = this.getRoot();
+			root.classList.remove("left");
+			root.classList.add("right");
+			$("#sidebar ul li .item .fa-chevron-right").each((i, e) => {
+				e.classList.replace("fa-chevron-right", "fa-chevron-left");
 			})
 			mainWrapper.appendChild(SideBar.getRoot());
 		}
 		SideBar.NavigateLeft = function() {
-			var root=this.getRoot();
-				 root.classList.remove("right"); 
-			     root.classList.add("left");
-			 $("#sidebar ul li .item .fa-chevron-left").each((i,e)=>{
-				e.classList.replace("fa-chevron-left","fa-chevron-right");
-			})	 
+			var root = this.getRoot();
+			root.classList.remove("right");
+			root.classList.add("left");
+			$("#sidebar ul li .item .fa-chevron-left").each((i, e) => {
+				e.classList.replace("fa-chevron-left", "fa-chevron-right");
+			})
 			mainWrapper.appendChild(mainContainer);
 		}
 	</script>
