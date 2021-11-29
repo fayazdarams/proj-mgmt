@@ -1145,7 +1145,7 @@ function printElapsedTime(msg){
 			AccountLedger = null,
 			ItemLedger = null,
 			Transactions = null,
-			FootFall = null,
+			DailyFootFall = null,
 			PromotionItem = null,
 			PromotionItemTable = null,
 			PromotionGroupItems = null,
@@ -1307,7 +1307,7 @@ function printElapsedTime(msg){
 			include "Transactions.php";
 
 		if ($role & (1 << 15))
-			include "FootFall.php";
+			include "DailyFootFall.php";
 
 		if ($role & (1 << 16))
 			include "PromotionItemTable.php";
@@ -1701,8 +1701,8 @@ function printElapsedTime(msg){
 		if (Transactions)
 			Transactions.init();
 
-		if (FootFall)
-			FootFall.init();
+		if (DailyFootFall)
+			DailyFootFall.init();
 
 		if (PromotionItem)
 			PromotionItem.init();
@@ -1924,14 +1924,14 @@ function printElapsedTime(msg){
 			SideBar.selectTab(Transactions.tabRef);
 		}
 
-		function showFootFall() {
-			if (!FootFall)
+		function showDailyFootFall() {
+			if (!DailyFootFall)
 				return;
 			eventStack.saveState();
 			clearMainContainer();
-			mainContainer.appendChild(FootFall.getRoot());
-			FootFall.refresh();
-			SideBar.selectTab(FootFall.tabRef);
+			mainContainer.appendChild(DailyFootFall.getRoot());
+			DailyFootFall.refresh();
+			SideBar.selectTab(DailyFootFall.tabRef);
 		}
 
 

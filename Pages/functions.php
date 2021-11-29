@@ -779,7 +779,7 @@ if (isset($_REQUEST["action"])) {
 
 
 
-		case "getfootfalllist":
+		case "getdailyfootfalllist":
 			$fromDate = $_REQUEST["from"];
 			$toDate = $_REQUEST["to"];
 			$getFootFallList = "select WEEKDAY(dateTimestamp) AS Day,
