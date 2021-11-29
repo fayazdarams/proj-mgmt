@@ -2,7 +2,7 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="AccountLedgerPrintPage" style="text-size:1.2em;" class="container bootdey bg-white">
+<div id="AccountLedgerPrintPage" style="text-size:1.2em;" class="printDialog container bootdey bg-white">
 
 	<style type="text/css">
 		.AccountLedgerPrintPage {

@@ -1687,6 +1687,7 @@
 					_this.transferAccount.selectedAutocompleteData = null;
 					_this.account.selectedAutocompleteData = party;
 					_this.account.value = party.name;
+					%FormName%.notifyTables();
 				} else
 				DataForm.showError(res.message);
 			}).catch(function(e) {
