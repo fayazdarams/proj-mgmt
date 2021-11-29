@@ -2115,8 +2115,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 		function printPage(page) {
-
-
+          hiddenContainer.appendChild(AccountLedgerPrintPage.getRoot());
+		  hiddenContainer.appendChild(ItemLedgerPrintPage.getRoot());
+		  hiddenContainer.appendChild(PaymentReceiptPrintPage.getRoot());
+		  hiddenContainer.appendChild(SalePurchasePrintPage.getRoot());	
 			// var prtContent = document.getElementById("printshot");
 			/*
           var WinPrint = window.open('', '', 'letf=10,top=10,width=900,height=500');
