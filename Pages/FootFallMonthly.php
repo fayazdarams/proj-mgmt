@@ -8,12 +8,12 @@
                 <div class="input-group-prepend ml-0">
                     <span class="input-group-text">From</span>
                 </div>
-                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('monday this week')); ?>>
+                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('first day of January')); ?>>
 
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">To</span>
                 </div>
-                <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
+                <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('last day of December')); ?>>
             </div>
         </div>
         <div id="allFootFallMonthlyContainer" data-focus="" tab-index="0" class="" style="">
@@ -96,53 +96,85 @@
                 {
                     title: "Time Interval",
                     field: "timeInterval",
-                    width: 120,
-                    
+                    width: 100,
+
                 },
                 {
-                    title: "Mon",
-                    field: "mon",
-                    width: 90,
+                    title: "Jan",
+                    field: "jan",
+                    width: 75,
                     bottomCalc: "sum"
                 },
                 {
-                    title: "Tue",
-                    field: "tue",
-                    width: 90,
+                    title: "Feb",
+                    field: "feb",
+                    width: 75,
                     bottomCalc: "sum",
                 },
                 {
-                    title: "Wed",
-                    field: "wed",
-                    width: 90,
+                    title: "Mar",
+                    field: "mar",
+                    width: 75,
                     bottomCalc: "sum"
                 },
                 {
-                    title: "Thu",
-                    field: "thu",
-                    width: 90,
+                    title: "Apr",
+                    field: "apr",
+                    width: 75,
                     bottomCalc: "sum"
 
                 },
                 {
-                    title: "Fri",
-                    field: "fri",
-                    width: 90,
+                    title: "May",
+                    field: "may",
+                    width: 75,
                     bottomCalc: "sum"
                 },
                 {
-                    title: "Sat",
-                    field: "sat",
-                    width: 90,
+                    title: "Jun",
+                    field: "jun",
+                    width: 75,
                     bottomCalc: "sum"
 
                 },
                 {
-                    title: "Sun",
-                    field: "sun",
-                    width: 90,
+                    title: "Jul",
+                    field: "jul",
+                    width: 75,
                     bottomCalc: "sum"
                 },
+
+                {
+                    title: "Aug",
+                    field: "aug",
+                    width: 75,
+                    bottomCalc: "sum"
+                },
+                {
+                    title: "Sep",
+                    field: "sep",
+                    width: 75,
+                    bottomCalc: "sum"
+                },
+                {
+                    title: "Oct",
+                    field: "oct",
+                    width: 75,
+                    bottomCalc: "sum"
+                },
+                {
+                    title: "Nov",
+                    field: "nov",
+                    width: 75,
+                    bottomCalc: "sum"
+                },
+                {
+                    title: "Dec",
+                    field: "dec",
+                    width: 75,
+                    bottomCalc: "sum"
+                },
+
                 {
                     title: "Total",
                     field: "total",
@@ -159,17 +191,14 @@
 
         });
 
-        this.table.setRowSelectListener(function(row) {
-        });
+        this.table.setRowSelectListener(function(row) {});
 
 
         this.fromDate._onselect = function() {
             inputDate = new Date(FootFallMonthly.fromDate.value);
-            if (inputDate.getDay() != 0)
-                var firstday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 1));
-            else
-                var firstday = new Date(inputDate.setDate(inputDate.getDate() - 6));
-            var lastday = new Date(inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 7));
+
+            var firstday = new Date(inputDate.getFullYear(), 0, 1);
+            var lastday = new Date(inputDate.getFullYear(), 11, 31);
             FootFallMonthly.fromDate.value = moment(firstday, "YYYY-MM-DD").format("YYYY-MM-DD");
             FootFallMonthly.toDate.value = moment(lastday, "YYYY-MM-DD").format("YYYY-MM-DD");
             FootFallMonthly.notifyDataChanged();
@@ -209,40 +238,60 @@
                         _i = row.Hour - 2;
                         if (_i >= 0) {
                             _r = data[_i];
-                            if (row.Day == 0)
-                                _r.mon = row.numberOfcustomers;
-                            if (row.Day == 1)
-                                _r.tue = row.numberOfcustomers;
-                            if (row.Day == 2)
-                                _r.wed = row.numberOfcustomers;
-                            if (row.Day == 3)
-                                _r.thu = row.numberOfcustomers;
-                            if (row.Day == 4)
-                                _r.fri = row.numberOfcustomers;
-                            if (row.Day == 5)
-                                _r.sat = row.numberOfcustomers;
-                            if (row.Day == 6)
-                                _r.sun = row.numberOfcustomers;
+                            if (row.month == 1)
+                                _r.jan = row.numberOfcustomers;
+                            if (row.month == 2)
+                                _r.feb = row.numberOfcustomers;
+                            if (row.month == 3)
+                                _r.mar = row.numberOfcustomers;
+                            if (row.month == 4)
+                                _r.apr = row.numberOfcustomers;
+                            if (row.month == 5)
+                                _r.may = row.numberOfcustomers;
+                            if (row.month == 6)
+                                _r.jun = row.numberOfcustomers;
+                            if (row.month == 7)
+                                _r.jul = row.numberOfcustomers;
+                            if (row.month == 8)
+                                _r.aug = row.numberOfcustomers;
+                            if (row.month == 9)
+                                _r.sep = row.numberOfcustomers;
+                            if (row.month == 10)
+                                _r.oct = row.numberOfcustomers;
+                            if (row.month == 11)
+                                _r.nov = row.numberOfcustomers;
+                            if (row.month == 12)
+                                _r.dec = row.numberOfcustomers;
                         } else {
-                            rest[row.Day] = Number(rest[row.Day]) + Number(row.numberOfcustomers);
+                            rest[row.month - 1] = Number(rest[row.month]) + Number(row.numberOfcustomers);
                         }
 
                     });
-                    rest[0] ? data[0].mon = rest[0] : "";
-                    rest[1] ? data[0].tue = rest[1] : "";
-                    rest[2] ? data[0].wed = rest[2] : "";
-                    rest[3] ? data[0].thu = rest[3] : "";
-                    rest[4] ? data[0].fri = rest[4] : "";
-                    rest[5] ? data[0].sat = rest[5] : "";
-                    rest[6] ? data[0].sun = rest[6] : "";
+                    rest[0] ? data[0].jan = rest[0] : "";
+                    rest[1] ? data[0].feb = rest[1] : "";
+                    rest[2] ? data[0].mar = rest[2] : "";
+                    rest[3] ? data[0].apr = rest[3] : "";
+                    rest[4] ? data[0].may = rest[4] : "";
+                    rest[5] ? data[0].jun = rest[5] : "";
+                    rest[6] ? data[0].jul = rest[6] : "";
+                    rest[7] ? data[0].aug = rest[6] : "";
+                    rest[8] ? data[0].sep = rest[6] : "";
+                    rest[9] ? data[0].oct = rest[6] : "";
+                    rest[10] ? data[0].nov = rest[6] : "";
+                    rest[11] ? data[0].dec = rest[6] : "";
                     for (i = 0; i < 10; i++) {
-                        data[i].total = Number(data[i].mon) +
-                            Number(data[i].tue) +
-                            Number(data[i].wed) +
-                            Number(data[i].thu) +
-                            Number(data[i].fri) +
-                            Number(data[i].sat) +
-                            Number(data[i].sun);
+                        data[i].total = Number(data[i].jan) +
+                            Number(data[i].feb) +
+                            Number(data[i].mar) +
+                            Number(data[i].apr) +
+                            Number(data[i].may) +
+                            Number(data[i].jun) +
+                            Number(data[i].jul) +
+                            Number(data[i].aug) +
+                            Number(data[i].sep) +
+                            Number(data[i].oct) +
+                            Number(data[i].nov) +
+                            Number(data[i].dev) 
                     }
 
                     FootFallMonthly.table.setData(data)

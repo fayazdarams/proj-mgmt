@@ -799,6 +799,29 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
+
+
+			case "getfootfallmonthlylist":
+				$fromDate = $_REQUEST["from"];
+				$toDate = $_REQUEST["to"];
+				$getFootFallList = "select datetimestamp,month(dateTimestamp) AS month,
+				HOUR(dateTimestamp) div 2  AS Hour,
+				COUNT(*) numberOfcustomers 
+				FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') 
+				BETWEEN '$fromDate'	and   '$toDate'
+				GROUP BY   month, Hour ORDER BY month,Hour;";
+	
+	
+				$footfalllist = $u->queryObject($getFootFallList);
+				if (is_array($footfalllist)) {
+					$response["status"] = true;
+					$response["data"] = $footfalllist;
+				} else
+					$response["message"] =  "Query for sales Failed! Error: " . $u->errno();
+				echo json_encode($response);
+				break;
+
+
 		case "getsettings":
 
 			$getKeys = "SELECT * FROM key_configuration;";
