@@ -4684,7 +4684,7 @@
            _row.clearCellHeight();
           }
           
-        //this._quickNormalizeRowHeight(addedRows);  //Nad Commented
+        this._quickNormalizeRowHeight(addedRows);  //Nad Commented
           
           if (paddingAdjust) { 
             this.vDomTopPad -= paddingAdjust;
@@ -4801,7 +4801,7 @@
             _row3.clearCellHeight();
           }
   
-         // this._quickNormalizeRowHeight(addedRows);
+         this._quickNormalizeRowHeight(addedRows);
   
           if (paddingAdjust) {
             this.vDomBottomPad -= paddingAdjust;

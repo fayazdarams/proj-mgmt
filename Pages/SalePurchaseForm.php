@@ -1324,6 +1324,7 @@
 	}
 
 	%FormName%.saveSale = function(callback, buttonText) {
+		this._save.focus();
 		if (this.LOCKED)
 			return;
 			if(this.table.getInvalidCells().length>0)
@@ -1555,7 +1556,7 @@
 
 		if (%FormName%.LOCKED)
 			return;
-
+		this._save.focus();
 		var amount = Number(this.getSalesAmountOfSalesTable());
 		var totalDiscount = Number(this.getTotalDiscount());
 		if (totalDiscount > amount) {

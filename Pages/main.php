@@ -363,6 +363,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		.tabulator-row .tabulator-cell {
 			border-right: 1px solid rgba(34, 36, 38, .3);
 			padding: 3px 4px;
+			cursor:default;
 			/* padding: 8px 4px; */
 		}
 
@@ -719,7 +720,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				marginTop: 0,
 				opacity: 1
 			}, 800);
-
+         if(false)    {   // GREETINGS OPTION
 			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
 			$(this).mousemove(function(e) {
 				if (idleTime > 0)
@@ -730,9 +731,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				if (idleTime > 0)
 					showMainScreen();
 				idleTime = 0;
-				//console.log("Keydown");
-
 			});
+		}
 
 		});
 
@@ -791,7 +791,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			var _this=this;
 				setTimeout(() => {
 				_this.makeSelectedVisible(new Event("scroll")); 
-			 }, 100);
+			 }, 10);
 			//	this.makeSelectedVisible(); // Nad new for tabulator 5  
 			}
 			
@@ -901,12 +901,12 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				if (selectedRows.length > 0) {
 					var row = selectedRows[0];
 					if (row = row.getNextRow()) {
-						table.blockRedraw();
+					//	table.blockRedraw();
 						table.deselectRow();
 						row.select();
 						//  row.scrollTo();
 						
-						table.restoreRedraw();
+					//	table.restoreRedraw();
 
 					}
 
@@ -920,11 +920,11 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				if (selectedRows.length > 0) {
 					var row = selectedRows[0];
 					if (row = row.getPrevRow()) {
-						table.blockRedraw();
+					//	table.blockRedraw();
 						table.deselectRow();
 						 row.select();
 						 // row.scrollTo();
-						table.restoreRedraw();
+					//	table.restoreRedraw();
 
 					}
 
@@ -946,6 +946,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					case 37:
 						break;
 					case 38: //NAV UP
+					
 						table.KEYBOARD_SCROLL=true;
 						e.preventDefault();
 						selectPrevRow();
@@ -984,7 +985,18 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					initialSelect();
 					table.KEYBOARD_SCROLL=false;
 			});
-
+			
+			this.on("rowClick",function(e,row){
+				row.select();
+			});
+			this.on("rowDblClick",function(e,row){
+				
+				if (callback && table.getSelectedRows().length > 0) {
+							callback(table.getSelectedRows()[0]);
+						}
+				//row.select();
+			});
+			
 		};
 	
 
