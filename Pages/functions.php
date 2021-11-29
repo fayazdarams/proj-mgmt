@@ -1276,7 +1276,7 @@ function updateMultipleRows($u, $data, $type, $masterTable)
 			$response["status"] = true;
 			$response["message"] = "keys reconfigured successfully!";
 		} else
-			$response["message"] = "Updation of key configuration failed! Error: " . $u->errno();
+			$response["message"] = "Updation of" .$type. " failed! Error: " . $u->errno();
 	} else
 		$response["message"] = "Bad Parameter!";
 	echo json_encode($response);
