@@ -810,7 +810,7 @@ if (isset($_REQUEST["action"])) {
 			case "getfootfallmonthlylist":
 				$fromDate = $_REQUEST["from"];
 				$toDate = $_REQUEST["to"];
-				$getFootFallList = "select datetimestamp,month(dateTimestamp) AS month,
+				$getFootFallList = "select month(dateTimestamp) AS month,
 				HOUR(dateTimestamp) div 2  AS Hour,
 				COUNT(*) numberOfcustomers 
 				FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') 
