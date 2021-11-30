@@ -113,13 +113,16 @@ if (isset($_REQUEST["action"])) {
 			$verificationCode = $_REQUEST['verificationCode'];
 			$verificationCode = hash("sha256", $verificationCode . "mySalt");
 			if (strcmp($verificationCode, $pn) == 0) {
-				$findUser = "SELECT 1 from auth where usernameEnc='" . $un . "';";
+				$findUser = "SELECT id from auth where usernameEnc='" . $un . "';";
 				$result = $u->queryObject($findUser);
 
 				if (is_array($result)) {
 					if (count($result) == 1) {
 						$response["status"] = true;
 						$response["message"] = "Pin Ok";
+						$_q= "DELETE FROM sessions where userId=" . $result[0]->id . ";";
+						$u->queryObject($_q);   /// hchekk
+							
 					} else
 						$response["message"] = "User not found!";
 				} else
