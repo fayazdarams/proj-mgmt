@@ -80,23 +80,24 @@ if (isset($_REQUEST["action"])) {
 
 			if (is_array($result)) {
 				if (count($result) == 1) {
-					$_email=$result[0]->email;
-					 if(strlen($_email)<6){
-						$response["message"]= "Invali/empty email!"; 
-					 }
-					 else{
-						$pin = rand(111111,999999); //"5690";             // Generate a random pin
+					$_email = $result[0]->email;
+					if (strlen($_email) < 6) {
+						$response["message"] = "Invali/empty email!";
+					} else {
+						$pin = rand(111111, 999999); //"5690";             // Generate a random pin
 						$header = "From:admin@billsoft.xyz \r\n";
 						// $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
 						$header .= "MIME-Version: 1.0\r\n";
 						$header .= "Content-type: text\r\n";
 						$message = "PIN: " . $pin;             /// 
-						mail($result[0]->email,"PASSWORD PIN",$message,$header);
-						$response["pn"] = hash("sha256", $pin . "mySalt");     /// u may add date instead of salt
-						$response["un"] = $result[0]->usernameEnc;
-						$response["status"] = true;
-						$response["message"] = "Enter the verification code sent to your Email address.";  //$row['email']; 
-				   } 
+						if (@mail($result[0]->email, "PASSWORD PIN", $message, $header)) {
+							$response["pn"] = hash("sha256", $pin . "mySalt");     /// u may add date instead of salt
+							$response["un"] = $result[0]->usernameEnc;
+							$response["status"] = true;
+							$response["message"] = "Enter the verification code sent to your Email address.";  //$row['email']; 
+						} else
+							$response["message"] = "Error in sending mail!!!";
+					}
 				} else {
 					$response["message"] = "User not found!";
 				}
@@ -807,25 +808,25 @@ if (isset($_REQUEST["action"])) {
 
 
 
-			case "getfootfallmonthlylist":
-				$fromDate = $_REQUEST["from"];
-				$toDate = $_REQUEST["to"];
-				$getFootFallList = "select month(dateTimestamp) AS month,
+		case "getfootfallmonthlylist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$getFootFallList = "select month(dateTimestamp) AS month,
 				HOUR(dateTimestamp) div 2  AS Hour,
 				COUNT(*) numberOfcustomers 
 				FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') 
 				BETWEEN '$fromDate'	and   '$toDate'
 				GROUP BY   month, Hour ORDER BY month,Hour;";
-	
-	
-				$footfalllist = $u->queryObject($getFootFallList);
-				if (is_array($footfalllist)) {
-					$response["status"] = true;
-					$response["data"] = $footfalllist;
-				} else
-					$response["message"] =  "Query for sales Failed! Error: " . $u->errno();
-				echo json_encode($response);
-				break;
+
+
+			$footfalllist = $u->queryObject($getFootFallList);
+			if (is_array($footfalllist)) {
+				$response["status"] = true;
+				$response["data"] = $footfalllist;
+			} else
+				$response["message"] =  "Query for sales Failed! Error: " . $u->errno();
+			echo json_encode($response);
+			break;
 
 
 		case "getsettings":
@@ -1282,7 +1283,7 @@ function updateMultipleRows($u, $data, $type, $masterTable)
 			$response["status"] = true;
 			$response["message"] = "keys reconfigured successfully!";
 		} else
-			$response["message"] = "Updation of" .$type. " failed! Error: " . $u->errno();
+			$response["message"] = "Updation of" . $type . " failed! Error: " . $u->errno();
 	} else
 		$response["message"] = "Bad Parameter!";
 	echo json_encode($response);
