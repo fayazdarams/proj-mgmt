@@ -2,7 +2,7 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="SalePurchasePrintPage" style="text-size:1.2em;" class="printDialog container bootdey bg-white">
+<div id="SalePurchasePrintPage" style="text-size:1.2em;" class="printDialog bg-white">
 	<style type="text/css">
 		.invoice-item {
 			border-right: 1px solid #707070;
@@ -150,16 +150,16 @@ if (!isset($include_all))
 
 	<tr>
 		<td colspan="12" style="padding:10px">
-			<div style=font-size:1.2em;>Total Payable Amount:</div>
-			<div data-id="amountInFigures"></div>
-			<canvas data-id="qrcode" id="qrcode" class="qrcode"></canvas>
-
-
-
-
+		<div class="wrapper">  
+		<canvas data-id="qrcode" id="qrcode" class="qrcode"></canvas>
+		   <div class="pb-2 pl-2" style="display: flex; flex-direction: column; justify-content:end;">
+		    <div style="font-size:1.3em;">Total Payable Amount:</div>
+			<div style="font-size:1.2em;" data-id="amountInFigures"></div>
+	      </div>
+		</div>	
 			<!--end class head -->
-
 		</td>
+		
 		<td colspan="8" style="padding:5px;">
 			<table style=font-size:1.4em width="100%" border="0" cellspacing="0" cellpadding="0">
 				<tr>
@@ -167,7 +167,7 @@ if (!isset($include_all))
 					<td align="right" data-id="discount">200</td>
 				</tr>
 				<tr>
-					<td>Tot. amt </td>
+					<td>Total Amt. </td>
 					<td align="right" data-id="totAmount">200</td>
 				</tr>
 				<tr>
@@ -175,15 +175,15 @@ if (!isset($include_all))
 					<td align="right" data-id="taxAmount">200</td>
 				</tr>
 				<tr>
-					<td>Grd. tot</td>
+					<td>Grand Total</td>
 					<td align="right" data-id="grandAmount">200</td>
 				</tr>
 				<tr>
-					<td>Ret. amt </td>
+					<td>Return Amt. </td>
 					<td align="right" data-id="retAmount">200</td>
 				</tr>
 				<tr>
-					<td>Net. amt </td>
+					<td>Net Amt. </td>
 					<td align="right" data-id="netAmount">200</td>
 				</tr>
 
@@ -215,7 +215,7 @@ if (!isset($include_all))
 	</tr>
 
 	</table>
-	<div style="font-size:1.2em;" data-id="specialMessage"></div>
+	<div style="font-size:1.2em; text-align:center;" data-id="specialMessage"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
@@ -229,6 +229,7 @@ if (!isset($include_all))
 	SalePurchasePrintPage.populate = function(obj, isSale) {
 
 		/// process Is sale
+		var _this=this;
 		var party, sale, salesDetail, salesSundry, prevDetails;
 		party = obj.party[0];
 		sale = obj.master[0];
@@ -265,11 +266,11 @@ if (!isset($include_all))
 		this.qrcode.width = this.qrcode.width; //(Re)Update Property
 		if (OPTIONS.printQRcode == 1) {
 			var qrcode = "(" + sale.id + ") (" + netAmount + ")"; //+ "(" + sale.amount + ")" + "(" + sale.discount + ")"  +  "(" + sale.taxAmount + ")" + "(" + sale.returnAmount + ")" ;
-			var qrcodeContainer = document.getElementById("qrcode");
-			qrcodeContainer.innerHTML = "";
-
+			//var qrcodeContainer = document.getElementById("qrcode");
+			//qrcodeContainer.innerHTML = "";
+			this.qrcode._show();
 			var qrcode = new QRious({
-				element: document.getElementById("qrcode"),
+				element: _this.qrcode,
 				backgroundAlpha: 1,
 				foregroundAlpha: 1,
 				level: 'H',
@@ -279,6 +280,8 @@ if (!isset($include_all))
 			});
 			//	document.getElementById("qrcode-container").style.display = "block";
 		}
+		else 
+		this.qrcode._hide();
 
 		var tr = document.createElement("TR");
 		var str = "";
@@ -426,6 +429,11 @@ if (!isset($include_all))
 			}
 			this.netBalance.innerHTML = "[Net Balance]<br> " + prevDetails.netBalance + prevDetails.netBalanceSign;
 		}
+
+		
+	//  this.discount.parentNode.style.display=(this.discount.innerText==0?"none":"");
+		this.taxAmount.parentNode.style.display=(this.taxAmount.innerText==0?"none":"");
+		this.retAmount.parentNode.style.display=(this.retAmount.innerText==0?"none":"");
 
 	};
 

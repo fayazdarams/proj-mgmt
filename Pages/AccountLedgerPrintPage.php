@@ -2,12 +2,13 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="AccountLedgerPrintPage" style="text-size:1.2em;" class="printDialog container bootdey bg-white">
+<div id="AccountLedgerPrintPage" style="text-size:1.2em;" class="printDialog bg-white">
 
 	<style type="text/css">
 		.AccountLedgerPrintPage {
 			/* border-right:1px solid #c8c8c8;*/
 			padding-left: 4px;
+			padding-right: 2px;
 		}
 
 		.AccountLedgerPrintPage:first-child {
@@ -36,7 +37,7 @@ if (!isset($include_all))
 		}
 	</style>
 
-	<table style="box-sizing:border-box; border:1px dashed #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
+	<table style="box-sizing:border-box; border:1px dashed #585858;" width="100%" border="0" cellspacing="0" cellpadding="0">
 
 
 		<tr>

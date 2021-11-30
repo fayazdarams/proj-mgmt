@@ -2,7 +2,7 @@
 if (!isset($include_all))
 	exit();
 ?>
-<div id="PaymentReceiptPrintPage" style="text-size:1.2em;" class="printDialog container bootdey bg-white">
+<div id="PaymentReceiptPrintPage" style="text-size:1.2em;" class="printDialog bg-white">
 
 	<style type="text/css">
 		.receipt { 
@@ -36,7 +36,7 @@ if (!isset($include_all))
 		}
 	</style>
 
-	<table style="box-sizing:border-box; border:1px solid #c8c8c8;" width="100%" border="0" cellspacing="0" cellpadding="0">
+	<table style="box-sizing:border-box; border:1px solid #B8B8B8;" width="100%" border="0" cellspacing="0" cellpadding="0">
 		<tr>
 			<td height="" style="text-align:center;">
 				<strong data-id="title" style="text-align:center;color:tomato; font-size:35px; font-family:Verdana, Geneva, sans-serif;">RECEIPTS</strong>
