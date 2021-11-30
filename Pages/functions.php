@@ -80,17 +80,23 @@ if (isset($_REQUEST["action"])) {
 
 			if (is_array($result)) {
 				if (count($result) == 1) {
-					$pin = "5690";   //rand(111111,999999); //"5690";             // Generate a random pin
-					$header = "From:admin@billsoft.xyz \r\n";
-					// $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
-					$header .= "MIME-Version: 1.0\r\n";
-					$header .= "Content-type: text\r\n";
-					$message = "PIN: " . $pin;             /// 
-					//  mail($row['email'],"PASSWORD PIN",$message,$header);
-					$response["pn"] = hash("sha256", $pin . "mySalt");     /// u may add date instead of salt
-					$response["un"] = $result[0]->usernameEnc;
-					$response["status"] = true;
-					$response["message"] = "Enter the verification code sent to your Email address.";  //$row['email'];  
+					$_email=$result[0]->email;
+					 if(strlen($_email)<6){
+						$response["message"]= "Invali/empty email!"; 
+					 }
+					 else{
+						$pin = rand(111111,999999); //"5690";             // Generate a random pin
+						$header = "From:admin@billsoft.xyz \r\n";
+						// $header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
+						$header .= "MIME-Version: 1.0\r\n";
+						$header .= "Content-type: text\r\n";
+						$message = "PIN: " . $pin;             /// 
+						mail($result[0]->email,"PASSWORD PIN",$message,$header);
+						$response["pn"] = hash("sha256", $pin . "mySalt");     /// u may add date instead of salt
+						$response["un"] = $result[0]->usernameEnc;
+						$response["status"] = true;
+						$response["message"] = "Enter the verification code sent to your Email address.";  //$row['email']; 
+				   } 
 				} else {
 					$response["message"] = "User not found!";
 				}
