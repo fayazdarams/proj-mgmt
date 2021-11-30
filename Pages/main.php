@@ -294,6 +294,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			margin-top: 0px !important;
 			max-width: 400px;
 			border-radius: 4px;
+			z-index:9999;
 		}
 
 		.global-title {
