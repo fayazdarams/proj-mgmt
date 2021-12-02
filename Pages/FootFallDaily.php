@@ -15,7 +15,7 @@
                 </div>
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
                 <div class="col" style="max-width:190px">
-                    <select data-focus=" " class="form-control form-control-sm" data-id="select">
+                    <select data-focus=" " class="form-control form-control-sm" data-id="dataType">
                         <option value=1>No of Customers</option>
                         <option value=2>Revenue</option>
                     </select>
@@ -186,7 +186,7 @@
         };
 
 
-        this.select._onselect = function() {
+        this.dataType.onchange = function() {
             FootFallDaily.notifyDataChanged();
             FootFallDaily.refresh(function() {})
         };
@@ -218,7 +218,7 @@
 
                     response.data.forEach(function(row) {
                         _i = row.Hour - 2;
-                        if (FootFallDaily.select.value == 1) {
+                        if (FootFallDaily.dataType.value == 1) {
                             var value = row.numberOfcustomers;
                         } else 
                             value = row.amount;

@@ -15,7 +15,7 @@
                 </div>
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('last day of December')); ?>>
                 <div class="col" style="max-width:190px">
-                    <select data-focus=" " class="form-control form-control-sm" data-id="option">
+                    <select data-focus=" " class="form-control form-control-sm" data-id="dataType">
                         <option value=1>No of Customers</option>
                         <option value=2>Revenue</option>
                     </select>
@@ -215,7 +215,7 @@
             FootFallMonthly.notifyDataChanged();
             FootFallMonthly.refresh(function() {})
         };
-        this.option._onselect = function() {
+        this.dataType.onchange = function() {
             FootFallMonthly.notifyDataChanged();
             FootFallMonthly.refresh(function() {});
             FootFallMonthly.table.focus();
@@ -247,7 +247,7 @@
 
                     response.data.forEach(function(row) {
                         _i = row.Hour - 2;
-                        if (FootFallMonthly.option.value == 1) {
+                        if (FootFallMonthly.dataType.value == 1) {
                             var value = row.numberOfcustomers;
                         } else {
                             value = Number(row.amount);
