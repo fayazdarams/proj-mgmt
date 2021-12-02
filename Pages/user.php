@@ -149,6 +149,8 @@ function getExpiryDate(){
 */
 	function getAuthData()
 	{
+		if(!isset($_COOKIE['usr_i']))
+		   return ""; 
 		$id = $_COOKIE['usr_i'];
 		$id = User::decrypt($id);
 		if ($res = $this->rawQuery("SELECT * FROM auth WHERE id='$id'")) {
