@@ -809,8 +809,9 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				var row = selectedRows[0];
 				this._rowPosition=this.getRows("display").indexOf(row);
 				//this._rowPosition = row.getPosition();
-				if (this._rowPosition < 0 && (row = row.getTreeParent()))
-					this._rowPosition = row.getPosition();
+				//console.log(row)
+				//if (this._rowPosition < 0 && (row = row.getTreeParent()))
+				//	this._rowPosition = row.getPosition();
 				// console.log(row.getPosition(true));
 				// this._rowPosition=row.getPosition();
 			}
