@@ -239,11 +239,11 @@
                 if (response.status) {
                     var data = FootFallMonthly.table.getData();
                     data.forEach((r) => {
-                        r.mon = r.tue = r.wed = r.thu = r.fri = r.sat = r.sun = "";
+                        r.jan = r.feb = r.mar = r.apr = r.may = r.jun = r.jul = r.aug = r.sep = r.oct = r.nov = r.dec = "";
                     });
                     var _i;
                     var _r;
-                    var rest = [0, 0, 0, 0, 0, 0, 0];
+                    var rest = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
                     response.data.forEach(function(row) {
                         _i = row.Hour - 2;
@@ -280,7 +280,7 @@
                             if (row.month == 12)
                                 _r.dec = value;
                         } else {
-                            rest[row.month - 1] = Number(rest[row.month]) + Number(row.numberOfcustomers);
+                            rest[row.month - 1] = Number(rest[row.month - 1]) + Number(row.numberOfcustomers);
                         }
 
                     });
@@ -291,11 +291,12 @@
                     rest[4] ? data[0].may = rest[4] : "";
                     rest[5] ? data[0].jun = rest[5] : "";
                     rest[6] ? data[0].jul = rest[6] : "";
-                    rest[7] ? data[0].aug = rest[6] : "";
-                    rest[8] ? data[0].sep = rest[6] : "";
-                    rest[9] ? data[0].oct = rest[6] : "";
-                    rest[10] ? data[0].nov = rest[6] : "";
-                    rest[11] ? data[0].dec = rest[6] : "";
+                    rest[7] ? data[0].aug = rest[7] : "";
+                    rest[8] ? data[0].sep = rest[8] : "";
+                    rest[9] ? data[0].oct = rest[9] : "";
+                    rest[10] ? data[0].nov = rest[10] : "";
+                    rest[11] ? data[0].dec = rest[11] : "";
+                    rest[12] ? data[0].dec = rest[12] : "";
                     for (i = 0; i < 10; i++) {
                         data[i].total = Number(data[i].jan) +
                             Number(data[i].feb) +
@@ -308,9 +309,8 @@
                             Number(data[i].sep) +
                             Number(data[i].oct) +
                             Number(data[i].nov) +
-                            Number(data[i].dev);
+                            Number(data[i].dec)
                     }
-
                     FootFallMonthly.table.setData(data)
                         .then(function(e) {
                             if (callback)
