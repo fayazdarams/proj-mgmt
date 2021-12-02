@@ -250,7 +250,7 @@
                         if (FootFallMonthly.option.value == 1) {
                             var value = row.numberOfcustomers;
                         } else {
-                            value = row.amount;
+                            value = Number(row.amount);
                         }
                       //  console.log(value);
                         if (_i >= 0) {
@@ -280,7 +280,7 @@
                             if (row.month == 12)
                                 _r.dec = value;
                         } else {
-                            rest[row.month - 1] = Number(rest[row.month - 1]) + Number(row.numberOfcustomers);
+                            rest[row.month - 1] = Number(rest[row.month - 1]) + Number(value);
                         }
 
                     });
