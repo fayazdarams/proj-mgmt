@@ -794,7 +794,7 @@ if (isset($_REQUEST["action"])) {
 			$toDate = $_REQUEST["to"];
 			$getFootFallList = "select WEEKDAY(dateTimestamp) AS Day,
 								HOUR(dateTimestamp) div 2  AS Hour,
-								COUNT(*) numberOfcustomers 
+								COUNT(*) numberOfcustomers, sum(Amount) amount
 								FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') BETWEEN '$fromDate'
 								and   '$toDate' GROUP BY   Day, Hour ORDER BY Day,Hour;";
 

@@ -79,7 +79,7 @@ if ($con) {
 					if ($environment == 'production')
 						$cmd = "/usr/bin/mysqldump  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile";
 					else //Development,Test  Environment
-						$cmd = "C:\\xampp\mysql\bin\mysqldump.exe  --defaults-file=$configFile  --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile 2>$errorFile";
+						$cmd = "C:\\xampp\mysql\bin\mysqldump.exe  --defaults-file=$configFile  --ignore-table=$databaseName.account_ledger  --ignore-table=$databaseName.item_ledger --ignore-table=$databaseName.transactions --ignore-table=$databaseName.lastpayment --no-tablespaces --routines -h  $databaseHost $databaseName > $backupFile 2>$errorFile";
 					system($cmd, $ret);
 					if ($ret) {
 

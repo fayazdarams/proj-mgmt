@@ -14,6 +14,12 @@
                     <span class="input-group-text">To</span>
                 </div>
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('sunday this week')); ?>>
+                <div class="col" style="max-width:190px">
+                    <select data-focus=" " class="form-control form-control-sm" data-id="select">
+                        <option value=1>No of Customers</option>
+                        <option value=2>Revenue</option>
+                    </select>
+                </div>
             </div>
         </div>
         <div id="allFootFallDailyContainer" data-focus="" tab-index="0" class="" style="">
@@ -97,7 +103,7 @@
                     title: "Time Interval",
                     field: "timeInterval",
                     width: 120,
-                    
+
                 },
                 {
                     title: "Mon",
@@ -159,9 +165,7 @@
 
         });
 
-        this.table.setRowSelectListener(function(row) {
-        });
-
+        this.table.setRowSelectListener(function(row) {});
 
         this.fromDate._onselect = function() {
             inputDate = new Date(FootFallDaily.fromDate.value);
@@ -180,8 +184,14 @@
             FootFallDaily.notifyDataChanged();
             FootFallDaily.refresh(function() {})
         };
-    };
 
+
+        this.select._onselect = function() {
+            FootFallDaily.notifyDataChanged();
+            FootFallDaily.refresh(function() {})
+        };
+
+    };
 
     FootFallDaily.refresh = function(callback) {
         var from = FootFallDaily.fromDate.value;
@@ -197,6 +207,7 @@
         this.sendJSON("../functions.php?action=getfootfalldailylist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
+                    console.log(response);
                     var data = FootFallDaily.table.getData();
                     data.forEach((r) => {
                         r.mon = r.tue = r.wed = r.thu = r.fri = r.sat = r.sun = "";
@@ -207,24 +218,29 @@
 
                     response.data.forEach(function(row) {
                         _i = row.Hour - 2;
+                        if (FootFallDaily.select.value == 1) {
+                            var value = row.numberOfcustomers;
+                        } else 
+                            value = row.amount;
+                       
                         if (_i >= 0) {
                             _r = data[_i];
                             if (row.Day == 0)
-                                _r.mon = row.numberOfcustomers;
+                                _r.mon = value;
                             if (row.Day == 1)
-                                _r.tue = row.numberOfcustomers;
+                                _r.tue = value;
                             if (row.Day == 2)
-                                _r.wed = row.numberOfcustomers;
+                                _r.wed = value;
                             if (row.Day == 3)
-                                _r.thu = row.numberOfcustomers;
+                                _r.thu = value;
                             if (row.Day == 4)
-                                _r.fri = row.numberOfcustomers;
+                                _r.fri = value;
                             if (row.Day == 5)
-                                _r.sat = row.numberOfcustomers;
+                                _r.sat = value;
                             if (row.Day == 6)
-                                _r.sun = row.numberOfcustomers;
+                                _r.sun = value;
                         } else {
-                            rest[row.Day] = Number(rest[row.Day]) + Number(row.numberOfcustomers);
+                            rest[row.Day] = Number(rest[row.Day]) + Number(value);
                         }
 
                     });
@@ -244,6 +260,8 @@
                             Number(data[i].sat) +
                             Number(data[i].sun);
                     }
+
+                    console.log(data);
 
                     FootFallDaily.table.setData(data)
                         .then(function(e) {
