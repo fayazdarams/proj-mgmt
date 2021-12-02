@@ -14,6 +14,12 @@
                     <span class="input-group-text">To</span>
                 </div>
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('last day of December')); ?>>
+                <div class="col" style="max-width:190px">
+                    <select data-focus=" " class="form-control form-control-sm" data-id="option">
+                        <option value=1>No of Customers</option>
+                        <option value=2>Revenue</option>
+                    </select>
+                </div>
             </div>
         </div>
         <div id="allFootFallMonthlyContainer" data-focus="" tab-index="0" class="" style="">
@@ -209,6 +215,11 @@
             FootFallMonthly.notifyDataChanged();
             FootFallMonthly.refresh(function() {})
         };
+        this.option._onselect = function() {
+            FootFallMonthly.notifyDataChanged();
+            FootFallMonthly.refresh(function() {});
+            FootFallMonthly.table.focus();
+        };
     };
 
 
@@ -236,32 +247,38 @@
 
                     response.data.forEach(function(row) {
                         _i = row.Hour - 2;
+                        if (FootFallMonthly.option.value == 1) {
+                            var value = row.numberOfcustomers;
+                        } else {
+                            value = row.amount;
+                        }
+                      //  console.log(value);
                         if (_i >= 0) {
                             _r = data[_i];
                             if (row.month == 1)
-                                _r.jan = row.numberOfcustomers;
+                                _r.jan = value;
                             if (row.month == 2)
-                                _r.feb = row.numberOfcustomers;
+                                _r.feb = value;
                             if (row.month == 3)
-                                _r.mar = row.numberOfcustomers;
+                                _r.mar = value;
                             if (row.month == 4)
-                                _r.apr = row.numberOfcustomers;
+                                _r.apr = value;
                             if (row.month == 5)
-                                _r.may = row.numberOfcustomers;
+                                _r.may = value;
                             if (row.month == 6)
-                                _r.jun = row.numberOfcustomers;
+                                _r.jun = value;
                             if (row.month == 7)
-                                _r.jul = row.numberOfcustomers;
+                                _r.jul = value;
                             if (row.month == 8)
-                                _r.aug = row.numberOfcustomers;
+                                _r.aug = value;
                             if (row.month == 9)
-                                _r.sep = row.numberOfcustomers;
+                                _r.sep = value;
                             if (row.month == 10)
-                                _r.oct = row.numberOfcustomers;
+                                _r.oct = value;
                             if (row.month == 11)
-                                _r.nov = row.numberOfcustomers;
+                                _r.nov = value;
                             if (row.month == 12)
-                                _r.dec = row.numberOfcustomers;
+                                _r.dec = value;
                         } else {
                             rest[row.month - 1] = Number(rest[row.month]) + Number(row.numberOfcustomers);
                         }
@@ -291,7 +308,7 @@
                             Number(data[i].sep) +
                             Number(data[i].oct) +
                             Number(data[i].nov) +
-                            Number(data[i].dev) 
+                            Number(data[i].dev);
                     }
 
                     FootFallMonthly.table.setData(data)
