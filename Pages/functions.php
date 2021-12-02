@@ -816,7 +816,7 @@ if (isset($_REQUEST["action"])) {
 			$toDate = $_REQUEST["to"];
 			$getFootFallList = "select month(dateTimestamp) AS month,
 				HOUR(dateTimestamp) div 2  AS Hour,
-				COUNT(*) numberOfcustomers 
+				COUNT(*) numberOfcustomers ,sum(Amount) amount
 				FROM  sales	WHERE    date_format(dateTimestamp,'%Y-%m-%d') 
 				BETWEEN '$fromDate'	and   '$toDate'
 				GROUP BY   month, Hour ORDER BY month,Hour;";
