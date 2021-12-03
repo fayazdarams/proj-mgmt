@@ -1003,7 +1003,7 @@ function save($u, $data, $type, $masterTable)
 		if ($u->errno() == 1062)   //Duplicate Entry 
 			$response["message"] = "$type with same name already exists!!";
 		else
-			$response["message"] = $save . "Insertion of $type failed! Error: " . $u->errno();
+			$response["message"] = "Insertion of $type failed! Error: " . $u->errno();
 	}
 	echo json_encode($response);
 }
