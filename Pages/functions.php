@@ -254,6 +254,32 @@ if (isset($_REQUEST["action"])) {
 				savePayment($u, $data);
 			break;
 
+
+			case "savefeedback":
+				$message = $_REQUEST["message"];
+				$id = $_COOKIE['usr_i'];
+				$id = User::decrypt($id);
+				$getStoreNumber = "SELECT storeNumber from auth where id= $id";
+					if ($rows=$u->queryObject($getStoreNumber)) {
+						if(count($rows)==1){
+							$_st= $rows[0]->storeNumber;
+
+						$saveFeedback = "INSERT into feedback values($_st, NULL ,'$message')";
+						if ($u->rawQuery($saveFeedback)) {
+							$response["status"] = true;
+				            $response["message"] = "Thanks For Your Feedback!";
+					    } else{
+						$response["message"] = "Insertion of feedback failed! Error: " . $u->error();
+				          }
+						}	  
+				 } else{
+					$response["message"] =  "StoreNumber not available!";
+				}
+				echo json_encode($response);
+			
+			break;
+	
+
 			////////////////////////////////////Start update switches//////////////////////////////
 
 		case "updateitem":
@@ -848,6 +874,9 @@ if (isset($_REQUEST["action"])) {
 
 			echo json_encode($response);
 			break;
+
+
+			
 
 
 			////////////////////////////////////Start miscellaneous switches//////////////////////////////
