@@ -156,8 +156,17 @@ if (!isset($include_all))
 
 				<!-- THRESHOLD  -->
 				<fieldset class="card px-2  pb-2" style="">
-					<legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">
-						Enable Critical Level&nbsp;<input data-focus=" " data-id="enableCriticalLevel" type="checkbox" /> </legend>
+					<legend class="ml-2 px-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">
+						Other Details</legend>
+
+
+					<div class="row m-1">
+						<div class="col-8">Enable Critical Level</div>
+						<div class="col">
+							<input data-focus=" " data-id="enableCriticalLevel" type="checkbox" />
+						</div>
+					</div>
+
 
 					<div class="row m-1">
 						<div class="col-8">Minimum Stock Level(Qty)</div>
@@ -173,10 +182,21 @@ if (!isset($include_all))
 						</div>
 					</div>
 
-
-
-
+					<div class="row m-2">
+						<div class="col-8">Shelf Location</div>
+						<div class="col-4" style="max-width: 85px;">
+							<select onchange="ItemForm.enableDisableShelfNumber()" data-focus=" " class="form-control form-control-sm" id="shelfPrefix" data-id="shelfPrefix">
+								<option value=""></option>
+							</select>
+						</div>
+						<div class="col"> <input data-focus="" data-id="shelfNumber" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="number" class="form-control form-control-sm" placeholder=""></div>
+						<div class="co-1"> <input hidden data-id="shelf" data-field="shelf" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="text" class="form-control form-control-sm" placeholder=""></div>
+						</dv>
 				</fieldset>
+
+
+
+
 				<!--  THRESHOLD  END -->
 
 				<div class="text-center pt-4 pr-4">
@@ -194,6 +214,15 @@ if (!isset($include_all))
 
 <script>
 	var ItemForm = new DataForm("ItemForm");
+
+	ItemForm.enableDisableShelfNumber = function() {
+		if (ItemForm.shelfPrefix.value.length > 0)
+			ItemForm.shelfNumber._enable();
+		else {
+			ItemForm.shelfNumber.value = "";
+			ItemForm.shelfNumber._disable();
+		}
+	}
 
 	ItemForm.onCancel = function() {
 		if (this.hasChanges()) {
@@ -215,6 +244,7 @@ if (!isset($include_all))
 
 	ItemForm.init = function() {
 		this.tabRef = SideBar.items;
+
 		this.name.onkeyup = function(e) {
 			ItemForm.printName.value = ItemForm.name.value;
 
@@ -235,14 +265,27 @@ if (!isset($include_all))
 			eventStack.restoreState();
 		};
 		this.delete._disable();
+		var select = document.getElementById("shelfPrefix");
+		var options = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+		for (var i = 0; i < options.length; i++) {
+			var opt = options[i];
+			var el = document.createElement("option");
+			el.textContent = opt;
+			el.value = opt;
+			select.appendChild(el);
+		}
 	}
 
 	ItemForm.newItem = function() {
 		this.save.onclick = function() {
 			ItemForm.saveItem();
 		};
+		ItemForm.shelfNumber._disable();
 		ItemForm.delete._hide();
 		this.clear();
+		ItemForm.shelfPrefix.value = "";
+		ItemForm.shelfNumber.value = "";
+
 		this.setTitle("Add New Item");
 		this.save.innerHTML = "Save";
 		this.enableCriticalLevel.checked = false;
@@ -255,7 +298,9 @@ if (!isset($include_all))
 
 		}, "new item"); // Exclude
 		this.focus();
+
 		this.previousFields = this.getDataFieldsAsObject();
+		console.log("this.previousFields", this.previousFields);
 
 	}
 	ItemForm.editItem = function(obj) {
@@ -279,12 +324,22 @@ if (!isset($include_all))
 		}
 
 		this.populateWith(obj);
+		console.log(obj);
 		this.previousFields = this.getDataFieldsAsObject();
 		this.save.innerHTML = "Update";
 		this.setTitle("Update Item");
 		this.enableCriticalLevel.checked = false;
 		ItemForm.minStockLevel.setAttribute("disabled", "true");
 		ItemForm.minReorderLevel.setAttribute("disabled", "true");
+		ItemForm.shelfPrefix.value = "";
+		ItemForm.shelfNumber.value = "";
+		ItemForm.shelfNumber.setAttribute("disabled", "true");
+
+		if (obj.shelf) {
+			ItemForm.shelfNumber.removeAttribute("disabled");
+			ItemForm.shelfPrefix.value = obj.shelf.substring(0, 1);
+			ItemForm.shelfNumber.value = obj.shelf.substring(1);
+		}
 		if (obj.minStockLevel || obj.minReorderLevel) {
 			this.enableCriticalLevel.checked = true;
 			ItemForm.minStockLevel.removeAttribute("disabled");
@@ -309,6 +364,7 @@ if (!isset($include_all))
 
 	}
 	ItemForm.hasChanges = function() {
+		ItemForm.shelf.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
 		return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
 	}
 	ItemForm.setTitle = function(t) {
@@ -347,7 +403,7 @@ if (!isset($include_all))
 			// alert("Empty sales Price");
 			DataForm.showError("Empty sales Price");
 			this.salesPrice.focus();
-		} else if (this.salesPrice.value < this.purchasePrice.value ) {
+		} else if (this.salesPrice.value < this.purchasePrice.value) {
 			rval = false;
 			// alert("Empty sales Price");
 			DataForm.showError("Sales Price can not be lesser than purchase price");
@@ -357,6 +413,16 @@ if (!isset($include_all))
 				rval = false;
 				DataForm.showError("Empty Min Stock Level and Min Reorder Level");
 				this.minStockLevel.focus();
+			}
+		} else if (this.shelfPrefix.value.length > 0) {
+			if (this.shelfNumber.value.length == 0) {
+				rval = false;
+				DataForm.showError("Please fill shelf loccation");
+				this.shelfNumber.focus();
+			} else if (this.shelfNumber.value < 0 || this.shelfNumber.value > 99) {
+				rval = false;
+				DataForm.showError("Shelf Number can not be less than 0 and greater than 99");
+				this.shelfNumber.focus();
 			}
 		}
 
@@ -368,14 +434,19 @@ if (!isset($include_all))
 	ItemForm.saveItem = function() { //ToDo Fix
 		if (!this.validate())
 			return;
+		ItemForm.shelf.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
 		var obj = {
 			data: ItemForm.getDataFieldsAsObject()
 		};
+
+		console.log(obj);
 		this.sendJSON("../functions.php?action=saveitem", obj)
 			.then(function(response) {
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					ItemForm.clear();
+					ItemForm.shelfPrefix.value = "";
+					ItemForm.shelfNumber.value = "";
 					ItemForm.previousFields = ItemForm.getDataFieldsAsObject();
 					//ItemForm.notifyTables();
 					ItemsTable.notifyDataChanged();
@@ -388,8 +459,11 @@ if (!isset($include_all))
 			});
 
 	}
-
+	
 	ItemForm.updateItem = function() {
+
+		ItemForm.shelf.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
+
 		if (!ItemForm.hasChanges()) {
 			DataForm.showInfo("No Changes!");
 			return;
