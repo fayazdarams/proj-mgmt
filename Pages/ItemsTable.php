@@ -16,8 +16,7 @@ if (!isset($include_all))
 				<div class="input-group-prepend">
 					<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 				</div>
-				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;"
-					type="text" class="form-control" placeholder="Search by Product Name">
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Product Name">
 			</div>
 
 		</div>
@@ -29,160 +28,162 @@ if (!isset($include_all))
 
 
 <script>
-var ItemsTable = new DataForm("ItemsTable");
-ItemsTable.onM = function() {
-	var pdata = null;
-	if (this.table.getSelectedRows().length > 0)
-		pdata = this.table.getSelectedRows()[0].getData();
-	console.log("pdata", pdata);
-	showItemLedger(pdata);
-}
-
-
-ItemsTable.onSaveInstanceState = function() {
-	this.table.saveScroll();
-}
-
-ItemsTable.onRestoreInstanceState = function() {
-	this.refresh(function() {
-		ItemsTable.table.focus();
-		ItemsTable.table.restoreScroll();	
-
-	});
-}
-
-ItemsTable.init = function() {
-	this.tabRef = SideBar.items;
-	ItemsTable.table = new Tabulator(this.tableContainer, {
-		layout: "fitColumns", //fit columns to width of table
-		columnDefaults: {
-			headerSort: false,
-		},
-		paginationSize: 10, //allow 7 rows per page of data
-		height: 490,
-		placeholder: "No Data!..",
-		selectable: 1,
-
-		columns: [ //Define Table Columns
-			{
-				title: "Product Name",
-				field: "name",
-				headerSort: true,
-				sorter: "string"
-			}, //width:890
-			{
-				title: "Purchase Price",
-				field: "purchasePrice",
-				sorter: "string"
-			},
-			{
-				title: "Sale Price",
-				field: "salesPrice",
-				sorter: "string"
-			},
-			{
-				title: "stock Balance",
-				field: "stockBalance",
-				sorter: "string"
-			},
-			{
-				title: "Unit",
-				field: "unitId",
-				sorter: "string",
-				formatter: function(cell, formatterParams, onRendered) {
-
-					var unit = cell._cell.row.data.unitId;
-					if (unit == 1)
-						unit = "PCs";
-					else if (unit == 2)
-						unit = "KGs";
-					else if (unit == 3)
-						unit = "Strips";
-					else if (unit == 4)
-						unit = "Dozens";
-					else if (unit == 5)
-						unit = "Ltr";
-					return '<span>' + unit + '</span>';
-				}
-			},
-			{
-				title: "Action",
-				field: "id",
-				width: 60,
-				formatter: function(cell, formatterParams, onRendered) {
-					return ItemsTable.getActionField(cell, formatterParams, onRendered);
-				}
-			}
-
-		]
-
-	});
-	this.search.onkeyup = function(e) {
-		if (e.which == 13)
-			ItemsTable.table.focus();
-		else
-			ItemsTable.table.setFilter("name", "like", ItemsTable.search.value);
+	var ItemsTable = new DataForm("ItemsTable");
+	ItemsTable.onM = function() {
+		var pdata = null;
+		if (this.table.getSelectedRows().length > 0)
+			pdata = this.table.getSelectedRows()[0].getData();
+		console.log("pdata", pdata);
+		showItemLedger(pdata);
 	}
-	this.table.setRowSelectListener(function(row) {
-		// showItem(row.getData().id);
-		showItem(row.getData().id);
-	});
 
-};
-ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
-	var div = document.createElement("div");
-	var ledger = document.createElement("span");
-	ledger.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
 
-	ledger.setAttribute("title", "Print Item Ledger");
-	ledger.onclick = function() {
-		var rowData = cell.getRow().getData();
-		ItemsTable.sendJSON("../functions.php?action=getitemledger&id=" + rowData.id, {})
-			.then(function(response) {
-			//	console.log(rowData);
-			//	console.log(response);
+	ItemsTable.onSaveInstanceState = function() {
+		this.table.saveScroll();
+	}
 
-				if (response.status)
-					showItemLedgerPrintPage(response);
-				else
-					DataForm.showError(response.message);
+	ItemsTable.onRestoreInstanceState = function() {
+		this.refresh(function() {
+			ItemsTable.table.focus();
+			ItemsTable.table.restoreScroll();
 
-			}).catch(function(e) {
-				console.log(e);
-			});
+		});
+	}
+
+	ItemsTable.init = function() {
+		this.tabRef = SideBar.items;
+		ItemsTable.table = new Tabulator(this.tableContainer, {
+			layout: "fitColumns", //fit columns to width of table
+			columnDefaults: {
+				headerSort: false,
+			},
+			paginationSize: 10, //allow 7 rows per page of data
+			height: 490,
+			placeholder: "No Data!..",
+			selectable: 1,
+
+			columns: [ //Define Table Columns
+				{
+					title: "Product Name",
+					field: "name",
+					headerSort: true,
+					sorter: "string"
+				}, //width:890
+				{
+					title: "Unit",
+					field: "unitId",
+					formatter: function(cell, formatterParams, onRendered) {
+
+						var unit = cell._cell.row.data.unitId;
+						if (unit == 1)
+							unit = "PCs";
+						else if (unit == 2)
+							unit = "KGs";
+						else if (unit == 3)
+							unit = "Strips";
+						else if (unit == 4)
+							unit = "Dozens";
+						else if (unit == 5)
+							unit = "Ltr";
+						return '<span>' + unit + '</span>';
+					}
+				},
+				{
+					title: "Purchase Price",
+					field: "purchasePrice"
+
+				},
+				{
+					title: "Sale Price",
+					field: "salesPrice"
+				},
+				{
+					title: "stock Balance",
+					field: "stockBalance"
+				},
+			
+				{
+					title: "Shelf Loc.",
+					field: "shelf"
+				},
+				{
+					title: "Action",
+					field: "id",
+					width: 60,
+					formatter: function(cell, formatterParams, onRendered) {
+						return ItemsTable.getActionField(cell, formatterParams, onRendered);
+					}
+				}
+
+			]
+
+		});
+		this.search.onkeyup = function(e) {
+			if (e.which == 13)
+				ItemsTable.table.focus();
+			else
+				ItemsTable.table.setFilter("name", "like", ItemsTable.search.value);
+		}
+		this.table.setRowSelectListener(function(row) {
+			// showItem(row.getData().id);
+			showItem(row.getData().id);
+		});
+
 	};
-	ledger.innerHTML = '<i class="fa fa-print fa-fw"></i>';
-	div.appendChild(ledger);
-	return div;
-};
+	ItemsTable.getActionField = function(cell, formatterParams, onRendered) {
+		var div = document.createElement("div");
+		var ledger = document.createElement("span");
+		ledger.setAttribute("class", "tabulator-cell my-0 py-0 text-primary pl-3");
+
+		ledger.setAttribute("title", "Print Item Ledger");
+		ledger.onclick = function() {
+			var rowData = cell.getRow().getData();
+			ItemsTable.sendJSON("../functions.php?action=getitemledger&id=" + rowData.id, {})
+				.then(function(response) {
+					//	console.log(rowData);
+					//	console.log(response);
+
+					if (response.status)
+						showItemLedgerPrintPage(response);
+					else
+						DataForm.showError(response.message);
+
+				}).catch(function(e) {
+					console.log(e);
+				});
+		};
+		ledger.innerHTML = '<i class="fa fa-print fa-fw"></i>';
+		div.appendChild(ledger);
+		return div;
+	};
 
 
-ItemsTable.refresh = function(callback) {
-	this.showShortcutBanner({
-		"Alt+M": "Item Legder"
-	});
-	if(!this.hasDataChanged()){
+	ItemsTable.refresh = function(callback) {
+		this.showShortcutBanner({
+			"Alt+M": "Item Legder"
+		});
+		if (!this.hasDataChanged()) {
 			//this.table.redraw(true);
 			if (callback)
 				callback();
-			   else
-			this.focus();
+			else
+				this.focus();
 			return;
 		}
 
-	this.sendJSON("../functions.php?action=getitemdetails", {})
-		.then(function(response) {
-			if (response.status) {
-				ItemsTable.table.setData(response.itemDetails);
-				if (callback)
-					callback();
-				else
-					ItemsTable.focus();
-				ItemsTable.notifyDataChanged(false);	
-			} else 
-				DataForm.showError(response.message);
-		}).catch(function(e) {
-			DataForm.showError(e);
-		});
-};
+		this.sendJSON("../functions.php?action=getitemdetails", {})
+			.then(function(response) {
+				if (response.status) {
+					ItemsTable.table.setData(response.itemDetails);
+					if (callback)
+						callback();
+					else
+						ItemsTable.focus();
+					ItemsTable.notifyDataChanged(false);
+				} else
+					DataForm.showError(response.message);
+			}).catch(function(e) {
+				DataForm.showError(e);
+			});
+	};
 </script>
