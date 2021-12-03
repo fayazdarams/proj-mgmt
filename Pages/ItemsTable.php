@@ -103,8 +103,8 @@ if (!isset($include_all))
 				},
 			
 				{
-					title: "Shelf Loc.",
-					field: "shelf"
+					title: "Shelf Location.",
+					field: "shelfLocation"
 				},
 				{
 					title: "Action",

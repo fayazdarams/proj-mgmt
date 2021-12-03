@@ -190,7 +190,7 @@ if (!isset($include_all))
 							</select>
 						</div>
 						<div class="col"> <input data-focus="" data-id="shelfNumber" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="number" class="form-control form-control-sm" placeholder=""></div>
-						<div class="co-1"> <input hidden data-id="shelf" data-field="shelf" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="text" class="form-control form-control-sm" placeholder=""></div>
+						<div class="co-1"> <input hidden data-id="shelfLocation" data-field="shelfLocation" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="text" class="form-control form-control-sm" placeholder=""></div>
 						</dv>
 				</fieldset>
 
@@ -335,10 +335,10 @@ if (!isset($include_all))
 		ItemForm.shelfNumber.value = "";
 		ItemForm.shelfNumber.setAttribute("disabled", "true");
 
-		if (obj.shelf) {
+		if (obj.shelfLocation) {
 			ItemForm.shelfNumber.removeAttribute("disabled");
-			ItemForm.shelfPrefix.value = obj.shelf.substring(0, 1);
-			ItemForm.shelfNumber.value = obj.shelf.substring(1);
+			ItemForm.shelfPrefix.value = obj.shelfLocation.substring(0, 1);
+			ItemForm.shelfNumber.value = obj.shelfLocation.substring(1);
 		}
 		if (obj.minStockLevel || obj.minReorderLevel) {
 			this.enableCriticalLevel.checked = true;
@@ -364,7 +364,7 @@ if (!isset($include_all))
 
 	}
 	ItemForm.hasChanges = function() {
-		ItemForm.shelf.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
+		ItemForm.shelfLocation.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
 		return !Object.equals(this.previousFields, this.getDataFieldsAsObject());
 	}
 	ItemForm.setTitle = function(t) {
@@ -434,7 +434,7 @@ if (!isset($include_all))
 	ItemForm.saveItem = function() { //ToDo Fix
 		if (!this.validate())
 			return;
-		ItemForm.shelf.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
+		ItemForm.shelfLocation.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
 		var obj = {
 			data: ItemForm.getDataFieldsAsObject()
 		};
@@ -462,7 +462,7 @@ if (!isset($include_all))
 	
 	ItemForm.updateItem = function() {
 
-		ItemForm.shelf.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
+		ItemForm.shelfLocation.value = ItemForm.shelfPrefix.value + ItemForm.shelfNumber.value;
 
 		if (!ItemForm.hasChanges()) {
 			DataForm.showInfo("No Changes!");
