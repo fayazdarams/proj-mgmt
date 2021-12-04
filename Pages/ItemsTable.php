@@ -70,6 +70,24 @@ if (!isset($include_all))
 					sorter: "string"
 				}, //width:890
 				{
+					title: "Shelf Location",
+					field: "shelfLocation"
+				},
+				{
+					title: "stock Balance",
+					field: "stockBalance"
+				},
+			
+				{
+					title: "Purchase Price",
+					field: "purchasePrice"
+
+				},
+				{
+					title: "Sale Price",
+					field: "salesPrice"
+				},
+				{
 					title: "Unit",
 					field: "unitId",
 					formatter: function(cell, formatterParams, onRendered) {
@@ -89,24 +107,7 @@ if (!isset($include_all))
 					}
 				},
 				{
-					title: "Purchase Price",
-					field: "purchasePrice"
 
-				},
-				{
-					title: "Sale Price",
-					field: "salesPrice"
-				},
-				{
-					title: "stock Balance",
-					field: "stockBalance"
-				},
-			
-				{
-					title: "Shelf Location.",
-					field: "shelfLocation"
-				},
-				{
 					title: "Action",
 					field: "id",
 					width: 60,
