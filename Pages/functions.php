@@ -121,9 +121,9 @@ if (isset($_REQUEST["action"])) {
 					if (count($result) == 1) {
 						$response["status"] = true;
 						$response["message"] = "Pin Ok";
-						$_q= "DELETE FROM sessions where userId=" . $result[0]->id . ";";
+						$_q = "DELETE FROM sessions where userId=" . $result[0]->id . ";";
 						$u->queryObject($_q);   /// hchekk
-							
+
 					} else
 						$response["message"] = "User not found!";
 				} else
@@ -255,30 +255,36 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-			case "savefeedback":
-				$message = $_REQUEST["message"];
-				$id = $_COOKIE['usr_i'];
-				$id = User::decrypt($id);
-				$getStoreNumber = "SELECT storeNumber from auth where id= $id";
-					if ($rows=$u->queryObject($getStoreNumber)) {
-						if(count($rows)==1){
-							$_st= $rows[0]->storeNumber;
+		case "savefeedback":
+			$message = $_REQUEST["message"];
+			$id = $_COOKIE['usr_i'];
+			$id = User::decrypt($id);
+			$getStoreNumber = "SELECT storeNumber from auth where id= $id";
+			if ($rows = $u->queryObject($getStoreNumber)) {
+				if (count($rows) == 1) {
+					$_st = $rows[0]->storeNumber;
 
-						$saveFeedback = "INSERT into feedback values($_st, NULL ,'$message')";
-						if ($u->rawQuery($saveFeedback)) {
-							$response["status"] = true;
-				            $response["message"] = "Thanks For Your Feedback!";
-					    } else{
+					$saveFeedback = "INSERT into feedback values($_st, NULL ,'$message')";
+					if ($u->rawQuery($saveFeedback)) {
+						$response["status"] = true;
+						$response["message"] = "Thanks For Your Feedback!";
+						$to = "admin@billsoft.xyz";
+						$header = "From:$_st@billsoft.xyz \r\n";
+						$header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
+						$header .= "MIME-Version: 1.0\r\n";
+						$header .= "Content-type: text\r\n";
+						@mail($to, $subject, $message, $header)  ; //We are not interested in the return code.
+					} else {
 						$response["message"] = "Insertion of feedback failed! Error: " . $u->error();
-				          }
-						}	  
-				 } else{
-					$response["message"] =  "StoreNumber not available!";
+					}
 				}
-				echo json_encode($response);
-			
+			} else {
+				$response["message"] =  "StoreNumber not available!";
+			}
+			echo json_encode($response);
+
 			break;
-	
+
 
 			////////////////////////////////////Start update switches//////////////////////////////
 
@@ -876,7 +882,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-			
+
 
 
 			////////////////////////////////////Start miscellaneous switches//////////////////////////////
