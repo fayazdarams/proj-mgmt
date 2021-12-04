@@ -300,7 +300,6 @@ if (!isset($include_all))
 		this.focus();
 
 		this.previousFields = this.getDataFieldsAsObject();
-		console.log("this.previousFields", this.previousFields);
 
 	}
 	ItemForm.editItem = function(obj) {
@@ -324,7 +323,6 @@ if (!isset($include_all))
 		}
 
 		this.populateWith(obj);
-		console.log(obj);
 		this.previousFields = this.getDataFieldsAsObject();
 		this.save.innerHTML = "Update";
 		this.setTitle("Update Item");
@@ -439,7 +437,6 @@ if (!isset($include_all))
 			data: ItemForm.getDataFieldsAsObject()
 		};
 
-		console.log(obj);
 		this.sendJSON("../functions.php?action=saveitem", obj)
 			.then(function(response) {
 				if (response.status) {
