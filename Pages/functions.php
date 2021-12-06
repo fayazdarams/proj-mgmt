@@ -269,11 +269,12 @@ if (isset($_REQUEST["action"])) {
 						$response["status"] = true;
 						$response["message"] = "Thanks For Your Feedback!";
 						$to = "admin@billsoft.xyz";
+						$subject= "Feedback from $_st@billsoft.xyz";
 						$header = "From:$_st@billsoft.xyz \r\n";
 						$header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
 						$header .= "MIME-Version: 1.0\r\n";
 						$header .= "Content-type: text\r\n";
-						@mail($to, $subject, $message, $header)  ; //We are not interested in the return code.
+						@mail($to, $subject, $message, $header); //We are not interested in the return code.
 					} else {
 						$response["message"] = "Insertion of feedback failed! Error: " . $u->error();
 					}
