@@ -22,7 +22,8 @@
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('last day of December')); ?>>
             </div>
         </div>
-        <div data-id="ItemsTrendContainer" class="mx-0 mt-1" style="height:460px; overflow-y:hide;"></div>
+        
+        <canvas data-id="ItemsTrendContainer" class="mx-0 mt-1" style="height:460px; overflow-y:hide;"></canvas>
     </div>
 </div>
 
@@ -31,8 +32,8 @@
 
     ItemTrend.onRestoreInstanceState = function() {
         this.refresh(function() {
-            ItemTrend.table.restoreScroll();
-            ItemTrend.table.focus();
+          //  ItemTrend.table.restoreScroll();
+           // ItemTrend.table.focus();
         });
         // this.table.setVerticalScroll(Number(this.vs));
     }
@@ -41,7 +42,7 @@
     ItemTrend.init = function() {
         this.tabRef = SideBar.itemTrend;
 
-
+        /*
         ItemTrend.table = new Tabulator(this.ItemsTrendContainer, {
             layout: "fitColumns", //fit columns to width of table
             placeholder: "No Data....",
@@ -68,6 +69,55 @@
 
             ]
         });
+
+     */
+    this.chart=   new Chart( ItemTrend.ItemsTrendContainer, {
+                                    type: 'bar',
+                                    data: {
+                                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                                        datasets: [{
+                                            label: 'Items Sold ',
+                                            data: [0, 0, 0, 0, 0, 0,0,0,0,0,0,0],
+                                            backgroundColor: [
+                                                'rgba(255, 99, 132, 0.5)',
+                                                'rgba(54, 162, 235, 0.5)',
+                                                'rgba(255, 206, 86, 0.5)',
+                                                'rgba(75, 192, 192, 0.5)',
+                                                'rgba(153, 102, 255, 0.5)',
+                                                'rgba(255, 159, 64, 0.5)',
+                                                'rgba(255, 99, 132, 0.5)',
+                                                'rgba(54, 162, 235, 0.5)',
+                                                'rgba(255, 206, 86, 0.5)',
+                                                'rgba(75, 192, 192, 0.5)',
+                                                'rgba(153, 102, 255, 0.5)',
+                                                'rgba(255, 159, 64, 0.5)'
+                                            ],
+                                            borderColor: [
+                                                'rgba(255, 99, 132, 1)',
+                                                'rgba(54, 162, 235, 1)',
+                                                'rgba(255, 206, 86, 1)',
+                                                'rgba(75, 192, 192, 1)',
+                                                'rgba(153, 102, 255, 1)',
+                                                'rgba(255, 159, 64, 1)',
+                                                'rgba(255, 99, 132, 1)',
+                                                'rgba(54, 162, 235, 1)',
+                                                'rgba(255, 206, 86, 1)',
+                                                'rgba(75, 192, 192, 1)',
+                                                'rgba(153, 102, 255, 1)',
+                                                'rgba(255, 159, 64, 1)'
+                                            ],
+                                            borderWidth: 1
+                                        }]
+                                    },
+                                    options: {
+                                        scales: {
+                                            y: {
+                                                beginAtZero: true
+                                            }
+                                        }
+                                    }
+                                });
+
 
 
         this.fromDate._onselect = function() {
@@ -98,7 +148,7 @@
         
 
         if (!this.hasDataChanged()) {
-            this.table.redraw(true);
+         //   this.table.redraw(true);
             if (callback)
                 callback();
             else
@@ -109,6 +159,18 @@
             .then(function(response) {
 
                 if (response.status) {
+
+                  // console.log(response.data);  
+                   var len=response.data.length;
+                   var _data=[0,0,0,0,0,0,0,0,0,0,0,0];
+                    for(var i=0;i<len;i++){
+                        var _row=response.data[i];
+                        _data[_row.mon-1]=_row.total;
+                    }
+                    ItemTrend.chart.data.datasets[0].data=_data;
+                    ItemTrend.chart.update();
+                   
+                    /*
                     ItemTrend.table.setData(response.data)
                         .then(function(e) {
                             if (callback)
@@ -119,6 +181,8 @@
                         }).catch(function(e) {
                             console.log(e);
                         });
+                        */
+
                 } else
                     DataForm.showError(response.message);
             }).catch(function(e) {

@@ -129,7 +129,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 	<!--
   <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.15.4/css/pro.min.css" />	
 -->
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
 	<link rel="stylesheet" href="style2.css?a=<?= time(); ?>">
 
 
