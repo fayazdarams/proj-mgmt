@@ -494,29 +494,21 @@ if (isset($_REQUEST["action"])) {
 			$getTopSellingItems = "SELECT
 			name,sum(quantity) total ,
 			sum(quantity * overridenPrice) revenue FROM 
-			items a 
-			left join 
-			sales_detail b 
-			on a.id=b.itemId
-			left join 
-			sales c
-			on b.transactionId=c.id
-			where b.type=1
-			and DATE_FORMAT(c.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			items a , sales b , sales_detail c 
+			where a.id=c.itemid
+			and b.id=c.transactionId
+			and c.type=1
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
 			group by name order by total desc limit 20;";
 
 			$getTopRevenueItems = "SELECT
 			name,sum(quantity) total ,
 			sum(quantity * overridenPrice) revenue FROM 
-			items a 
-			left join 
-			sales_detail b 
-			on a.id=b.itemId
-			left join 
-			sales c
-			on b.transactionId=c.id
-			where b.type=1
-			and DATE_FORMAT(c.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			items a , sales b , sales_detail c 
+			where a.id=c.itemid
+			and b.id=c.transactionId
+			and c.type=1
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
 			group by name order by revenue desc limit 20;";
 
 			$topSellingItems = $u->queryObject($getTopSellingItems);
@@ -533,17 +525,13 @@ if (isset($_REQUEST["action"])) {
 			$getItemTrend = "SELECT
 				month(datetimestamp)mon, sum(quantity)total
 				from 
-				items a 
-				left join 
-				sales_detail b 
-				on a.id=b.itemId
-				left join 
-				sales c
-				on b.transactionId=c.id
-				where b.type=1
-				and a.id =$id
-				and DATE_FORMAT(c.dateTimestamp,'%Y-%m-%d')  between   '$fromDate' and   '$toDate' 
-				group by mon order by mon;";
+				items a, sales b , sales_detail c  
+				where a.id=c.itemid
+			and b.id=c.transactionId
+			and c.type=1
+			and a.id =$id
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			group by mon order by mon;";
 
 			$itemTrend = $u->queryObject($getItemTrend);
 			if (is_array($itemTrend)) {
@@ -554,8 +542,6 @@ if (isset($_REQUEST["action"])) {
 			}
 			echo json_encode($response);
 			break;
-
-
 
 
 		case "gettopaccounts":
@@ -583,6 +569,34 @@ if (isset($_REQUEST["action"])) {
 			setData($u, "topRevenueAccounts", $TopRevenueAccounts);
 			echo json_encode($response);
 			break;
+
+
+			case "getaccounttrend":
+				$id = $_REQUEST["id"];
+				$fromDate = $_REQUEST["from"];
+				$toDate = $_REQUEST["to"];
+				$getAccountTrend = "
+				SELECT
+				month(datetimestamp)mon, sum(amount)total
+				from 
+				accounts a ,	sales b
+				where  a.id=b.accountId
+				and a.id =$id
+				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between   '2021-01-01' and   '2021-12-31' 
+				group by mon order by mon;";
+				$accountTrend = $u->queryObject($getAccountTrend);
+				if (is_array($accountTrend)) {
+					$response["status"] = true;
+					$response["data"] = $accountTrend;
+				} else {
+					$response["message"] = "Query for Account Trend Failed! Error: " . $u->errno();
+				}
+				echo json_encode($response);
+				break;
+
+
+
+
 
 		case "getitempromo":
 			$getItemPromotion = "SELECT a.*

@@ -1184,6 +1184,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			TopItems = null,
 			ItemTrend = null,
 			TopAccounts = null,
+			AccountTrend = null,
 			Transactions = null,
 			FootFallDaily = null,
 			PromotionItem = null,
@@ -1353,6 +1354,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			include "TopItems.php";
 			include "ItemTrend.php";
 			include "TopAccounts.php";
+			include "AccountTrend.php";
 		}
 
 		if ($role & (1 << 16))
@@ -1752,6 +1754,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			ItemTrend.init();
 		if (TopAccounts)
 			TopAccounts.init();
+		if (AccountTrend)
+			AccountTrend.init();
 		if (Transactions)
 			Transactions.init();
 		if (FootFallDaily) {
@@ -1990,8 +1994,6 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			SideBar.selectTab(ItemTrend.tabRef);
 		}
 
-
-
 		function showTopAccounts() {
 			if (!TopAccounts)
 				return;
@@ -2001,6 +2003,18 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			TopAccounts.refresh();
 			SideBar.selectTab(TopAccounts.tabRef);
 		}
+
+		function showAccountTrend() {
+			if (!AccountTrend)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(AccountTrend.getRoot());
+			AccountTrend.refresh();
+			SideBar.selectTab(AccountTrend.tabRef);
+		}
+
+
 
 		function showItemsTrans() {
 			if (!ItemsTrans)
