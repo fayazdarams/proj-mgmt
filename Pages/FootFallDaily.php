@@ -207,7 +207,6 @@
         this.sendJSON("../functions.php?action=getfootfalldailylist&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 if (response.status) {
-                    console.log(response);
                     var data = FootFallDaily.table.getData();
                     data.forEach((r) => {
                         r.mon = r.tue = r.wed = r.thu = r.fri = r.sat = r.sun = "";
@@ -220,9 +219,9 @@
                         _i = row.Hour - 2;
                         if (FootFallDaily.dataType.value == 1) {
                             var value = row.numberOfcustomers;
-                        } else 
+                        } else
                             value = row.amount;
-                       
+
                         if (_i >= 0) {
                             _r = data[_i];
                             if (row.Day == 0)
@@ -260,9 +259,6 @@
                             Number(data[i].sat) +
                             Number(data[i].sun);
                     }
-
-                    console.log(data);
-
                     FootFallDaily.table.setData(data)
                         .then(function(e) {
                             if (callback)

@@ -135,21 +135,24 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 	<style type="text/css">
-	  .printDialog {
-		width:100%;
-		 position:absolute;
-		  top:0px; 
-		  z-index:100;
-		   margin:auto;
-		   display:none; 
-	   }
+		.printDialog {
+			width: 100%;
+			position: absolute;
+			top: 0px;
+			z-index: 100;
+			margin: auto;
+			display: none;
+		}
+
 		@media print {
-			body > *:not(.printDialog){
-					display:none;
+			body>*:not(.printDialog) {
+				display: none;
 			}
+
 			.printDialog {
-				display:block;
+				display: block;
 			}
+
 			/*
 			.global-message-box {
 				display:none;
@@ -182,7 +185,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			}
 			*/
 		}
-		
+
 
 		::-webkit-scrollbar {
 			width: 16px;
@@ -294,7 +297,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			margin-top: 0px !important;
 			max-width: 400px;
 			border-radius: 4px;
-			z-index:9999;
+			z-index: 9999;
 		}
 
 		.global-title {
@@ -755,19 +758,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			});
 			*/
 
-         if(false)    {   // GREETINGS OPTION
-			var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
-			$(this).mousemove(function(e) {
-				if (idleTime > 0)
-					showMainScreen();
-				idleTime = 0;
-			});
-			$(this).keydown(function(e) {
-				if (idleTime > 0)
-					showMainScreen();
-				idleTime = 0;
-			});
-		}
+			if (false) { // GREETINGS OPTION
+				var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
+				$(this).mousemove(function(e) {
+					if (idleTime > 0)
+						showMainScreen();
+					idleTime = 0;
+				});
+				$(this).keydown(function(e) {
+					if (idleTime > 0)
+						showMainScreen();
+					idleTime = 0;
+				});
+			}
 
 		});
 
@@ -804,10 +807,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		Tabulator.prototype.saveScroll = function() {
 			this._vs = this.getVerticalScroll();
 			this._rowPosition = 0;
-			var selectedRows=this.getSelectedRows();
+			var selectedRows = this.getSelectedRows();
 			if (selectedRows.length > 0) {
 				var row = selectedRows[0];
-				this._rowPosition=this.getRows("display").indexOf(row);
+				this._rowPosition = this.getRows("display").indexOf(row);
 				//this._rowPosition = row.getPosition();
 				//console.log(row)
 				//if (this._rowPosition < 0 && (row = row.getTreeParent()))
@@ -819,15 +822,15 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 		};
 		Tabulator.prototype.restoreScroll = function() {
-		
-			var rows= this.getRows("display"); 
+
+			var rows = this.getRows("display");
 			if (rows.length > this._rowPosition) {
 				this.deselectRow();
 				var row = rows[this._rowPosition];
 				row.select();
 				//row.scrollTo();    // Nad removed in 5.0, makeSelectedVisible does include it
-			var _this=this;
-			//_this.makeSelectedVisible(new Event("scroll")); 
+				var _this = this;
+				//_this.makeSelectedVisible(new Event("scroll")); 
 				setTimeout(() => {
 					_this.makeSelectedVisible(new Event("scroll"));
 				}, 10);
@@ -899,27 +902,26 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 				selectedRowElement.scrollIntoView({
 					behavior: "auto",
 					block: "center"
-				}); 
-		//		if((e.timeStamp-this.prevTimeStamp)>100){
-		//		this.restoreRedraw();
-		  // e= e || new Event("scroll");	
-			//	this.SCROLL_EVENT(e);  // keyboard event
-			  //  this.prevTimeStamp=e.timeStamp;
-		//		this.blockRedraw();
-		//		}
+				});
+				//		if((e.timeStamp-this.prevTimeStamp)>100){
+				//		this.restoreRedraw();
+				// e= e || new Event("scroll");	
+				//	this.SCROLL_EVENT(e);  // keyboard event
+				//  this.prevTimeStamp=e.timeStamp;
+				//		this.blockRedraw();
+				//		}
 
+			} else {
+				this.scrollToRow(selectedRow, "center", false);
 			}
-		else{  
-			this.scrollToRow(selectedRow, "center", false);
-		 }
 
-		 this.SCROLL_EVENT(e);  // keyboard event
-			
-			 
-			
-		
-	
-	
+			this.SCROLL_EVENT(e); // keyboard event
+
+
+
+
+
+
 		}
 
 		Tabulator.prototype.setRowSelectListener = function(callback) {
@@ -1178,6 +1180,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			PaymentTable = null,
 			AccountLedger = null,
 			ItemLedger = null,
+			ItemsTrans = null,
+			TopItems = null,
+			ItemTrend = null,
+			TopAccounts = null,
 			Transactions = null,
 			FootFallDaily = null,
 			PromotionItem = null,
@@ -1343,6 +1349,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		if ($role & (1 << 15)) {
 			include "FootFallDaily.php";
 			include "FootFallMonthly.php";
+			include "ItemsTrans.php";
+			include "TopItems.php";
+			include "ItemTrend.php";
+			include "TopAccounts.php";
 		}
 
 		if ($role & (1 << 16))
@@ -1734,9 +1744,16 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			AccountLedger.init();
 		if (ItemLedger)
 			ItemLedger.init();
+		if (ItemsTrans)
+			ItemsTrans.init();
+		if (TopItems)
+			TopItems.init();
+		if (ItemTrend)
+			ItemTrend.init();
+		if (TopAccounts)
+			TopAccounts.init();
 		if (Transactions)
 			Transactions.init();
-
 		if (FootFallDaily) {
 			FootFallDaily.init();
 			FootFallMonthly.init();
@@ -1953,6 +1970,50 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			SideBar.selectTab(ItemLedger.tabRef);
 		}
 
+		function showTopItems() {
+			if (!TopItems)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(TopItems.getRoot());
+			TopItems.refresh();
+			SideBar.selectTab(TopItems.tabRef);
+		}
+
+		function showItemTrend() {
+			if (!ItemTrend)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(ItemTrend.getRoot());
+			ItemTrend.refresh();
+			SideBar.selectTab(ItemTrend.tabRef);
+		}
+
+
+
+		function showTopAccounts() {
+			if (!TopAccounts)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(TopAccounts.getRoot());
+			TopAccounts.refresh();
+			SideBar.selectTab(TopAccounts.tabRef);
+		}
+
+		function showItemsTrans() {
+			if (!ItemsTrans)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(ItemsTrans.getRoot());
+			ItemsTrans.refresh();
+			SideBar.selectTab(ItemsTrans.tabRef);
+		}
+
+
+
 		function showTransactions() {
 			if (!Transactions)
 				return;
@@ -2122,10 +2183,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 		function printPage(page) {
-          hiddenContainer.appendChild(AccountLedgerPrintPage.getRoot());
-		  hiddenContainer.appendChild(ItemLedgerPrintPage.getRoot());
-		  hiddenContainer.appendChild(PaymentReceiptPrintPage.getRoot());
-		  hiddenContainer.appendChild(SalePurchasePrintPage.getRoot());	
+			hiddenContainer.appendChild(AccountLedgerPrintPage.getRoot());
+			hiddenContainer.appendChild(ItemLedgerPrintPage.getRoot());
+			hiddenContainer.appendChild(PaymentReceiptPrintPage.getRoot());
+			hiddenContainer.appendChild(SalePurchasePrintPage.getRoot());
 			// var prtContent = document.getElementById("printshot");
 			/*
           var WinPrint = window.open('', '', 'letf=10,top=10,width=900,height=500');
@@ -2141,12 +2202,12 @@ return;
 
 			// page.populate(data); 
 			//var c = document.createElement("DIV");
-		//	c.setAttribute("id", "printDialog");
-		//	c.setAttribute("style", " width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
-		//	c.appendChild(page.getRoot());
+			//	c.setAttribute("id", "printDialog");
+			//	c.setAttribute("style", " width:100%; position:absolute; top:0px; z-index:100; margin:auto; ");
+			//	c.appendChild(page.getRoot());
 			//page.show();
 			document.body.appendChild(page.getRoot());
-			activePrintPage=null;
+			activePrintPage = null;
 			/*
 			window.onafterprint = function() {
 				page.hide();
@@ -2159,7 +2220,7 @@ return;
 			*/
 			window.print();
 		}
-var activePrintPage=null;		
+		var activePrintPage = null;
 
 
 		function logout() {

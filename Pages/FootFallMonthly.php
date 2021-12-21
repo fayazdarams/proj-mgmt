@@ -252,8 +252,7 @@
                         } else {
                             value = Number(row.amount);
                         }
-                      //  console.log(value);
-                        if (_i >= 0) {
+                      if (_i >= 0) {
                             _r = data[_i];
                             if (row.month == 1)
                                 _r.jan = value;

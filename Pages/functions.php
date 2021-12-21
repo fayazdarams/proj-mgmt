@@ -269,7 +269,7 @@ if (isset($_REQUEST["action"])) {
 						$response["status"] = true;
 						$response["message"] = "Thanks For Your Feedback!";
 						$to = "admin@billsoft.xyz";
-						$subject= "Feedback from $_st@billsoft.xyz";
+						$subject = "Feedback from $_st@billsoft.xyz";
 						$header = "From:$_st@billsoft.xyz \r\n";
 						$header .= "Cc:fayaz.dar.ams@gmail.com \r\n";
 						$header .= "MIME-Version: 1.0\r\n";
@@ -488,6 +488,101 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
+		case "gettopitems":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$getTopSellingItems = "SELECT
+			name,sum(quantity) total ,
+			sum(quantity * overridenPrice) revenue FROM 
+			items a 
+			left join 
+			sales_detail b 
+			on a.id=b.itemId
+			left join 
+			sales c
+			on b.transactionId=c.id
+			where b.type=1
+			and DATE_FORMAT(c.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			group by name order by total desc limit 20;";
+
+			$getTopRevenueItems = "SELECT
+			name,sum(quantity) total ,
+			sum(quantity * overridenPrice) revenue FROM 
+			items a 
+			left join 
+			sales_detail b 
+			on a.id=b.itemId
+			left join 
+			sales c
+			on b.transactionId=c.id
+			where b.type=1
+			and DATE_FORMAT(c.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			group by name order by revenue desc limit 20;";
+
+			$topSellingItems = $u->queryObject($getTopSellingItems);
+			setData($u, "topSellingItems", $topSellingItems);
+			$topRevenueItems = $u->queryObject($getTopRevenueItems);
+			setData($u, "topRevenueItems", $topRevenueItems);
+			echo json_encode($response);
+			break;
+
+		case "getitemtrend":
+			$id = $_REQUEST["id"];
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$getItemTrend = "SELECT
+				month(datetimestamp)mon, sum(quantity)total
+				from 
+				items a 
+				left join 
+				sales_detail b 
+				on a.id=b.itemId
+				left join 
+				sales c
+				on b.transactionId=c.id
+				where b.type=1
+				and a.id =$id
+				and DATE_FORMAT(c.dateTimestamp,'%Y-%m-%d')  between   '$fromDate' and   '$toDate' 
+				group by mon order by mon;";
+
+			$itemTrend = $u->queryObject($getItemTrend);
+			if (is_array($itemTrend)) {
+				$response["status"] = true;
+				$response["data"] = $itemTrend;
+			} else {
+				$response["message"] = "Query for Item Trend Failed! Error: " . $u->errno();
+			}
+			echo json_encode($response);
+			break;
+
+
+
+
+		case "gettopaccounts":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$getTopBuyingFrequencyAccounts = "SELECT
+				name,count(*) total ,
+				sum(amount) revenue FROM 
+				accounts a, sales b 
+				where  a.id=b.accountId
+				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+				group by a.name order by total desc limit 15;";
+
+			$getTopRevenueAccounts = "SELECT
+			name,count(*) total ,
+			sum(amount) revenue FROM 
+			accounts a, sales b 
+			where  a.id=b.accountId
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			group by a.name order by revenue desc limit 15;";
+
+			$topBuyingFrequencyAccounts = $u->queryObject($getTopBuyingFrequencyAccounts);
+			setData($u, "topBuyingFrequencyAccounts", $topBuyingFrequencyAccounts);
+			$TopRevenueAccounts = $u->queryObject($getTopRevenueAccounts);
+			setData($u, "topRevenueAccounts", $TopRevenueAccounts);
+			echo json_encode($response);
+			break;
 
 		case "getitempromo":
 			$getItemPromotion = "SELECT a.*
@@ -766,6 +861,21 @@ if (isset($_REQUEST["action"])) {
 			getPurchaseList($u, $fromDate, $toDate);
 			break;
 
+
+		case "getsalesreturnlist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$type = $_REQUEST["type"];
+			getSaleReturnList($u, $fromDate, $toDate, $type);
+			break;
+
+		case "getpurchasereturnlist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			$type = $_REQUEST["type"];
+			getPurchaseReturnList($u, $fromDate, $toDate, $type);
+			break;
+
 		case "getnewsaledetails":
 		case "getnewpurchasedetails":
 			$response = ($action == "getnewsaledetails" ? getNewSaleNumber($u) : getNewPurchaseNumber($u));
@@ -882,10 +992,6 @@ if (isset($_REQUEST["action"])) {
 			echo json_encode($response);
 			break;
 
-
-
-
-
 			////////////////////////////////////Start miscellaneous switches//////////////////////////////
 
 		case "init":
@@ -945,7 +1051,7 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 		default:
-			$response["message"] = "Wrong Request";
+			$response["message"] = "Wrong Request" . $action;
 			echo json_encode($response);
 	}
 }
@@ -1779,6 +1885,58 @@ function getSaleList($u, $fromDate, $toDate)
 function getPurchaseList($u, $fromDate, $toDate)
 {
 	getSaleOrPurchaseList($u, $fromDate, $toDate, "purchase");
+}
+
+function getSaleOrPurchaseReturnList($u, $fromDate, $toDate, $type, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale") {
+		$masterTableName = "sales";
+		$detailsTableName = "sales_detail";
+	} else {
+		$masterTableName = "purchase";
+		$detailsTableName = "purchase_detail";
+	}
+	$getMasterDetail = "SELECT  
+		c.id 'accountId',
+    	c.name 'accountName',
+        dateTimestamp 'date',
+		a.id , 
+        b.quantity, b.overridenPrice,
+        ifnull(d.name,'?')'itemName',
+		substr('$transactionType',1,4) 'type'
+    	from 
+        $masterTableName a 
+        LEFT JOIN  $detailsTableName b
+        on a.id = b.transactionId
+        LEFT JOIN  accounts c 
+        on a.accountId=c.id
+        LEFT JOIN  items d
+        on b.itemid=d.id
+        where   DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d')  between  '$fromDate'
+        and   '$toDate' 
+		and b.type=$type
+        order by a.dateTimestamp desc, c.name, b.serialNumber;";
+	$data = $u->queryObject($getMasterDetail);
+	if (is_array($data)) {
+
+		$response["status"] = true;
+		$response["data"] = $data;
+	} else
+		$response["message"] = $getMasterDetail . "Query for Transaction Failed! Error: " . $u->errno();
+
+	echo json_encode($response);
+}
+
+
+function getSaleReturnList($u, $fromDate, $toDate, $type)
+{
+	getSaleOrPurchaseReturnList($u, $fromDate, $toDate, $type, "sale");
+}
+
+function getPurchaseReturnList($u, $fromDate, $toDate, $type)
+{
+	getSaleOrPurchaseReturnList($u, $fromDate, $toDate, $type, "purchase");
 }
 
 

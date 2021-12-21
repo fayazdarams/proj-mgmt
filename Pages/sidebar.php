@@ -44,15 +44,38 @@ if (!isset($include_all))
 		<li data-id="reports">
 			<div class="item"><i class="icon fas fa-file fa-fw"></i> Reports <i class="arrow fa fa-chevron-right"></i></div>
 			<ul class="content">
-				<li style="display:none;" data-id="accountLedger">
-					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Account Ledger</div>
+
+				<li style="" data-id="Account">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Account <i class="arrow fa fa-chevron-right"></i></div>
+					<ul class="content">
+						<li style="display:none;" data-id="accountLedger">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Ledger</div>
+						</li>
+						<li data-id="topAccounts">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Top Accounts</div>
+						</li>
+
+					</ul>
 				</li>
-				<li style="display:none;" data-id="itemLedger">
-					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Item Ledger</div>
+
+
+				<li style="" data-id="Item">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Item <i class="arrow fa fa-chevron-right"></i></div>
+					<ul class="content">
+						<li data-id="itemLedger">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Ledger</div>
+						</li>
+						<li data-id="topItems">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Top Items</div>
+						</li>
+						<li data-id="itemTrend">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Item graph</div>
+						</li>
+
+					</ul>
 				</li>
-				<li style="display:none;" data-id="transactions">
-					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Transactions</div>
-				</li>
+
+
 
 				<li style="display:none;" data-id="FootFall">
 					<div class="item"><i class="icon fas fa-circle fa-fw"></i> FootFall <i class="arrow fa fa-chevron-right"></i></div>
@@ -65,6 +88,16 @@ if (!isset($include_all))
 						</li>
 					</ul>
 				</li>
+
+				<li data-id="ItemsTrans">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i>Statistics</div>
+				</li>
+
+				<li style="display:none;" data-id="transactions">
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i> Transactions</div>
+				</li>
+
+
 			</ul>
 		</li>
 
@@ -163,6 +196,31 @@ if (!isset($include_all))
 				if (this._isEnabled())
 					showItemLedger();
 			}
+
+			this.topItems.onmousedown = function(e) {
+				if (this._isEnabled())
+					showTopItems();
+			}
+
+			this.itemTrend.onmousedown = function(e) {
+				if (this._isEnabled())
+					showItemTrend();
+			}
+
+
+			this.topAccounts.onmousedown = function(e) {
+				if (this._isEnabled())
+					showTopAccounts();
+			}
+		
+
+
+			this.ItemsTrans.onmousedown = function(e) {
+				if (this._isEnabled())
+					showItemsTrans();
+			}
+
+
 			this.transactions.onmousedown = function(e) {
 				if (this._isEnabled())
 					showTransactions();
