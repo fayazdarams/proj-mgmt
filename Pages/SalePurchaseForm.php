@@ -2027,8 +2027,8 @@
 		AccountsTable.notifyDataChanged();
 		if(ItemsTable)
 		ItemsTable.notifyDataChanged();
-		if(ItemsReturn)
-		ItemsReturn.notifyDataChanged();
+		if(ItemsTrans)
+		ItemsTrans.notifyDataChanged();
 
 	  }
 </script>
