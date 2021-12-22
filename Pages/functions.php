@@ -530,7 +530,9 @@ if (isset($_REQUEST["action"])) {
 			and b.id=c.transactionId
 			and c.type=1
 			and a.id =$id
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between   DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
+			between   
+			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
 			group by mon order by mon;";
 
 			$itemTrend = $u->queryObject($getItemTrend);
@@ -582,7 +584,7 @@ if (isset($_REQUEST["action"])) {
 				accounts a ,	sales b
 				where  a.id=b.accountId
 				and a.id =$id
-				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between   '2021-01-01' and   '2021-12-31' 
+				between   	DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
 				group by mon order by mon;";
 				$accountTrend = $u->queryObject($getAccountTrend);
 				if (is_array($accountTrend)) {

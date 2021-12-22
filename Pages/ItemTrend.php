@@ -25,7 +25,7 @@
                 -->
             </div>
         </div>
-        <div  style="height:250px; width:500px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
+        <div  style="height:250px; width:400px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
         <canvas data-id="ItemsTrendContainer"  ></canvas>
         </div>
     </div>
@@ -144,7 +144,7 @@
                    var _data=[0,0,0,0,0,0,0,0,0,0,0,0];
                    var _months=[];
 
-                   var cMonth= (new Date()).getMonth();
+                   var cMonth=  (new Date()).getMonth();
 
                     for(var i=0;i<len;i++){
                         var _row=response.data[i];
