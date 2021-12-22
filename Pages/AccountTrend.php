@@ -14,14 +14,18 @@
             </div>
         </div>
         </br>
-        <div style="height:250px; width:400px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
-            <canvas data-id="AccountPerformanceContainer"></canvas>
-        </div>
+        <div class="row">
+            <div style="height:250px; max-width:800px;" class="col-12 mt-1 border border-primary rounded my-2 p-1">
+                <canvas data-id="AccountPerformanceContainer"></canvas>
+            </div>
 
-        <div style="height:250px; width:400px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
-            <canvas data-id="TopVisitsAccountContainer"></canvas>
+            <div style="height:230px;" class="col-6 mx-0 mt-1 border border-primary rounded my-2 p-1">
+                <canvas data-id="TopVisitsAccountContainer"></canvas>
+            </div>
+            <div style="height:230px;" class="col-6 mx-0 mt-1 border border-primary rounded my-2 p-1">
+                <canvas data-id="ToprevenueAccountContainer"></canvas>
+            </div>
         </div>
-       
 
     </div>
 </div>
@@ -51,6 +55,8 @@
                 }]
             },
             options: {
+                responsive: true,
+                 maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true
