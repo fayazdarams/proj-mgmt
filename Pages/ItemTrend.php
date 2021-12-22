@@ -22,7 +22,7 @@
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('last day of December')); ?>>
             </div>
         </div>
-        <div  style="height:300px; width:400px;" class="mx-0 mt-1">
+        <div  style="height:800px; width:500px;" class="mx-0 mt-1">
         <canvas data-id="ItemsTrendContainer"  ></canvas>
         </div>
     </div>
@@ -72,6 +72,9 @@
         });
 
      */
+
+    console.log( moment().add(1, 'months').format('MMM') ) ;
+
     this.chart=   new Chart( ItemTrend.ItemsTrendContainer, {
                                     type: 'line',
                                     data: {
@@ -80,7 +83,7 @@
                                             label: 'Items Sold ',
                                             data: [0, 0, 0, 0, 0, 0,0,0,0,0,0,0],
                                             fill:false, 
-                                            tension:0.0,
+                                            //tension:0.0,
                                           //  backgroundColor: 
                                            //     'rgba(255, 99, 132, 0.0)'
                                            // ,
@@ -149,6 +152,7 @@
                 this.focus();
             return;
         }
+        
         this.sendJSON("../functions.php?action=getitemtrend&id=" + id + "&from=" + from + "&to=" + to, {})
             .then(function(response) {
 
@@ -157,12 +161,15 @@
                   // console.log(response.data);  
                    var len=response.data.length;
                    var _data=[0,0,0,0,0,0,0,0,0,0,0,0];
+                   var _months=[0,0,0,0,0,0,0,0,0,0,0,0]
                     for(var i=0;i<len;i++){
                         var _row=response.data[i];
                         _data[_row.mon-1]=_row.total;
+                        _months[_row.mon-1]=_row.mon;
                     }
                    
                     ItemTrend.chart.data.datasets[0].data=_data;
+                    ItemTrend.chart.data.labels=_months;
                     ItemTrend.chart.update();
                    
                     /*
