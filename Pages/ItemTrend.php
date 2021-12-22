@@ -42,7 +42,7 @@
 
     ItemTrend.init = function() {
         this.tabRef = SideBar.itemTrend;
-
+        this.months=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         /*
         ItemTrend.table = new Tabulator(this.ItemsTrendContainer, {
             layout: "fitColumns", //fit columns to width of table
@@ -161,13 +161,26 @@
                   // console.log(response.data);  
                    var len=response.data.length;
                    var _data=[0,0,0,0,0,0,0,0,0,0,0,0];
-                   var _months=[0,0,0,0,0,0,0,0,0,0,0,0]
+                   var _months=[];
+
+                   var cMonth= 4; // (new Date()).getMonth();
+
                     for(var i=0;i<len;i++){
                         var _row=response.data[i];
                         _data[_row.mon-1]=_row.total;
-                        _months[_row.mon-1]=_row.mon;
+                       // _months[_row.mon-1]=_row.mon;
                     }
                    
+                     for(var i=0;i<12;i++){
+                        cMonth++; 
+                        if(cMonth>11)
+                             cMonth=0; 
+                       
+                        _months.push(ItemTrend.months[cMonth]);
+                         
+                           
+                     }
+
                     ItemTrend.chart.data.datasets[0].data=_data;
                     ItemTrend.chart.data.labels=_months;
                     ItemTrend.chart.update();
