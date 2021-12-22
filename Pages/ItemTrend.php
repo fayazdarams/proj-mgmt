@@ -12,17 +12,20 @@
 
                     <input data-focus="" data-first-focus="" data-id="itemName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getitemlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Search by Product Name">
                 </div>
+                <!--
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">From</span>
                 </div>
+                
                 <input data-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('first day of January')); ?>>
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">To</span>
                 </div>
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d', strtotime('last day of December')); ?>>
+                -->
             </div>
         </div>
-        <div  style="height:800px; width:500px;" class="mx-0 mt-1">
+        <div  style="height:250px; width:500px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
         <canvas data-id="ItemsTrendContainer"  ></canvas>
         </div>
     </div>
@@ -43,37 +46,9 @@
     ItemTrend.init = function() {
         this.tabRef = SideBar.itemTrend;
         this.months=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        /*
-        ItemTrend.table = new Tabulator(this.ItemsTrendContainer, {
-            layout: "fitColumns", //fit columns to width of table
-            placeholder: "No Data....",
-            //  pagination:"local",       //paginate the data
-            paginationSize: 14, //allow 7 rows per page of data
-            columnDefaults: {
-                headerSort: false,
-            },
-            //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
-            dataTreeChildIndent: 75, //indent child rows by 15 px
-            //  rowClick:function(e,row){ row.treeToggle();}, 
-            columns: [ //Define Table Columns
-                {
-                    title: "Month",
-                    field: "mon",
-                    width: 250,
-                },
-                {
-                    title: "Total Sold",
-                    field: "total",
-                    width: 80,
-                    hozAlign: "right"
-                },
+       
 
-            ]
-        });
-
-     */
-
-    console.log( moment().add(1, 'months').format('MMM') ) ;
+  //  console.log( moment().add(1, 'months').format('MMM') ) ;
 
     this.chart=   new Chart( ItemTrend.ItemsTrendContainer, {
                                     type: 'line',
@@ -116,7 +91,14 @@
                                 });
 
 
-
+        this.itemName._onselect=function(data,b){
+            if(data!=null){
+            ItemTrend.notifyDataChanged();
+            ItemTrend.refresh(function() {})
+            }
+             
+        }   
+        /*                     
         this.fromDate._onselect = function() {
             inputDate = new Date(ItemTrend.fromDate.value);
 
@@ -132,12 +114,13 @@
             ItemTrend.notifyDataChanged();
             ItemTrend.refresh(function() {})
         };
+        */
 
     };
 
     ItemTrend.refresh = function(callback) {
-        var from = ItemTrend.fromDate.value;
-        var to = ItemTrend.toDate.value;
+       // var from = ItemTrend.fromDate.value;
+       // var to = ItemTrend.toDate.value;
         if (ItemTrend.itemName.selectedAutocompleteData)
             var id = ItemTrend.itemName.selectedAutocompleteData.id;
         else
@@ -145,7 +128,6 @@
         
 
         if (!this.hasDataChanged()) {
-         //   this.table.redraw(true);
             if (callback)
                 callback();
             else
@@ -153,7 +135,7 @@
             return;
         }
         
-        this.sendJSON("../functions.php?action=getitemtrend&id=" + id + "&from=" + from + "&to=" + to, {})
+        this.sendJSON("../functions.php?action=getitemtrend&id=" + id, {})
             .then(function(response) {
 
                 if (response.status) {

@@ -520,8 +520,8 @@ if (isset($_REQUEST["action"])) {
 
 		case "getitemtrend":
 			$id = $_REQUEST["id"];
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
+			//$fromDate = $_REQUEST["from"];
+			//$toDate = $_REQUEST["to"];
 			$getItemTrend = "SELECT
 				month(datetimestamp)mon, sum(quantity)total
 				from 
