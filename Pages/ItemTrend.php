@@ -85,7 +85,20 @@
                                         scales: {
                                             y: {
                                                 beginAtZero: true
-                                            }
+                                            },
+                                             /* xAxes: [
+                                                    {
+                                                    ticks: {
+                                                        autoSkip: false,
+                                                        maxRotation: 90,
+                                                        minRotation: 90,
+                                                        padding: -110,
+                                                        display:'top'
+                                                    }
+                                                    }
+                                                ]
+                                             */
+
                                         }
                                     }
                                 });
@@ -139,7 +152,6 @@
             .then(function(response) {
 
                 if (response.status) {
- 
                    var len=response.data.length;
                    var _data=[0,0,0,0,0,0,0,0,0,0,0,0];
                    var _months=[];
