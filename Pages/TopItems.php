@@ -5,15 +5,6 @@
         </div>
         <div id="tabulator-controls" class="table-controls  hidden-xs">
             <div class="input-group btn-group-sm input-group-sm mb-0">
-                <div class="input-group-prepend ml-0">
-                    <span class="input-group-text">From</span>
-                </div>
-                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
-
-                <div class="input-group-prepend ml-2">
-                    <span class="input-group-text">To</span>
-                </div>
-                <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
             </div>
         </div>
 
@@ -25,14 +16,16 @@
         </div>
         <div class="row">
 
-            <div data-id="tableContainerParent" class="col-6 mt-0">
-                <div data-id="allTopItemsContainer" class="mx-0 mt-1" style="height:460px; overflow-y:hide;"></div>
+            <div style="height:250px; width:500px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
+                <canvas data-id="topSellingItemsContainer"></canvas>
             </div>
-            <span Top Selling Products></span>
-            <div class="col-6" style="">
-                <div data-id="allTopRevenueItemsContainer" class="mx-0 mt-1" style="height:460px; overflow-y:hide;"></div>
 
+            <span Top Selling Products></span>
+            <div style="height:250px; width:500px;" class="mx-0 mt-1 border border-primary rounded ml-4 my-2 p-1">
+                <canvas data-id="topRevenueItemsContainer"></canvas>
             </div>
+
+
 
 
         </div>
@@ -46,8 +39,8 @@
 
     TopItems.onRestoreInstanceState = function() {
         this.refresh(function() {
-            TopItems.table.restoreScroll();
-            TopItems.table.focus();
+            //  TopItems.table.restoreScroll();
+            //TopItems.table.focus();
         });
         // this.table.setVerticalScroll(Number(this.vs));
     }
@@ -55,127 +48,130 @@
 
     TopItems.init = function() {
         this.tabRef = SideBar.topItems;
+        this.months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 
-        TopItems.topSellingItemsTable = new Tabulator(this.allTopItemsContainer, {
-            layout: "fitColumns", //fit columns to width of table
-            placeholder: "No Data....",
-            //  pagination:"local",       //paginate the data
-            paginationSize: 14, //allow 7 rows per page of data
-            columnDefaults: {
-                headerSort: false,
+        this.chart = new Chart(TopItems.topSellingItemsContainer, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Items Sold ',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    fill: false,
+                    //tension:0.0,
+                    //  backgroundColor: 
+                    //     'rgba(255, 99, 132, 0.0)'
+                    // ,
+                    borderColor: 'red',
+                    /*
+                     borderColor: [
+                         'rgba(255, 99, 132, 1)',
+                         'rgba(54, 162, 235, 1)',
+                         'rgba(255, 206, 86, 1)',
+                         'rgba(75, 192, 192, 1)',
+                         'rgba(153, 102, 255, 1)',
+                         'rgba(255, 159, 64, 1)',
+                         'rgba(255, 99, 132, 1)',
+                         'rgba(54, 162, 235, 1)',
+                         'rgba(255, 206, 86, 1)',
+                         'rgba(75, 192, 192, 1)',
+                         'rgba(153, 102, 255, 1)',
+                         'rgba(255, 159, 64, 1)'
+                     ],  */
+                    borderWidth: 1
+                }]
             },
-            //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
-            dataTreeChildIndent: 75, //indent child rows by 15 px
-            //  rowClick:function(e,row){ row.treeToggle();}, 
-            columns: [ //Define Table Columns
-                {
-                    title: "Item Name",
-                    field: "name",
-                    width: 250,
-                },
-                {
-                    title: "Total Sold",
-                    field: "total",
-                    width: 80,
-                    hozAlign: "right"
-                },
-                {
-                    title: "Total Revenue",
-                    field: "revenue",
-                    width: 170,
-                    hozAlign: "right"
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
                 }
-
-            ]
+            }
         });
 
-        TopItems.topRevenueItemsTable = new Tabulator(this.allTopRevenueItemsContainer, {
-            layout: "fitColumns", //fit columns to width of table
-            placeholder: "No Data....",
-            //  pagination:"local",       //paginate the data
-            paginationSize: 14, //allow 7 rows per page of data
-            columnDefaults: {
-                headerSort: false,
+        this.chart2 = new Chart(TopItems.topRevenueItemsContainer, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Items Sold ',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    fill: false,
+                    //tension:0.0,
+                    //  backgroundColor: 
+                    //     'rgba(255, 99, 132, 0.0)'
+                    // ,
+                    borderColor: 'red',
+                    /*
+                     borderColor: [
+                         'rgba(255, 99, 132, 1)',
+                         'rgba(54, 162, 235, 1)',
+                         'rgba(255, 206, 86, 1)',
+                         'rgba(75, 192, 192, 1)',
+                         'rgba(153, 102, 255, 1)',
+                         'rgba(255, 159, 64, 1)',
+                         'rgba(255, 99, 132, 1)',
+                         'rgba(54, 162, 235, 1)',
+                         'rgba(255, 206, 86, 1)',
+                         'rgba(75, 192, 192, 1)',
+                         'rgba(153, 102, 255, 1)',
+                         'rgba(255, 159, 64, 1)'
+                     ],  */
+                    borderWidth: 1
+                }]
             },
-            //dataTreeBranchElement:"<img class='branch-icon' src='/branch.png'/>", //show image for branch element
-            dataTreeChildIndent: 75, //indent child rows by 15 px
-            //  rowClick:function(e,row){ row.treeToggle();}, 
-            columns: [ //Define Table Columns
-                {
-                    title: "Item Name",
-                    field: "name",
-                    width: 250,
-                },
-                {
-                    title: "Total Sold",
-                    field: "total",
-                    width: 80,
-                    hozAlign: "right"
-                },
-                {
-                    title: "Total Revenue",
-                    field: "revenue",
-                    width: 170,
-                    hozAlign: "right"
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
                 }
+            }
+        });  
 
-            ]
-        });
-
-        this.fromDate._onselect = function() {
-            TopItems.notifyDataChanged();
-            TopItems.refresh(function() {});
-        };
-
-        this.toDate._onselect = function() {
-            TopItems.notifyDataChanged();
-            TopItems.refresh(function() {});
-        };
 
     };
 
     TopItems.refresh = function(callback) {
-        var from = TopItems.fromDate.value;
-        var to = TopItems.toDate.value;
         if (!this.hasDataChanged()) {
-            this.topSellingItemsTable.redraw(true);
-            this.topRevenueItemsTable.redraw(true);
             if (callback)
                 callback();
             else
                 this.focus();
             return;
         }
-        this.sendJSON("../functions.php?action=gettopitems&from=" + from + "&to=" + to, {})
-            .then(function(response) {
 
-                if (response.topSellingItems.status) {
-                    TopItems.topSellingItemsTable.setData(response.topSellingItems.data)
-                        .then(function(e) {
-                            if (callback)
-                                callback();
-                            else
-                                TopItems.focus();
-                            TopItems.notifyDataChanged(false);
-                        }).catch(function(e) {
-                            console.log(e);
-                        });
+        this.sendJSON("../functions.php?action=gettopitems", {})
+            .then(function(response) {
+                console.log(response);
+                if (response.status) {
+                    var len = response.data.length;
+                    var _data = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+                    var _items = [];
+
+                    var cMonth = (new Date()).getMonth();
+
+                    for (var i = 0; i < len; i++) {
+                        var _row = response.data[i];
+                        _data[_row.mon - 1] = _row.total;
+                    }
+                    var __data = [];
+                    for (var i = 0; i < 12; i++) {
+                        cMonth++;
+                        if (cMonth > 11)
+                            cMonth = 0;
+                        _months.push(TopItems.months[cMonth]);
+                        __data.push(_data[cMonth]);
+                    }
+
+                    TopItems.chart.data.datasets[0].data = __data;
+                    TopItems.chart.data.labels = _months;
+                    TopItems.chart.update();
+
                 } else
-                    DataForm.showError(response.topSellingItems.message);
-                if (response.topRevenueItems.status) {
-                    TopItems.topRevenueItemsTable.setData(response.topRevenueItems.data)
-                        .then(function(e) {
-                            if (callback)
-                                callback();
-                            else
-                                TopItems.focus();
-                            TopItems.notifyDataChanged(false);
-                        }).catch(function(e) {
-                            console.log(e);
-                        });
-                } else
-                    DataForm.showError(response.topRevenueItems.message);
+                    DataForm.showError(response.message);
             }).catch(function(e) {
                 console.log(e)
             })

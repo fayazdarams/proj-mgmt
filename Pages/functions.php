@@ -489,8 +489,6 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 		case "gettopitems":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
 			$getTopSellingItems = "SELECT
 			name,sum(quantity) total ,
 			sum(quantity * overridenPrice) revenue FROM 
@@ -498,23 +496,23 @@ if (isset($_REQUEST["action"])) {
 			where a.id=c.itemid
 			and b.id=c.transactionId
 			and c.type=1
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
-			group by name order by total desc limit 20;";
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
+			group by name order by total desc limit 10;";
 
-			$getTopRevenueItems = "SELECT
+			/*$getTopRevenueItems = "SELECT
 			name,sum(quantity) total ,
 			sum(quantity * overridenPrice) revenue FROM 
 			items a , sales b , sales_detail c 
 			where a.id=c.itemid
 			and b.id=c.transactionId
 			and c.type=1
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
-			group by name order by revenue desc limit 20;";
-
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
+			group by name order by revenue desc limit 10;";
+*/
 			$topSellingItems = $u->queryObject($getTopSellingItems);
 			setData($u, "topSellingItems", $topSellingItems);
-			$topRevenueItems = $u->queryObject($getTopRevenueItems);
-			setData($u, "topRevenueItems", $topRevenueItems);
+			//$topRevenueItems = $u->queryObject($getTopRevenueItems);
+			//setData($u, "topRevenueItems", $topRevenueItems);
 			echo json_encode($response);
 			break;
 
