@@ -513,6 +513,7 @@ if (isset($_REQUEST["action"])) {
 			setData($u, "topSellingItems", $topSellingItems);
 			//$topRevenueItems = $u->queryObject($getTopRevenueItems);
 			//setData($u, "topRevenueItems", $topRevenueItems);
+			$response["status"]=true;
 			echo json_encode($response);
 			break;
 

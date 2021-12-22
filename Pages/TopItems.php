@@ -16,17 +16,14 @@
         </div>
         <div class="row">
 
-            <div style="height:250px; width:500px;" class="mx-0 mt-1 border border-primary rounded my-2 p-1">
+            <div style="height:250px;" class=" col-6 mx-0 mt-1 border border-primary rounded my-2 p-1">
                 <canvas data-id="topSellingItemsContainer"></canvas>
             </div>
 
             <span Top Selling Products></span>
-            <div style="height:250px; width:500px;" class="mx-0 mt-1 border border-primary rounded ml-4 my-2 p-1">
+            <div style="height:250px; " class="col-6 mx-0 mt-1 border border-primary rounded  my-2 p-1">
                 <canvas data-id="topRevenueItemsContainer"></canvas>
             </div>
-
-
-
 
         </div>
 
@@ -60,13 +57,20 @@
                     data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
                     fill: false,
                     //tension:0.0,
-                    //  backgroundColor: 
-                    //     'rgba(255, 99, 132, 0.0)'
-                    // ,
-                    borderColor: 'red',
-                    /*
-                     borderColor: [
-                         'rgba(255, 99, 132, 1)',
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                         'rgba(54, 162, 235, 0.5)',
+                         'rgba(255, 206, 86, 0.5)',
+                         'rgba(75, 192, 192, 0.5)',
+                         'rgba(153, 102, 255, 0.5)',
+                         'rgba(255, 159, 64, 0.5)',
+                         'rgba(255, 99, 132, 0.5)',
+                         'rgba(54, 162, 235, 0.5)',
+                         'rgba(255, 206, 86, 0.5)',
+                         'rgba(75, 192, 192, 0.5)',
+                      ],
+                    borderColor:  [
+                        'rgba(255, 99, 132, 1)',
                          'rgba(54, 162, 235, 1)',
                          'rgba(255, 206, 86, 1)',
                          'rgba(75, 192, 192, 1)',
@@ -76,17 +80,28 @@
                          'rgba(54, 162, 235, 1)',
                          'rgba(255, 206, 86, 1)',
                          'rgba(75, 192, 192, 1)',
-                         'rgba(153, 102, 255, 1)',
-                         'rgba(255, 159, 64, 1)'
-                     ],  */
+                      ],
                     borderWidth: 1
                 }]
             },
             options: {
+                responsive: true,
+                 maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true
-                    }
+                    },
+                    xAxes: [
+                                                    {
+                                                    ticks: {
+                                                        autoSkip: false,
+                                                        maxRotation: 90,
+                                                        minRotation: 90,
+                                                        //padding: -110,
+                                                       //display:'top'
+                                                    }
+                                                    }
+                                                ]
                 }
             }
         });
@@ -100,9 +115,18 @@
                     data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
                     fill: false,
                     //tension:0.0,
-                    //  backgroundColor: 
-                    //     'rgba(255, 99, 132, 0.0)'
-                    // ,
+                      backgroundColor: [
+                        'rgba(255, 99, 132, 1)',
+                         'rgba(54, 162, 235, 1)',
+                         'rgba(255, 206, 86, 1)',
+                         'rgba(75, 192, 192, 1)',
+                         'rgba(153, 102, 255, 1)',
+                         'rgba(255, 159, 64, 1)',
+                         'rgba(255, 99, 132, 1)',
+                         'rgba(54, 162, 235, 1)',
+                         'rgba(255, 206, 86, 1)',
+                         'rgba(75, 192, 192, 1)',
+                      ],
                     borderColor: 'red',
                     /*
                      borderColor: [
@@ -123,6 +147,8 @@
                 }]
             },
             options: {
+                responsive: true,
+                 maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true
@@ -145,29 +171,20 @@
 
         this.sendJSON("../functions.php?action=gettopitems", {})
             .then(function(response) {
-                console.log(response);
-                if (response.status) {
-                    var len = response.data.length;
-                    var _data = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-                    var _items = [];
+                console.log("Dt",response);
+                if (response.topSellingItems.status) {
 
-                    var cMonth = (new Date()).getMonth();
-
-                    for (var i = 0; i < len; i++) {
-                        var _row = response.data[i];
-                        _data[_row.mon - 1] = _row.total;
-                    }
-                    var __data = [];
-                    for (var i = 0; i < 12; i++) {
-                        cMonth++;
-                        if (cMonth > 11)
-                            cMonth = 0;
-                        _months.push(TopItems.months[cMonth]);
-                        __data.push(_data[cMonth]);
-                    }
-
-                    TopItems.chart.data.datasets[0].data = __data;
-                    TopItems.chart.data.labels = _months;
+                    var len = response.topSellingItems.data.length;
+                    var _data = [];
+                    var _labels = [];
+                    var responseData=response.topSellingItems.data;
+                    responseData.forEach((e)=>{
+                        _data.push(e.total);
+                        _labels.push(e.name);
+                        
+                    });
+                    TopItems.chart.data.datasets[0].data = _data;
+                    TopItems.chart.data.labels = _labels;
                     TopItems.chart.update();
 
                 } else
