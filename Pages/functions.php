@@ -575,8 +575,6 @@ if (isset($_REQUEST["action"])) {
 
 			case "getaccounttrend":
 				$id = $_REQUEST["id"];
-				$fromDate = $_REQUEST["from"];
-				$toDate = $_REQUEST["to"];
 				$getAccountTrend = "
 				SELECT
 				month(datetimestamp)mon, sum(amount)total
@@ -584,6 +582,7 @@ if (isset($_REQUEST["action"])) {
 				accounts a ,	sales b
 				where  a.id=b.accountId
 				and a.id =$id
+				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
 				between   	DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
 				group by mon order by mon;";
 				$accountTrend = $u->queryObject($getAccountTrend);
