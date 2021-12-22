@@ -530,7 +530,7 @@ if (isset($_REQUEST["action"])) {
 			and b.id=c.transactionId
 			and c.type=1
 			and a.id =$id
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between   DATE_SUB(NOW(),INTERVAL 1 YEAR)  and   current_date
 			group by mon order by mon;";
 
 			$itemTrend = $u->queryObject($getItemTrend);
