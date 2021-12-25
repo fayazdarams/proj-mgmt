@@ -112,6 +112,8 @@
                             minRotation: 90,
                            // padding: 510,
                            // display:'top'
+                           fontColor: "black",
+                           fontSize: 14,
                         }
                     }]
                 },
@@ -137,13 +139,24 @@
             }
         });
 
-        TopItems.topRevenueItemsTable = new Tabulator(this.allTopRevenueItemsContainer, {
-            layout: "fitColumns", //fit columns to width of table
-            placeholder: "No Data....",
-            //  pagination:"local",       //paginate the data
-            paginationSize: 14, //allow 7 rows per page of data
-            columnDefaults: {
-                headerSort: false,
+        this.chart2 = new Chart(this.topRevenueItemsContainer, {
+            responsive: true,
+            maintainAspectRatio: false,
+            type: 'bar',
+            data: {
+               // labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    type: 'bar',
+                    label: 'Items Revenue ',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    fill: false,
+                    //tension:0.0,
+                    backgroundColor:TopItems.backgroundColor,
+                    borderColor: TopItems.borderColor,
+                    borderWidth: 1
+                }
+               
+                ]
             },
             options: {
                 responsive: true,
@@ -157,6 +170,8 @@
                             autoSkip: false,
                             maxRotation: 90,
                             minRotation: 90,
+                            fontColor: "black",
+                            fontSize: 14,
                             
                         }
                     }]
@@ -178,7 +193,7 @@
                    
                 }
 
-            ]
+            }
         });
 
         this.fromDate._onselect = function() {
@@ -226,20 +241,10 @@
                     TopItems.chart.data.datasets[0].revenue = _rev;
                     TopItems.chart.data.labels = _labels;
                     TopItems.chart.update();
-
-                if (response.topSellingItems.status) {
-                    TopItems.topSellingItemsTable.setData(response.topSellingItems.data)
-                        .then(function(e) {
-                            if (callback)
-                                callback();
-                            else
-                                TopItems.focus();
-                            TopItems.notifyDataChanged(false);
-                        }).catch(function(e) {
-                            console.log(e);
-                        });
-                } else
+                  }
+                 else
                     DataForm.showError(response.topSellingItems.message);
+
                 if (response.topRevenueItems.status) {
 
                     var len = response.topRevenueItems.data.length;

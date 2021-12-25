@@ -499,7 +499,7 @@ if (isset($_REQUEST["action"])) {
 			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
 			between   
 			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 3 MONTH),'%Y-%m-01')  and   current_date
-			group by name order by total desc limit 20;";
+			group by name order by total desc limit 10;";
 
 			$getTopRevenueItems = "SELECT
 			name,sum(quantity) total ,
@@ -511,7 +511,7 @@ if (isset($_REQUEST["action"])) {
 			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
 			between   
 			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 3 MONTH),'%Y-%m-01')  and   current_date
-			group by name order by revenue desc limit 20;";
+			group by name order by revenue desc limit 10;";
 
 			$topSellingItems = $u->queryObject($getTopSellingItems);
 			setData($u, "topSellingItems", $topSellingItems);
