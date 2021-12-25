@@ -2029,6 +2029,7 @@
 		ItemsTable.notifyDataChanged();
 		if(ItemsTrans)
 		ItemsTrans.notifyDataChanged();
-
+		if(AccountTrend)
+		AccountTrend.notifyDataChanged();
 	  }
 </script>
