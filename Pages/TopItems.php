@@ -1,8 +1,9 @@
-<div id="TopItems" class="py-1" style="height:100%;">
+<div id="TopItems" class="py-1" style="">
     <div class="container shadow card px-4 pb-2 pt-1 form-border">
         <div class="row mb-0" style="">
             <div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>TopItems</b> </div>
         </div>
+        <!--
         <div id="tabulator-controls" class="table-controls  hidden-xs">
             <div class="input-group btn-group-sm input-group-sm mb-0">
                 <div class="input-group-prepend ml-0">
@@ -16,7 +17,7 @@
                 <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
             </div>
         </div>
-
+        -->
         </br>
 
         <div class="row">
@@ -25,11 +26,11 @@
         </div>
         <div class="row">
 
-            <div style="height:500px;" class=" col-6 mx-0 mt-1  my-2 p-1">
+            <div style="height:500px;" class=" col-md-6 col-xm-12">
                 <canvas data-id="topSellingItemsContainer" class="border border-primary rounded"></canvas>
             </div>
             <span Top Selling Products></span>
-            <div style="height:500px; " class="col-6 mx-0 mt-1 my-2 p-1">
+            <div style="height:500px; " class="col-md-6 col-xm-12">
                 <canvas data-id="topRevenueItemsContainer"  class="border border-primary rounded"></canvas>
             </div>
 
@@ -140,8 +141,6 @@
         });
 
         this.chart2 = new Chart(this.topRevenueItemsContainer, {
-            responsive: true,
-            maintainAspectRatio: false,
             type: 'bar',
             data: {
                // labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -196,7 +195,7 @@
             }
         });
 
-        this.fromDate._onselect = function() {
+    /*    this.fromDate._onselect = function() {
             TopItems.notifyDataChanged();
             TopItems.refresh(function() {});
         };
@@ -205,12 +204,12 @@
             TopItems.notifyDataChanged();
             TopItems.refresh(function() {});
         };
-
+   */
     };
 
     TopItems.refresh = function(callback) {
-        var from = TopItems.fromDate.value;
-        var to = TopItems.toDate.value;
+      //  var from = TopItems.fromDate.value;
+       // var to = TopItems.toDate.value;
         if (!this.hasDataChanged()) {
             this.topSellingItemsTable.redraw(true);
             this.topRevenueItemsTable.redraw(true);
@@ -220,7 +219,7 @@
                 this.focus();
             return;
         }
-        this.sendJSON("../functions.php?action=gettopitems&from=" + from + "&to=" + to, {})
+        this.sendJSON("../functions.php?action=gettopitems", {})
             .then(function(response) {
                 console.log("Dt", response);
                 if (response.topSellingItems.status) {
