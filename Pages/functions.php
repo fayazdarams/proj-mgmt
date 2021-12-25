@@ -489,8 +489,6 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 		case "gettopitems":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
 			$getTopSellingItems = "SELECT
 			name,sum(quantity) total ,
 			sum(quantity * overridenPrice) revenue FROM 
@@ -519,6 +517,7 @@ if (isset($_REQUEST["action"])) {
 			setData($u, "topSellingItems", $topSellingItems);
 			$topRevenueItems = $u->queryObject($getTopRevenueItems);
 			setData($u, "topRevenueItems", $topRevenueItems);
+			$response["status"]=true;
 			echo json_encode($response);
 			break;
 
