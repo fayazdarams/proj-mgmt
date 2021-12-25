@@ -45,9 +45,6 @@ if (!isset($include_all))
 
 		<div class="tab-content" id="myTabContent" style="color:#1d4db7;border:1px solid #3080FF; border-top:0px solid transparent; ">
 			<div class="tab-pane fade show active p-4" id="home" role="tabpanel" aria-labelledby="home-tab">
-
-
-
 				<div class="row m-1 mt-0">
 					<div class="col">Master Password</div>
 					<div class="col-9"><input data-focus="" data-first-focus="" data-id="masterPswd" autocomplete="google-stop-doing-this" type="password" value="" style="max-width:200px;" class="form-control form-control-sm" placeholder="Master Password"></div>

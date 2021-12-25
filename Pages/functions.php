@@ -463,7 +463,7 @@ if (isset($_REQUEST["action"])) {
 		case "getitemledger":
 			if (isset($_REQUEST["id"])) {
 				$getItemDetails = "SELECT * FROM items WHERE id=$_REQUEST[id];";
-				$getItemLedger = "SELECT accounts.name AS party, item_ledger.* FROM item_ledger,accounts  WHERE accounts.id=item_ledger.accountId AND item_ledger.itemId=$_REQUEST[id];";
+				$getItemLedger = "SELECT accounts.name AS party, item_ledger.* FROM item_ledger,accounts  WHERE accounts.id=item_ledger.accountId AND item_ledger.itemId=$_REQUEST[id] ORDER BY item_ledger.date;";
 
 				$itemDetails = $u->queryObject($getItemDetails);
 				if (is_array($itemDetails)) {

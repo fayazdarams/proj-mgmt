@@ -45,10 +45,8 @@
 
     ItemTrend.init = function() {
         this.tabRef = SideBar.itemTrend;
-        this.months=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
        
-
-  //  console.log( moment().add(1, 'months').format('MMM') ) ;
+        this.months=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
     this.chart=   new Chart( ItemTrend.ItemsTrendContainer, {
                                     type: 'line',
@@ -58,26 +56,8 @@
                                             label: 'Items Sold ',
                                             data: [0, 0, 0, 0, 0, 0,0,0,0,0,0,0],
                                             fill:false, 
-                                            //tension:0.0,
-                                          //  backgroundColor: 
-                                           //     'rgba(255, 99, 132, 0.0)'
-                                           // ,
                                            borderColor: 'red',
-                                           /*
-                                            borderColor: [
-                                                'rgba(255, 99, 132, 1)',
-                                                'rgba(54, 162, 235, 1)',
-                                                'rgba(255, 206, 86, 1)',
-                                                'rgba(75, 192, 192, 1)',
-                                                'rgba(153, 102, 255, 1)',
-                                                'rgba(255, 159, 64, 1)',
-                                                'rgba(255, 99, 132, 1)',
-                                                'rgba(54, 162, 235, 1)',
-                                                'rgba(255, 206, 86, 1)',
-                                                'rgba(75, 192, 192, 1)',
-                                                'rgba(153, 102, 255, 1)',
-                                                'rgba(255, 159, 64, 1)'
-                                            ],  */
+                                           
                                             borderWidth: 1
                                         }]
                                     },
@@ -179,7 +159,7 @@
                     DataForm.showError(response.message);
             }).catch(function(e) {
                 console.log(e)
-            })
+            });
 
 
     };

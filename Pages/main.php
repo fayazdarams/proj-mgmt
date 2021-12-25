@@ -1182,7 +1182,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			ItemLedger = null,
 			ItemsTrans = null,
 			TopItems = null,
-			ItemTrend = null,
+			//ItemTrend = null,
 			TopAccounts = null,
 			AccountTrend = null,
 			Transactions = null,
@@ -1352,7 +1352,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			include "FootFallMonthly.php";
 			include "ItemsTrans.php";
 			include "TopItems.php";
-			include "ItemTrend.php";
+			//include "ItemTrend.php";
 			include "TopAccounts.php";
 			include "AccountTrend.php";
 		}
@@ -1750,8 +1750,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			ItemsTrans.init();
 		if (TopItems)
 			TopItems.init();
-		if (ItemTrend)
-			ItemTrend.init();
+		//if (ItemTrend)
+		//	ItemTrend.init();
 		if (TopAccounts)
 			TopAccounts.init();
 		if (AccountTrend)
@@ -1984,7 +1984,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			SideBar.selectTab(TopItems.tabRef);
 		}
 
-		function showItemTrend() {
+	/*	function showItemTrend() {
 			if (!ItemTrend)
 				return;
 			eventStack.saveState();
@@ -1993,7 +1993,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			ItemTrend.refresh();
 			SideBar.selectTab(ItemTrend.tabRef);
 		}
-
+     */
 		function showTopAccounts() {
 			if (!TopAccounts)
 				return;
