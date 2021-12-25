@@ -314,9 +314,9 @@ if (!isset($include_all))
 			rval = false;
 			DataForm.showError("Discount can not be more than 100%");
 			this.discount.focus();
-		} else if (Number(PromotionReceipt.maxDiscount.value) < 0) {
+		} else if (Number(PromotionGroup.maxDiscount.value) < 0) {
 			rval = false;
-			PromotionReceipt.showError("Max discount can not be less than 0");
+			PromotionGroup.showError("Max discount can not be less than 0");
 			this.maxDiscount.focus();
 		}
 

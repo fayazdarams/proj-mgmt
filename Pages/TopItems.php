@@ -5,6 +5,15 @@
         </div>
         <div id="tabulator-controls" class="table-controls  hidden-xs">
             <div class="input-group btn-group-sm input-group-sm mb-0">
+                <div class="input-group-prepend ml-0">
+                    <span class="input-group-text">From</span>
+                </div>
+                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
+
+                <div class="input-group-prepend ml-2">
+                    <span class="input-group-text">To</span>
+                </div>
+                <input data-focus="" class="form-control" style="max-width:180px" type="date" data-id="toDate" value=<?php echo date('Y-m-d'); ?>>
             </div>
         </div>
 
@@ -19,11 +28,11 @@
             <div style="height:500px;" class=" col-6 mx-0 mt-1  my-2 p-1">
                 <canvas data-id="topSellingItemsContainer" class="border border-primary rounded"></canvas>
             </div>
-
             <span Top Selling Products></span>
             <div style="height:500px; " class="col-6 mx-0 mt-1 my-2 p-1">
                 <canvas data-id="topRevenueItemsContainer"  class="border border-primary rounded"></canvas>
             </div>
+
 
         </div>
 
@@ -36,8 +45,8 @@
 
     TopItems.onRestoreInstanceState = function() {
         this.refresh(function() {
-            //  TopItems.table.restoreScroll();
-            //TopItems.table.focus();
+            TopItems.table.restoreScroll();
+            TopItems.table.focus();
         });
         // this.table.setVerticalScroll(Number(this.vs));
     }
@@ -128,19 +137,13 @@
             }
         });
 
-        this.chart2 = new Chart(TopItems.topRevenueItemsContainer, {
-            type: 'bar',
-            data: {
-               // labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                datasets: [{
-                   label: 'Items Revenue ',
-                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                    fill: false,
-                    //tension:0.0,
-                    backgroundColor:TopItems.backgroundColor,
-                    borderColor:TopItems.borderColor,
-                    borderWidth: 1
-                }]
+        TopItems.topRevenueItemsTable = new Tabulator(this.allTopRevenueItemsContainer, {
+            layout: "fitColumns", //fit columns to width of table
+            placeholder: "No Data....",
+            //  pagination:"local",       //paginate the data
+            paginationSize: 14, //allow 7 rows per page of data
+            columnDefaults: {
+                headerSort: false,
             },
             options: {
                 responsive: true,
@@ -174,22 +177,35 @@
                     },
                    
                 }
-            }
+
+            ]
         });
 
+        this.fromDate._onselect = function() {
+            TopItems.notifyDataChanged();
+            TopItems.refresh(function() {});
+        };
+
+        this.toDate._onselect = function() {
+            TopItems.notifyDataChanged();
+            TopItems.refresh(function() {});
+        };
 
     };
 
     TopItems.refresh = function(callback) {
+        var from = TopItems.fromDate.value;
+        var to = TopItems.toDate.value;
         if (!this.hasDataChanged()) {
+            this.topSellingItemsTable.redraw(true);
+            this.topRevenueItemsTable.redraw(true);
             if (callback)
                 callback();
             else
                 this.focus();
             return;
         }
-
-        this.sendJSON("../functions.php?action=gettopitems", {})
+        this.sendJSON("../functions.php?action=gettopitems&from=" + from + "&to=" + to, {})
             .then(function(response) {
                 console.log("Dt", response);
                 if (response.topSellingItems.status) {
@@ -211,7 +227,19 @@
                     TopItems.chart.data.labels = _labels;
                     TopItems.chart.update();
 
-                }
+                if (response.topSellingItems.status) {
+                    TopItems.topSellingItemsTable.setData(response.topSellingItems.data)
+                        .then(function(e) {
+                            if (callback)
+                                callback();
+                            else
+                                TopItems.focus();
+                            TopItems.notifyDataChanged(false);
+                        }).catch(function(e) {
+                            console.log(e);
+                        });
+                } else
+                    DataForm.showError(response.topSellingItems.message);
                 if (response.topRevenueItems.status) {
 
                     var len = response.topRevenueItems.data.length;
@@ -231,7 +259,7 @@
                     TopItems.chart2.update();
 
                 } else
-                    DataForm.showError(response.message);
+                    DataForm.showError(response.topRevenueItems.message);
             }).catch(function(e) {
                 console.log(e)
             })

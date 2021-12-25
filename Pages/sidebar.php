@@ -93,7 +93,7 @@ if (!isset($include_all))
 				</li>
 
 				<li data-id="ItemsTrans">
-					<div class="item"><i class="icon fas fa-circle fa-fw"></i>Statistics</div>
+					<div class="item"><i class="icon fas fa-circle fa-fw"></i>Item Trans</div>
 				</li>
 
 				<li style="display:none;" data-id="transactions">

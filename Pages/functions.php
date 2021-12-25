@@ -496,8 +496,10 @@ if (isset($_REQUEST["action"])) {
 			where a.id=c.itemid
 			and b.id=c.transactionId
 			and c.type=1
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
-			group by name order by total desc limit 10;";
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
+			between   
+			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 3 MONTH),'%Y-%m-01')  and   current_date
+			group by name order by total desc limit 20;";
 
 			$getTopRevenueItems = "SELECT
 			name,sum(quantity) total ,
@@ -506,8 +508,10 @@ if (isset($_REQUEST["action"])) {
 			where a.id=c.itemid
 			and b.id=c.transactionId
 			and c.type=1
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
-			group by name order by revenue desc limit 10;";
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
+			between   
+			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 3 MONTH),'%Y-%m-01')  and   current_date
+			group by name order by revenue desc limit 20;";
 
 			$topSellingItems = $u->queryObject($getTopSellingItems);
 			setData($u, "topSellingItems", $topSellingItems);
@@ -522,7 +526,7 @@ if (isset($_REQUEST["action"])) {
 			//$fromDate = $_REQUEST["from"];
 			//$toDate = $_REQUEST["to"];
 			$getItemTrend = "SELECT
-				month(datetimestamp)mon, sum(quantity)total
+				month(datetimestamp)mon, sum(quantity)total,sum(quantity * overridenPrice) revenue
 				from 
 				items a, sales b , sales_detail c  
 				where a.id=c.itemid
@@ -546,23 +550,25 @@ if (isset($_REQUEST["action"])) {
 
 
 		case "gettopaccounts":
-			$fromDate = $_REQUEST["from"];
-			$toDate = $_REQUEST["to"];
 			$getTopBuyingFrequencyAccounts = "SELECT
 				name,count(*) total ,
 				sum(amount) revenue FROM 
 				accounts a, sales b 
 				where  a.id=b.accountId
-				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
-				group by a.name order by total desc limit 15;";
+				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
+				between   
+				DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
+				group by a.name order by total desc limit 2;";
 
 			$getTopRevenueAccounts = "SELECT
 			name,count(*) total ,
 			sum(amount) revenue FROM 
 			accounts a, sales b 
 			where  a.id=b.accountId
-			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')  between  '$fromDate' and   '$toDate' 
-			group by a.name order by revenue desc limit 15;";
+			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
+			between   
+			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
+			group by a.name order by revenue desc limit 2;";
 
 			$topBuyingFrequencyAccounts = $u->queryObject($getTopBuyingFrequencyAccounts);
 			setData($u, "topBuyingFrequencyAccounts", $topBuyingFrequencyAccounts);
@@ -572,9 +578,9 @@ if (isset($_REQUEST["action"])) {
 			break;
 
 
-			case "getaccounttrend":
-				$id = $_REQUEST["id"];
-				$getAccountTrend = "
+		case "getaccounttrend":
+			$id = $_REQUEST["id"];
+			$getAccountTrend = "
 				SELECT
 				month(datetimestamp)mon, sum(amount)total
 				from 
@@ -584,15 +590,15 @@ if (isset($_REQUEST["action"])) {
 				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
 				between   	DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
 				group by mon order by mon;";
-				$accountTrend = $u->queryObject($getAccountTrend);
-				if (is_array($accountTrend)) {
-					$response["status"] = true;
-					$response["data"] = $accountTrend;
-				} else {
-					$response["message"] = "Query for Account Trend Failed! Error: " . $u->errno();
-				}
-				echo json_encode($response);
-				break;
+			$accountTrend = $u->queryObject($getAccountTrend);
+			if (is_array($accountTrend)) {
+				$response["status"] = true;
+				$response["data"] = $accountTrend;
+			} else {
+				$response["message"] = "Query for Account Trend Failed! Error: " . $u->errno();
+			}
+			echo json_encode($response);
+			break;
 
 
 
@@ -1916,7 +1922,7 @@ function getSaleOrPurchaseReturnList($u, $fromDate, $toDate, $type, $transaction
     	c.name 'accountName',
         dateTimestamp 'date',
 		a.id , 
-        b.quantity, b.overridenPrice,
+        b.quantity, (b.overridenPrice * quantity) total,
         ifnull(d.name,'?')'itemName',
 		substr('$transactionType',1,4) 'type'
     	from 

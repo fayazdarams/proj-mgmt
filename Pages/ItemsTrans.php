@@ -8,7 +8,7 @@
                 <div class="input-group-prepend ml-0">
                     <span class="input-group-text">From</span>
                 </div>
-                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d'); ?>>
+                <input data-focus="" data-first-focus="" class="form-control " style="max-width:180px" type="date" data-id="fromDate" value=<?php echo date('Y-m-d', strtotime('first day of January')); ?>>
 
                 <div class="input-group-prepend ml-2">
                     <span class="input-group-text">To</span>
@@ -114,8 +114,8 @@
                     bottomCalc: "sum"
                 },
                 {
-                    title: "Price",
-                    field: "overridenPrice",
+                    title: "Total",
+                    field: "total",
                     bottomCalc: "sum"
                 },
             ]
