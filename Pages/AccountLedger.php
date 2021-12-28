@@ -136,7 +136,7 @@ if (!isset($include_all))
 							cMonth++;
 							if (cMonth > 11)
 								cMonth = 0;
-							_months.push(AccountTrend.months[cMonth]);
+							_months.push(_this.months[cMonth]);
 							__data.push(_data[cMonth]);
 						}
 
