@@ -557,8 +557,8 @@ if (isset($_REQUEST["action"])) {
 				where  a.id=b.accountId
 				and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
 				between   
-				DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
-				group by a.name order by total desc limit 2;";
+				DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 3 MONTH),'%Y-%m-01')  and   current_date
+				group by a.name order by total desc limit 10;";
 
 			$getTopRevenueAccounts = "SELECT
 			name,count(*) total ,
@@ -567,8 +567,8 @@ if (isset($_REQUEST["action"])) {
 			where  a.id=b.accountId
 			and DATE_FORMAT(b.dateTimestamp,'%Y-%m-%d')
 			between   
-			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 11 MONTH),'%Y-%m-01')  and   current_date
-			group by a.name order by revenue desc limit 2;";
+			DATE_FORMAT(DATE_SUB(NOW(),INTERVAL 3 MONTH),'%Y-%m-01')  and   current_date
+			group by a.name order by revenue desc limit 10;";
 
 			$topBuyingFrequencyAccounts = $u->queryObject($getTopBuyingFrequencyAccounts);
 			setData($u, "topBuyingFrequencyAccounts", $topBuyingFrequencyAccounts);
