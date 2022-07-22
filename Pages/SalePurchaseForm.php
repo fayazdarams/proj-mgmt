@@ -1704,16 +1704,21 @@
 		// var items=%FormName%.table.getColumnDefinitions()[1].editorParams.values;
 		var rval = null;
 		var selectedItem = cell.getColumn().getDefinition().editorParams.selectedItem;
+		
+		var _price= ( %IsSaleForm% ? selectedItem.salesPrice : selectedItem.purchasePrice); // 11-06-2022
+		
+	//	console.log(selectedItem,_price);
+		
 		rowData.filled = false;
 		if (!rowData.type) {
 			rowData.type = 1;
 		}
-
+        
 		rval = cell.getRow().update({
 				quantity: 1,
-				orgPrice: selectedItem.salesPrice,
-				overridenPrice: selectedItem.salesPrice,
-				amount: rowData.type == 1 ? selectedItem.salesPrice : -selectedItem.salesPrice,
+				orgPrice:  _price, // selectedItem.salesPrice,
+				overridenPrice:  _price, // selectedItem.salesPrice,
+				amount: rowData.type == 1 ?  _price : -_price,
 				itemId: selectedItem.id,
 				type: rowData.type,
 				filled: true ,
@@ -2027,7 +2032,6 @@
 		AccountsTable.notifyDataChanged();
 		if(ItemsTable)
 		ItemsTable.notifyDataChanged();
-		if(ItemsTrans)
-		ItemsTrans.notifyDataChanged();
-		 }
+
+	  }
 </script>

@@ -45,7 +45,7 @@ if (!isset($include_all))
 				</div>
 			</div>
 
-			<div class="tab-pane fade show active p-1" id="_trend" role="tabpanel">
+			<div class="tab-pane fade p-1" id="_trend" role="tabpanel">
 				<div id="" class="" style="height: 500px;">
 					<canvas data-id="AccountsTrendCanvas"></canvas>
 				</div>

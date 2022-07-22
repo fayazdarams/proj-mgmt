@@ -877,8 +877,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 		Tabulator.prototype.makeSelectedVisible = function(e) {
-			var selectedRow = this.getSelectedRows()[0];
-			var selectedRowElement = selectedRow.getElement();
+		  
+			 var 
+		        selectedRows
+		        ,selectedRow
+		        ,selectedRowElement
+		        ;
+		   selectedRows=this.getSelectedRows();      
+		    if( selectedRows && selectedRows.length>0)
+			    selectedRow = selectedRows[0];
+			  else
+			    return;
+			    
+			selectedRowElement = selectedRow.getElement();
 			//	var rowHeight = selectedRow.getElement().getBoundingClientRect().height;
 			//	var pos = selectedRow.getPosition();
 			//if(this.rowManager.getElement().childNodes.length){

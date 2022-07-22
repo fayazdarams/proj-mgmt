@@ -167,7 +167,7 @@ AccountsTable.refresh = function(callback) {
 		"Alt+L": "Account Legder"
 	});
 	if(!this.hasDataChanged()){
-			//this.table.redraw(true);
+			this.table.redraw(true);
 			if (callback)
 				callback();
 			   else
