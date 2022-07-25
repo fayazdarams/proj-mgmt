@@ -1,6 +1,6 @@
 <?php
-if (!isset($include_all))
-	exit();
+//if (!isset($include_all))
+//	exit();
 ?>
 <div id="AccountLedgerPrintPage" style="text-size:1.2em;" class="printDialog bg-white">
 
@@ -35,6 +35,18 @@ if (!isset($include_all))
 		.AccountLedgerPrintPage-heading:last-child {
 			border-right: 0px solid #c8c8c8;
 		}
+
+		.AccountLedgerPrintPage.field {
+			border-right: 1px solid #c8c8c8;
+		}
+		.AccountLedgerPrintPage-heading.field:first-child {
+			border-left: 0px solid #c8c8c8;
+		}
+
+		.AccountLedgerPrintPage-heading.field:last-child {
+			border-right: 0px solid #c8c8c8;
+		}
+
 	</style>
 
 	<table style="box-sizing:border-box; border:1px dashed #585858;" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -47,16 +59,14 @@ if (!isset($include_all))
 		</tr>
 
 		<tr>
-			<td height="" style="text-align:center;">
-				<strong style="text-align:center;font-size:1.3em; font-family:Verdana, Geneva, sans-serif;">Account :<span data-id="partyName"></span> </strong>
+			<td height="" style="text-align:left;  ">
+				<div style="display:flex; flex-direction:row; margin: 3px 0px;">
+			  	 <div style="padding-left:6px;  flex-grow:1; font-size:1.3em; font-family:Verdana, Geneva, sans-serif;"><b>Account: </b><span data-id="partyName"></span> </div>
+				 <div style="padding-right:5px; font-size:1.1em;" data-id="fromTo"> FROM:   To: </div>
+				</div>
 			</td>
 		</tr>
 
-		<!--
-      <tr> 
-            <td align="center"  height="25"><strong>(From: To:)</strong></td>         
-      </tr>
-            -->
 
 		<tr>
 			<td style="padding:0px;">
@@ -137,24 +147,30 @@ if (!isset($include_all))
 			var tr = document.createElement("TR");
 			tr.setAttribute("class", "AccountLedgerPrintPage_temp");
 			if (row.date)
-				str += '<td align="left" class="AccountLedgerPrintPage">' + moment(row.date, "YYYY-MM-DD").format("DD-MMM-YYYY") + "</td>";
+				str += '<td align="left" class="AccountLedgerPrintPage field">' + moment(row.date, "YYYY-MM-DD").format("DD-MMM-YYYY") + "</td>";
 			else
-				str += '<td align="left" class="AccountLedgerPrintPage">' + row.date + "</td>";
-			str += '<td align="center" class="AccountLedgerPrintPage">' + row.type + "</td>";
-			str += '<td align="left" class="AccountLedgerPrintPage">' + row.vchrNo + "</td>";
-			str += '<td align="left" class="AccountLedgerPrintPage">' + row.particulars + "</td>";
-			str += '<td align="center" class="AccountLedgerPrintPage">' + row.narration + "</td>";
-			str += '<td align="right" class="AccountLedgerPrintPage">' + row.debit + "</td>";
-			str += '<td align="right" class="AccountLedgerPrintPage">' + row.credit + "</td>";
-			str += '<td align="right" class="AccountLedgerPrintPage">' + row.balance + "</td>";
+				str += '<td align="left" class="AccountLedgerPrintPage field">' + row.date + "</td>";
+			str += '<td align="center" class="AccountLedgerPrintPage field">' + row.type + "</td>";
+			str += '<td align="left" class="AccountLedgerPrintPage field">' + row.vchrNo + "</td>";
+			str += '<td align="left" class="AccountLedgerPrintPage field">' + row.particulars + "</td>";
+			str += '<td align="center" class="AccountLedgerPrintPage field">' + row.narration + "</td>";
+			str += '<td align="right" class="AccountLedgerPrintPage field">' + row.debit + "</td>";
+			str += '<td align="right" class="AccountLedgerPrintPage field">' + row.credit + "</td>";
+			str += '<td align="right" class="AccountLedgerPrintPage field">' + row.balance + "</td>";
 			//str+='<td cell-padding="10" class="AccountLedgerPrintPage"> &nbsp;&nbsp;'+ row.remarks+"</td>"; 
 			tr.innerHTML = str;
 			AccountLedgerPrintPage.footer.parentNode.insertBefore(tr, AccountLedgerPrintPage.footer);
 		}
+		if(party.fromDate && party.toDate)
+			AccountLedgerPrintPage.fromTo.innerHTML= "<b>From:</b> "+party.fromDate + " &nbsp; &nbsp; <b>To:</b> "+ party.toDate;
+		else 
+			AccountLedgerPrintPage.fromTo.innerHTML="";
 		AccountLedgerPrintPage.debitTotal.innerText = modifiedData.metadata.debitTotal;
 		AccountLedgerPrintPage.creditTotal.innerText = modifiedData.metadata.creditTotal;
 		AccountLedgerPrintPage.crDr.innerText = modifiedData.metadata.balanceText;
 		AccountLedgerPrintPage.balance.innerText = modifiedData.metadata.balance;
+
+		
 
 	};
 

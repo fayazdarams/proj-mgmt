@@ -959,7 +959,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 					if (row = row.getNextRow()) {
 						//	table.blockRedraw();
 						table.deselectRow();
-						row.select();
+						row.select()
 						//  row.scrollTo();
 						//	table.restoreRedraw();
 					}

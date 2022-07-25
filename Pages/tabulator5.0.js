@@ -5004,22 +5004,27 @@
           this.firstRender = true; //scroll header along with table body
           this.table.LAST_SCROLLED_TIMESTAMP=0;
           this.table.LAST_KEYBOARD_TIMESTAMP=0;
-          this.table.SCROLL_DELAY=40; 
+          this.table.SCROLL_DELAY=100;         // 40
           this.table.KEYBOARD_DELAY=110;   /// Must be greater than 100
+          this.table.timer;
           this.element.addEventListener("scroll", this.table.SCROLL_EVENT= function (e) {
              var _tab= _this2.table;
-               // e= e || new Event("scroll");
+                e= e || new Event("scroll");
+                
               if(!e.which && _tab.KEYBOARD_SCROLL){  /// Mouse event and key down
-                // console.log("ret")
                    return; 
-                   
                    }
+                 
                 //  console.log(e);
+                clearTimeout(_tab.timer);
                if(!e.which){   // Mouse Event
-                  if((e.timeStamp-_tab.LAST_SCROLLED_TIMESTAMP)>_tab.SCROLL_DELAY)
+                  if((e.timeStamp-_tab.LAST_SCROLLED_TIMESTAMP)>_tab.SCROLL_DELAY){
                       _tab.LAST_SCROLLED_TIMESTAMP=e.timeStamp;
-                   else
-                     return;
+                    }
+                   else {
+                    _tab.timer = setTimeout( _this2.table.SCROLL_EVENT , _tab.SCROLL_DELAY - ((e.timeStamp-_tab.LAST_SCROLLED_TIMESTAMP)) );
+                    return;
+                    }
                 }
                 else{   // Keyboard event
                     if((e.timeStamp - _tab.LAST_KEYBOARD_TIMESTAMP) > _tab.KEYBOARD_DELAY){
@@ -5029,6 +5034,7 @@
                     else 
                     return;
                 }
+               
                 
                   
              /*    
