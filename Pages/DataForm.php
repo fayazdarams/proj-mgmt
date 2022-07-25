@@ -98,7 +98,7 @@ class DataForm {
 			});
 
 		});
-		var len = this.focusFields.length - 1;
+		var len = this.focusFields.length ;   ///  removed  -1
 		for (var i = 0; i < len; i++) {
 			this.focusFields[i].nextFocusField = this.focusFields[i + 1];
 			this.focusFields[i].addEventListener("keydown", function(e) {
@@ -106,6 +106,7 @@ class DataForm {
 					// e.stopPropagation();
 					//  e.preventDefault();
 					//  e.stopImmediatePropagation();   /// Don't capture events
+					
 					var _callback = e.target._onselect;
 					if (_callback && typeof _callback == "function") {
 						_callback(null);

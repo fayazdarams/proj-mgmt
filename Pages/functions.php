@@ -835,10 +835,28 @@ if (isset($_REQUEST["action"])) {
 
 		case "getaccountledger":
 			if (isset($_REQUEST["id"])) {
-				$getAccountDetails = "SELECT * FROM accounts WHERE id=$_REQUEST[id];";
-				$getAccountLedger = "SELECT * FROM account_ledger WHERE accountId=$_REQUEST[id] ORDER BY date; ";
+				$accountId= $_REQUEST['id'];
+				
+				//SELECT * FROM account_ledger WHERE accountid=83 AND (date BETWEEN '1990-01-01' AND '2022-02-01' );
+				$initialDate= date("Y-m-d",0);  // 1970-01-01
+				$currentDate= date("Y-m-d");  //  TOday 
+				$PRE_RECORDS=isset($_REQUEST["from"]);
+				$fromDate= $PRE_RECORDS? $_REQUEST["from"] : $initialDate;  // 1970-01-01
+
+				$POST_RECORDS=isset($_REQUEST["to"]);
+				$toDate= $PRE_RECORDS? $_REQUEST["to"] : $currentDate;  //  TOday
+
+				
+				//DATE_FORMAT(a.dateTimestamp,'%Y-%m-%d')  between  '$fromDate'  and   '$toDate' 
+				$getAccountDetails = "SELECT * FROM accounts WHERE id=$accountId;";
+				$getAccountLedger = "SELECT * FROM account_ledger WHERE accountId=$accountId  AND (DATE_FORMAT(date,'%Y-%m-%d') BETWEEN '$fromDate' AND '$toDate') ORDER BY date; ";
 				$accountDetails = $u->queryObject($getAccountDetails);
-				if (is_array($accountDetails)) {
+				if($PRE_RECORDS)
+				   $preRecord= $u->queryObject("SELECT accountId,'' AS narration, '' AS particulars,'' AS vchrNo, 'Prev Bal' AS type, SUM(credit) AS credit, '' AS date, SUM(debit) AS debit FROM account_ledger WHERE accountid=$accountId AND (DATE_FORMAT(date,'%Y-%m-%d') >= '$initialDate' AND DATE_FORMAT(date,'%Y-%m-%d') < '$fromDate' );");
+				//if($POST_RECORDS)
+				//   $postRecord= $u->queryObject("SELECT accountId, 'Current Bal' AS type, SUM(credit) AS credit, '' AS date, SUM(debit) AS debit FROM account_ledger WHERE accountid=$accountId AND (DATE_FORMAT(date,'%Y-%m-%d') > '$toDate' AND DATE_FORMAT(date,'%Y-%m-%d') <= '$currentDate' );");
+				
+				   if (is_array($accountDetails)) {
 					if (count($accountDetails) > 1)  // We are expecting only one record
 						$response["message"] = "Query returned too many rows ";
 					elseif (count($accountDetails) < 1)
@@ -847,8 +865,20 @@ if (isset($_REQUEST["action"])) {
 						$response["party"] = $accountDetails;
 						$accountLedger = $u->queryObject($getAccountLedger);
 						if (is_array($accountLedger)) {
+							$dt=[];
+							if(isset($preRecord) && is_array($preRecord) && count($preRecord)==1 ){
+								$record=$preRecord[0];
+								if($record->credit || $record->debit) 
+							  array_push($dt,$record);
+							}
+							  $dt=array_merge($dt,$accountLedger);
+							if(isset($postRecord) && is_array($postRecord) && count($postRecord)==1 ){
+								$record=$postRecord[0];
+								if($record->credit || $record->debit) 
+							  array_push($dt,$record);
+							}
 							$response["status"] = true;
-							$response["accountLedger"] = $accountLedger;
+							$response["accountLedger"] = $dt;  //$accountLedger;
 						} else
 							$response["message"] = "Query for Account Ledger Failed! Error: " . $u->errno();
 					}

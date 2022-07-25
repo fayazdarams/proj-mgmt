@@ -4,25 +4,31 @@ if (!isset($include_all))
 ?>
 <div id="AccountLedger" class="py-1" style="height:100%;">
 	<div class="container shadow card px-4 pb-2 pt-1 form-border">
-		<div class="row mb-0 mt-0" style="">
-			<div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ACCOUNT LEDGER </b> </div>
+		<div class="row mb-0 mt-0" style="display:flex; flex-direction:row;">
+			<div class="text-center  text-primary" style="flex-grow:1;font-size:1.2em; "> <b>ACCOUNT LEDGER </b> </div>
+			<div data-id="fromTo" style="color:crimson;"> </div>
 		</div>
 
 		<!-- TABS -->
 		<div class="row mt-1">
 			<div class="nav-tabs">
 
-				<div class="input-group input-group mb-0">
+				<div class="input-group input-group-sm  btn-group-sm mb-0">
 					<div class="input-group-prepend">
 						<span class="input-group-text"><i class="fa fa-search fa-fw"></i></span>
 					</div>
-					<div class="mr-4" style="display:inline-block; width:250px; position:relative;">
-						<input data-focus="" data-id="partyName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Search by Account Name">
+					<div class="" style="display:inline-block; width:220px; position:relative;">
+						<input data-focus="" data-id="partyName" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;font-weight: 600;color: darkslateblue;" type="text" class="form-control form-control-sm" placeholder="Search by Account Name">
 					</div>
+					
+				 <div class="input-group-prepend ml-2">	<span class="input-group-text">From</span></div>
+				 <input style="min-width:130px; max-width:130px;" data-focus=""  class="form-control" type="date" data-id="fromDate" value="2020-01-01">
+				 <div class="input-group-prepend ml-2"><span class="input-group-text">To</span></div>
+				 <input style="min-width:130px; max-width:130px;" data-focus="" class="form-control mr-4"  type="date" data-id="toDate" value="<?php echo date("Y-m-d"); ?>">
 
-				</div>
+			    </div>
 			</div>
-			<ul class="col nav nav-tabs " id="myTab" role="tablist">
+			<ul class="nav nav-tabs " style="flex-grow:1" id="myTab" role="tablist">
 				<li class="nav-item ml-2" role="presentation">
 					<a class="nav-link active" data-toggle="tab" href="#_ledger" role="tab" aria-selected="true">Ledger</a>
 				</li>
@@ -74,6 +80,8 @@ if (!isset($include_all))
 
 	}
 
+
+
 	AccountLedger.onP = function() {
 		this.print.click();
 	};
@@ -83,6 +91,12 @@ if (!isset($include_all))
 		AccountLedger.partyName.selectedAutocompleteData = null;
 		AccountLedger.partyName.value = "";
 		AccountLedger.total.innerHTML = "";
+		this.toDate.value=moment(new Date()).format("YYYY-MM-DD");
+		var d=new Date();
+		d.setMonth(0);
+		d.setDate(1);   // Day
+		this.fromDate.value=moment(d).format("YYYY-MM-DD");
+		this.fromTo="";
 		this.focus();
 		// this.table.s
 
@@ -96,23 +110,32 @@ if (!isset($include_all))
 			AccountLedger.partyName.selectedAutocompleteData = party;
 			AccountLedger.partyName.value = party.name;
 
-			this.sendJSON("../functions.php?action=getaccountledger&id=" + party.id, {})
+			this.sendJSON("../functions.php?action=getaccountledger&id=" + party.id, {from:_this.fromDate.value, to:_this.toDate.value})
 				.then(function(response) {
 					if (response.status) {
-						//console.log(response);
+						
 						AccountLedger.print.printData = response;
+						 var party=response.party[0];
+						party.fromDate = moment(_this.fromDate.value , "YYYY-MM-DD").format("DD-MMM-YYYY"); 
+						party.toDate =  moment(_this.toDate.value , "YYYY-MM-DD").format("DD-MMM-YYYY"); ;
+						_this.fromTo.innerHTML="<b>From:</b> "+party.fromDate +" &nbsp; &nbsp;<b>To:</b> "+party.toDate;	
+						 console.log(response);
 						response = AccountLedgerPrintPage.modify(response);
+						//	console.log(response);
 						AccountLedger.table.setData(response.data);
 						AccountLedger.total.innerHTML = "<b>" + response.metadata.balanceText + "&nbsp;&nbsp; " + response.metadata.balance + "</b>";
 						AccountLedger.table.focus();
 						if (callback) {
 							callback();
 						}
-					} else
+					} else {
 						DataForm.showError(response.message);
+						_this.fromTo.innerHTML="";
+					}
 
 				}).catch(function(e) {
 					console.log(e);
+					_this.fromTo.innerHTML="";
 				});
 
 
@@ -154,6 +177,7 @@ if (!isset($include_all))
 	}
 
 	AccountLedger.init = function() {
+		var _this=this;
 		this.tabRef = SideBar.accountLedger;
 		this.print.onclick = function(e) {
 			if (AccountLedger.partyName.selectedAutocompleteData)
@@ -161,9 +185,18 @@ if (!isset($include_all))
 		};
 
 		this.partyName._onselect = function(p) {
+			 if(p)
+			 this.party=p;
+			 else 
+			 p=this.party;
 			AccountLedger.showLedgerOf(p);
 
 		};
+		this.fromDate._onselect = this.toDate._onselect =function() {
+			 _this.partyName._onselect();
+		};
+
+		
 		AccountLedger.table = new Tabulator("#AccountLedgerContainer", {
 			layout: "fitColumns", //fit columns to width of table
 			paginationSize: 14, //allow 7 rows per page of data
