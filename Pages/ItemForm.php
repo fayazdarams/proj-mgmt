@@ -3,7 +3,7 @@ if (!isset($include_all))
 	exit();
 ?>
 <div id="ItemForm" class="card" style="height:100%;background-color:initial">
-	<div class="container shadow card px-4 pb-4 pt-1 my-4" style="border-color:#766dff">
+	<div class="container shadow card px-4 pb-4 pt-1 my-1" style="border-color:#766dff">
 		<div class="row p-0">
 			<div class="col-12 text-center  text-primary" style="">
 				<b data-id="title">ADD NEW ITEM </b>
@@ -109,7 +109,7 @@ if (!isset($include_all))
 
 				<!-- ITEM PRICE INFO  -->
 				<fieldset class="card px-2  pb-2" style="">
-					<legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">
+					<legend class="ml-2  text-left" style=" display:inline-block; font-size:1em; width:inherit;">
 						Item price Information </legend>
 					<div class="row m-1">
 						<div class="col-8"> Purchase Price</div>
@@ -191,7 +191,20 @@ if (!isset($include_all))
 						</div>
 						<div class="col"> <input data-focus="" data-id="shelfNumber" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="number" class="form-control form-control-sm" placeholder=""></div>
 						<div class="co-1"> <input hidden data-id="shelfLocation" data-field="shelfLocation" min="1" max="99" autocomplete="google-stop-doing-this" style="max-width: 35px;" type="text" class="form-control form-control-sm" placeholder=""></div>
-						</dv>
+					</div>
+
+					<div class="row m-1">
+						<div class="col-8">Product Type</div>
+						<div class="col">
+							<select data-focus=" " class="form-control form-control-sm" data-id="productType" data-field="productType">
+                        	<option value=0>Not a mobile</option>
+                        	<option value=1>single sim mobile </option>
+							<option value=2>Dual sim mobile</option>
+							
+                    </select>
+						</div>
+					</div>
+
 				</fieldset>
 
 
@@ -199,7 +212,7 @@ if (!isset($include_all))
 
 				<!--  THRESHOLD  END -->
 
-				<div class="text-center pt-4 pr-4">
+				<div class="text-center pt-2 pr-4">
 					<button data-id="save" data-focus=" " type="button" class="btn btn-success">Save</button>
 					<button data-id="cancel" type="button" class="btn btn-warning">Cancel/Back</button>
 					<button data-id="delete" type="button" class="btn btn-danger">Delete</button>
