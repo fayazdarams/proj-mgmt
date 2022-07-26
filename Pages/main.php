@@ -662,6 +662,33 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			this.splice(index, 0, item);
 		};
 
+		Object.validateIMEI=function validate(imei){
+				var digit;
+				var sum=0;
+				imei=String(imei);
+				imei=imei.trim();
+				if(imei.length!=15)
+					return false;
+				for(i=0;i<imei.length;i++){
+					digit=parseInt(imei[i]);
+					if(isNaN(digit)){
+						sum=1;
+						break;
+					}
+					if(i%2!=0){
+					var d=digit*2;
+					if(d>9){
+						var str=String(d);
+						digit=  parseInt(str[0])+ parseInt(str[1]); 
+					}
+					else
+						digit=d;
+					}
+						sum+=digit;
+				}
+			return sum%10==0;
+			}
+
 		Object.getChangedData = function(arr1, arr2) {
 			var res = [];
 			if (Array.isArray(arr1) && Array.isArray(arr2)) {
