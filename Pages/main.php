@@ -2026,9 +2026,10 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 
 
 		function showitemImei() {
-			
+			console.log(ItemImei);	
 			if (!ItemImei)
 				return;
+			
 			eventStack.saveState();
 			clearMainContainer();
 			mainContainer.appendChild(ItemImei.getRoot());

@@ -272,6 +272,8 @@ if (!isset($include_all))
 			PromotionItemTable ? this.promotionItem._show() : this.promotionItem._hide();
 			PromotionGroupItemsTable ? this.groupPromotion._show() : this.groupPromotion._hide();
 			PromotionReceiptTable ? this.promotionReceipt._show() : this.promotionReceipt._hide();
+			
+			ItemImei? this.itemImei._show(): this.itemImei._hide(); 
 			if (AccountLedger || ItemLedger || Transactions || FootFallDaily)
 				this.reports._show();
 			else
