@@ -13,6 +13,8 @@
 				<div class="input-group-prepend">
 					<span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
 				</div>
+				
+
 				<div style="display:inline-block; width:250px; position:relative;">
 					<input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Party Name">
 				</div>
@@ -1355,7 +1357,7 @@
 					IMEIs: rowData.IMEIs? IMEI.fromArray(rowData.IMEIs) : [],
 					};
 			IMEIForm.show("IMEI",config,(button, imeis,imeisDeleted)=>{
-				 console.log(imeis,imeisDeleted);
+				// console.log(imeis,imeisDeleted);
 				 if(button==IMEIForm.BUTTON_YES){
 					_this.addDeletedImei(imeisDeleted);	 
 					rowData.IMEIs=imeis;
@@ -1395,7 +1397,19 @@
 		return count;
 	}
 
+   %FormName%.getNewIMEIs= function(){
+	var data = this.getFilledSalesTableData();
+	var imeis=[];
+		data.forEach(function(row) {
+			  (row.IMEIs || []).forEach((imei)=>{
+				   imeis.push(imei); 
+			  });
+		});
+		return imeis;
+   }
+
 	%FormName%.saveSale = function(callback, buttonText) {
+		var _this=this;
 		this._save.focus();
 		if (this.LOCKED)
 			return;
@@ -1416,9 +1430,32 @@
 			return;
 		}
 
+/////////////// IMEI  ////////////////
+   var newIMEIs=_this.getNewIMEIs();
+      if(newIMEIs.length>0){
+		  var partyName= partyData.name || partyData.printName;
+		   partyName= partyName.trim().toLowerCase();
+		   if(partyName=='cash'){
+			     // show a dialog etc
+		   }
+		   else{
+			   var name= (partyData.name || partyData.printName);
+			   var contactNumber=partyData.mobile || partyData.whatsapp || "---";
+			   var aadharNumber= partyData.aadhar || "---" ;
+			   newIMEIs.forEach((imei)=>{
+				   imei.name= name;
+				   imei.contactNumber= contactNumber;
+				   imei.aadharNumber= aadharNumber;
+			   });
+		   }
+	  }
+/////////////////////////////////////
+
+
+
 		var data = this.infoTable.getData();
 		var master = {
-			id: %FormName%.invoice.value,
+			id: _this.invoice.value,
 			accountId: partyData.id,
 			mode: 1,
 			status: 1,
@@ -1430,8 +1467,11 @@
 		};
 		var salesTableData = [];
 		var sundryTableData = [];
-		var data = %FormName%.getFilledSalesTableData();
+		var data = _this.getFilledSalesTableData();
 		data.forEach(function(row) {
+			  (row.IMEIs || []).forEach((imei)=>{
+				   
+			  });
 			var obj = {
 				transactionId: master.id,      /// vchrNo
 				serialNumber: "",
