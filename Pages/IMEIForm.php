@@ -11,7 +11,7 @@
 			<div data-id="body" class="modal-body">
 			    
 				 <div class="imei-list-header">
-				   <div class="">S.No</div><div class="item">IMEI-1</div><div class="item">IMEI-2</div>
+				   <div class="">S.No</div><div data-id="imei1Header" class="item">IMEI-1</div><div data-id="imei2Header" class="item">IMEI-2</div>
 				 </div>
 			   
 				<div class="imei-list" data-id="imeiList">
@@ -361,12 +361,12 @@ IMEIForm.show = function(title,config,callback) {
 
 	this.config=config;	
       if(config.productType==1){
-	//	this.imeiList.classList.remove("double");
-	//	this.imeiList.classList.add("single");
+		this.imei1Header._visible();   
+		this.imei2Header._invisible();  
 	  }
 	  else if(config.productType==2){
-	//	this.imeiList.classList.remove("single");
-	//	this.imeiList.classList.add("double");
+		this.imei1Header._visible();   
+		this.imei2Header._visible();  
 	  }
       config.IMEIs.forEach((o)=>{
 		_this.addIMEI(o);
