@@ -329,15 +329,16 @@ if (isset($_REQUEST["action"])) {
 		case "updatesale":
 		case "updatepurchase":
 			$master = json_decode($_POST['master']);
-			$details = json_decode($_POST['details']);
+			$details = json_decode ($_POST['details']);
 			$sundry = json_decode($_POST['sundry']);
 			$detailsDeleted = json_decode($_POST['detailsDeleted']);
 			$sundryDeleted = json_decode($_POST['sundryDeleted']);
+			$imeisDeleted = json_decode($_POST['imeisDeleted']);
 			//$master->dateTimestamp = date("Y-m-d H:i:s");
 			if ($action == "updatesale")
-				updateSale($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted);
+				updateSale($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted);
 			else
-				updatePurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted);
+				updatePurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted);
 			break;
 
 		case "transfersale":
@@ -1227,10 +1228,12 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 		$masterTableName = "sales";
 		$detailsTableName = "sales_detail";
 		$sundryTableName = "sales_sundry";
+		$imeisTableName = 'sales_imei';
 	} else {
 		$masterTableName = "purchase";
 		$detailsTableName = "purchase_detail";
 		$sundryTableName = "purchase_sundry";
+		$imeisTableName = 'purchase_imei';
 	}
 	$err = false;
 	$response["vno"] = $master->id;
@@ -1241,19 +1244,42 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 
 	$index = 0;
 	$str = "";
-
+	$imei_str="";     /// IMEI
+	$imei_index=0;    /// IMEI
 	$serialNumber = 0;
 	foreach ($details as $row) {
 		$row->transactionId = $master->id;
 		$serialNumber++;
 		$row->serialNumber = $serialNumber;
+        if(isset($row->IMEIs) && count($row->IMEIs)>0){
+			$imeis=$row->IMEIs;
+			   foreach($imeis as $imei) {
+						$imei->transactionId = $row->transactionId;
+						$imei->serialNumber = $serialNumber;
+						$imei->itemId= $row->itemId;
+						$imei->transactionDate=$master->dateTimestamp;
+						if ($imei_index > 0)
+							$imei_str .= ",";
+							$imei_index++;	
+						$imei_str .= getParams($imei);
+						
+			        } 
+		} 
+	
+	 if(isset($row->IMEIs))
+		 unset($row->IMEIs);
+
 		if ($index > 0)
 			$str .= ",";
 		$str .= getParams($row);
 		$index++;
 	}
+	//echo $imei_str;
 	if (strlen($str) > 0)
 		$insertDetails = "INSERT INTO $detailsTableName VALUES" . $str . ";";
+    
+	if (strlen($imei_str) > 0)
+			$insertimeis = "INSERT INTO $imeisTableName VALUES" . $imei_str . ";";
 
 	$index = 0;
 	$str = "";
@@ -1282,6 +1308,12 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 			if (!$u->rawQuery($insertDetails))
 				throw new Exception($u->errno());
 		}
+		  // $insertimeis
+		  if (isset($insertimeis)) {
+			if (!$u->rawQuery($insertimeis))
+				throw new Exception($u->errno());
+		}
+
 		if (isset($insertSundry)) {
 			if (!$u->rawQuery($insertSundry))
 				throw new Exception($u->errno());
@@ -1445,7 +1477,7 @@ function update($u, $data, $type, $masterTable)
 		if ($u->errno() == 1062)   //Duplicate Entry 
 			$response["message"] = "$type with the same name already exists!";
 		else
-			$response["message"] = "Updation of $type failed! Error: " . $u->errno();
+			$response["message"] = "Updation of $type failed! Error: " . $u->error();
 	}
 	echo json_encode($response);
 }
@@ -1555,22 +1587,24 @@ function updateGroupItems($u, $groupId, $groupItems, $itemsDeleted)
 	}
 }
 
-function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, $transactionType)
+function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted, $transactionType)
 {
 	global $response;
 	if ($transactionType == "sale") {   //sales
 		$masterTableName = "sales";
 		$detailsTableName = "sales_detail";
 		$sundryTableName = "sales_sundry";
+		$imeisTableName = 'sales_imei';
 	} else {
 		$masterTableName = "purchase";
 		$detailsTableName = "purchase_detail";
 		$sundryTableName = "purchase_sundry";
+		$imeisTableName = 'purchase_imei';
 	}
 
 	$detailsDeletedCount = count((array)$detailsDeleted);
 	$sundryDeletedCount = count((array)$sundryDeleted);
-
+    $imeisDeletedCount = count((array)$imeisDeleted);
 	$err = false;
 
 
@@ -1580,13 +1614,19 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 	if ($detailsDeletedCount > 0)
 		// $deleteDetails = "DELETE  FROM $detailsTableName WHERE serialNumber IN " . getParams($detailsDeleted) . ";";
 		$deleteDetails = "DELETE  FROM $detailsTableName WHERE transactionId=$master->id and serialNumber IN " . getParams($detailsDeleted) . ";";
+	
+	if ($imeisDeletedCount > 0)
+		$deleteImeis = "DELETE  FROM $imeisTableName WHERE id IN " . getParams($imeisDeleted) . ";";
 
 
 	if ($sundryDeletedCount > 0)
 		$deleteSundry = "DELETE  FROM $sundryTableName WHERE transactionId=$master->id and serialNumber IN " . getParams($sundryDeleted) . ";";
-
+  
 	$str = "";
 	$index = 0;
+	$imei_str = "";
+	$imei_index = 0;
+
 	$getNextSerialNumber = 0;
 	$getNextSerialNumber = "SELECT ( IFNULL(MAX(serialNumber),0) + 1  ) serialNumber from $detailsTableName where transactionId=$master->id;";
 	$nextserialNumber = $u->queryObject($getNextSerialNumber);
@@ -1597,11 +1637,32 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 				$row->serialNumber = $serialNumber;
 				$serialNumber++;
 			}
-			if ($index > 0)
+
+			if(isset($row->IMEIs) && count($row->IMEIs)>0){
+				$imeis=$row->IMEIs;
+				   foreach($imeis as $imei) {
+					         if(! $imei->id){
+								$imei->transactionId = $row->transactionId;
+								$imei->serialNumber = $row->serialNumber;
+								$imei->itemId= $row->itemId;
+								$imei->transactionDate='';   // $master->dateTimestamp;
+								if ($imei_index > 0)
+									$imei_str .= ",";
+									$imei_index++;	
+								$imei_str .= getParams($imei);
+							}
+						} 
+			} 
+
+			if(isset($row->IMEIs))
+			    unset($row->IMEIs);
+			
+				if ($index > 0)
 				$str .= ",";
 			$str .= getParams($row);
 			$index++;
 		}
+		$insertimeis= "INSERT INTO $imeisTableName VALUES $imei_str"; 
 		if (strlen($str) > 0)
 			$updateDetails = "
 				INSERT INTO $detailsTableName
@@ -1654,12 +1715,19 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 				if (isset($updateDetails))
 					if (!$u->rawQuery($updateDetails))
 						throw new Exception($u->errno());
+				//  echo $imei_str; 
+				if ($imei_str && strlen($imei_str)>10)
+					if (!$u->rawQuery($insertimeis)) 
+						throw new Exception($u->error());		
 				if (isset($updateSundry))
 					if (!$u->rawQuery($updateSundry))
 						throw new Exception($u->errno());
 				if (isset($deleteDetails))
 					if (!$u->rawQuery($deleteDetails))
 						throw new Exception($u->errno());
+				if (isset($deleteImeis))
+					if (!$u->rawQuery($deleteImeis))
+						throw new Exception($u->errno());		
 				if (isset($deleteSundry))
 					if (!$u->rawQuery($deleteSundry))
 						throw new Exception($u->errno());
@@ -1684,14 +1752,14 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 }
 
 
-function updateSale($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted)
+function updateSale($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted)
 {
-	updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, "sale");
+	updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted, "sale");
 }
 
-function updatePurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted)
+function updatePurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted)
 {
-	updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted, "purchase");
+	updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $sundryDeleted,$imeisDeleted, "purchase");
 }
 
 
@@ -1805,10 +1873,12 @@ function getSaleOrPurchase($u, $transactionId, $transactionType)
 		$masterTableName = "sales";
 		$detailsTableName = "sales_detail";
 		$sundryTableName = "sales_sundry";
+		$imeisTableName = 'sales_imei';
 	} else {
 		$masterTableName = "purchase";
 		$detailsTableName = "purchase_detail";
 		$sundryTableName = "purchase_sundry";
+		$imeisTableName = 'purchase_imei';
 	}
 
 	$getMaster = "SELECT  DATE_FORMAT(dateTimestamp, '%d-%m-%Y') as date, $masterTableName.* FROM $masterTableName WHERE id=$transactionId";
@@ -1826,7 +1896,8 @@ function getSaleOrPurchase($u, $transactionId, $transactionType)
 	ON accounts.id=lastpayment.accountId ";
 
 	$getDetails = "SELECT units.unit as unitName,
-			items.unitId as unit,
+			items.unitId as unit, 
+			items.productType as productType, /*  FOR IMEI */ 
 			items.name as name,
 			items.printName as printName,
 			details.quantity *  details.overridenPrice as amount, 
@@ -1835,6 +1906,7 @@ function getSaleOrPurchase($u, $transactionId, $transactionType)
 			 WHERE details.transactionId=$transactionId
 			 AND items.id=details.itemId AND items.unitId=units.id
 			;";
+     $getImeis = "SELECT  * FROM $imeisTableName WHERE transactionId=$transactionId ORDER BY serialNumber;";
 
 	$getSundry = "SELECT * FROM $sundryTableName WHERE transactionId=$transactionId";
 
@@ -1857,6 +1929,19 @@ function getSaleOrPurchase($u, $transactionId, $transactionType)
 
 					$details = $u->queryObject($getDetails);
 					if (is_array($details)) {
+						$imeis = $u->queryObject($getImeis);
+						if (is_array($imeis)) {
+								foreach($details as $detail){
+									$sno=$detail->serialNumber;
+									foreach($imeis as $imei){
+										if($imei->serialNumber== $sno){
+											if(!isset($detail->IMEIs))
+											$detail->IMEIs=[];
+											array_push($detail->IMEIs,$imei); 	
+										}
+									}
+								}
+						}
 						$sundry = $u->queryObject($getSundry);
 						if (is_array($sundry)) {
 

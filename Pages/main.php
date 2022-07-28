@@ -1543,8 +1543,8 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 							var _modal = $(".modal.show"); // get reference of visible modals
 							if (_modal.length == 0)
 								_this.restoreState();
-							else
-								_modal.modal("hide");
+						//	else
+						//		_modal.modal("hide");
 
 						} else if (e.which == 18) { // Alt
 							e.preventDefault();
@@ -2270,6 +2270,7 @@ return;
 	<?php
 	include "CurrencyForm.php";
 	include "ConfirmForm.php";
+	include "ImeiForm.php";
 	?>
 </body>
 

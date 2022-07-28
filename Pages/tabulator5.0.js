@@ -13440,11 +13440,12 @@
         // console.log("___cell",this);
           var dir=1;
           var cell = this.currentCell || arguments[1];
-          if(!cell)
+          if(!cell || !cell.getTable)
              return;
           if(arguments.length>2){
             dir = arguments[2];
           }
+         
         var rows =cell.getTable().rowManager.getRows("display");
          var cells= cell.getRow().getCells();
          var rowPosition = cell.getRow().getPosition(false);

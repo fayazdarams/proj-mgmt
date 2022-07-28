@@ -248,6 +248,7 @@ if (!isset($include_all))
 			return false;
 		} else
 			return true;
+
 	}
 
 	ItemForm.onX = function() {
@@ -449,7 +450,7 @@ if (!isset($include_all))
 		var obj = {
 			data: ItemForm.getDataFieldsAsObject()
 		};
-
+			console.log(obj);
 		this.sendJSON("../functions.php?action=saveitem", obj)
 			.then(function(response) {
 				if (response.status) {

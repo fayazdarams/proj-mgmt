@@ -316,6 +316,7 @@
 		this.table.setData([]);
 		this.sundryTable.setData([]);
 		this.infoTable.setData([]);
+		this.deletedImeis=[];
 	};
 
 	%FormName%.fillDummyData = function() {
@@ -573,8 +574,10 @@
 
 		var validate = function(cell, value) {
 			var field = cell.getField();
+			var rowData= cell.getRow().getData();
+			var IS_FILLED= rowData.filled;
 			if (field == "percent") {
-				if (cell.getRow().getData().filled) {
+				if (IS_FILLED) {
 					if (value === "")
 						return true;
 					else if (Number(value) < 0.01 || Number(value) > 100) {
@@ -584,7 +587,7 @@
 				}
 			}
 			if ((field == "amount") || (field == "overridenPrice")) {
-				if (cell.getRow().getData().filled && value < 0.01) {
+				if (IS_FILLED && value < 0.01) {
 					str = field + " can't be zero or negative";
 					DataForm.showError(str);
 					return false;
@@ -593,14 +596,14 @@
 			}
 
 			if (field == "quantity") {
-				if (cell.getRow().getData().filled && Number(value) < 1) {
+				if (IS_FILLED && Number(value) < 1) {
 					str = field + " can't be zero or negative";
 					DataForm.showError(str);
 					return false;
 				}
-				if (cell.getRow().getData().type == 1) {
+				if (rowData.type == 1) {
 					if (Number(OPTIONS.stockAlerts)) {
-						var name = cell.getRow().getData().name;
+						var name = rowData.name;
 						var items = %FormName%.table.getColumnDefinitions()[1].editorParams.values;
 						items.forEach(function(k) {
 							if (k.name == name) {
@@ -698,6 +701,19 @@
 				 if(!row._row.getData)  
 				     return;
 				var rowData = row.getData();
+				//console.log(row.getCells());
+				if(rowData.productType!=0 && rowData.quantity!=0){
+					var cell=null;
+				//	if(row.getCells)
+				//	   cell=row.getCells()[2];   
+					menu.push({
+								label: "IMEI",
+								action: function(e, column) {
+									%FormName%.showIMEIDialogIfNeeded(rowData,cell);
+
+								}
+							})
+				}
 				if (!rowData.serialNumber) {
 					if (rowData.filled) {
 
@@ -769,7 +785,9 @@
 						%FormName%.autoFillSalesRow(cell);
 						//Editors.paintRow(cell.getRow(), cell);
 					   // cell.navigate(cell,1);  // right
-						%FormName%.updateAll();
+					   cell.navigate(cell,1);	
+					   %FormName%.updateAll();
+						
 					},
 					cellEditCancelled: function(cell) {
 						//console.log("name cancelled");
@@ -791,6 +809,9 @@
 					hozAlign: "right",
 					editor: "number",   //Editors.input,
 					formatter: clearNotFilledFormatter,
+					editorParams: {
+						min:1
+					},
 					validator: [{
 						type: validate
 					}],
@@ -812,13 +833,23 @@
 						//Editors.paintRow(cell.getRow(), cell);						
 						%FormName%.updateAll();
 
+						//var selectedItem=this.getColumnDefinitions()[1].editorParams.selectedItem;
+					 //	console.log(selectedItem);
+					   %FormName%.showIMEIDialogIfNeeded(rowData,cell);
+					  
+					},
+					cellEditCancelled: function(cell){
+						cell.validate();
+						var rowData = cell.getRow().getData();
+						if(rowData.filled && !cell.isValid() && cell.getElement){
+							cell.getElement().focus();
+						}
+						
 					},
 					cellEnterKeyFired:function(cell){
-							cell.navigate(cell,1);
-							
-					},
-					editorParams: {
-						min:1
+						cell.navigate(cell,1);
+						
+						
 					}
 				},
 				{
@@ -881,6 +912,8 @@
 						p.setAttribute("style", "width:100%;height:100%;");
 						p.innerHTML = '<i class="fas fa-times-circle fa-fw"></i>';
 						p.onclick = function(e) {
+							%FormName%.addDeletedImei(rowData.IMEIs); 
+							   
 							if (%FormName%.getFilledSalesTableDataCount() <= 1 && rowData.serialNumber) {
 								%FormName%.delete_.click();
 								return;
@@ -1298,6 +1331,43 @@
 	
 	}; // End of init function 
 
+    %FormName%.addDeletedImei = function(imeis){
+		var _this=this;
+        if(! Array.isArray(this.deletedImeis))
+		    this.deletedImeis=[];
+		if(Array.isArray(imeis))
+		     imeis.forEach((i)=>{
+				// if(i.transactionId && i.transactionId.length>0)
+				_this.deletedImeis.push(i);
+			 });
+		else if(typeof imeis == 'object')
+		_this.deletedImeis.push(imeis); 	
+	}
+
+   %FormName%.showIMEIDialogIfNeeded = function(rowData,cell){
+	   var _this=this;
+		//var rowData = cell.getRow().getData();
+		var productType = rowData.productType;
+		  if(productType!=0){
+			   var config={
+					'productType':productType,
+					quantity: cell ? cell.getValue():rowData.quantity,
+					IMEIs: rowData.IMEIs? IMEI.fromArray(rowData.IMEIs) : [],
+					};
+			IMEIForm.show("IMEI",config,(button, imeis,imeisDeleted)=>{
+				 console.log(imeis,imeisDeleted);
+				 if(button==IMEIForm.BUTTON_YES){
+					_this.addDeletedImei(imeisDeleted);	 
+					rowData.IMEIs=imeis;
+				 }
+				 if(cell)
+				 cell.navigate(cell,1);
+			
+			});
+		  }
+   }
+
+
 	%FormName%.getFilledSalesTableData = function() {
 		var _data = [];
 		var row;
@@ -1370,7 +1440,8 @@
 				promoId: 1,
 				quantity: row.quantity,
 				orgPrice: row.orgPrice,
-				overridenPrice: row.overridenPrice
+				overridenPrice: row.overridenPrice,
+				IMEIs: row.IMEIs
 
 			};
 			salesTableData.push(obj);
@@ -1402,7 +1473,7 @@
 			"sundry": JSON.stringify(sundryTableData)
 		};
 		
-
+          console.log("Total data",totalData);
 		%FormName%.sendJSON("../functions.php?action=%SaveCase%", totalData)
 			.then(function(response) {
 				//console.log(response);
@@ -1472,9 +1543,6 @@
 
 	%FormName%.fillRowsInPrevTableData = function() {
 	for (var i = this.prevTableData.length ; i < this.newTableData.length; i++)
-
-
-
 
 		this.prevTableData.push({
 			amount: "",
@@ -1554,8 +1622,8 @@
 };
 
 
-	%FormName%.update = function(callback, buttonText) {
-
+%FormName%.update = function(callback, buttonText) {
+   var _this=this;
 		if (%FormName%.LOCKED)
 			return;
 		this._save.focus();
@@ -1590,9 +1658,10 @@
 
 		var salesDetails = [];
 		var sundryDetails = [];
+		//var newImeis = [];
 		salesDetailChanges.forEach(function(r) {
 			var d = r;
-
+			
 			var obj = {
 				transactionId: d.transactionId,
 				serialNumber: d.serialNumber,
@@ -1601,8 +1670,8 @@
 				promoId: 1,
 				quantity: d.quantity,
 				price: d.orgPrice,
-				overridenAmount: d.overridenPrice
-
+				overridenAmount: d.overridenPrice,
+				IMEIs: d.IMEIs,
 			};
 		salesDetails.push(obj);
 		});
@@ -1622,15 +1691,15 @@
 				sundryDetails.push(obj);
 			} else {
 				if (d.serialNumber && d.serialNumber.length > 0)
-					%FormName%.salesSundryDeleted[d.serialNumber] = d.serialNumber;
+					_this.salesSundryDeleted[d.serialNumber] = d.serialNumber;
 			}
 
 		});
 		
 		var data = this.infoTable.getData();
 		var partyData = {
-			id: %FormName%.invoice.value,
-			accountId: %FormName%.account.selectedAutocompleteData.id,
+			id: _this.invoice.value,
+			accountId: _this.account.selectedAutocompleteData.id,
 			mode: 1,
 			status: 1,
 			dateTimestamp: "",
@@ -1639,13 +1708,21 @@
 			taxAmount: data[3].newAmount,
 			retAmount: Math.abs(data[5].newAmount)
 		};
+		var imeisDeleted=[];
+		 (_this.deletedImeis || []).forEach((imei)=>{
+			   if(imei.serialNumber && imei.serialNumber.length>0)
+			     imeisDeleted.push(imei.id);
+		 });
+
 		var totalData = {
 
 			"master": JSON.stringify(partyData),
 			"details": JSON.stringify(salesDetails),
 			"sundry": JSON.stringify(sundryDetails),
-			"detailsDeleted": JSON.stringify(%FormName%.salesDetailsDeleted),
-			"sundryDeleted": JSON.stringify(%FormName%.salesSundryDeleted)
+			//"imeis": JSON.stringify(newImeis),
+			"detailsDeleted": JSON.stringify(_this.salesDetailsDeleted),
+			"sundryDeleted": JSON.stringify(_this.salesSundryDeleted),
+			"imeisDeleted": JSON.stringify(imeisDeleted)
 		};
 		
 				
@@ -1698,6 +1775,7 @@
 	};
 
 	%FormName%.autoFillSalesRow = function(cell) {
+		var _this=this;
 		var val = cell.getValue();
 		var rowData = cell.getRow().getData();
 		var cells = cell.getRow().getCells();
@@ -1713,15 +1791,20 @@
 		if (!rowData.type) {
 			rowData.type = 1;
 		}
-        
+        var _quantity= (selectedItem.productType==0?1:0);
+		if(rowData.itemId != selectedItem.id){
+          _this.addDeletedImei(rowData.IMEIs); 
+		  rowData.IMEIs=[]; 
+	  }
 		rval = cell.getRow().update({
-				quantity: 1,
+				quantity: _quantity,
 				orgPrice:  _price, // selectedItem.salesPrice,
 				overridenPrice:  _price, // selectedItem.salesPrice,
-				amount: rowData.type == 1 ?  _price : -_price,
+				amount: _quantity * (rowData.type == 1 ?  _price : -_price),
 				itemId: selectedItem.id,
 				type: rowData.type,
 				filled: true ,
+				productType: selectedItem.productType,
 				ac: Math.random()
 			}
 
