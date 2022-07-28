@@ -13,8 +13,6 @@
 				<div class="input-group-prepend">
 					<span class="input-group-text"><i class="fa fa-user fa-fw"></i></span>
 				</div>
-				
-
 				<div style="display:inline-block; width:250px; position:relative;">
 					<input data-first-focus=" " data-focus=" " data-id="account" data-autocomplete-key="name" data-autocomplete-url="../functions.php?action=getaccountlistname&key=" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control form-control-sm" placeholder="Party Name">
 				</div>
