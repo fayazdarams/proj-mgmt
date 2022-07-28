@@ -927,6 +927,19 @@ if (isset($_REQUEST["action"])) {
 			getPurchaseReturnList($u, $fromDate, $toDate, $type);
 			break;
 
+
+		case "getsalesimeilist":
+			$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			getSaleImeiList($u, $fromDate, $toDate);
+			break;
+	
+		case "getpurchaseimeilist":
+				$fromDate = $_REQUEST["from"];
+			$toDate = $_REQUEST["to"];
+			getPurchaseImeiList($u, $fromDate, $toDate);
+			break;
+
 		case "getnewsaledetails":
 		case "getnewpurchasedetails":
 			$response = ($action == "getnewsaledetails" ? getNewSaleNumber($u) : getNewPurchaseNumber($u));
@@ -2073,6 +2086,55 @@ function getPurchaseReturnList($u, $fromDate, $toDate, $type)
 {
 	getSaleOrPurchaseReturnList($u, $fromDate, $toDate, $type, "purchase");
 }
+
+
+function getSaleOrPurchaseImeiList($u, $fromDate, $toDate, $transactionType)
+{
+	global $response;
+	if ($transactionType == "sale") 
+		$masterTableName = "sales_imei";
+	 else 
+		$masterTableName = "purchase_imei";
+	
+	
+	$getMasterDetail = "SELECT  
+		a.imei1 , 
+		a.imei2 , 
+        ifnull(b.name,'?')'itemName' ,
+		a.name accountName,
+		contactNumber phoneNumber ,
+		aadharNumber aadharNumber,
+		transactionDate
+    	from 
+        $masterTableName a 
+        LEFT JOIN  items b
+        on a.itemid=b.id
+        where   DATE_FORMAT(a.transactionDate,'%Y-%m-%d')  between  '$fromDate'
+        and   '$toDate' 
+        order by a.transactionDate desc, a.name;";
+	$data = $u->queryObject($getMasterDetail);
+	if (is_array($data)) {
+		$response["status"] = true;
+		$response["data"] = $data;
+	} else
+		$response["message"] = "Query for imei Failed! Error: " . $u->errno();
+
+	echo json_encode($response);
+}
+
+function getSaleImeiList($u, $fromDate, $toDate)
+{
+	getSaleOrPurchaseImeiList($u, $fromDate, $toDate, "sale");
+}
+
+function getPurchaseImeiList($u, $fromDate, $toDate)
+{
+	getSaleOrPurchaseImeiList($u, $fromDate, $toDate, "purchase");
+}
+
+
+
+
 
 
 function getReceiptOrPayment($u, $condition, $transactionType)

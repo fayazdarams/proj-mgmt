@@ -68,10 +68,10 @@ if (!isset($include_all))
 						<li data-id="topItems">
 							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Top Items</div>
 						</li>
-						<!-- <li data-id="itemTrend">
-							<div class="item"><i class="icon fas fa-circle fa-fw"></i> Item graph</div>
+						 <li data-id="itemImei">
+							<div class="item"><i class="icon fas fa-circle fa-fw"></i> IMEIS</div>
 						</li>
-						-->
+						
 					</ul>
 				</li>
 
@@ -200,6 +200,12 @@ if (!isset($include_all))
 			this.topItems.onmousedown = function(e) {
 				if (this._isEnabled())
 					showTopItems();
+			}
+
+			this.itemImei.onmousedown = function(e) {
+				if (this._isEnabled())
+					showitemImei();
+				
 			}
 
 		

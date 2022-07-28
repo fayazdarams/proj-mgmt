@@ -1220,6 +1220,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			ItemLedger = null,
 			ItemsTrans = null,
 			TopItems = null,
+			ItemImei=null,
 			TopAccounts = null,
 			Transactions = null,
 			FootFallDaily = null,
@@ -1388,6 +1389,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			include "FootFallMonthly.php";
 			include "ItemsTrans.php";
 			include "TopItems.php";
+			include "ItemImei.php";
 			include "TopAccounts.php";
 					}
 
@@ -1782,9 +1784,16 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			ItemLedger.init();
 		if (ItemsTrans)
 			ItemsTrans.init();
+		
 		if (TopItems)
 			TopItems.init();
-				if (TopAccounts)
+
+		if (ItemImei)
+			ItemImei.init();
+		
+			
+		
+		if (TopAccounts)
 			TopAccounts.init();
 		
 		if (Transactions)
@@ -2013,6 +2022,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			mainContainer.appendChild(TopItems.getRoot());
 			TopItems.refresh();
 			SideBar.selectTab(TopItems.tabRef);
+		}
+
+
+		function showitemImei() {
+			
+			if (!ItemImei)
+				return;
+			eventStack.saveState();
+			clearMainContainer();
+			mainContainer.appendChild(ItemImei.getRoot());
+			
+			ItemImei.refresh();
+			SideBar.selectTab(ItemImei.tabRef);
 		}
 
 	
