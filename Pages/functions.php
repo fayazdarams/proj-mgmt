@@ -1270,7 +1270,7 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $transactionType)
 						$imei->transactionId = $row->transactionId;
 						$imei->serialNumber = $serialNumber;
 						$imei->itemId= $row->itemId;
-						$imei->transactionDate=$master->dateTimestamp;
+						//$imei->transactionDate=$master->dateTimestamp;  // DEFAULT TIMESTAMP
 						if ($imei_index > 0)
 							$imei_str .= ",";
 							$imei_index++;	
@@ -1658,7 +1658,7 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $detailsDeleted, $
 								$imei->transactionId = $row->transactionId;
 								$imei->serialNumber = $row->serialNumber;
 								$imei->itemId= $row->itemId;
-								$imei->transactionDate='';   // $master->dateTimestamp;
+								//$imei->transactionDate='';   // DEFAULT TIMESTAMP
 								if ($imei_index > 0)
 									$imei_str .= ",";
 									$imei_index++;	
