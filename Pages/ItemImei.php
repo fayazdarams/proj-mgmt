@@ -30,16 +30,17 @@
 
             </div>
 
-            <div class="row p-0">
+           
+        </div>
+        <div id="allItemImeiContainer" data-focus="" tab-index="0" class="" style="">
+        </div>
+        <div class="row p-0">
 					<div class="col-6"></div>
-					<div data-id="total" class="col-4"></div>
+					<div class="col-4"></div>
 					<div class="col-2">
 						<button data-id="print" type="button" class="fw btn btn-sm btn-success py-1 float-right"><i class="fa fa-print faw"></i>&nbsp;Print</button>
 					</div>
 				</div>
-        </div>
-        <div id="allItemImeiContainer" data-focus="" tab-index="0" class="" style="">
-        </div>
 
     </div>
 </div>
@@ -64,10 +65,17 @@
 
     ItemImei.init = function() {
         this.tabRef = SideBar.itemImei;
+        
+        this.print.onclick = function(e) {
+			table.print(false, true);
+		};
 
 
-        ItemImei.table = new Tabulator("#allItemImeiContainer", {
+         ItemImei.table = new Tabulator("#allItemImeiContainer", {
             layout: "fitColumns", //fit columns to width of table
+            printAsHtml:true,
+    		printHeader:"<h1>Example Table Header<h1>",
+    		printFooter:"<h2>Example Table Footer<h2>",
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
             paginationSize: 14, //allow 7 rows per page of data
