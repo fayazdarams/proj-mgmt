@@ -1,4 +1,4 @@
-<div id="ItemImei" class="py-1" style="height:100%;">
+<div id="_ItemImei" class="py-1" style="height:100%;">
     <div class="container shadow card px-4 pb-2 pt-1 form-border">
         <div class="row mb-0" style="">
             <div class="col-12 text-center  text-primary" style="font-size:1.2em; "> <b>ItemImei</b> </div>
@@ -30,24 +30,22 @@
 
             </div>
 
-           
+            
         </div>
         <div id="allItemImeiContainer" data-focus="" tab-index="0" class="" style="">
         </div>
-        <div class="row p-0">
-					<div class="col-6"></div>
-					<div class="col-4"></div>
-					<div class="col-2">
+                 <div class="row p-0">
+					<div class="col-9"></div>
+					<div class="col-3">
 						<button data-id="print" type="button" class="fw btn btn-sm btn-success py-1 float-right"><i class="fa fa-print faw"></i>&nbsp;Print</button>
 					</div>
 				</div>
-
     </div>
 </div>
 
 
 <script>
-    var ItemImei = new DataForm("ItemImei");
+    var ItemImei = new DataForm("_ItemImei");
 
 
     ItemImei.onSaveInstanceState = function() {
