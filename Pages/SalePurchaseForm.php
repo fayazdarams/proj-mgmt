@@ -54,7 +54,14 @@
 	<!-- TABLE -->
 	<div class="row">
 		<div data-id="tableContainerParent" class="col-8 mt-0">
-			<div data-id="tableContainer" data-focus-name="table" data-focus=" " class="mx-0 mt-1" style="height:460px; overflow-y:hide;"></div>
+			<div data-id="tableContainer" data-focus-name="table" data-focus=" " class="mx-0 mt-1" style="height:450px; overflow-y:hide;"></div>
+		    <div data-id="partyExtraDetails" style="display: flex; flex-direction: row; column-gap: 8px;"> 
+
+			  <input  data-focus=" " style="color:red;"  data-id="name" autocomplete="Nothing" type="text" class="form-control form-control-sm" placeholder="Full Name">
+			  <input  data-focus=" " style="color:red; max-width:200px;"  data-id="contactNumber" type="text" class="form-control form-control-sm" placeholder="Contact No.">
+			  <input  data-focus=" " style="color:red; max-width:220px;"  data-id="aadharNumber" type="text" class="form-control form-control-sm" placeholder="Aadhar No.">
+			
+			</div>
 		</div>
 		<div class="col-4" style="">
 			<div data-id="sundryTableContainer" class=" mt-1" style=""></div>
@@ -209,12 +216,12 @@
 	};
 
 	%FormName%.onCancel = function() {
-	
+	  var _this=this;
 		if (this.hasChanges()) {
 			//&& confirm("Save Changes?")
 			ConfirmForm.show("Save Changes","Do you want to save Changes?",(BUTTON)=>{
 				if(BUTTON==ConfirmForm.BUTTON_YES){
-					%FormName%._save.onclick(null, function() {
+					_this._save.onclick(null, function() {
 					//eventStack.restoreState(false);
 					});
 				}
@@ -238,6 +245,8 @@
 			
 		var ret1 = Object.arrayEquals(this.newTableData, this.prevTableData);
 		var ret2 = Object.arrayEquals(this.newSundryTableData, this.prevSundryTableData);
+		//console.log("ret1 ",this.newTableData)
+		//console.log("Ret2 ", this.prevTableData);
 		if ( (!ret1) || (!ret2)  || ( Object.keys(this.salesDetailsDeleted).length > 0 ) || 
 		(Object.keys(this.salesSundryDeleted).length > 0) )
 			return true;
@@ -246,6 +255,7 @@
 		if (this.DELETED) //DAR What to do with this
 			return res;
 	}
+
 	%FormName%.isNew = function() {
 		return this.transferOption._isHidden();
 	}
@@ -287,10 +297,10 @@
 			//_this=undefined;	
 		  };
 		this.refund.onclick = function() {
-			%FormName%.saveSale(null, this.innerHTML.toLowerCase());
+			_this.saveSale(null, this.innerHTML.toLowerCase());
 		};
 		this.bank.onclick = function() {
-			%FormName%.saveSale(null, this.innerHTML.toLowerCase());
+			_this.saveSale(null, this.innerHTML.toLowerCase());
 		};
 		setTimeout(() => {
 			_this.fillDummyData();
@@ -317,6 +327,10 @@
 		this.sundryTable.setData([]);
 		this.infoTable.setData([]);
 		this.deletedImeis=[];
+		this.name.value="";
+		this.contactNumber.value="";
+		this.aadharNumber.value="";
+		this.partyExtraDetails._invisible();
 	};
 
 	%FormName%.fillDummyData = function() {
@@ -454,6 +468,9 @@
 			e.type = parseInt(e.type);
 			if (e.type == 2) //This is a return item
 				e.amount = -e.amount;
+			 if(Array.isArray(e.IMEIs)){
+				 e.IMEIs= IMEI.fromArray(e.IMEIs);
+			 }	
 		});
 		salesSundry.forEach(function(e) {
 			e.filled = true;
@@ -554,7 +571,7 @@
 			_this.balanceBanner._show();
 			var data = _this.infoTable.getData();
 			_this.resetbuttons(data[6].newAmount);
-
+			_this.resolveExtraDetailsVisibility();
 			_this.sendJSON("../functions.php?action=%NewDetailsCase%", {})
 			.then(function(response) {
 				if (response.status) {
@@ -1346,13 +1363,14 @@
 
    %FormName%.showIMEIDialogIfNeeded = function(rowData,cell){
 	   var _this=this;
-		//var rowData = cell.getRow().getData();
 		var productType = rowData.productType;
 		  if(productType!=0){
+			  var current_imeis=rowData.IMEIs? IMEI.fromArray(rowData.IMEIs) : [];
 			   var config={
 					'productType':productType,
 					quantity: cell ? cell.getValue():rowData.quantity,
-					IMEIs: rowData.IMEIs? IMEI.fromArray(rowData.IMEIs) : [],
+					IMEIs: current_imeis,
+					filledIMEIs: _this.getAllIMEIs(current_imeis)
 					};
 			IMEIForm.show("IMEI",config,(button, imeis,imeisDeleted)=>{
 				// console.log(imeis,imeisDeleted);
@@ -1362,16 +1380,30 @@
 				 }
 				 if(cell)
 				 cell.navigate(cell,1);
+				 ////////////////////////////
+				 _this.resolveExtraDetailsVisibility();
+				 /////////////////////////////
 			
 			});
 		  }
    }
-
+  %FormName%.resolveExtraDetailsVisibility=function(){
+	  if(this.isCashParty()){
+			var newImeis= this.getNewIMEIs();
+			var oldImeis= this.getAllIMEIs(newImeis); 
+			if(oldImeis.length==0 && newImeis.length>0)
+				this.partyExtraDetails._visible(); 
+			 else 
+			 this.partyExtraDetails._invisible(); 
+		}
+		else 
+		this.partyExtraDetails._invisible(); 
+  }
 
 	%FormName%.getFilledSalesTableData = function() {
 		var _data = [];
 		var row;
-		var currentData = %FormName%.table.getData();
+		var currentData = this.table.getData();
 		var rowsCount = currentData.length;
 
 		for (var i = 0; i < rowsCount; i++)
@@ -1386,7 +1418,7 @@
 	}
 
 	%FormName%.getFilledSalesTableDataCount = function() {
-		var currentData = %FormName%.table.getData();
+		var currentData = this.table.getData();
 		var count = Number(0);
 		currentData.forEach(function(row) {
 			if (row.filled)
@@ -1395,15 +1427,114 @@
 		return count;
 	}
 
-   %FormName%.getNewIMEIs= function(){
+	%FormName%.getNewIMEIs =function(excluding){
+       return this._getAllIMEIs(excluding,true);   // GEt only new imeis
+	};
+    
+	%FormName%.getAllIMEIs= function(excluding){
+		return this._getAllIMEIs(excluding,false);
+	}
+
+   %FormName%._getAllIMEIs= function(excluding, onlyNew){  // 
 	var data = this.getFilledSalesTableData();
 	var imeis=[];
+	var exclude=false;
+	var ex;
+	var rowIMEIs;
+	  if(! Array.isArray(excluding))
+	        excluding=[];
 		data.forEach(function(row) {
 			  (row.IMEIs || []).forEach((imei)=>{
-				   imeis.push(imei); 
+				  if(!(imei instanceof IMEI))
+				     imei=IMEI.fromObject(imei);
+					 exclude=false;
+					for(var i=0;i<excluding.length;i++){
+						ex=excluding[i];
+						  if(imei.containsIMEI(ex.getIMEI1()) || imei.containsIMEI(ex.getIMEI2())){
+							  exclude=true;
+							  break;
+						  }
+					}
+					if(!exclude){
+						if(onlyNew){
+							if(!(imei.id && imei.id.length>0) )
+							imeis.push(imei);
+						} 
+						else 
+						  imeis.push(imei);
+					}
+				   
+			
 			  });
 		});
 		return imeis;
+   }
+
+   %FormName%.isCashParty=function(){
+		var partyData = this.account.selectedAutocompleteData;
+		 if(!partyData)
+		      return false;
+		var partyName= partyData.name || partyData.printName || "";
+	 		partyName= partyName.trim().toLowerCase();
+		   return partyName=='cash';
+   }
+
+   %FormName%.isPartyEligibleForIMEIs=function(){
+		   if(this.isCashParty()){
+				 return this.name.value && this.name.value.length>1;
+		   }
+		   else 
+		      return true;
+   }
+
+   %FormName%.prepareIMEIs=function(){
+	   var _this=this;
+	var partyData = this.account.selectedAutocompleteData; 
+	var newIMEIs=_this.getNewIMEIs();
+      if(newIMEIs.length>0){
+		  var partyName= partyData.name || partyData.printName;
+		   partyName= partyName.trim().toLowerCase();
+		   if(partyName=='cash'){
+				 partyData={
+					 name: _this.name.value,
+					 mobile: _this.contactNumber.value,
+					 aadhar: _this.aadharNumber.value
+					 }
+		      }
+			   var name= (partyData.name || partyData.printName);
+			   var contactNumber=partyData.mobile || partyData.whatsapp || "---";
+			   var aadharNumber= partyData.aadhar || "---" ;
+			   newIMEIs.forEach((imei)=>{
+				   imei.name= name;
+				   imei.contactNumber= contactNumber;
+				   imei.aadharNumber= aadharNumber;
+			   });
+		
+	  }
+   }
+
+   %FormName%.resolveIMEIs=function(){
+	var newImeis= this.getNewIMEIs();
+	//console.log("Not eg",newImeis);
+		if(newImeis.length>0) {
+		if(! this.isPartyEligibleForIMEIs()){
+			var oldImeis= this.getAllIMEIs(newImeis);
+			if(oldImeis.length==0){
+				DataForm.showWarning("Please enter details about Party");
+				this.partyExtraDetails._visible();
+				this.name.focus();
+				return false;
+			} else {
+				var imei= oldImeis[0];
+				this.name.value= imei.name;
+				this.contactNumber= imei.contactNumber;
+				this.aadharNumber=imei.aadharNumber;	
+			}
+		}
+		this.prepareIMEIs(); 
+
+		}
+		return true;
    }
 
 	%FormName%.saveSale = function(callback, buttonText) {
@@ -1429,24 +1560,9 @@
 		}
 
 /////////////// IMEI  ////////////////
-   var newIMEIs=_this.getNewIMEIs();
-      if(newIMEIs.length>0){
-		  var partyName= partyData.name || partyData.printName;
-		   partyName= partyName.trim().toLowerCase();
-		   if(partyName=='cash'){
-			     // show a dialog etc
-		   }
-		   else{
-			   var name= (partyData.name || partyData.printName);
-			   var contactNumber=partyData.mobile || partyData.whatsapp || "---";
-			   var aadharNumber= partyData.aadhar || "---" ;
-			   newIMEIs.forEach((imei)=>{
-				   imei.name= name;
-				   imei.contactNumber= contactNumber;
-				   imei.aadharNumber= aadharNumber;
-			   });
-		   }
-	  }
+ if(! this.resolveIMEIs()){
+     return;
+ }
 /////////////////////////////////////
 
 
@@ -1490,7 +1606,7 @@
 			return;
 		}
 		
-		var data = %FormName%.getFilledSundryTableData();
+		var data = _this.getFilledSundryTableData();
 		data.forEach(function(row) {
 			if (row.amount > 0) {
 				var obj = {
@@ -1512,18 +1628,17 @@
 		};
 		
           console.log("Total data",totalData);
-		%FormName%.sendJSON("../functions.php?action=%SaveCase%", totalData)
+		_this.sendJSON("../functions.php?action=%SaveCase%", totalData)
 			.then(function(response) {
 				//console.log(response);
 				if (response.status) {
 					DataForm.showSuccess(response.message);
 					//%FormName%.invoice.value = response.vno;
-					%FormName%.notifyTables();
+					_this.notifyTables();
 					ConfirmForm.show("Print voucher","Do you want to print voucher?",(BUTTON)=>{
 						if(%IsSaleForm%  && BUTTON==ConfirmForm.BUTTON_YES)
-							%FormName%.onN(buttonText);
-							//%FormName%.LOCKED=false;
-							%FormName%.new();
+							_this.onN(buttonText);
+							_this.new();
 							if (callback)
 								callback();  
 						});	
@@ -1536,7 +1651,7 @@
 	}
 
 	%FormName%.deleteUnwantedFields = function(arr) {
-		var unWantedFields=%FormName%.unWantedFields;
+		var unWantedFields=this.unWantedFields;
 		for (var i = 0; i < arr.length; i++) {
 			unWantedFields.forEach(e=>{
 				delete arr[i][e];
@@ -1644,10 +1759,10 @@
 			quantity: "",
 			serialNumber: "",
 			transactionId: "",
-			type: ""
+			type: "",
 };
 
-%FormName%.sundyTableDataRecord=
+%FormName%.sundyTableDataRecord =
 {
 	amount: "",
 	filled: false,
@@ -1662,7 +1777,7 @@
 
 %FormName%.update = function(callback, buttonText) {
    var _this=this;
-		if (%FormName%.LOCKED)
+		if (_this.LOCKED)
 			return;
 		this._save.focus();
 		var amount = Number(this.getSalesAmountOfSalesTable());
@@ -1671,7 +1786,11 @@
 			DataForm.showError("Weired Discount!! Please correct discounts and then save!");
 			return;
 		}
-		
+	/////////////// IMEI  ////////////////
+ 	if(! this.resolveIMEIs()){
+    	 return;
+ 	}
+	/////////////////////////////////////
 
 		//this.newTableData = this.table.getData();
 		this.newTableData =Object.clone(this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
@@ -1687,8 +1806,8 @@
 			return false;
 		}
 		if (!salesDetailChanges.length && !salesSundryChanges.length && 
-		( Object.keys(%FormName%.salesDetailsDeleted).length === 0 ) && 
-		(Object.keys(%FormName%.salesSundryDeleted).length === 0)  ){
+		( Object.keys(_this.salesDetailsDeleted).length === 0 ) && 
+		(Object.keys(_this.salesSundryDeleted).length === 0)  ){
 			DataForm.showInfo("No Changes!");
 			return false;
 		}
@@ -1764,22 +1883,22 @@
 		};
 		
 				
-		%FormName%.sendJSON("../functions.php?action=%UpdateCase%", totalData)
+		_this.sendJSON("../functions.php?action=%UpdateCase%", totalData)
 			.then(function(res) {
 				if (res.status) {
 					DataForm.showSuccess(res.message);
-					var vno = %FormName%.invoice.value;
-					%FormName%.sendJSON("../functions.php?action=%GetCase%&id=" + vno, {})
+					var vno = _this.invoice.value;
+					_this.sendJSON("../functions.php?action=%GetCase%&id=" + vno, {})
 						.then(function(response) {
 							if (response.status) {
-								%FormName%.edit(response);
+								_this.edit(response);
 							} else
 							DataForm.showError(res.message);
 						}).catch(function(e) {
 							console.log(e);
 						});
 				
-						%FormName%.notifyTables(); 	
+						_this.notifyTables(); 	
 				} else
 				DataForm.showError(res.message);
 			}).catch(function(e) {
@@ -1804,7 +1923,7 @@
 					_this.transferAccount.selectedAutocompleteData = null;
 					_this.account.selectedAutocompleteData = party;
 					_this.account.value = party.name;
-					%FormName%.notifyTables();
+					_this.notifyTables();
 				} else
 				DataForm.showError(res.message);
 			}).catch(function(e) {
@@ -1866,7 +1985,7 @@
 	%FormName%.getFilledSundryTableData = function() {
 		var _data = [];
 		var row;
-		var currentData = %FormName%.sundryTable.getData();
+		var currentData = this.sundryTable.getData();
 		var rowsCount = currentData.length;
 		var serialNumber = 1;
 		for (var i = 0; i < rowsCount; i++)
@@ -1904,22 +2023,23 @@
 
 
 	%FormName%.getTotalDiscount = function() {
-		var data = %FormName%.infoTable.getData();
+		var data = this.infoTable.getData();
 		return data[1].newAmount;
 	}
 
 
 	%FormName%.getTotalTax = function() {
-		var data = %FormName%.infoTable.getData();
+		var data = this.infoTable.getData();
 		return data[3].newAmount;
 	}
 
 	%FormName%.getNetAmount = function() {
-		var data = %FormName%.infoTable.getData();
+		var data = this.infoTable.getData();
 		return data[6].newAmount;
 	}
 
 	%FormName%.updateAll = function(exclude) { // Updates Sundrytable and info table 
+		var _this=this;
 		var data = this.sundryTable.getData();
 		var totalSalesAmount = this.getSalesAmountOfSalesTable();
 		var totalRetAmount = this.getReturnedAmountOfSalesTable();
@@ -2020,7 +2140,7 @@
 	
 	//	%FormName%.sundryTable.replaceData(data);
 
-		var data = %FormName%.infoTable.getData();
+		var data = _this.infoTable.getData();
 		data[0].newAmount = totalSalesAmount;
 		data[1].newAmount = totalDiscount;
 		data[2].newAmount = Math.round((totalSalesAmount - totalDiscount) * 100) / 100;
@@ -2072,8 +2192,8 @@
 			else
 				data[6].variation = "";
 		}
-		%FormName%.infoTable.replaceData(data);
-		%FormName%.resetbuttons(data[6].newAmount);
+		_this.infoTable.replaceData(data);
+		_this.resetbuttons(data[6].newAmount);
 		return errorOccured;
 	}
 
@@ -2102,17 +2222,18 @@
 	}
 
 	%FormName%.delete = function(vno) {
+		var _this=this;
 		ConfirmForm.show("Delete","Delete "+(%IsSaleForm%?"Sale?":"Purchase?"),(BUTTON)=>{
 				if(BUTTON==ConfirmForm.BUTTON_YES){
-				%FormName%.sendJSON("../functions.php?action=%DeleteCase%&id=" + vno, {})
+				_this.sendJSON("../functions.php?action=%DeleteCase%&id=" + vno, {})
 					.then(function(response) {
 						if (response.status) {
-							%FormName%.notifyTables(); 
-							%FormName%.clearForm();
+							_this.notifyTables(); 
+							_this.clearForm();
 							//All the data has been deleted and posted. So prevTableData and prevSundryTableData must be refreshed (i.e will have dummy data) 
-							%FormName%.prevTableData =Object.clone(%FormName%.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
-							%FormName%.prevSundryTableData = Object.clone(%FormName%.sundryTable.getData()); // JSON.parse(JSON.stringify(%FormName%.sundr
-							%FormName%.cancel.click();
+							_this.prevTableData =Object.clone(_this.table.getData()); // JSON.parse(JSON.stringify(%FormName%.table.getData()));
+							_this.prevSundryTableData = Object.clone(_this.sundryTable.getData()); // JSON.parse(JSON.stringify(%FormName%.sundr
+							_this.cancel.click();
 						} else
 						DataForm.showError(response.message);
 					}).catch(function(err) {
@@ -2153,6 +2274,8 @@
 		AccountsTable.notifyDataChanged();
 		if(ItemsTable)
 		ItemsTable.notifyDataChanged();
+		if(ItemImei)
+		ItemImei.notifyDataChanged();
 
 	  }
 </script>

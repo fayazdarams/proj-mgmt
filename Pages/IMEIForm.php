@@ -18,6 +18,7 @@
 				</div>	
 			</div>
 			<div class="modal-footer">
+			    <div data-id="messageBox" style="flex:1 font-size: 0.85em;"> </div> 
 				<button type="button" data-id="cancel" class="btn btn-danger">Cancel</button>
 				<button type="button" data-id="ok" class="btn btn-primary" data-dismiss="modal">Save</button>
 			</div>
@@ -171,7 +172,19 @@ var _this=this;
 			
 		if(exists || filledIMIESCount >= maxImeis)
 		   return;	
-	 	   
+	 	var filledIMEIsInOtherRows=_this.config.filledIMEIs;
+		 var imei;
+		  for(var i=0;i<filledIMEIsInOtherRows.length;i++){
+			  imei=filledIMEIsInOtherRows[i];
+			if(imei.containsIMEI(text)){
+				exists=true;
+				break;
+			}
+		  }
+		    if(exists){
+				IMEIForm.showWarning("Scanned IMEI already exists in another entry");
+				return;
+			}
 	     if(Object.validateIMEI(text)){
 			  if(target) {
 				  var obj=target.obj;
@@ -276,7 +289,7 @@ class IMEI{
      this.transactionId ="";
 	 this.serialNumber ="";
 	 this.itemId= "";
-	 this.name="ABC";
+	 this.name="";
 	 this.contactNumber= "123";
 	 this.aadharNumber="123";
 	 this.imei1=imei1 || "";
@@ -334,6 +347,7 @@ IMEI.fromArray=function(arr){
 IMEIForm.createNewIMEIObject=function(){
 	
 }
+
 
 IMEIForm.show = function(title,config,callback) {
 	var _this=this;

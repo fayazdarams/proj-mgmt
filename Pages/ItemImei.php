@@ -63,23 +63,35 @@
 
     ItemImei.init = function() {
         this.tabRef = SideBar.itemImei;
-        
+        var _this=this;
+       
         this.print.onclick = function(e) {
-			table.print(false, true);
+			_this.table.print(false, true);
 		};
 
 
-         ItemImei.table = new Tabulator("#allItemImeiContainer", {
+         _this.table = new Tabulator("#allItemImeiContainer", {
             layout: "fitColumns", //fit columns to width of table
             printAsHtml:true,
-    		printHeader:"<h1>Example Table Header<h1>",
-    		printFooter:"<h2>Example Table Footer<h2>",
+            printStyled:true,
+            printRowRange:'active',
+    		printHeader: function(){
+                var from= moment(_this.fromDate.value, "YYYY-MM-DD").format("DD-MMM-YYYY");
+                var to=  moment(_this.toDate.value, "YYYY-MM-DD").format("DD-MMM-YYYY");
+                var h=document.createElement("div"); 
+                 h.setAttribute("style", "display:flex; flex-direction:column;");
+                 h.innerHTML='<div style="text-align:center;"><h3>IMEI List</h3></div>';
+                 h.innerHTML+='<div style="flex:1; text-align:center; margin-bottom:7px;"> From: '+ from +' &nbsp;&nbsp;To: '+to+'</div>'; 
+                 
+                 return h; 
+            } ,
+    		//printFooter:"<h2>Example Table Footer<h2>",
             placeholder: "No Data....",
             //  pagination:"local",       //paginate the data
             paginationSize: 14, //allow 7 rows per page of data
             height: 490,
-            dataTree: true,
-            dataTreeStartExpanded: true,
+            //dataTree: true,
+           // dataTreeStartExpanded: true,
             selectable: 1,
             columnDefaults: {
                 headerSort: false,
@@ -110,7 +122,7 @@
                 },
 
                 {
-                    title: "Name",
+                    title: "Party",
                     field: "accountName",
                     headerSort: true,
                     sorter: "string"
@@ -134,6 +146,7 @@
                     field: "transactionDate",
                     headerSort: true,
                     sorter: "string", // remove the formatter to achieve smooth rendering
+                  //  width:100,
                     formatter: function(cell, formatterParams, onRendered) {
                         if (cell.getValue())
                             return moment(cell.getValue(), "YYYY-MM-DD").format("DD-MMM-YYYY");
@@ -202,19 +215,19 @@
         */
 
         this.fromDate._onselect = function() {
-            ItemImei.notifyDataChanged();
-            ItemImei.refresh(function() {});
+            _this.notifyDataChanged();
+            _this.refresh(function() {});
         };
 
         this.toDate._onselect = function() {
-            ItemImei.notifyDataChanged();
-            ItemImei.refresh(function() {});
+            _this.notifyDataChanged();
+            _this.refresh(function() {});
         };
 
 
         this.dataType.onchange = function() {
-            ItemImei.notifyDataChanged();
-            ItemImei.refresh(function() {})
+            _this.notifyDataChanged();
+            _this.refresh(function() {})
         };
 
     };
