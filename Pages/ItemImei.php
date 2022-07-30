@@ -243,13 +243,9 @@
                 this.focus();
             return;
         }
-        if (this.dataType.value == 1) // Sale 
-            $ac = "../functions.php?action=getsalesimeilist&from=" + from + "&to=" + to ;
-        else if (this.dataType.value == 2) // Purchase
-            $ac = "../functions.php?action=getpurchaseimeilist&from=" + from + "&to=" + to ;
+        var action= this.dataType.value == 1?"getsalesimeilist":"getpurchaseimeilist";
         
-
-        this.sendJSON($ac, {})
+        this.sendJSON("../functions.php?action="+action+"&from=" + from + "&to=" + to , {})
             .then(function(response) {
                 if (response.status) {
                     ItemImei.table.setData(response.data)
