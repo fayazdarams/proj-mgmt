@@ -169,6 +169,19 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 		
 		}
 
+		[contenteditable="true"].single-line {
+			white-space: nowrap;
+			width:200px;
+			overflow: hidden;
+		} 
+		[contenteditable="true"].single-line br {
+			display:none;
+
+		}
+		[contenteditable="true"].single-line * {
+			display:inline;
+			white-space:nowrap;
+		}
 
 		::-webkit-scrollbar {
 			width: 16px;

@@ -327,6 +327,7 @@
 		this.sundryTable.setData([]);
 		this.infoTable.setData([]);
 		this.deletedImeis=[];
+		this.imeiMaster =new IMEIMaster();
 		this.name.value="";
 		this.contactNumber.value="";
 		this.aadharNumber.value="";
@@ -456,6 +457,7 @@
 		var party, sale, salesDetail, salesSundry;
 		party = obj.party[0];
 		sale = obj.master[0];
+		_this.imeiMaster =  obj.imeiMaster[0]? IMEIMaster.fromObject(obj.imeiMaster[0]): new IMEIMaster(); 
 		salesDetail = obj.detail;
 		salesSundry = obj.sundry;
 		this.account.selectedAutocompleteData = party;
@@ -1388,11 +1390,18 @@
 		  }
    }
   %FormName%.resolveExtraDetailsVisibility=function(){
+	  var _this=this;
 	  if(this.isCashParty()){
 			var newImeis= this.getNewIMEIs();
 			var oldImeis= this.getAllIMEIs(newImeis); 
-			if(oldImeis.length==0 && newImeis.length>0)
+			if(oldImeis.length==0 && newImeis.length>0){
+				if(_this.imeiMaster.hastransactionId()){
+					_this.name.value = _this.imeiMaster.name;
+					_this.contactNumber.value = _this.imeiMaster.contactNumber;
+					_this.aadharNumber.value = _this.imeiMaster.aadharNumber;
+				  }
 				this.partyExtraDetails._visible(); 
+			}
 			 else 
 			 this.partyExtraDetails._invisible(); 
 		}
@@ -1487,6 +1496,7 @@
 		      return true;
    }
 
+   /* 
    %FormName%.prepareIMEIs=function(){
 	   var _this=this;
 	var partyData = this.account.selectedAutocompleteData; 
@@ -1512,7 +1522,40 @@
 		
 	  }
    }
+  */
+   %FormName%.resolveIMEIMaster=function(){
+    var _this=this;
+	var partyData = this.account.selectedAutocompleteData;     
+	var partyName= partyData.name || partyData.printName;
+	 if(_this.getNewIMEIs().length==0)
+	      return true;
+		   partyName= partyName.trim().toLowerCase();
+		   if(partyName=='cash'){
+			      
+				 partyData={
+					 name: _this.name.value,
+					 mobile: _this.contactNumber.value,
+					 aadhar: _this.aadharNumber.value
+					 }
+					 
+			    if(!(partyData.name && partyData.name.length>0)){ 	
+					DataForm.showWarning("Please enter details about Party");
+					this.partyExtraDetails._visible();
+					this.name.focus();
+					return false;	 	
+				}
+				 	 
+		    }
+			   var name= (partyData.name || partyData.printName);
+			   var contactNumber=partyData.mobile || partyData.whatsapp || "---";
+			   var aadharNumber= partyData.aadhar || "---" ;
+			   _this.imeiMaster.name=name;
+			   _this.imeiMaster.contactNumber = contactNumber;
+			   _this.imeiMaster.aadharNumber= aadharNumber;
+		  return true;	   
 
+   } 
+  /*
    %FormName%.resolveIMEIs=function(){
 	var newImeis= this.getNewIMEIs();
 	//console.log("Not eg",newImeis);
@@ -1536,7 +1579,7 @@
 		}
 		return true;
    }
-
+ */
 	%FormName%.saveSale = function(callback, buttonText) {
 		var _this=this;
 		this._save.focus();
@@ -1560,7 +1603,10 @@
 		}
 
 /////////////// IMEI  ////////////////
- if(! this.resolveIMEIs()){
+ //if(! this.resolveIMEIs()){
+ //    return;
+ //}
+ if(! this.resolveIMEIMaster()){
      return;
  }
 /////////////////////////////////////
@@ -1620,11 +1666,12 @@
 			}
 
 		});
-
+      
 		var totalData = {
 			"master": JSON.stringify(master),
 			"details": JSON.stringify(salesTableData),
-			"sundry": JSON.stringify(sundryTableData)
+			"sundry": JSON.stringify(sundryTableData),
+			"imeiMaster" : JSON.stringify(_this.imeiMaster),
 		};
 		
           console.log("Total data",totalData);
@@ -1787,7 +1834,7 @@
 			return;
 		}
 	/////////////// IMEI  ////////////////
- 	if(! this.resolveIMEIs()){
+ 	if(! this.resolveIMEIMaster()){
     	 return;
  	}
 	/////////////////////////////////////
@@ -1872,14 +1919,14 @@
 		 });
 
 		var totalData = {
-
 			"master": JSON.stringify(partyData),
 			"details": JSON.stringify(salesDetails),
 			"sundry": JSON.stringify(sundryDetails),
 			//"imeis": JSON.stringify(newImeis),
 			"detailsDeleted": JSON.stringify(_this.salesDetailsDeleted),
 			"sundryDeleted": JSON.stringify(_this.salesSundryDeleted),
-			"imeisDeleted": JSON.stringify(imeisDeleted)
+			"imeisDeleted": JSON.stringify(imeisDeleted),
+			"imeiMaster":    JSON.stringify( _this.imeiMaster )
 		};
 		
 				

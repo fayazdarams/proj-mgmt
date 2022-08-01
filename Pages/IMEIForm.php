@@ -20,7 +20,7 @@
 			<div class="modal-footer">
 			    <div data-id="messageBox" style="flex:1 font-size: 0.85em;"> </div> 
 				<button type="button" data-id="cancel" class="btn btn-danger">Cancel</button>
-				<button type="button" data-id="ok" class="btn btn-primary" data-dismiss="modal">Save</button>
+				<button type="button" data-id="ok" class="btn btn-primary"  __data-dismiss="modal" >Save</button>
 			</div>
 		</div>
 	</div>
@@ -80,6 +80,99 @@
 </style>
 
 <script>
+
+
+class IMEIMaster{
+	constructor(){
+	this.transactionId ="";
+    this.transactionDate="";
+	this.name="";
+	this.contactNumber= "123";
+	this.aadharNumber="123"; 
+	}
+	hastransactionId(){
+	   return this.transactionId && this.transactionId.length>0;
+   }
+
+}
+
+IMEIMaster.fromObject=function(obj){
+    var master=new IMEIMaster();
+	Object.keys(master).map(function(key, index) {
+  		master[key] = obj[key];
+	});
+
+	return master;
+}
+
+
+class IMEI{
+	
+	constructor(imei1,imei2){
+	 this.id="";
+     this.transactionId ="";
+	 this.serialNumber ="";
+	 this.itemId= "";
+	// this.name="";
+	// this.contactNumber= "123";
+	// this.aadharNumber="123";
+	 this.imei1=imei1 || "";
+	 this.imei2=imei2 || "";
+	// this.transactionDate=""; 
+
+	}
+   getIMEI1(){
+	   return this.imei1;
+   }
+   getIMEI2(){
+	   return this.imei2;
+   }
+   setIMEI1(imei){
+	    this.imei1=imei;
+   }
+   setIMEI2(imei){
+	    this.imei2=imei;
+   }
+   containsIMEI(imei){
+	   return  (this.imei1==imei && this.imei1) || (this.imei2==imei && this.imei2);
+   }
+   hasId(){
+	   return this.id && this.id.length>0;
+   }
+   hasIMEI1(){
+	   return this.imei1 && this.imei1.length>0;
+   }
+   hasIMEI2(){
+	   return this.imei2 && this.imei2.length>0;
+   }
+   getIMEICount(){
+	   var count=0;
+	   if(this.hasIMEI1())
+	     count++;
+	   if(this.hasIMEI2())
+	     count++;
+		 return count;	 
+   }
+   
+}
+IMEI.fromObject=function(obj){
+    var imei=new IMEI();
+	Object.keys(imei).map(function(key, index) {
+  		imei[key] = obj[key];
+	});
+
+	return imei;
+}
+IMEI.fromArray=function(arr){
+	 var imeis=[];
+	  arr.forEach((obj)=>{
+		  imeis.push(IMEI.fromObject(obj));
+	  });
+	return imeis;
+}
+
+
+
 var IMEIForm =new DataForm("_IMEIForm");
 IMEIForm.init=function(){
 	var _this=this;
@@ -93,7 +186,9 @@ IMEIForm.init=function(){
 		var list=	_this.imeiList.querySelectorAll("div.item");
 		var arr=[]; 
 		list.forEach((l)=>{
-			 arr.push(l.obj);
+			var imei=l.obj;
+			 if(imei.hasIMEI1() || imei.hasIMEI2())
+			 arr.push(imei);
 		});	
 		IMEIForm.callback(IMEIForm.BUTTON, arr,  _this.imeisDeleted); 
 		}
@@ -113,7 +208,11 @@ IMEIForm.init=function(){
 		}
 	this.ok.onclick=function(){
 		IMEIForm.BUTTON=IMEIForm.BUTTON_YES;
-		IMEIForm.hide();
+	     	if(true) //IMEIForm.getFilledIMEIs() == IMEIForm.getMaxIMEIs())
+				IMEIForm.hide();
+				else 
+				  DataForm.showWarning("Please fill all IMEIs fields");	 
+
 	}
 	this.cancel.onclick=function(){
 		IMEIForm.BUTTON=IMEIForm.BUTTON_NO;
@@ -150,8 +249,19 @@ IMEIForm.init=function(){
 //	this.ok.addEventListener("keydown",keydownListener);
 //	this.cancel.addEventListener("keydown",keydownListener);
 var _this=this;
-
-    var inputCallback=this.inputReceived = function(text){
+this.containsIMEI=function(text){
+	var list= _this.imeiList.querySelectorAll("div.item");
+	var exists=false;  
+	     for(var i=0;i<list.length;i++){
+			 var imei=list[i].obj;
+		       if(imei.containsIMEI(text)){
+				   exists=true;
+				   break;
+			   }
+			}
+  return exists; 			
+}
+ var inputCallback=this.inputReceived = function(text){
 	  var exists=false;  
 	  var list= _this.imeiList.querySelectorAll("div.item");
 	  var maxImeis= _this.config.productType * _this.config.quantity;	
@@ -159,18 +269,22 @@ var _this=this;
 	  var target=null;
 	  var ct;
 	     for(var i=0;i<list.length;i++){
-			 var obj=list[i].obj;
-		       if(obj.containsIMEI(text)){
+			 var imei=list[i].obj;
+		       if(imei.containsIMEI(text)){
 				   exists=true;
 				   break;
 			   }
-			   ct= obj.getIMEICount();
+			   ct= imei.getIMEICount();
 			   filledIMIESCount+= ct;
-			   if(ct==1 &&  _this.config.productType==2)
-			     target=list[i];
+			    if(!target && (ct==0 || (_this.config.productType==2 && ct==1))) 
+				   target=list[i];
+				   
 			}
-			
-		if(exists || filledIMIESCount >= maxImeis)
+		 if(exists){
+			DataForm.showWarning("Duplicate Entry!");
+			return;
+		 }	
+		if( filledIMIESCount >= maxImeis)
 		   return;	
 	 	var filledIMEIsInOtherRows=_this.config.filledIMEIs;
 		 var imei;
@@ -188,17 +302,19 @@ var _this=this;
 	     if(Object.validateIMEI(text)){
 			  if(target) {
 				  var obj=target.obj;
-			     obj.setIMEI2(text);   //update UI
+				  if(obj.hasIMEI1())
+			       obj.setIMEI2(text);   //update UI
+					else 
+					obj.setIMEI1(text);
 				 target.updateUI();
 				}
-				else {
-				 target=new IMEI(text);	
-				_this.config.IMEIs.push(target);
-				_this.addIMEI(target);
-			  }
+				
 			  DataForm.beep();
 			  _this.imeiList.updateUI();
-		 _this.imeiList.lastChild.scrollIntoView();  
+		 _this.imeiList.lastChild.scrollIntoView(); 
+		 // AUTO CLOSE 
+		 if(IMEIForm.getFilledIMEIs() == IMEIForm.getMaxIMEIs())
+				IMEIForm.ok.click();
 	  }
      };	
 this.getFilledIMEIs =function(){
@@ -214,26 +330,49 @@ this.getMaxIMEIs =function(){
     return _this.config.productType * _this.config.quantity;
 }
 this.addIMEI=function(object){
+	var _this=this;
 	var imei=document.createElement("div");
 	imei.setAttribute("class","item");
 	//imei.innerHTML=object.getIMEI1();
 	imei.obj=object;
 	imei.updateUI=function(){
 		 imei.innerHTML='<div class="serial-no"></div>';
-		if(object.hasIMEI1()){
+		 var HAS_IMEI_1= object.hasIMEI1();
+		 var HAS_IMEI_2= object.hasIMEI2();
+		if(object.hasIMEI1() || true){
 			var node=document.createElement("div");
-			  node.setAttribute("class","imei");
+			  node.setAttribute("class","imei single-line");
+			  if(!(object.hasId())){
+				node.setAttribute("contenteditable","true"); 
+				node.addEventListener("blur",function(){
+					if(_this.containsIMEI(this.innerText) && object.getIMEI1()!=this.innerText){
+							this.innerText=object.getIMEI1();
+							DataForm.showWarning("Duplicate Entry!");
+						}
+					object.setIMEI1(this.innerText);
+				});
+			  }
 			  node.innerHTML=object.getIMEI1();
 			  imei.appendChild(node);  
 		 }
-		 if(object.hasIMEI2()){
+		 if(object.hasIMEI2() || _this.config.productType==2){
 			var node=document.createElement("div");
-			  node.setAttribute("class","imei");
+			  node.setAttribute("class","imei single-line");
+			  if(!(object.hasId())) {
+				node.setAttribute("contenteditable","true"); 
+				node.addEventListener("blur",function(){
+					    if(_this.containsIMEI(this.innerText) && object.getIMEI2()!=this.innerText){
+							this.innerText=object.getIMEI2();
+							DataForm.showWarning("Duplicate Entry!");
+						}
+						object.setIMEI2(this.innerText);
+					});	
+			}
 			  node.innerHTML=object.getIMEI2();
 			  imei.appendChild(node);  
 		 }
-
-		 var node=document.createElement("div");
+		 if(object.hasId()) {
+		   var node=document.createElement("div");
 			  node.setAttribute("class","delete");
 			  node.innerHTML='<i class="fas fa-times-circle fa-fw"></i>';
 			  node.addEventListener('click',()=>{
@@ -242,8 +381,13 @@ this.addIMEI=function(object){
 				  // if(object.transactionId && object.transactionId.length>0)
 				    _this.imeisDeleted.push(object);  
 				  imei.parentNode.removeChild(imei);
+				  var list= _this.imeiList.querySelectorAll("div.item");
+				  if(list.length<_this.config.quantity)
+				     _this.addIMEI(new IMEI());
+				  else	 
 				  _this.imeiList.updateUI();
 			  });
+			}
 			  imei.appendChild(node);  
 		 
 	}
@@ -254,6 +398,9 @@ this.addIMEI=function(object){
 	var tag=this.tag=""; 
 	this.prevTimestamp=0;
 	this.getRoot().addEventListener('keydown',function(e){
+		 // console.log(e.target);
+		  if(e.target && e.target.hasAttribute("contenteditable"))
+		       return;
 		if(e.key && e.key != "Shift" && e.key!="Enter")
 			 tag+=e.key;
 		 if((e.timeStamp-this.prevTimestamp)>10)   // 10ms
@@ -280,72 +427,6 @@ this.addIMEI=function(object){
 	this.getRoot().focus();
   
 
-}
-
-class IMEI{
-	
-	constructor(imei1,imei2){
-	 this.id="";
-     this.transactionId ="";
-	 this.serialNumber ="";
-	 this.itemId= "";
-	 this.name="";
-	 this.contactNumber= "123";
-	 this.aadharNumber="123";
-	 this.imei1=imei1 || "";
-	 this.imei2=imei2 || "";
-	 this.transactionDate=""; 
-
-	}
-   getIMEI1(){
-	   return this.imei1;
-   }
-   getIMEI2(){
-	   return this.imei2;
-   }
-   setIMEI1(imei){
-	    this.imei1=imei;
-   }
-   setIMEI2(imei){
-	    this.imei2=imei;
-   }
-   containsIMEI(imei){
-	   return (this.imei1==imei) || (this.imei2==imei);
-   }
-   hasIMEI1(){
-	   return this.imei1 && this.imei1.length>0;
-   }
-   hasIMEI2(){
-	   return this.imei2 && this.imei2.length>0;
-   }
-   getIMEICount(){
-	   var count=0;
-	   if(this.hasIMEI1())
-	     count++;
-	   if(this.hasIMEI2())
-	     count++;
-		 return count;	 
-   }
-   
-}
-IMEI.fromObject=function(obj){
-    var imei=new IMEI();
-	Object.keys(imei).map(function(key, index) {
-  		imei[key] = obj[key];
-	});
-
-	return imei;
-}
-IMEI.fromArray=function(arr){
-	 var imeis=[];
-	  arr.forEach((obj)=>{
-		  imeis.push(IMEI.fromObject(obj));
-	  });
-	return imeis;
-}
-
-IMEIForm.createNewIMEIObject=function(){
-	
 }
 
 
@@ -385,6 +466,8 @@ IMEIForm.show = function(title,config,callback) {
       config.IMEIs.forEach((o)=>{
 		_this.addIMEI(o);
 	  });
+	   for(var i=config.IMEIs.length;i<config.quantity;i++)
+	     _this.addIMEI(new IMEI());
 	  _this.imeiList.updateUI();
 
 	}
@@ -392,5 +475,12 @@ IMEIForm.show = function(title,config,callback) {
 IMEIForm.hide = function() {
 		$(this.getRoot()).modal("hide");
 	}
+	
+IMEIForm.createNewIMEIObject=function(){
+	
+}
+
 IMEIForm.init();
+
+
 </script>
