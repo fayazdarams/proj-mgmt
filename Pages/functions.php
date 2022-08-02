@@ -2129,24 +2129,30 @@ function getPurchaseReturnList($u, $fromDate, $toDate, $type)
 function getSaleOrPurchaseImeiList($u, $fromDate, $toDate, $transactionType)
 {
 	global $response;
-	if ($transactionType == "sale") 
+	if ($transactionType == "sale"){ 
 		$masterTableName = "sales_imei";
-	 else 
-		$masterTableName = "purchase_imei";
+	    $masterDetailsTableName = "sales_imei_details";
+	}
+	 else {
+		$masterTableName = "purchase_imei"; 
+	    $masterDetailsTableName = "purchase_imei_details";
+	}
 	
 	
 	$getMasterDetail = "SELECT  
-		a.imei1 , 
-		a.imei2 , 
-        ifnull(b.name,'?')'itemName' ,
+		b.imei1 , 
+		b.imei2 , 
+        ifnull(c.name,'?') 'itemName' ,
 		a.name accountName,
-		contactNumber phoneNumber ,
-		aadharNumber aadharNumber,
-		transactionDate
+		a.contactNumber phoneNumber ,
+		a.aadharNumber aadharNumber,
+		a.transactionDate
     	from 
         $masterTableName a 
-        LEFT JOIN  items b
-        on a.itemid=b.id
+        LEFT JOIN $masterDetailsTableName b
+		ON a.transactionId = b.transactionId
+		LEFT JOIN  items c
+        on b.itemid=c.id 
         where   DATE_FORMAT(a.transactionDate,'%Y-%m-%d')  between  '$fromDate'
         and   '$toDate' 
         order by a.transactionDate desc, a.name;";
@@ -2155,7 +2161,7 @@ function getSaleOrPurchaseImeiList($u, $fromDate, $toDate, $transactionType)
 		$response["status"] = true;
 		$response["data"] = $data;
 	} else
-		$response["message"] = "Query for imei Failed! Error: " . $u->errno();
+		$response["message"] = "Query for imei Failed! Error: " . $u->errno() . $getMasterDetail;
 
 	echo json_encode($response);
 }
