@@ -21,16 +21,20 @@
                         <option value=2>Purchase</option>
                     </select>
                 </div>
-
-                <input class="form-control form-control-sm" data-id="searchOnItem" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Item Name">
-                                                   
-                <div class="col" style="">
-                <input class="form-control form-control-sm" data-id="searchOnAccount" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Name">
-                </div>
-
+               
+                <div class="input-group-append" style="border-left: 1px solid #9f9ffb;">
+					<div type="button" class="input-group-text btn-outline-secondary " data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fa fa-angle-down fa-fw"></i>
+					</div>
+					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
+						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'imei1')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> IMEI1</a>
+						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'imei2')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> IMEI2 </a>
+						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'accountName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Party Name </a>
+						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'itemName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Item name</a>
+					</div>
+				</div>
+				<input data-id="search" data-focus="" autocomplete="google-stop-doing-this" style="max-width:300px;" type="text" class="form-control" placeholder="Search by Name">
             </div>
-
-            
         </div>
         <div id="allItemImeiContainer" data-focus="" tab-index="0" class="" style="">
         </div>
@@ -47,6 +51,13 @@
 <script>
     var ItemImei = new DataForm("_ItemImei");
 
+    ItemImei.FILTER_MAP = {
+		"imei1": "Search by IMEI1",
+		"imei2": "Search by IMEI2",
+		"accountName": "Search by Party Name",
+		"itemName": "Search by Item name"
+	};
+
 
     ItemImei.onSaveInstanceState = function() {
         this.table.saveScroll();
@@ -59,6 +70,15 @@
         });
         // this.table.setVerticalScroll(Number(this.vs));
     }
+
+
+    ItemImei.toggleSearchBy = function(t, filter) {
+		this.FILTER_NAME = filter;
+		this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
+		this.search.value = "";
+		ItemImei.table.clearFilter();
+		this.search.oninput();
+	}
 
 
     ItemImei.init = function() {
@@ -157,7 +177,7 @@
             ]
         });
 
-
+/*
         this.searchOnItem.oninput = function() {
             var searchOnItemVal = ItemImei.searchOnItem.value.trim();
             var searchOnAccountVal = ItemImei.searchOnAccount.value.trim();
@@ -201,6 +221,7 @@
             else
                 ItemImei.table.clearFilter();
         }
+        */
 
 
        /* this.table.setRowSelectListener(function(row) {
@@ -213,6 +234,19 @@
 
         });
         */
+        this.search._onselect = function(e) {
+			ItemImei.table.focus();
+		}
+
+        this.search.oninput = function() {
+			var val = this.value.trim();
+			if (val.length > 0)
+              ItemImei.table.setFilter(ItemImei.FILTER_NAME, "like", val);
+			else
+              ItemImei.table.clearFilter();
+		}
+       
+		this.toggleSearchBy(null, "imei1"); /// Default Search filter 
 
         this.fromDate._onselect = function() {
             _this.notifyDataChanged();
