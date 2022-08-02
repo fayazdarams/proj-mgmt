@@ -279,7 +279,7 @@ if ($s = $u->rawQuery("SELECT  * from options;")) {
 			cursor: default;
 		}
 		.shortcut-banner {
-			font-size: 0.65em !important;
+			font-size: 0.7em !important;
 		}
 		.global-message-box {
 			right: 1px;

@@ -394,7 +394,7 @@ this.addIMEI=function(object){
 							DataForm.showWarning("Duplicate Entry!");
 						}
 						if(!Object.validateIMEI(this.innerText)){
-							this.innerText=object.getIMEI1();
+							this.innerText=object.getIMEI2();
 					 	  DataForm.showWarning("Invalid IMEI!");
 						 } 
 						object.setIMEI2(this.innerText);
