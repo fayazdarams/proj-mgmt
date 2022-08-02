@@ -87,8 +87,8 @@ class IMEIMaster{
 	this.transactionId ="";
     this.transactionDate="";
 	this.name="";
-	this.contactNumber= "123";
-	this.aadharNumber="123"; 
+	this.contactNumber= "";
+	this.aadharNumber=""; 
 	}
 	hastransactionId(){
 	   return this.transactionId && this.transactionId.length>0;

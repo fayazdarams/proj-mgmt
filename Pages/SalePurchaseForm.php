@@ -458,6 +458,7 @@
 		party = obj.party[0];
 		sale = obj.master[0];
 		_this.imeiMaster =  obj.imeiMaster[0]? IMEIMaster.fromObject(obj.imeiMaster[0]): new IMEIMaster(); 
+		_this.fillIMEIMaster();
 		salesDetail = obj.detail;
 		salesSundry = obj.sundry;
 		this.account.selectedAutocompleteData = party;
@@ -1389,6 +1390,13 @@
 			});
 		  }
    }
+  %FormName%.fillIMEIMaster=function(){
+    var _this=this;
+	_this.name.value = _this.imeiMaster.name;
+	_this.contactNumber.value = _this.imeiMaster.contactNumber;
+	_this.aadharNumber.value = _this.imeiMaster.aadharNumber;
+  }  
+
   %FormName%.resolveExtraDetailsVisibility=function(){
 	  var _this=this;
 	  if(this.isCashParty()){
@@ -1396,10 +1404,9 @@
 			var oldImeis= this.getAllIMEIs(newImeis); 
 			if(oldImeis.length==0 && newImeis.length>0){
 				if(_this.imeiMaster.hastransactionId()){
-					_this.name.value = _this.imeiMaster.name;
-					_this.contactNumber.value = _this.imeiMaster.contactNumber;
-					_this.aadharNumber.value = _this.imeiMaster.aadharNumber;
+					_this.fillIMEIMaster();
 				  }
+				  else
 				this.partyExtraDetails._visible(); 
 			}
 			 else 
