@@ -1674,7 +1674,7 @@
 			"imeiMaster" : JSON.stringify(_this.imeiMaster),
 		};
 		
-          console.log("Total data",totalData);
+       //   console.log("Total data",totalData);
 		_this.sendJSON("../functions.php?action=%SaveCase%", totalData)
 			.then(function(response) {
 				//console.log(response);

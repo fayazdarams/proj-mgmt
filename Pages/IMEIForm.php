@@ -261,6 +261,21 @@ this.containsIMEI=function(text){
 			}
   return exists; 			
 }
+
+this.getNextField=function(field){
+	var _this=this;
+    var target=null;
+	var list= _this.imeiList.querySelectorAll("div.item");
+	for(var i=0;i<list.length;i++){
+	    if(list[i]===field){
+			if((i+1)<list.length)
+			     target =list[i+1];
+			break;
+		}	
+	}
+	return target;
+}
+
  var inputCallback=this.inputReceived = function(text){
 	  var exists=false;  
 	  var list= _this.imeiList.querySelectorAll("div.item");
@@ -335,6 +350,12 @@ this.addIMEI=function(object){
 	imei.setAttribute("class","item");
 	//imei.innerHTML=object.getIMEI1();
 	imei.obj=object;
+	var keyDown=function(e){
+		if(e.key=='Enter'){
+			e.stopPropagation();
+			e.target.blur(); 
+		}
+	}
 	imei.updateUI=function(){
 		 imei.innerHTML='<div class="serial-no"></div>';
 		 var HAS_IMEI_1= object.hasIMEI1();
@@ -344,12 +365,18 @@ this.addIMEI=function(object){
 			  node.setAttribute("class","imei single-line");
 			  if(!(object.hasId())){
 				node.setAttribute("contenteditable","true"); 
+				node.addEventListener("keydown",keyDown);
 				node.addEventListener("blur",function(){
 					if(_this.containsIMEI(this.innerText) && object.getIMEI1()!=this.innerText){
 							this.innerText=object.getIMEI1();
 							DataForm.showWarning("Duplicate Entry!");
 						}
+					 if(!Object.validateIMEI(this.innerText)){
+						this.innerText=object.getIMEI1();
+					   DataForm.showWarning("Invalid IMEI!");
+					 } 	
 					object.setIMEI1(this.innerText);
+					_this.getRoot().focus();
 				});
 			  }
 			  node.innerHTML=object.getIMEI1();
@@ -360,25 +387,31 @@ this.addIMEI=function(object){
 			  node.setAttribute("class","imei single-line");
 			  if(!(object.hasId())) {
 				node.setAttribute("contenteditable","true"); 
+				node.addEventListener("keydown",keyDown);
 				node.addEventListener("blur",function(){
 					    if(_this.containsIMEI(this.innerText) && object.getIMEI2()!=this.innerText){
 							this.innerText=object.getIMEI2();
 							DataForm.showWarning("Duplicate Entry!");
 						}
+						if(!Object.validateIMEI(this.innerText)){
+							this.innerText=object.getIMEI1();
+					 	  DataForm.showWarning("Invalid IMEI!");
+						 } 
 						object.setIMEI2(this.innerText);
+						_this.getRoot().focus();
 					});	
 			}
 			  node.innerHTML=object.getIMEI2();
 			  imei.appendChild(node);  
 		 }
-		 if(object.hasId()) {
+		 if(true || object.hasId()) {   /// enable delete for all imeis
 		   var node=document.createElement("div");
 			  node.setAttribute("class","delete");
 			  node.innerHTML='<i class="fas fa-times-circle fa-fw"></i>';
 			  node.addEventListener('click',()=>{
 				  if(!_this.imeisDeleted)
 				  _this.imeisDeleted=[];
-				  // if(object.transactionId && object.transactionId.length>0)
+				    if( object.hasId())
 				    _this.imeisDeleted.push(object);  
 				  imei.parentNode.removeChild(imei);
 				  var list= _this.imeiList.querySelectorAll("div.item");

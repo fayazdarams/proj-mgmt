@@ -76,7 +76,8 @@
 		this.search.setAttribute("placeholder", this.FILTER_MAP[filter]);
 		this.search.value = "";
 		ItemImei.table.clearFilter();
-		this.search.oninput();
+        this.search.focus();
+        this.search.oninput();
 	}
 
 
@@ -111,7 +112,7 @@
             height: 490,
             //dataTree: true,
            // dataTreeStartExpanded: true,
-            selectable: 1,
+           // selectable: 1,
             columnDefaults: {
                 headerSort: false,
             },
