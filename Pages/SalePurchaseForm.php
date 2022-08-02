@@ -55,7 +55,7 @@
 	<div class="row">
 		<div data-id="tableContainerParent" class="col-8 mt-0">
 			<div data-id="tableContainer" data-focus-name="table" data-focus=" " class="mx-0 mt-1" style="height:450px; overflow-y:hide;"></div>
-		    <div data-id="partyExtraDetails" style="display: flex; flex-direction: row; column-gap: 8px;"> 
+		    <div data-id="partyExtraDetails" style="display: flex; flex-direction: row; column-gap: 6px;  background-color: cadetblue;padding: 2px 4px;"> 
 
 			  <input  data-focus=" " style="color:red;"  data-id="name" autocomplete="Nothing" type="text" class="form-control form-control-sm" placeholder="Full Name">
 			  <input  data-focus=" " style="color:red; max-width:200px;"  data-id="contactNumber" type="text" class="form-control form-control-sm" placeholder="Contact No.">
