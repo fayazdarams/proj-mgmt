@@ -1630,7 +1630,7 @@ function updateSaleOrPurchase($u, $master, $details, $sundry, $imeiMaster,  $det
 		//$imeisTableName = 'purchase_imei_details';
 		
 		$imeisTableName = 'sales_imei';
-		$imeisDetailsTableName = 'sales_imei_details';
+		$imeisDetailsTableName = 'purchase_imei_details';
 	}
 
 	$detailsDeletedCount = count((array)$detailsDeleted);

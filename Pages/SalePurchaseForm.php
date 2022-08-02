@@ -381,13 +381,13 @@
 
 	%FormName%.NEW_BANNER_OBJECT= {
 			"Alt+X": "Save",
-			"right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"),
+		//	"right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"),
 			"Alt+L": "Account Legder"
 			
 		}
 	%FormName%.EDIT_BANNER_OBJECT= {
 			"Alt+X": "Update",
-			"Right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"),
+		//	"Right Click": (%IsSaleForm%?"Toggle Sale/Return":"Toggle Purchase/Return"),
 			"Alt+N": "Print",
 			"Alt+F": "Transfer",
 			"Alt+L": "Account Legder"
