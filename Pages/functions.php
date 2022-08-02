@@ -1331,7 +1331,7 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $imeisMaster, $trans
 		  // $insertimeis
 		  $imeisMaster->transactionId= $master->id; 
 		  if (isset($insertimeis)) {
-			 if($u->rawQuery("INSERT INTO sales_imei VALUES " . getParams($imeisMaster))){ 
+			 if($u->rawQuery("INSERT INTO $imeisTableName VALUES " . getParams($imeisMaster))){ 
 			  if (!$u->rawQuery($insertimeis))
 			    	throw new Exception($u->error()); 
 			}
