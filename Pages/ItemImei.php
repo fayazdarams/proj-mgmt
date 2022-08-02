@@ -27,8 +27,7 @@
 						<i class="fa fa-angle-down fa-fw"></i>
 					</div>
 					<div class="dropdown-menu p-0 shadow" data-id="searchBy" style="border-left: 1px solid #9f9ffb;">
-						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'imei1')" data-toggle="modal" href="#"><i class="fa fa-user fa-fw"></i> IMEI1</a>
-						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'imei2')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> IMEI2 </a>
+						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'imei')" data-toggle="modal" href="#"><i class="fa fa-calendar-alt fa-fw"></i> IMEI </a>
 						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'accountName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Party Name </a>
 						<a class="dropdown-item pl-2" onclick="ItemImei.toggleSearchBy(this,'itemName')" data-toggle="modal" href="#"><i class="fa fa-receipt fa-fw"></i> Item name</a>
 					</div>
@@ -52,8 +51,8 @@
     var ItemImei = new DataForm("_ItemImei");
 
     ItemImei.FILTER_MAP = {
-		"imei1": "Search by IMEI1",
-		"imei2": "Search by IMEI2",
+		"imei": "Search by IMEI",
+		//"imei2": "Search by IMEI2",
 		"accountName": "Search by Party Name",
 		"itemName": "Search by Item name"
 	};
@@ -234,19 +233,82 @@
 
         });
         */
+
+        ItemImei.table.setFilter(
+                    function customFilter(data, filterParams){
+                         console.log("filter");
+                        var rval=false;
+                        var val=  ItemImei.search.value; 
+                        if(ItemImei.FILTER_NAME=="imei"){
+                            if(data["imei1"].includes(val) || data["imei2"].includes(val) )
+                              rval=true;
+                        } 
+                        else 
+                        if(data[ItemImei.FILTER_NAME].includes(val))
+                              rval=true;
+
+                        return rval //must return a boolean, true if it passes the filter.
+                    }
+        ); 
+
+
         this.search._onselect = function(e) {
 			ItemImei.table.focus();
 		}
+        this.search.oninput=function(){
+            _this.table.setFilter(
+                    function customFilter(data, filterParams){
+                        var rval=false;
+                        var val= _this.search.value; 
+                           if(!val || val.length==0)
+                               return true;
+                          val=val.toLowerCase();
+                        var fName= _this.FILTER_NAME;  
+                        if(fName=="imei"){
+                            if((data["imei1"] && data["imei1"].includes(val)) || (data["imei2"] && data["imei2"].includes(val) ) )
+                              rval=true;
+                        } 
+                        else 
+                        if(data[fName] && data[fName].toLowerCase().includes(val))
+                              rval=true;
 
+                        return rval //must return a boolean, true if it passes the filter.
+                    }
+        ); 
+
+        }
+   /*
         this.search.oninput = function() {
 			var val = this.value.trim();
-			if (val.length > 0)
-              ItemImei.table.setFilter(ItemImei.FILTER_NAME, "like", val);
+			if (val.length > 0) {
+                if(ItemImei.FILTER_NAME=="imei"){
+              //  ItemImei.table.setFilter([{"field":"imei1", "type": "like","value": val},{"field":"imei2", "type": "like","value": val}]); 
+                 ItemImei.table.setFilter(
+                    function customFilter(data, filterParams){
+                        var rval=false;
+                        if(ItemImei.FILTER_NAME=="imei"){
+                            if(data["imei1"].includes(val) || data["imei2"].includes(val) )
+                              rval=true;
+                        } 
+                        else 
+                        if(data[ItemImei.FILTER_NAME].includes(val))
+                              rval=true;
+
+                        return rval //must return a boolean, true if it passes the filter.
+                    }
+                 ); 
+               }
+                else 
+              ItemImei.table.setFilter(ItemImei.FILTER_NAME, "like", val); 
+              
+            }
 			else
               ItemImei.table.clearFilter();
 		}
+
+        */
        
-		this.toggleSearchBy(null, "imei1"); /// Default Search filter 
+		this.toggleSearchBy(null, "imei"); /// Default Search filter 
 
         this.fromDate._onselect = function() {
             _this.notifyDataChanged();
