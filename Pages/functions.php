@@ -422,16 +422,19 @@ if (isset($_REQUEST["action"])) {
 			if (isset($_REQUEST["id"]))
 				$getItemDetails = "SELECT  * from items WHERE id=$_REQUEST[id]; ";
 			else
-				$getItemDetails = "SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
+			$getItemDetails = "SELECT '' stockBalance,items.* from items ORDER BY name; ";
+			/*	$getItemDetails = "SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
 				items.* FROM items LEFT JOIN   item_ledger 
-				ON items.id = item_ledger.itemId GROUP BY items.id ORDER BY Name; ";
-
+				ON items.id = item_ledger.itemId GROUP BY items.id ORDER BY name;";
+				*/ 
+			//$pt= round(microtime(true)*1000);
 			$data = $u->queryObject($getItemDetails);
-
+			//$el= round(microtime(true)*1000) -$pt;
 			if (is_array($data)) {
 				$response["status"] = true;
+			//	$response["el"]=$el;
 				$response["itemDetails"] = $data;
-
+					
 				if (isset($_REQUEST["id"])) // We are expecting only one record
 				{
 					if (count($data) > 1) {
@@ -449,10 +452,13 @@ if (isset($_REQUEST["action"])) {
 
 		case "getitemlistname": //This case needs to be sent by queryServer not sendJSON since sendJSON will not allow sending multiple database requests concurrently.
 			$response["values"] = [];
-			$getItem = "SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
+		/*	$getItem = "SELECT  items.openingStockQuantity + IFNULL(CEIL(SUM(item_ledger.quantityin)),0)  - IFNULL(CEIL(SUM(item_ledger.quantityout)),0) stockBalance, 
 			items.* FROM items LEFT JOIN   item_ledger 
 			ON items.id = item_ledger.itemId
 			where items.name LIKE  '%$_REQUEST[key]%' GROUP BY items.id ORDER BY items.name LIMIT 10;";
+			*/
+			$getItem = "SELECT  100 stockBalance,items.* FROM items WHERE items.name LIKE  '%$_REQUEST[key]%' ORDER BY items.name LIMIT 10;";
+
 			$data = $u->queryObject($getItem);
 			if (is_array($data)) {
 				$response["status"] = true;
@@ -1182,10 +1188,10 @@ function save($u, $data, $type, $masterTable)
 		$response["status"] = true;
 		$response["message"] = "$type saved successfully!";
 	} else {
-		if ($u->errno() == 1062)   //Duplicate Entry 
-			$response["message"] = "$type with same name already exists!!";
-		else
-			$response["message"] = "Insertion of $type failed! Error: " . $u->errno();
+	//	if ($u->errno() == 1062)   //Duplicate Entry 
+	//		$response["message"] = "$type with same name already exists!!";
+	//	else
+			$response["message"] = "Insertion of $type failed! Error: " . $u->error();
 	}
 	echo json_encode($response);
 }
@@ -1322,11 +1328,11 @@ function saveSaleOrPurchase($u, $master, $details, $sundry, $imeisMaster, $trans
 		$u->beginTransaction();
 		if (isset($insertMaster)) {
 			if (!$u->rawQuery($insertMaster))
-				throw new Exception($u->errno());
+				throw new Exception($u->error());
 		}
 		if (isset($insertDetails)) {
 			if (!$u->rawQuery($insertDetails))
-				throw new Exception($u->errno());
+				throw new Exception($u->error());
 		}
 		  // $insertimeis
 		  $imeisMaster->transactionId= $master->id; 
@@ -1876,9 +1882,14 @@ function delete($u, $id, $type, $masterTable)
 
 function getNewSaleOrPurchaseNumber($u, $tableName)
 {
+	$imeisTableName= $tableName . "_imei";
 	$response =		["status" => false]; //local
 
-	$getvchrNo = "SELECT MAX(id) id from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+	//$getvchrNo = "SELECT MAX(id) id from $tableName where DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+	$getvchrNo = "SELECT MAX(id) id FROM(SELECT id,dateTimestamp FROM $tableName UNION
+	SELECT transactionId AS 'id', transactionDate AS 'dateTimestamp' from $imeisTableName)
+	abc WHERE DATE_FORMAT(dateTimestamp, '%Y%m%d') = CURRENT_DATE;";
+	
 	$vchrNo = $u->queryObject($getvchrNo);
 	if (is_array($vchrNo)) {
 		if (count($vchrNo) == 1) {
@@ -1886,7 +1897,7 @@ function getNewSaleOrPurchaseNumber($u, $tableName)
 			$vno++;
 		} else
 			$vno = "1";
-		$vno = date("Ymd", time()) . $vno;
+			$vno = date("Ymd", time()) . $vno;
 		$response["status"] = true;
 		$response["vchrNo"] = $vno;
 	} else

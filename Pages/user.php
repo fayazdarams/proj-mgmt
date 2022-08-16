@@ -281,9 +281,26 @@ function getExpiryDate(){
 	function queryObject($q)
 	{          // Perfect
 		$arr = [];
+		if ($result = mysqli_query($this->con, $q)){
+			while ($row = mysqli_fetch_object($result))
+				array_push($arr, $row);
+			// Fetch all
+			//$arr=mysqli_fetch_all($result, MYSQLI_ASSOC);
+
+			// Free result set
+			mysqli_free_result($result);
+			}
+		else 
+		 return false;		
+		return $arr;              // RETURNS an array of Objects
+	}
+
+	function queryArray($q)
+	{          // Perfect
+		$arr = [];
 		if ($result = mysqli_query($this->con, $q))
-			while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
-				array_push($arr, (object)$row);
+			while ($row = mysqli_fetch_array($result, MYSQLI_NUM))
+				array_push($arr, $row);
 		else 
 		 return false;		
 		return $arr;              // RETURNS an array of Objects
