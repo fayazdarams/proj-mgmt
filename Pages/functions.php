@@ -432,7 +432,6 @@ if (isset($_REQUEST["action"])) {
 			//$el= round(microtime(true)*1000) -$pt;
 			if (is_array($data)) {
 				$response["status"] = true;
-			//	$response["el"]=$el;
 				$response["itemDetails"] = $data;
 					
 				if (isset($_REQUEST["id"])) // We are expecting only one record
