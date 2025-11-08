@@ -1,0 +1,112 @@
+legend {
+    float: none;
+    width: auto;
+}
+
+.form-border {
+    border-color: #766dff;
+}
+
+.form-control:valid,
+.form-control:invalid {
+    background-image: none !important;
+}
+
+.form-control.is-invalid,
+.was-validated .form-control:invalid {
+    padding-right: 0rem;
+}
+
+
+.form-select:valid,
+.form-select:invalid {
+    --bs-form-select-bg-icon: none !important;
+}
+
+
+.form-select.is-valid:not([multiple]):not([size]),
+.form-select.is-valid:not([multiple])[size="1"],
+.was-validated .form-select:valid:not([multiple]):not([size]),
+.was-validated .form-select:valid:not([multiple])[size="1"] {
+    padding-right: 0rem;
+}
+
+.form-floating>label {
+    margin-left: 0.75em;
+    margin-top: 0em;
+    margin-bottom: 0.75em;
+    float: none;
+    width: auto;
+}
+
+.eye-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+    cursor: pointer;
+}
+
+.btn-user,
+.btn-user:disabled,
+.btn-user:hover {
+    /*font-size: .8rem;
+			/*border-radius: 2rem; 
+			padding: 1rem 1rem;
+			*/
+    background-color: #3f51b5;
+    color: white;
+    /*font-family: sans-serif;
+    font-size: 14px;
+    font-weight: 540;
+    letter-spacing: 0.0892857143em;
+    */
+}
+
+.btn-user:focus {
+    outline: auto !important;
+}
+
+/* When button has got focus-visible pseudo class applied (press Enter in the last field of the form to move the focus to the button)
+if you press the mouse button on the button and move out of the button area and release
+the mouse button will still have the focus-visible applied
+*/
+
+.btn-success,
+.btn-secondary,
+.btn-danger {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease-in-out;
+    border-bottom: 2px solid black;
+    border-right: 2px solid black;
+}
+
+.btn-success:hover,
+.btn-success:focus-visible,
+.btn-secondary:hover,
+.btn-secondary:focus-visible,
+.btn-danger:hover,
+.btn-danger:focus-visible {
+    box-shadow: none !important;
+}
+
+.btn-success:active,
+.btn-secondary:active,
+.btn-danger:active {
+    color: #000 !important;
+    border-color: #ffff !important;
+}
+
+
+.balance-banner {
+    box-shadow: -1px 1px 2px #A0A0A0;
+    display: flex;
+    max-width: 320px;
+    color: #101d7a;
+    border-left: 4px solid #8080FF;
+    background-color: #d0d0ff;
+    padding: 3px;
+    font-size: 0.9em;
+    align-items: center;
+
+}

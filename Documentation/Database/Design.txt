@@ -1,0 +1,144 @@
+GENERATE STORE ID   -- MANUAL OPERATION (THE FORMATE WILL BE LIKE 10000 ( THIS WILL SUPPORT TO SERVE 99,999 STORES/CLIENTS).
+ALSO IN FUTURE IT MIGHT BE POSSIBLE TO ALLOW MULTIPLE USERS (DIFFERENT USER ID'S) IN A STORE
+ 
+GENERATE ACCOUNTID
+
+SHOP# ID#
+10000-00001    (THIS WILL SUPPORT UPTO 99,999 CUSTOMERS IN A STORE)
+
+GENERATE UNIQUE BILL NUMBER PER CUSTOMER PER STORE
+
+ACCID       SERIAL#
+10000-00001-00001    (THIS WILL SUPPORT A TOTAL OF UPTO 99,999 BILLS PER ACCOUNT PER STORE.) TO EXTEND THIS TO INFINITY ADD DATE TO IT AS BELOW
+
+
+ACCID       DATE SERIAL#
+10000-00001-DDMMYY-02   (THIS WILL SUPPORT 99 BILLS PER ACCOUNT PER DAY PER STORE.) 
+
+GENERATE UNIQUE SERIALNUMBER PER BILL  ---This is no more needed.
+BILL#                  SERIAL#
+11111-00002-DDMMYY-02-001         (THIS WILL SUPPORT 999 ENTRIES FOR BILL DETAIL/SUNDRY PER BILL.) 
+
+
+For generating menu on runtime as per the role use the bit operation method.
+
+Example
+
+Table MENU_ROLL 
+
+Menu name	MenuId		BitPosition		ParentId
+
+Account		1		0			0
+
+Items		2		1			0
+	
+Reports		3		2			0
+
+Stock		4		3			2
+
+Ledger		5		4			4
+
+Summary		6		5			4
+
+All menu's with parent id 0 are the main menus. 
+XXX with parentid 5 should appear under Reports 
+YYYY with parentId 6 should appear under XXXX
+
+
+Table AUTH 
+storeid 	int
+username 	varchar
+fullName	varchar
+password	varchar
+role		int
+validUpTo	Date
+
+The value in role will decide which menus shall be visible to a particular user.
+e.g 
+
+role=3 .   (binary value of 3 is 0011. So 0th and 1st bit is on . Lookup in the table MENU_ROLL,  you will find 
+0th bit is for Account and 1st bit is for Items. so this user will have account and items in the main menu.
+
+Menu output 
+Account
+Items
+
+
+role=45 .   (binary value of 45 is 101101. So 0th, 2nd, 3rd and 5th bit is on. Lookup in the table MENU_ROLL,  you will find 0th bit is for Account, 2nd bit is for reports , 3rd bit  for Stock and 5th bit is for Summary.	so this user will have account and reports in the main menu, Stock appears in Reports and Summary under Stock.
+
+Menu Output
+Account
+Reports
+      -->Stock
+	     -->Summary
+
+What do we need to implement this runtime generation of menu as per role assigned.
+
+		Have a table MENU_ROLL  as defined above, A column Role in the table auth. 
+		
+		Have a program that calculates value based on which option should appear for a particular in the menu and 			updates role in auth table.  Using this program will make it possible for us to play with the menu's aroud.
+
+		Menu generation program that reads values in role column of auth table and checks which bits are on and 		generates the menu accordingly.
+
+
+
+
+Table CLUB_REGISTRATION
+bonusCardNumber		Primary			int(11)		UNSIGNED	
+clubCodePrimary					varchar(2)	
+validFrom					date		
+validTo						date
+
+TABLE TRAN_TYPES
+id			Primary		int(11)		UNSIGNED	
+description				varchar(255)
+
+
+TABLE GST_SLAB
+id			Primary		int(10)		UNSIGNED	
+Rate					int(10)		UNSIGNED	
+
+
+
+
+
+
+
+<?php
+// PHP program to check
+// if k-th bit of a given
+//number is set or not
+//using right shift operator.
+ 
+function isKthBitSet($n, $k)
+{
+    if (($n >> ($k - 1)) & 1)
+        echo "SET";
+    else
+        echo "NOT SET";
+}
+
+
+$n = 5; $k = 1;
+isKthBitSet($n, $k);
+ 
+
+
+Set Bit to on , 1st rightmost bit position is 0 
+
+<?php
+// PHP program to modify a bit
+// at position p in n to b.
+ 
+// Returns modified n.
+function modifyBit($n, $p, $b)
+{
+    $mask = 1 << $p;
+    return ($n & ~$mask) | (($b << $p) & $mask);
+}
+ 
+    // Driver code
+    echo modifyBit(6, 2, 0),"\n";
+    echo modifyBit(6, 5, 1) ,"\n";
+?>
+

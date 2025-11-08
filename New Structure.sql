@@ -100,10 +100,10 @@ CREATE TABLE `backups` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `groups`
+-- Table structure for table `promotiongroups`
 --
 
-CREATE TABLE `groups` (
+CREATE TABLE `promotiongroups` (
   `id` int(10) UNSIGNED NOT NULL,
   `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -111,10 +111,10 @@ CREATE TABLE `groups` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `group_items`
+-- Table structure for table `promotiongroupitems`
 --
 
-CREATE TABLE `group_items` (
+CREATE TABLE `promotiongroupitems` (
   `groupId` int(10) UNSIGNED NOT NULL,
   `serialNumber` int(11) UNSIGNED NOT NULL,
   `itemId` int(11) UNSIGNED NOT NULL,
@@ -126,10 +126,10 @@ CREATE TABLE `group_items` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `group_promotion`
+-- Table structure for table `promotion_group`
 --
 
-CREATE TABLE `group_promotion` (
+CREATE TABLE `promotion_group` (
   `id` int(10) UNSIGNED NOT NULL,
   `description` varchar(255) CHARACTER SET latin1 NOT NULL,
   `groupId` int(11) UNSIGNED NOT NULL,
@@ -169,10 +169,10 @@ CREATE TABLE `items` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `item_promotion`
+-- Table structure for table `promotion_item`
 --
 
-CREATE TABLE `item_promotion` (
+CREATE TABLE `promotion_item` (
   `id` int(10) UNSIGNED NOT NULL,
   `description` varchar(255) NOT NULL,
   `itemId` int(11) UNSIGNED NOT NULL,
@@ -294,10 +294,10 @@ CREATE TABLE `receipts` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `receipt_promotion`
+-- Table structure for table `promotion_receipt`
 --
 
-CREATE TABLE `receipt_promotion` (
+CREATE TABLE `promotion_receipt` (
   `id` int(10) UNSIGNED NOT NULL COMMENT 'IDENTIFY PROMOTION UNIQUELY',
   `description` varchar(255) NOT NULL COMMENT 'PROMOTION NAME',
   `threshAmount` int(10) UNSIGNED NOT NULL DEFAULT 1,
@@ -410,27 +410,27 @@ ALTER TABLE `auth`
   ADD UNIQUE KEY `storeNumber` (`storeNumber`);
 
 --
--- Indexes for table `groups`
+-- Indexes for table `promotiongroups`
 --
-ALTER TABLE `groups`
+ALTER TABLE `promotiongroups`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `name` (`name`);
 
 --
--- Indexes for table `group_items`
+-- Indexes for table `promotiongroupitems`
 --
-ALTER TABLE `group_items`
+ALTER TABLE `promotiongroupitems`
   ADD PRIMARY KEY (`groupId`,`serialNumber`),
   ADD KEY `serialNumber` (`serialNumber`),
-  ADD KEY `group_items_item_itemid` (`itemId`);
+  ADD KEY `promotiongroupitems_item_itemid` (`itemId`);
 
 --
--- Indexes for table `group_promotion`
+-- Indexes for table `promotion_group`
 --
-ALTER TABLE `group_promotion`
+ALTER TABLE `promotion_group`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `DESCRIPTION` (`description`),
-  ADD KEY `group_promotion_group_groupid` (`groupId`);
+  ADD KEY `promotion_group_group_groupid` (`groupId`);
 
 --
 -- Indexes for table `items`
@@ -441,9 +441,9 @@ ALTER TABLE `items`
   ADD KEY `unitId` (`unitId`);
 
 --
--- Indexes for table `item_promotion`
+-- Indexes for table `promotion_item`
 --
-ALTER TABLE `item_promotion`
+ALTER TABLE `promotion_item`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `DESCRIPTION` (`description`),
   ADD KEY `ITEM_ID` (`itemId`) USING BTREE;
@@ -499,9 +499,9 @@ ALTER TABLE `receipts`
   ADD KEY `receipt_accounts_accountId` (`accountId`);
 
 --
--- Indexes for table `receipt_promotion`
+-- Indexes for table `promotion_receipt`
 --
-ALTER TABLE `receipt_promotion`
+ALTER TABLE `promotion_receipt`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `DESCRIPTION` (`description`);
 
@@ -559,9 +559,9 @@ ALTER TABLE `auth`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `group_promotion`
+-- AUTO_INCREMENT for table `promotion_group`
 --
-ALTER TABLE `group_promotion`
+ALTER TABLE `promotion_group`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
@@ -571,9 +571,9 @@ ALTER TABLE `items`
   MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `item_promotion`
+-- AUTO_INCREMENT for table `promotion_item`
 --
-ALTER TABLE `item_promotion`
+ALTER TABLE `promotion_item`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
@@ -589,9 +589,9 @@ ALTER TABLE `receipts`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `receipt_promotion`
+-- AUTO_INCREMENT for table `promotion_receipt`
 --
-ALTER TABLE `receipt_promotion`
+ALTER TABLE `promotion_receipt`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'IDENTIFY PROMOTION UNIQUELY';
 
 --
@@ -611,17 +611,17 @@ ALTER TABLE `accounts`
   ADD CONSTRAINT `accounts_account_types_type` FOREIGN KEY (`type`) REFERENCES `account_types` (`id`);
 
 --
--- Constraints for table `group_items`
+-- Constraints for table `promotiongroupitems`
 --
-ALTER TABLE `group_items`
-  ADD CONSTRAINT `aaa` FOREIGN KEY (`groupId`) REFERENCES `groups` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `group_items_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`) ON DELETE CASCADE;
+ALTER TABLE `promotiongroupitems`
+  ADD CONSTRAINT `aaa` FOREIGN KEY (`groupId`) REFERENCES `promotiongroups` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `promotiongroupitems_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `group_promotion`
+-- Constraints for table `promotion_group`
 --
-ALTER TABLE `group_promotion`
-  ADD CONSTRAINT `group_promotion_group_groupid` FOREIGN KEY (`groupId`) REFERENCES `groups` (`id`) ON DELETE CASCADE;
+ALTER TABLE `promotion_group`
+  ADD CONSTRAINT `promotion_group_group_groupid` FOREIGN KEY (`groupId`) REFERENCES `promotiongroups` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `items`
@@ -630,10 +630,10 @@ ALTER TABLE `items`
   ADD CONSTRAINT `items_units_unitid` FOREIGN KEY (`unitId`) REFERENCES `units` (`id`);
 
 --
--- Constraints for table `item_promotion`
+-- Constraints for table `promotion_item`
 --
-ALTER TABLE `item_promotion`
-  ADD CONSTRAINT `item_promotion_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`) ON DELETE CASCADE;
+ALTER TABLE `promotion_item`
+  ADD CONSTRAINT `promotion_item_item_itemid` FOREIGN KEY (`itemId`) REFERENCES `items` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `payments`

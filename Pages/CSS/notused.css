@@ -1,0 +1,204 @@
+a,
+a:hover,
+a:focus {
+	color: inherit;
+	text-decoration: none;
+	transition: all 0.3s;
+}
+
+a[data-bs-toggle="collapse"] {
+	position: relative;
+}
+
+ul ul a {
+	font-size: 0.8em !important;
+	padding-left: 10px !important;
+}
+
+ul.CTAs {
+	padding: 20px;
+}
+
+ul.CTAs a {
+	text-align: center;
+	font-size: 0.9em !important;
+	display: block;
+	border-radius: 5px;
+	margin-bottom: 5px;
+}
+
+a.download {
+	background: #fff;
+	color: #7386D5;
+}
+
+a.article,
+a.article:hover {
+	background: #6d7fcc !important;
+	color: #fff !important;
+}
+
+[data-id='infoTableContainer'] .tabulator-row .tabulator-cell {
+	/*height: 20px; */
+	/* padding: 1px 3px;  DAR Weired Problem with this validator is fired when  mouse is oved the info tabulator
+		font-size: 0.95em;
+	}
+
+
+	[data-id='infoTableContainer'] .tabulator-col {
+		margin: 0px 0;
+		padding-top: 0px;
+		height: 35px;
+		font-size: 0.95em;
+	}
+
+	fieldset {
+		border: 1px solid #a0a0F0;
+		border-radius: 5px;
+		/*background-color: #f9f9FF;  */
+}
+
+.navbar {
+	padding: 15px 10px;
+	background: #fff;
+	border: none;
+	border-radius: 0;
+	margin-bottom: 40px;
+	box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-btn {
+	box-shadow: none;
+	outline: none !important;
+	border: none;
+}
+
+.line {
+	width: 100%;
+	height: 1px;
+	border-bottom: 1px dashed #ddd;
+	margin: 40px 0;
+}
+
+.pattern1 {
+	background-image: url('/images/my-little-plaid.png');
+}
+
+.pattern2 {
+	background-image: url('/images/fabric-plaid.png');
+}
+
+.pattern3 {
+	background-image: url('/images/cross-scratches.png');
+}
+
+.pattern4 {
+	background-image: url('/images/binding-light.png');
+}
+
+.pattern5 {
+	background-image: url('/images/fabric-plaid.png');
+}
+
+
+.dropdown-toggle::after {
+	display: block;
+	position: absolute;
+	top: 50%;
+	right: 20px;
+	transform: translateY(-50%);
+}
+
+ul ul a {
+	font-size: 0.8em !important;
+	padding-left: 10px !important;
+}
+
+ul.CTAs {
+	padding: 20px;
+}
+
+ul.CTAs a {
+	text-align: center;
+	font-size: 0.9em !important;
+	display: block;
+	border-radius: 5px;
+	margin-bottom: 5px;
+}
+
+a.download {
+	background: #fff;
+	color: #7386D5;
+}
+
+a.article,
+a.article:hover {
+	background: #6d7fcc !important;
+	color: #fff !important;
+}
+
+.dropdown-item {
+	color: #346aa1;
+}
+
+fieldset input {
+	border: 1px solid #a0a0F0;
+	border-radius: 5px;
+	background-color: #f0f0FF;
+}
+
+.strip .tag {
+	cursor: default;
+	position: relative;
+	z-index: 2;
+	margin-bottom: -2px;
+	display: inline-block;
+	border-bottom: 3px solid #007bff;
+	/*font-weight: bold; */
+
+	font-size: 1.2em;
+}
+
+.strip>.tag:hover {
+	border-bottom: 3px solid #5bBf00;
+	transition: all 0.8s;
+}
+
+.strip .content {
+	border-top: 1px solid #1da8bf;
+	color: #606060;
+}
+
+#content {
+	width: 100%;
+	padding: 20px;
+	min-height: 100vh;
+	transition: all 0.3s;
+}
+
+
+[contenteditable="true"].single-line {
+	white-space: nowrap;
+	width: 200px;
+	overflow: hidden;
+}
+
+[contenteditable="true"].single-line br {
+	display: none;
+
+}
+
+[contenteditable="true"].single-line * {
+	display: inline;
+	white-space: nowrap;
+}
+
+#sidebar ul li .item .right {
+	/*	float: right;*/
+	line-height: inherit;
+}
+
+#sidebar ul li .item .left {
+/*	float: left; */
+	line-height: inherit;
+}

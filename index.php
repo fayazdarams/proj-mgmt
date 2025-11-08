@@ -1,37 +1,33 @@
 <?php
-include "pages/user.php";
+include "pages/Common/user.php";
 header("Cache-Control: no-cache");
 $u = new User();
 $u->clearCookies();
-
+include "pages/Common/DataForm.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="description" content="">
 	<meta name="author" content="">
 
-	<title></title>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-
-
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-
-
-	
-  
-  
 
 	<script>
+		var loadingError = false;
+
+		document.addEventListener('DOMContentLoaded', function() {
+			if (loadingError) {
+				document.body.innerHTML =
+					'<div class="errorContainer"><div class="error"><i class="fa fw fa-exclamation-triangle"></i><span>Missing Files! Check Your internet Connection!</span></div></div>'
+			}
+			document.body.style.display = 'block';
+		})
+
+
 		window.addEventListener('online', function() {
 			online();
 		});
@@ -45,30 +41,106 @@ $u->clearCookies();
 
 		function offline() {
 			var offlineTag = document.createElement("DIV");
-			offlineTag.setAttribute("style", "width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; top:0px; z-index:9999;");
+			offlineTag.setAttribute("style",
+				"width:100%;height:100%; background-color:rgba(0,0,0,0.5); position:fixed; top:0px; z-index:9999;");
 			offlineTag.setAttribute("class", "offline d-flex justify-content-center");
-			offlineTag.innerHTML = '<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
+			offlineTag.innerHTML =
+				'<div class="text-warning text-center align-self-center"><i class="display-1 fa fw fa-exclamation-triangle"></i> <br><div class="m-3 display-4">No internet Connection!</div></div>';
 
 			document.body.appendChild(offlineTag);
 			offlineTag.focus();
 		}
 	</script>
 
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" onerror="loadingError = true" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" onerror="loadingError = true" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" onerror="loadingError = true"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" onerror="loadingError = true"></script>
+
+
+
 	<style type="text/css">
-		form.user .form-control-user {
-			font-size: .8rem;
-			border-radius: 10rem;
-			padding: 1.5rem 1rem;
-		}
-
-		form.user .btn-user {
-			font-size: .8rem;
-			border-radius: 10rem;
-			padding: .75rem 1rem;
-		}
-
 		body {
-			background-color: #4e73df;
+			display: none;
+		}
+
+		.errorContainer {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			font-size: xx-large;
+			color: red;
+		}
+
+		.error {
+			border: 2px solid black;
+			padding: 30px;
+			box-shadow: inset 2px 2px 5px red, inset -2px -2px 5px red;
+		}
+
+
+		.form-floating>label {
+			margin-top: 0em;
+			margin-bottom: 0.75em;
+			float: none;
+			width: auto;
+		}
+
+		.eye-icon {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			right: 20px;
+			cursor: pointer;
+		}
+
+		.modal-header {
+			padding: 0;
+		}
+
+		.modal-footer {
+			padding: 0;
+		}
+
+		.modal-open {
+			overflow-y: hidden;
+		}
+
+		.form-control-user {
+			font-size: .8rem;
+			border-radius: 2rem;
+			padding: 1rem 1rem;
+		}
+
+		.form-control:invalid {
+			background-image: none !important;
+		}
+
+		.form-control:valid {
+			background-image: none !important;
+		}
+
+		.btn-user,
+		.btn-user:disabled,
+		.btn-user:hover {
+			/*font-size: .8rem;
+			/*border-radius: 2rem; 
+			padding: 1rem 1rem;
+			*/
+			background-color: #3f51b5;
+			color: white;
+			font-family: sans-serif;
+			font-size: 14px;
+			font-weight: 540;
+			letter-spacing: 0.0892857143em;
+		}
+
+		.btn-user:focus {
+			outline: auto !important;
 		}
 
 		.global-message-box {
@@ -85,519 +157,553 @@ $u->clearCookies();
 			margin-top: 0px !important;
 			max-width: 400px;
 			border-radius: 4px;
-			z-index:9999;
+			z-index: 9999;
 		}
-	.wrapper {
-	display: flex;
-	width: 100%;
-	align-items: stretch;
-	}
+
+		.wrapper {
+			display: flex;
+			width: 100%;
+			align-items: stretch;
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+
+
+		/* Chrome, Safari, Edge, Opera */
+		input::-webkit-outer-spin-button,
+		input::-webkit-inner-spin-button {
+			-webkit-appearance: none;
+			margin: 0;
+		}
+
+		/* Firefox */
+		input[type=number] {
+			-moz-appearance: textfield;
+		}
+
+		.progress {
+			--bs-progress-height: 0.5rem;
+		}
 	</style>
 </head>
 
 <body class="bg-gradient-primary">
-
 	<div class="container" id="LoginPage">
-
-		<!-- Outer Row -->
 		<div class="row justify-content-center">
-
-			<div class="col-xl-6 col-lg-6 col-md-8">
-
-				<div class="card o-hidden border-0 shadow-lg my-5">
-					<div class="card-body p-0">
-						<!-- Nested Row within Card Body -->
-						<div class=" shadow">
-
-							<div class="">
-								<div data-id="progress" class="progress" style="visibility:hidden;border-radius:0px;">
-									<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+			<div class="col-4">
+				<div class="card my-5 shadow">
+					<div class="card-body" style="padding: 3rem 3rem 1rem 3rem;">
+						<form id="loginForm" class="row requires-validation" novalidate>
+							<fieldset>
+								<div class="form-floating mb-5">
+									<input data-id="uname" data-field="uname" data-focus type="text" class="form-control form-control-sm" autocomplete="off" autofocus required>
+									<label for="uname">User</label>
+									<div class="invalid-feedback position-absolute">Please enter User Name</div>
 								</div>
-								<div class="p-5">
-
-									<form class="user" role="form" action="processlogin.php" method="post">
-										<div class="form-group">
-											<input data-first-focus=" " data-focus=" " data-field="uname" data-id="uname" autocomplete="google-stop-doing-this" class="form-control form-control-user" placeholder="Username" name="user" type="text" autofocus>
-										</div>
-										<div class="form-group">
-											<input disabled="true" data-focus=" " data-field="pswd" data-id="pswd" class="form-control form-control-user" placeholder="Password" name="password" type="password" value="">
-										</div>
-
-										<button disabled="true" data-focus=" " data-id="loginBtn" onclick="login()" class="btn btn-primary btn-user btn-block" type="button" name="btnlogin">Login</button>
-										<hr>
-										<div>
-											<div data-id="messageBox" style="" class="medium"></div>
-										</div>
-									</form>
-									<div class="input-group-append" data-id="newUserOption">
-										<a data-toggle="modal" data-backdrop="static" data-target="#_NewUserForm" href="#"></i> Register as Demo User</a>
-										<a data-toggle="modal" style="margin-left:120px" data-target="#_ForgotPassword" onclick="ForgotPassword.refresh(),(ForgotPassword.userName.value=LoginPage.uname.value)" href="#"></i> Forgot password</a>
-
-
-									</div>
+								<div class="form-floating mb-5">
+									<input data-id="pswd" data-field="pswd" data-focus id="pswd" type="password" class="form-control form-control-sm" autocomplete="off" required>
+									<label for="pswd">Password</label>
+									<div class="invalid-feedback position-absolute">Please enter Password</div>
+									<span onclick="NewUserForm.togglePassword('pswd','pswd-eye','pswd-eye-slash')">
+										<i class="fas fa-eye eye-icon" id="pswd-eye" style="display: none"></i>
+										<i class="fas fa-eye-slash eye-icon" id="pswd-eye-slash" style="display: block;"></i>
+									</span>
 								</div>
+							</fieldset>
+							<div class="text-center">
+								<button data-id="loginBtn" data-focus type="button" class="btn btn-user" onclick="login()">Login</button>
 							</div>
+						</form>
+						<hr>
+						<div class="input-group-append d-flex justify-content-between mt-3" data-id="newUserOption">
+							<a data-bs-toggle="modal" data-bs-target="#_NewUserForm" type="button" class="btn btn-user cursor-pointer" style="background-color: white;color:black;" onclick="NewUserForm.refresh();" href="#">Register</a>
+							<a data-bs-toggle="modal" data-bs-target="#_ForgotPassword" type="button" class="btn btn-user cursor-pointer" style="background-color: white;color:black;" onclick="ForgotPassword.refresh(),(ForgotPassword.userNameF.value=LoginPage.uname.value)" href="#">Forgot password</a>
 						</div>
 					</div>
+					<div data-id="progress" class="progress" style="visibility:hidden;border-radius:0px;">
+						<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+					</div>
 				</div>
-
 			</div>
-
 		</div>
-		<div class="balance-banner" data-id="balanceBanner" style=""></div>
-
-
 	</div>
-	<!--------  MODAL
--->
+
+	<script>
+		var LoginPage = new DataForm("LoginPage");
+
+		function login() {
+
+			if (!loginForm.checkValidity()) {
+				loginForm.classList.add('was-validated');
+				var invalidFields = loginForm.querySelectorAll('.form-control:invalid')
+				if (invalidFields.length > 0)
+					invalidFields[0].focus();
+				return;
+			}
+
+			LoginPage.progress._visible();
+
+			LoginPage.sendJSON("functions.php?action=login", LoginPage.getDataFieldsAsObject())
+				.then(function(response) {
+					LoginPage.progress._invisible();
+					var obj = response;
+					if (obj.verified) {
+						if (obj.expiryAlert)
+							alert(obj.message);
+						document.body.innerHTML = "";
+						window.location = obj.redirect;
+					} else {
+						DataForm.showError(obj.message);
+					}
+
+				})
+				.catch(function(ex) {
+					LoginPage.progress._invisible();
+					DataForm.showError(ex.statusText);
+				});
+
+		}
+	</script>
 
 
-	<div class="modal fade mt-4" id="_NewUserForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal" id="_NewUserForm" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
 		<div class="modal-dialog" role="document">
 			<div class="modal-content">
-
-				<div class="modal-bodyyyyy mx-10">
+				<div class="modal-header">
+					<h5 class="modal-title w-100 text-center" style="color: blueviolet;" data-id="title">New User Registration Form</h5>
+					<!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+				</div>
+				<div class="modal-body">
 					<!--  BODY-->
+					<form id="newuserForm" class="row requires-validation" novalidate>
+						<div style="max-width:800px;" class="container">
+							<div class="row">
+								<input data-id="id" data-field="id" type="hidden">
+								<input data-id="storeNumber" data-field="storeNumber" type="hidden">
+								<input data-id="role" data-field="role" type="hidden">
+								<input data-id="loggedIn" data-field="loggedIn" type="hidden">
+								<input data-id="validUpTo" data-field="validUpTo" type="hidden">
+								<input data-field="masterPassword" type="hidden">
+								<input data-field="usernameEnc" type="hidden">
+								<div class="col-6">
+									<fieldset>
+										<div class="form-floating mb-5">
+											<!-- To have the Labels float, put plcaeholder attribute also i.e placeholder="Name" -->
+											<input data-id="userName" data-field="userName" data-focus data-first-focus id="userName" type="text" class="form-control form-control-sm pb-0" autocomplete="off" required pattern="[a-z]{5}" autofocus>
+											<label for="userName">UserName</label>
+											<!-- <div class="invalid-feedback position-absolute">Please enter Name</div> -->
+											<div id="userNameError" class="invalid-feedback position-absolute">Please enter User Name</div>
+										</div>
 
+										<div class="form-floating mb-5">
+											<input data-id="password" data-field="password" data-focus id="password" type="password" class="form-control form-control-sm pb-0" autocomplete="off" required pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8}">
+											<label for="password">password</label>
+											<div id="passwordError" class="invalid-feedback position-absolute">Please enter Password</div>
+											<span onclick="NewUserForm.togglePassword('password','password-eye','password-eye-slash')">
+												<i class="fas fa-eye eye-icon" id="password-eye" style="display: none"></i>
+												<i class="fas fa-eye-slash eye-icon" id="password-eye-slash" style="display: block;"></i>
+											</span>
+										</div>
+										<div class="form-floating mb-5">
+											<input data-id="cnfrmPassword" data-focus id="cnfrmPassword" type="password" class="form-control form-control-sm pb-0" autocomplete="off" required>
+											<label for="cnfrmPassword">confirm Password</label>
+											<div id="cnfrmPasswordError" class="invalid-feedback position-absolute">Please enter Confirm Password</div>
+											<span onclick="NewUserForm.togglePassword('cnfrmPassword','cnfrmPassword-eye','cnfrmPassword-eye-slash')">
+												<i class="fas fa-eye eye-icon" id="cnfrmPassword-eye" style="display: none"></i>
+												<i class="fas fa-eye-slash eye-icon" id="cnfrmPassword-eye-slash" style="display: block;"></i>
+											</span>
+										</div>
+									</fieldset>
+								</div>
 
-					<div style="max-width:600px;" class="container shadow card px-4 pb-0 pt-1">
-						<div class="row p-2">
-							<div class="col-12 text-center  text-primary" style="font-size:1.2em;">
-								<b data-id="title">Registration Form for a new user </b>
-								<hr>
+								<div class="col-6">
+									<fieldset>
+										<div class="form-floating mb-5">
+											<input data-id="storeName" data-field="storeName" data-focus type="text" class="form-control form-control-sm" autocomplete="off" required>
+											<label for="storeName">storeName</label>
+											<div class="invalid-feedback position-absolute">Please enter StoreName</div>
+										</div>
+
+										<div class="form-floating mb-5">
+											<input data-id="mobile" data-field="mobile" data-focus id="mobile" type="tel" class="form-control form-control-sm" autocomplete="off" required pattern="[0-9]{10}">
+											<label for="mobile">Mobile</label>
+											<div id="mobileError" class="invalid-feedback position-absolute">Please enter Mobile Number</div>
+										</div>
+
+										<div class="form-floating mb-5">
+											<input data-id="whatsApp" data-field="whatsApp" data-focus id="whatsApp" type="tel" class="form-control form-control-sm" autocomplete="off" required pattern="[0-9]{10}">
+											<label for="whatsApp">whatsApp</label>
+											<div id="whatsAppError" class="invalid-feedback position-absolute">Please enter whatsApp Number</div>
+										</div>
+
+										<div class="form-floating mb-5">
+											<input data-id="email" data-field="email" data-focus type="email" autocomplete="off" class="form-control form-control-sm">
+											<label for="email">email</label>
+										</div>
+									</fieldset>
+								</div>
+
+								<div class="modal-footer">
+									<button data-focus type="button" class="btn btn-user cursor-pointer" onclick="NewUserForm.submitForm()">Submit</button>
+									<button data-bs-dismiss="modal" type="button" class="btn btn-warning cursor-pointer" style="background-color: #f44336;">Cancel</button>
+								</div>
 							</div>
 						</div>
-
-						<fieldset class="cardb px-2 pb-2" style="">
-							<legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;"> </legend>
-
-
-							<div class="col-8">
-								<input data-id="id" type="hidden" data-field="id" class="form-control form-control-sm" placeholder="">
-							</div>
-							<div class="row m-1">
-								<div class="col">Username</div>
-								<div class="col-8">
-									<input data-id="userName" data-focus=" " data-first-focus=" " data-field="userName" autocomplete="google-stop-doing-this" type="text" class="form-control form-control-sm" placeholder="">
-								</div>
-							</div>
-
-							<div class="row m-1">
-								<div class="col">Password</div>
-								<div class="col-8">
-									<input type="hidden" data-field="usernameEnc" value="">
-									<input data-id="password" data-focus="2" data-field="password" autocomplete="google-stop-doing-this" type="password" class="form-control form-control-sm" placeholder="">
-									<input data-field="masterPassword" type="hidden" value="">
-
-								</div>
-							</div>
-							<div class="row m-1">
-								<div class="col">Confirm Password</div>
-								<div class="col-8">
-									<input data-id="cnfrmPassword" data-focus="2" autocomplete="google-stop-doing-this" type="password" class="form-control form-control-sm" placeholder="">
-								</div>
-							</div>
-							<div class="col-8">
-								<input data-id="role" type="hidden" data-field="role" value="0">
-							</div>
-							<div class="col-8">
-								<input data-id="validUpTo" type="hidden" data-field="validUpTo">
-							</div>
-							<div class="col-8">
-								<input data-id="loggedIn" type="hidden" value="0" data-field="loggedIn">
-							</div>
-							<div class="col-8">
-								<input data-id="storeNumber" type="hidden" value="0" data-field="storeNumber">
-							</div>
-
-							<div class="row m-1">
-								<div class="col">Store Name </div>
-								<div class="col-8">
-									<input data-focus="3" data-id="storeName" data-field="storeName" autocomplete="google-stop-doing-this" type="text" class="form-control form-control-sm" placeholder="">
-								</div>
-							</div>
-							<div class="row m-1">
-								<div class="col">Email</div>
-								<div class="col-8">
-									<input data-id="email" data-focus="2" data-field="email" type="email" autocomplete="google-stop-doing-this" class="form-control form-control-sm" placeholder="me@example.com">
-								</div>
-							</div>
-							<div class="row m-1">
-								<div class="col">Mobile</div>
-								<div class="col-8">
-									<input data-id="mobile" data-focus="2" data-field="mobile" autocomplete="google-stop-doing-this" type="number" class="form-control form-control-sm" placeholder="">
-								</div>
-							</div>
-
-							<div class="row m-1">
-								<div class="col">WhatsApp</div>
-								<div class="col-8">
-									<input data-id="whatsApp" data-focus="2" data-field="whatsApp" autocomplete="google-stop-doing-this" type="number" class="form-control form-control-sm" placeholder="">
-								</div>
-							</div>
-							<div class="col-8">
-								<input data-id="databaseUser" type="hidden" data-field="databaseUser">
-							</div>
-							<div class="col-8">
-								<input data-id="databasePassword" type="hidden" data-field="databasePassword">
-							</div>
-							<div class="col-8">
-								<input data-id="databaseName" type="hidden" data-field="databaseName">
-							</div>
-							<div class="col-8">
-								<input data-id="databaseHost" type="hidden" data-field="databaseHost">
-							</div>
-							<hr>
-							<div class="row mt-2 mr-2">
-								<div class="col-6">
-								</div>
-								<div class="col-6">
-									<button data-dismiss="modal" data-id="_cancel" class="btn btn-warning">Cancel</button>
-									<button onclick="NewUserForm.submitForm()" data-focus=" " data-id="submit" type="submit" class="btn btn-success">Submit</button>
-								</div>
-							</div>
-							<div style="visibility:hidden;" data-id="messageBox" class="alert alert-success mt-2 p-2">
-								Indicates a successful action
-							</div>
-
-
-						</fieldset>
-
-						<style>
-							/* Chrome, Safari, Edge, Opera */
-							input::-webkit-outer-spin-button,
-							input::-webkit-inner-spin-button {
-								-webkit-appearance: none;
-								margin: 0;
-							}
-
-							/* Firefox */
-							input[type=number] {
-								-moz-appearance: textfield;
-							}
-						</style>
-
-
-					</div>
-
-
-
-					<!--  BODY END-->
+					</form>
 				</div>
-
-
-
 			</div>
 		</div>
 	</div>
 
+	<script>
+		var NewUserForm = new DataForm("_NewUserForm");
 
-	<!--------  MODAL END -->
-	<!------------------------------------MODAL 2 START------------------>
+		NewUserForm.init = function() {
+			NewUserForm.refresh();
 
-	<div class="modal fade mt-4" id="_ForgotPassword" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+			this.mobile.onkeyup = function(e) {
+				NewUserForm.whatsApp.value = NewUserForm.mobile.value;
+				if (whatsApp.validity.valueMissing)
+					whatsApp.setCustomValidity('Please enter whatsApp Number');
+				else if (whatsApp.validity.patternMismatch)
+					whatsApp.setCustomValidity('whatsApp must be 10 digits long');
+				else
+					whatsApp.setCustomValidity('');
+				document.getElementById('whatsAppError').innerHTML = whatsApp.validationMessage;
+			};
+		};
+
+		NewUserForm.refresh = function() {
+			newuserForm.classList.remove('was-validated');
+			this.focus();
+		}
+
+		NewUserForm.togglePassword = function(id, eyeIconId, eyeSlashIconId) {
+			const passwordInput = document.getElementById(id);
+			const eyeIcon = document.getElementById(eyeIconId);
+			const eyeSlashIcon = document.getElementById(eyeSlashIconId);
+			if (passwordInput.type === 'password') {
+				passwordInput.type = 'text'
+				eyeIcon.style.display = 'block';
+				eyeSlashIcon.style.display = 'none';
+			} else {
+				passwordInput.type = 'password'
+				eyeIcon.style.display = 'none';
+				eyeSlashIcon.style.display = 'block';
+
+			}
+			passwordInput.focus();
+		}
+
+
+		userName.addEventListener('input', () => {
+			if (userName.validity.valueMissing)
+				userName.setCustomValidity('Please enter Username');
+			else if (userName.validity.patternMismatch)
+				userName.setCustomValidity('Username must be 5 characters long');
+			else
+				userName.setCustomValidity('');
+			document.getElementById('userNameError').innerHTML = userName.validationMessage;
+
+		});
+
+
+		password.addEventListener('input', () => {
+			if (password.validity.valueMissing)
+				password.setCustomValidity('Please enter password');
+			else if (password.validity.patternMismatch)
+				password.setCustomValidity('Mix of smallcase,uppercase letters and digits (8 characters long)');
+			else
+				password.setCustomValidity('');
+			document.getElementById('passwordError').innerHTML = password.validationMessage;
+
+			if (cnfrmPassword.value) {
+				if (cnfrmPassword.value != password.value)
+					cnfrmPassword.setCustomValidity('Password does not match');
+				else
+					cnfrmPassword.setCustomValidity('');
+				document.getElementById('cnfrmPasswordError').innerHTML = cnfrmPassword.validationMessage;;
+			}
+
+		});
+
+		cnfrmPassword.addEventListener('input', () => {
+			if (cnfrmPassword.validity.valueMissing)
+				cnfrmPassword.setCustomValidity('Please enter Confirm Password');
+			else if (cnfrmPassword.value) {
+				if (cnfrmPassword.value != password.value)
+					cnfrmPassword.setCustomValidity('Password does not match');
+				else
+					cnfrmPassword.setCustomValidity('');
+			}
+			document.getElementById('cnfrmPasswordError').innerHTML = cnfrmPassword.validationMessage;
+		});
+
+
+		mobile.addEventListener('input', () => {
+			if (mobile.validity.valueMissing)
+				mobile.setCustomValidity('Please enter Mobile Number');
+			else if (mobile.validity.patternMismatch)
+				mobile.setCustomValidity('Mobile must be 10 digits long');
+			else
+				mobile.setCustomValidity('');
+			document.getElementById('mobileError').innerHTML = mobile.validationMessage;
+
+		});
+
+		whatsApp.addEventListener('input', () => {
+			if (whatsApp.validity.valueMissing)
+				whatsApp.setCustomValidity('Please enter whatsApp Number');
+			else if (whatsApp.validity.patternMismatch)
+				whatsApp.setCustomValidity('whatsApp must be 10 digits long');
+			else
+				whatsApp.setCustomValidity('');
+			document.getElementById('whatsAppError').innerHTML = whatsApp.validationMessage;
+
+		});
+
+		NewUserForm.submitForm = function() {
+			if (!newuserForm.checkValidity()) {
+				newuserForm.classList.add('was-validated');
+				var invalidFields = newuserForm.querySelectorAll('.form-control:invalid')
+				if (invalidFields.length > 0)
+					invalidFields[0].focus();
+				return;
+			}
+
+			var obj = {
+				data: this.getDataFieldsAsObject()
+			};
+			NewUserForm.sendJSON("functions.php?action=newuser", obj)
+				.then(function(response) {
+
+					if (response.status) {
+						// window.location="../index.php";
+						window.location = "index.php";
+						DataForm.showSuccess("User created Successfully");
+
+
+					} else {
+						console.log(response.message);
+						DataForm.showError(response.message);
+					}
+
+				})
+				.catch(function(e) {
+					console.log(e);
+					DataForm.showError(e);
+				});
+
+		}
+		NewUserForm.init();
+	</script>
+
+
+	<div class="modal" id="_ForgotPassword" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
 		<div class="modal-dialog" role="document">
 			<div class="modal-content">
-
-				<div class="modal-bodyyyyy mx-10">
-					<!--  BODY 2-->
-
-
-					<div style="max-width:600px;" class="container shadow card px-4 pb-0 pt-1">
-						<div class="row p-2">
-							<div class="col-12 text-center  text-primary" style="font-size:1.2em;">
-								<b data-id="title">Forgot Password </b>
-								<hr>
-							</div>
-						</div>
-
-						<!--<fieldset class="cardb px-2 pb-2" style="">-->
-						<!---  <legend class="ml-2 p-1  text-left" style=" display:inline-block; font-size:1em; width:inherit;">  </legend>-->
-						<input data-id="newPassword" data-focus=" " data-first-focus=" " data-field="newPassword" autocomplete="google-stop-doing-this" type="password" class="form-control mb-3" placeholder="Create new Password">
-						<input data-id="confirmNewPassword" data-focus=" " data-field="confirmNewPassword" autocomplete="google-stop-doing-this" type="password" class="form-control mb-3" placeholder="Confirm new Password">
-
-						<input data-id="userName" onblur="ForgotPassword.checkUsername()" data-focus=" " data-first-focus=" " data-field="userName" autocomplete="google-stop-doing-this" type="text" class="form-control mb-3" placeholder="enter your username">
-						<input data-id="verificationCode" data-focus=" " data-field="verificationCode" autocomplete="google-stop-doing-this" type="text" class="form-control mb-3" placeholder="enter verification code">
-						<input type="hidden" data-id="pn" data-field="pn" value="">
-						<input type="hidden" data-id="usernameEnc" data-field="usernameEnc" value="">
-						<div class="row mb-4">
-							<div class="col">
-								<div data-id="messageBox"></div>
-							</div>
-							<div class="col-2">
-								<button data-focus=" " style="float:right;" data-id="next" class="btn btn-primary mr-2">Next</button>
-							</div>
-						</div>
-
-						<!--  BODY 2 END-->
-
-
-					</div>
+				<div class="modal-header">
+					<h5 class="modal-title w-100 text-center" style="color: blueviolet;" data-id="title">Forgot Password Form</h5>
+					<!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
 				</div>
-				<!------------------------------------MODAL 2 END------------------>
+				<div class="modal-body">
+					<!--  BODY-->
+					<form id="forgotPasswordForm" class="row requires-validation" novalidate>
+						<div style="max-width:800px;" class="container">
+							<div class="row">
+								<input data-id="pn" data-field="pn" type="hidden">
+								<input data-id="usernameEnc" data-field="usernameEnc" type="hidden">
+								<div class="col">
+									<fieldset>
+										<div data-id="userNameFGroup" class="form-floating mb-5">
+											<!-- To have the Labels float, put plcaeholder attribute also i.e placeholder="Name" -->
+											<input data-id="userNameF" data-field="userNameF" data-focus data-first-focus id="userNameF" type="text" class="form-control form-control-sm pb-0" autocomplete="off" required>
+											<label id="userNameFLabel" for="userNameF">UserName</label>
+											<div id="userNameFError" class="invalid-feedback position-absolute">Please enter User Name</div>
+										</div>
 
+										<div data-id="verificationCodeGroup" class="form-floating mb-5">
+											<input data-id="verificationCode" data-field="verificationCode" data-focus id="verificationCode" type="number" class="form-control form-control-sm" autocomplete="off" required>
+											<label id="verificationCodeLabel" for="verificationCode">Verification Code</label>
+											<div id="verificationCodeError" class="invalid-feedback position-absolute">Please enter Verification Code</div>
+										</div>
 
-				<?php
+										<div data-id="newPasswordGroup" class="form-floating mb-5">
+											<input data-id="newPassword" data-field="newPassword" data-focus id="newPassword" type="password" class="form-control form-control-sm" autocomplete="off" required pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8}">
+											<label id="newPasswordLabel" for="newPassword">Password</label>
+											<div id="newPasswordError" class="invalid-feedback position-absolute">Please enter Password</div>
+											<span onclick="NewUserForm.togglePassword('newPassword','newPasswordEye','newPasswordEyeSlash')">
+												<i class="fas fa-eye eye-icon" id="newPasswordEye" style="display: none"></i>
+												<i class="fas fa-eye-slash eye-icon" id="newPasswordEyeSlash" style="display: block;"></i>
+											</span>
+										</div>
 
-				include "pages/DataForm.php";
-				?>
+										<div data-id="cnfrmNewPasswordGroup" class="form-floating mb-5">
+											<input data-id="cnfrmNewPassword" data-field="cnfrmNewPassword" data-focus id="cnfrmNewPassword" type="password" class="form-control form-control-sm" autocomplete="off" required>
+											<label id="cnfrmNewPasswordLabel" for="cnfrmNewPassword">confirm Password</label>
+											<div id="cnfrmNewPasswordError" class="invalid-feedback position-absolute">Please enter Confirm Password</div>
+											<span onclick="NewUserForm.togglePassword('cnfrmNewPassword','cnfrmNewPasswordEye','cnfrmNewPasswordEyeSlash')">
+												<i class="fas fa-eye eye-icon" id="cnfrmNewPasswordEye" style="display: none"></i>
+												<i class="fas fa-eye-slash eye-icon" id="cnfrmNewPasswordEyeSlash" style="display: block;"></i>
+											</span>
+										</div>
+									</fieldset>
+								</div>
+								<div class="modal-footer">
+									<button data-focus class="btn btn-user cursor-pointer" type="button" style="float:right;" data-id="next">Next</button>
+									<button class="btn btn-warning cursor-pointer" data-bs-dismiss="modal" type="button" style="background-color: #f44336;">Cancel</button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
 
-				<script>
-					var LoginPage = new DataForm("LoginPage");
+	<script>
+		var ForgotPassword = new DataForm("_ForgotPassword");
 
-					(function() {
+		ForgotPassword.init = function() {
+			this.refresh();
+		}
+		ForgotPassword.refresh = function() {
+			forgotPasswordForm.classList.remove('was-validated');
+			this.focus();
+			this.userNameF._enable();
+			ForgotPassword.userNameFGroup._show();
+			this.next._show();
+			this.verificationCodeGroup._hide();
+			this.newPasswordGroup._hide();
+			this.cnfrmNewPasswordGroup._hide();
 
+			//Reset validationMessages on fields with multiple validation Messages
+			newPassword.setCustomValidity('Please enter Password');
+			document.getElementById('newPasswordError').innerHTML = newPassword.validationMessage;
+			cnfrmNewPassword.setCustomValidity('Please enter Confirm Password');
+			document.getElementById('cnfrmNewPasswordError').innerHTML = cnfrmNewPassword.validationMessage;
 
-						adjustPassword();
-						adjustLogin();
+			this.clear();
+			this.next.onclick = function() {
+				if (ForgotPassword.userNameF.checkValidity()) {
+					forgotPasswordForm.classList.remove('was-validated');
+					ForgotPassword.requestPin();
+				} else {
+					forgotPasswordForm.classList.add('was-validated');
+					ForgotPassword.userNameF.focus();
+				}
+			}
+		}
 
-						LoginPage.uname.onkeyup = function() {
-							adjustPassword();
+		ForgotPassword.requestPin = function() {
+			ForgotPassword.sendJSON("functions.php?action=forgotpassword", ForgotPassword.getDataFieldsAsObject())
+				.then(function(response) {
+					if (response.status) {
+						ForgotPassword.pn.value = response.pn;
+						ForgotPassword.usernameEnc.value = response.un;
+						DataForm.showInfo(response.message);
+						ForgotPassword.userNameF._disable();
+						ForgotPassword.verificationCodeGroup._show();
+						ForgotPassword.verificationCode.focus();
+
+						ForgotPassword.next.onclick = function() {
+							if (ForgotPassword.verificationCode.checkValidity()) {
+								forgotPasswordForm.classList.remove('was-validated');
+								ForgotPassword.verifyPin();
+							} else {
+								forgotPasswordForm.classList.add('was-validated');
+								ForgotPassword.verificationCode.focus();
+							}
 						}
-						LoginPage.pswd.onkeyup = function() {
-							adjustLogin();
+					} else
+						DataForm.showError(response.message);
+				})
+				.catch(function(e) {
+					console.log(e);
+				});
+
+		};
+
+
+		ForgotPassword.verifyPin = function() {
+			ForgotPassword.sendJSON("functions.php?action=verifypin", ForgotPassword.getDataFieldsAsObject())
+				.then(function(response) {
+					if (response.status) {
+						ForgotPassword.userNameFGroup._hide();
+						ForgotPassword.verificationCodeGroup._hide();
+						ForgotPassword.newPasswordGroup._show();
+						ForgotPassword.cnfrmNewPasswordGroup._show();
+						ForgotPassword.newPassword.focus();
+						//Check The entire form. Here we know that newPasswordGroup & cnfrmNewPasswordGroup are the only fields that can have invalid errors
+						ForgotPassword.next.onclick = function() {
+							if (!forgotPasswordForm.checkValidity()) {
+								forgotPasswordForm.classList.add('was-validated');
+								var invalidFields = forgotPasswordForm.querySelectorAll('.form-control:invalid')
+								if (invalidFields.length > 0)
+									invalidFields[0].focus();
+							} else
+								ForgotPassword.resetPassword();
 						}
+					} else
+						DataForm.showError(response.message);
 
+				}).catch(function(e) {
+					console.log(e)
+				});
+		};
 
+		ForgotPassword.resetPassword = function() {
+			console.log(ForgotPassword.getDataFieldsAsObject());
+			ForgotPassword.sendJSON("functions.php?action=resetpassword", ForgotPassword.getDataFieldsAsObject())
+				.then(function(response) {
+					if (response.status) {
+						DataForm.showInfo(response.message);
+						ForgotPassword.next._hide();
+						setTimeout(() => {
+							$("#_ForgotPassword").modal("hide");
+						}, 1000);
+					} else
+						DataForm.showError(response.message);
 
-					})();
+				}).catch(function(e) {
+					console.log(e)
+				});
+		};
+		newPassword.addEventListener('input', () => {
+			if (newPassword.validity.valueMissing)
+				newPassword.setCustomValidity('Please enter password');
+			else if (newPassword.validity.patternMismatch)
+				newPassword.setCustomValidity('Mix of smallcase,uppercase letters and digits (8 characters long)');
+			else
+				newPassword.setCustomValidity('');
+			document.getElementById('newPasswordError').innerHTML = newPassword.validationMessage;
 
+			if (cnfrmNewPassword.value) {
+				if (cnfrmNewPassword.value != newPassword.value)
+					cnfrmNewPassword.setCustomValidity('Password does not match');
+				else
+					cnfrmNewPassword.setCustomValidity('');
+				document.getElementById('cnfrmNewPasswordError').innerHTML = cnfrmNewPassword.validationMessage;;
+			}
 
+		});
 
-
-					function adjustPassword() {
-						if (LoginPage.uname.value.length > 4)
-							LoginPage.pswd._enable();
-						else
-							LoginPage.pswd._disable();
-
-					}
-
-					function adjustLogin() {
-						if (LoginPage.pswd.value.length > 4)
-							LoginPage.loginBtn._enable();
-						else
-							LoginPage.loginBtn._disable();
-
-					}
-
-					// NewUserForm.onNewUser=function(){
-					//     if(this.newUserForm._isVisible())
-					//     $("#newUserForm").modal('show');
-					// };
-
-					function login() {
-						LoginPage.progress._visible();
-						LoginPage.sendJSON("../busy/functions.php?action=login", LoginPage.getDataFieldsAsObject())
-							.then(function(response) {
-								LoginPage.progress._invisible();
-								var obj = response;
-								if (obj.verified) {
-									if (obj.expiryAlert)
-										alert(obj.message);
-									document.body.innerHTML = "";
-									window.location = obj.redirect;
-								} else {
-									DataForm.showError(obj.message);
-								}
-
-							})
-							.catch(function(ex) {
-								LoginPage.progress._invisible();
-								console.log(ex);
-								DataForm.showError(ex.statusText);
-							});
-
-					}
-
-					var NewUserForm = new DataForm("_NewUserForm");
-
-					NewUserForm.init = function() {
-						this.focus();
-
-						this.mobile.onkeyup = function(e) {
-							NewUserForm.whatsApp.value = NewUserForm.mobile.value;
-						};
-					};
-
-					NewUserForm.init();
-
-					NewUserForm.validate = function() {
-						var rval = true;
-
-						if (NewUserForm.userName.value.length == 0) {
-							rval = false;
-							DataForm.showError("Empty user name");
-							this.userName.focus();
-						} else if (NewUserForm.userName.value.length < 5) {
-							rval = false;
-							DataForm.showError("username must be more than 4 characters");
-							this.userName.focus();
-						} else if (NewUserForm.password.value.length == 0) {
-							rval = false;
-							DataForm.showError("Empty password");
-							this.password.focus();
-						} else if (NewUserForm.password.value.length < 5) {
-							rval = false;
-							DataForm.showError("Password must be more than 4 characters");
-							this.password.focus();
-						} else if (this.password.value != this.cnfrmPassword.value) {
-							rval = false;
-							DataForm.showError("Password and confirm password must be same");
-							this.cnfrmPassword.focus();
-						} else if (NewUserForm.storeName.value.length == 0) {
-							rval = false;
-							DataForm.showError("Specify store name or company name");
-							this.storeName.focus();
-						} else if (NewUserForm.email.value.length < 5 || !(NewUserForm.email.validity.valid)) {
-							rval = false;
-							DataForm.showError("Enter a Valid E-mail address !");
-							this.email.focus();
-						} else if (NewUserForm.mobile.value.length != 10) {
-							rval = false;
-							DataForm.showError("Enter a Valid 10 digit Mobile Number !");
-							this.mobile.focus();
-						} else if (NewUserForm.whatsApp.value.length != 10) {
-							rval = false;
-							DataForm.showError("Enter a Valid 10 digit whatsapp Number !");
-							this.mobile.focus();
-						}
-
-
-						return rval;
-
-					}
-
-
-
-
-					NewUserForm.submitForm = function() {
-						if (!this.validate())
-							return;
-						var obj = {
-							data: this.getDataFieldsAsObject()
-						};
-						NewUserForm.sendJSON("functions.php?action=newuser", obj)
-							.then(function(response) {
-								
-								if (response.status) {
-
-									DataForm.showSuccess(response.message);
-									// alert ("Your demo ends on ---------");
-									// window.location="../index.php";
-									window.location = "index.php";
-									DataForm.showSuccess("Password updated Successfully");
-
-								} else
-								DataForm.showError(response.message);
-
-							})
-							.catch(function(e) {
-								console.log(e);
-								DataForm.showError(e);
-							});
-
-					}
-
-					var ForgotPassword = new DataForm("_ForgotPassword");
-
-					ForgotPassword.init = function() {
-						this.refresh();
-
-					}
-					ForgotPassword.refresh = function() {
-						this.newPassword._hide();
-						this.confirmNewPassword._hide();
-						this.verificationCode._hide();
-						this.userName._show();
-						this.userName._enable();
-						this.next._show();
-						this.clear();
-						this.next.onclick = function() {
-							ForgotPassword.requestPin();
-						}
-					}
-
-					ForgotPassword.requestPin = function() {
-						ForgotPassword.sendJSON("functions.php?action=forgotpassword", ForgotPassword.getDataFieldsAsObject())
-							.then(function(response) {
-								
-								if (response.status) {
-									ForgotPassword.pn.value = response.pn;
-									ForgotPassword.usernameEnc.value = response.un;
-									DataForm.showInfo(response.message);
-									ForgotPassword.userName._disable();
-									ForgotPassword.verificationCode._show();
-									ForgotPassword.next.onclick = function() {
-										ForgotPassword.verifyPin();
-									}
-
-								} else
-								DataForm.showError(response.message);
-							})
-							.catch(function(e) {
-								console.log(e);
-							});
-					};
-
-					ForgotPassword.verifyPin = function() {
-						ForgotPassword.sendJSON("functions.php?action=verifypin", ForgotPassword.getDataFieldsAsObject())
-							.then(function(response) {
-								
-								if (response.status) {
-									//  ForgotPassword.pn.value=response.pn;
-									//  ForgotPassword.usernameEnc.value=response.un;
-									// DataForm.showInfo(response.message);
-									ForgotPassword.userName._hide();
-									ForgotPassword.verificationCode._hide();
-									ForgotPassword.newPassword._show();
-									ForgotPassword.confirmNewPassword._show();
-									ForgotPassword.next.onclick = function() {
-										ForgotPassword.resetPassword();
-									}
-								} else
-								DataForm.showError(response.message);
-
-							}).catch(function(e) {
-								console.log(e)
-							});
-
-
-					};
-
-					ForgotPassword.resetPassword = function() {
-						ForgotPassword.sendJSON("functions.php?action=resetpassword", ForgotPassword.getDataFieldsAsObject())
-							.then(function(response) {
-								
-								if (response.status) {
-									DataForm.showInfo(response.message);
-									ForgotPassword.next._hide();
-									setTimeout(() => {
-										$("#_ForgotPassword").modal("hide");
-									}, 2000);
-								} else
-								DataForm.showError(response.message);
-
-							}).catch(function(e) {
-								console.log(e)
-							});
-
-
-					};
-
-
-
-
-
-					ForgotPassword.checkUsername = function() {
-
-
-					}
-					ForgotPassword.init();
-				</script>
-
-
-
+		cnfrmNewPassword.addEventListener('input', () => {
+			if (cnfrmNewPassword.validity.valueMissing)
+				cnfrmNewPassword.setCustomValidity('Please enter Confirm Password');
+			else if (cnfrmNewPassword.value) {
+				if (cnfrmNewPassword.value != newPassword.value)
+					cnfrmNewPassword.setCustomValidity('Password does not match');
+				else
+					cnfrmNewPassword.setCustomValidity('');
+			}
+			document.getElementById('cnfrmNewPasswordError').innerHTML = cnfrmNewPassword.validationMessage;
+		});
+		ForgotPassword.init();
+	</script>
 </body>
 
 </html>

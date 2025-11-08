@@ -1,0 +1,141 @@
+plusca
+scannummer
+artnummer
+prijs
+
+
+
+pLuart
+artnummer
+omschrijving
+wagnr
+art->assgnr
+statie_kode
+art->ind_dps
+ind_zegel
+ind_wicht
+btw_code
+ind_aktie
+ind_vdc
+
+pakket
+pak->pakketnummer
+		,	pak->omschrijving
+		,	pak->drempel_aantal
+		,	pak->drempel_bedrag
+		,	pak->aantal_miles
+		,	pak->pakket_type
+		,	pak->kortings_bedrag
+		,	pak->kortings_perc
+		,	pak->kgga_nummer
+		,	pak->couponnummer
+		,	pak->ind_bk_verplicht
+		,	pak->ind_aktie_wijnkorting
+		,	pak->max_aant_bp_staffel
+		,	pak->aant_bp_verzilver
+		,	pak->max_aant_am_staffel
+		,	pak->aant_am_verzilver
+		,	pak->extra_bonuspunten
+		,	pak->kode_vaste_cp_var
+		,	pak->vaste_prijs
+		,	pak->max_aant_beloningen
+
+ARTPAK
+aip->mut_soort
+		,	aip->artnummer
+		,	aip->volgnr
+		,	aip->pakketnummer
+		,	aip->subgroepnr
+
+
+sUBGRP
+sub->pakketnummer
+		,	sub->subgroepnr
+		,	sub->drempel_aantal
+		,	sub->perc_discount
+		,	sub->drempel_bedrag
+	);
+
+
+
+ARTAKT
+akt->artnummer
+		,	akt->cp_nummer
+		,	akt->aantal_miles
+		,	akt->drempel_aantal
+		,	akt->kortings_bedrag
+		,	akt->kortings_perc
+		,	akt->kgga_nummer
+		,	akt->couponnummer
+		,	akt->soort_actie
+		,	akt->ind_aktie_wijnkorting
+		,	akt->extra_bonuspunten
+		,	akt->max_aant_beloningen
+
+COUPON
+		,	cpn->couponnummer
+		,	cpn->omschrijving
+		,	cpn->ind_direct_bruikbaar
+
+
+TOTAKT
+		,	&tot->totakt_nummer
+		,	tot->kassabon_omschr
+		,	&tot->drempel_bedrag
+		,	&tot->aant_extra_bp
+		,	&tot->bedrag_beloning
+		,	&tot->percentage_beloning
+		,	&tot->kgga_nummer
+		,	&tot->akco_ean
+		,	&tot->max_aant_beloningen
+		,	tot->ind_bk_verplicht
+
+
+
+ARTKGG
+				akg->vart_nasa_nummer
+			,	akg->kgga_nummer
+
+
+CLBAAN
+		,	aan->couponnummer
+		,	&aan->clubnummer
+
+CLBREG
+			&reg->clubnummer
+		,	reg->couponnummer
+
+
+
+
+
+CREATE TABLE `group_articles` (
+  `GROUP_ID` int(11) UNSIGNED NOT NULL,
+  `ITEM_ID` int(11) UNSIGNED NOT NULL,
+  `THRESH_QUANTITY` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `PERCENT_DISCOUNT` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `CLUB_CODE` int(11) DEFAULT NULL,
+  `VALID_FROM` date NOT NULL,
+  `VALID_TO` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `group_promotion`
+--
+
+CREATE TABLE `group_promotion` (
+  `PROMO_ID` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `DESCRIPTION` varchar(255) NOT NULL,
+  `GROUP_ID` int(11) UNSIGNED NOT NULL,
+  `BONUSCARD_REQ` tinyint(1) NOT NULL DEFAULT 0,
+  `CLUB_CODE` varchar(2) DEFAULT NULL,
+  `VALID_FROM` date NOT NULL,
+  `VALID_TO` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+
+
+
